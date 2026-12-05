@@ -856,40 +856,40 @@ disabled_channels
 - 用於外部請求的預設逾時？ 預設 = 12 秒。
 
 #### 『signatures』 （類別）
-
+特徵碼、特徵碼檔案等的設定。
 
 ##### 『active』 `[string]`
-- 
+- 作用中特徵碼檔案的清單，以逗號分隔。 注意：必須先安裝特徵碼檔案，才能啟用它們。 為使測試檔案正常運作，必須安裝並啟用特徵碼檔案。
 
 ##### 『fail_silently』 `[bool]`
-- 
+- phpMussel 是否應在特徵碼檔案缺失或損壞時回報？ 如果停用 `fail_silently`，缺失和損壞的檔案將在掃描時回報；如果啟用 `fail_silently`，缺失和損壞的檔案將被忽略，掃描會將這些檔案回報為沒有問題。 通常應保持此項不變，除非您遇到當機或類似問題。 False（假） = 停用； True（真） = 啟用【預設】。
 
 ##### 『fail_extensions_silently』 `[bool]`
-- 
+- phpMussel 是否應在擴充功能缺失時回報？ 如果停用 `fail_extensions_silently`，缺失的擴充功能將在掃描時回報；如果啟用 `fail_extensions_silently`，缺失的擴充功能將被忽略，掃描會將這些檔案回報為沒有問題。 停用此指令可能會提高安全性，但也可能導致誤報增加。 False（假） = 停用； True（真） = 啟用【預設】。
 
 ##### 『detect_adware』 `[bool]`
-- 
+- phpMussel 是否應解析特徵碼來偵測廣告軟體？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『detect_joke_hoax』 `[bool]`
-- 
+- phpMussel 是否應解析特徵碼來偵測玩笑/惡作劇類惡意軟體/病毒？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『detect_pua_pup』 `[bool]`
-- 
+- phpMussel 是否應解析特徵碼來偵測 PUA/PUP？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『detect_packer_packed』 `[bool]`
-- 
+- phpMussel 是否應解析特徵碼來偵測加殼程式和已加殼資料？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『detect_shell』 `[bool]`
-- 
+- phpMussel 是否應解析特徵碼來偵測 Shell 指令碼？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『detect_deface』 `[bool]`
-- 
+- phpMussel 是否應解析特徵碼來偵測網頁竄改和竄改者？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『detect_encryption』 `[bool]`
-- 
+- phpMussel 是否應偵測並阻止加密檔案？ False（假） = 否； True（真） = 是【預設】。
 
 ##### 『heuristic_threshold』 `[int]`
-- 
+- 有些 phpMussel 特徵碼旨在識別檔案中可疑且可能惡意的指標，其本身並不直接將這些檔案判定為惡意。 這個「閾值」值告訴 phpMussel 在將這些檔案標記為惡意之前所允許的最大權重。 在此上下文中，權重的定義是所識別出的可疑且可能惡意指標的總數。 預設情況下，此值將設為 3。 較低的值通常會導致誤報出現得更頻繁，但能標記出更多惡意檔案；較高的值通常會使誤報更少，但標記出的惡意檔案也更少。 通常最好將此值保持為預設值，除非您遇到與之相關的問題。
 
 #### 『files』 （類別）
 掃描時如何處理檔案的具體細節。
@@ -991,32 +991,32 @@ __運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或
 - 使用正規化資料的特徵碼的熵檔案大小限制（預設為 256KB）。 當熵限制和熵檔案大小限制均被超出時，為降低誤報風險，部分使用正規化資料的特徵碼將被忽略。
 
 #### 『quarantine』 （類別）
-
+隔離區的設定。
 
 ##### 『quarantine_key』 `[string]`
-- 
+- 如果您希望phpMussel 隔離被阻止的檔案上傳，它是可以做到的。 只是希望保護自己的網站或主機環境、對深入分析被標記的可疑上傳檔案並不感興趣的一般使用者，應保持此功能處於停用狀態；而任何希望進一步分析被標記的可疑上傳檔案（用於惡意軟體研究或類似目的）的使用者，則應啟用此功能。 對被標記的可疑上傳檔案進行隔離，有時還能協助偵錯誤報——如果誤報對您來說經常發生的話。 要停用隔離功能，只需將 `quarantine_key` 指令留空，或在其內容尚不為空時清除其內容即可。 要啟用隔離功能，請在該指令中輸入某個值。 `quarantine_key` 是隔離功能的一項重要安全特性，其作用是防止隔離功能被潛在攻擊者利用，並防止隔離區中儲存的資料被意外執行。 `quarantine_key` 應像對待密碼一樣對待：越長越好，並嚴加保管。 為獲得最佳效果，請與 `delete_on_sight` 配合使用。
 
 ##### 『quarantine_max_filesize』 `[string]`
-- 
+- 允許隔離的檔案的最大大小。 大於所指定值的檔案將不會被隔離。 此指令很重要，因為它可以加大潛在攻擊者向您的隔離區灌入不需要的資料的難度，而這類灌入可能會在您的託管服務上造成資料用量失控。 預設值 = 2MB。
 
 ##### 『quarantine_max_usage』 `[string]`
-- 
+- 允許隔離區使用的最大記憶體量。 如果隔離區使用的總記憶體達到此值，將刪除最舊的隔離檔案，直到已用總記憶體不再達到此值。 此指令很重要，因為它可以加大潛在攻擊者向您的隔離區灌入不需要的資料的難度，而這類灌入可能會在您的託管服務上造成資料用量失控。 預設值 = 64MB。
 
 ##### 『quarantine_max_files』 `[int]`
-- 
+- 隔離區中允許存在的最大檔案數。 當向隔離區新增檔案時，如果超過此數量，舊檔案將被刪除，直到剩餘檔案數不再超過此數量。 預設值 = 100。
 
 #### 『virustotal』 （類別）
-
+VirusTotal 整合的配置。
 
 ##### 『vt_public_api_key』 `[string]`
-- 
+- 可選地，phpMussel 可以使用 VirusTotal API 掃描檔案，以此大幅提高針對病毒、木馬、惡意軟體及其他威脅的防護水準。 預設情況下，使用 VirusTotal API 掃描檔案的功能處於停用狀態。 要啟用它，需要來自 VirusTotal 的 API 金鑰。 鑑於這可以為您帶來顯著的好處，我強烈建議您啟用它。 但請注意，要使用 VirusTotal API，您__*必須*__同意其服務條款，並且__*必須*__遵守 VirusTotal 文件所述的所有準則！ 您__*不得*__使用此整合功能，除非：您已閱讀並同意 VirusTotal 及其 API 的服務條款。 您已閱讀並至少理解 VirusTotal 公開 API 文件的前言（即「VirusTotal Public API v2.0」之後、「Contents」之前的所有內容）。
 
 另請參閱：
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
 ##### 『vt_suspicion_level』 `[int]`
-- 
+- 預設情況下，phpMussel 會將使用 VirusTotal API 掃描的檔案限制為它認為「可疑」的檔案。 您可以透過變更 `vt_suspicion_level` 指令的值，選擇性地調整這項限制。
 
 ```
 vt_suspicion_level
@@ -1030,101 +1030,101 @@ vt_suspicion_level
 ```
 
 ##### 『vt_weighting』 `[int]`
-- 
+- phpMussel 應將使用 VirusTotal API 得到的掃描結果作為偵測結果還是作為偵測權重來套用？ 存在此指令的原因是：儘管使用多個引擎（如 VirusTotal 所做的那樣）掃描檔案應能提高偵測率（從而捕獲更多惡意檔案），但同時也可能導致更多誤報；因此，在某些情況下，將掃描結果用作信賴分數、而非用作確定性結論，可能更好。 如果使用值 0，則使用 VirusTotal API 得到的掃描結果將作為偵測結果來套用，因此，如果 VirusTotal 使用的任何引擎將正在掃描的檔案標記為惡意，phpMussel 就會將該檔案視為惡意。 如果使用任何其他值，則使用 VirusTotal API 得到的掃描結果將作為偵測權重來套用，因此，VirusTotal 使用的引擎中，將正在掃描的檔案標記為惡意的引擎數量，將作為 phpMussel 是否應將正在掃描的檔案視為惡意的信賴分數（或偵測權重）（所使用的值將代表被視為惡意所需的最低信賴分數或權重）。 預設使用值 0。
 
 ##### 『vt_quota_rate』 `[int]`
-- 
+- 根據 VirusTotal API 文件所述，「在任何給定的 1 分鐘時間範圍內，它最多只能發起任意性質的 4 次請求。 如果您執行 honeyclient、蜜罐或任何其他自動化程式，向 VirusTotal 提供資源而不僅僅是取得報告，則您有權獲得更高的請求速率配額」。 預設情況下，phpMussel 會嚴格遵守這些限制；但由於這些速率配額可能會被提高，因此提供了這兩條指令，供您指示 phpMussel 應遵守何種限制。 除非您已收到相關指示，否則不建議您提高這些值；但是，如果您遇到與達到速率配額相關的問題，降低這些值__*可能*__有時會有助於您處理這些問題。 您的速率限制按`vt_quota_rate` 次任意性質的請求（在任何給定的 `vt_quota_time` 分鐘時間範圍內）來確定。
 
 ##### 『vt_quota_time』 `[int]`
-- 
+- （參見上方的說明）。
 
 #### 『urlscanner』 （類別）
-
+URL 掃描器的設定。
 
 ##### 『google_api_key』 `[string]`
-- 
+- 當定義了必要的 API 金鑰時，啟用對 Google Safe Browsing API 的查詢。
 
 另請參閱：
 - [Google API Console](https://console.developers.google.com/)
 
 ##### 『maximum_api_lookups』 `[int]`
-- 
+- 每次個別掃描迭代中所允許執行的最大 API 查詢數。 由於每次額外的 API 查詢都會增加完成每次掃描迭代所需的總時間，您可能希望設定一個限制以加快整體掃描流程。 當設為 0 時，將不套用此類最大允許數量。 預設設為 10。
 
 ##### 『maximum_api_lookups_response』 `[bool]`
-- 
+- 如果超出所允許的最大 API 查詢數，該怎麼辦？ False（假） = 不做任何事（繼續處理）【預設】； True（真） = 標記/阻止該檔案。
 
 ##### 『cache_time』 `[int]`
-- 
+- API 查詢的結果應快取多長時間（以秒為單位）？ 預設值為 3600 秒（1 小時）。
 
 #### 『legal』 （類別）
-
+法律要求的配置。
 
 ##### 『pseudonymise_ip_addresses』 `[bool]`
-- 
+- 記錄日誌時是否對 IP 位址進行假名化處理？True（真） = 是【預設】； False（假） = 否。
 
 ##### 『privacy_policy』 `[string]`
-- 
+- 要在任何生成的頁面頁尾中顯示的相關隱私權政策的網址。請指定一個 URL，或留空以停用。
 
 #### 『supplementary_cache_options』 （類別）
-
+補充快取選項。 注意：變更這些值可能會使您登出。
 
 ##### 『prefix』 `[string]`
-- 
+- 此處指定的值將被前置到所有快取項目的鍵上。 預設值 = 「phpMussel_」。 當同一台伺服器上存在多個安裝時，這對於使它們的快取彼此隔離會很有用。
 
 ##### 『enable_apcu』 `[bool]`
-- 
+- 指定是否嘗試使用 APCu 進行快取。 預設值 = True。
 
 ##### 『enable_memcached』 `[bool]`
-- 
+- 指定是否嘗試使用 Memcached 進行快取。 預設值 = False。
 
 ##### 『enable_redis』 `[bool]`
-- 
+- 指定是否嘗試使用 Redis 進行快取。 預設值 = False。
 
 ##### 『enable_pdo』 `[bool]`
-- 
+- 指定是否嘗試使用 PDO 進行快取。 預設值 = False。
 
 ##### 『memcached_host』 `[string]`
-- 
+- Memcached 主機值。 預設值 = localhost。
 
 ##### 『memcached_port』 `[int]`
-- 
+- Memcached 連接埠值。 預設值 = 「11211」。
 
 ##### 『redis_host』 `[string]`
-- 
+- Redis 主機值。 預設值 = localhost。
 
 ##### 『redis_port』 `[int]`
-- 
+- Redis 連接埠值。 預設值 = 「6379」。
 
 ##### 『redis_timeout』 `[float]`
-- 
+- Redis 逾時值。 預設值 = 「2.5」。
 
 ##### 『redis_database_number』 `[int]`
-- 
+- Redis 資料庫編號。 預設值 = 0。 注意：在 Redis Cluster 中不能使用 0 以外的值。
 
 ##### 『pdo_dsn』 `[string]`
-- 
+- PDO DSN 值。 預設值 = 「mysql:dbname=phpmussel;host=localhost;port=3306」。
 
 __常見問題。__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.zh-Hant.md#user-content-HOW_TO_USE_PDO" hreflang="zh-Hant">「PDO DSN」是什麼？如何將 PDO 與 phpMussel 一起使用？</a>*
 
 ##### 『pdo_username』 `[string]`
-- 
+- PDO 使用者名稱。
 
 ##### 『pdo_password』 `[string]`
-- 
+- PDO 密碼。
 
 #### 『frontend』 （類別）
-
+前端配置。
 
 ##### 『frontend_log』 `[string]`
-- 
+- 用於記錄前端登入嘗試的檔案。請指定一個檔案名稱，或留空以停用。
 
 有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『max_login_attempts』 `[int]`
-- 
+- 前端登入嘗試的最大次數。預設值 = 5。
 
 ##### 『numbers』 `[string]`
-- 
+- 您希望如何顯示數字？請選擇看起來最正確的範例。
 
 ```
 numbers
@@ -1175,7 +1175,7 @@ numbers
 ```
 
 ##### 『default_algo』 `[string]`
-- 
+- 定義今後所有密碼和會話要使用的演算法。
 
 ```
 default_algo
@@ -1186,7 +1186,7 @@ default_algo
 ```
 
 ##### 『theme』 `[string]`
-- 
+- 用於前端的主題。
 
 ```
 theme
@@ -1202,7 +1202,7 @@ theme
 ```
 
 ##### 『theme_mode』 `[string]`
-- 
+- 用於前端主題的模式。
 
 ```
 theme_mode
@@ -1211,13 +1211,13 @@ theme_mode
 ```
 
 ##### 『magnification』 `[float]`
-- 
+- 字型放大。預設值 = 1。
 
 ##### 『custom_header』 `[string]`
-- 
+- 在所有前端頁面的最開頭以 HTML 形式插入。如果您想在所有此類頁面中包含網站標誌、個人化頁首、指令碼或類似內容，這會很有用。
 
 ##### 『custom_footer』 `[string]`
-- 
+- 在所有前端頁面的最底部以 HTML 形式插入。如果您想在所有此類頁面中包含法律聲明、聯絡連結、業務資訊或類似內容，這會很有用。
 
 #### 『web』 （類別）
 上傳處理常式的設定。

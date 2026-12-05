@@ -84,6 +84,9 @@ if (!isset($_GET['language'])) {
         $Final .= sprintf($Data->getString('category'), $Category, $Out) . "\n\n";
         foreach ($Directives as $Directive => $Info) {
             $Out = $Data->getString('config.' . $Category . '_' . $Directive);
+            if ($Out === '') {
+                echo 'Warning: ' . $Category . '_' . $Directive . " is empty!\n";
+            }
             if ($Data->Directionality !== 'rtl') {
                 $Out = str_replace(
                     ['<code>', '<code class="s">', '<code dir="ltr">', '<code dir="rtl">', '</code>', '<strong>', '</strong>', '<em>', '</em>'],
