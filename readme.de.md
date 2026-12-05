@@ -505,6 +505,8 @@ Konfiguration (v3)
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -936,6 +938,12 @@ __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist is
 
 ##### „max_files_in_archives“ `[int]`
 - Maximale Anzahl Dateien, die aus Archiven gescannt werden sollen, bevor der Scan abgebrochen wird. Standardwert = 0 (kein Maximum).
+
+##### „max_decompressed_entry_size“ `[string]`
+- Maximale Größe auf die ein einzelnes Inhaltselement entpackt oder decodiert werden darf, wenn phpMussel komprimierte Dateien (GZ, BZ, LZF) sowie die Inhalte von PDF-Dokumenten und OLE-Verbunddateien (wie etwa ältere Microsoft Office-Dokumente) untersucht. Inhalte die diese Größe überschreiten würden werden bei dieser Größe abgeschnitten. Standardeinstellung = 32MB. Ein Wert von null oder weniger stellt den Standardwert wieder her (es gibt bewusst keine Einstellung für „kein Limit“, da phpMussel dadurch anfällig für sogenannte Dekompressionsbomben wäre). Der Scanvorgang benötigt ein Vielfaches des Arbeitsspeichers der für die zu scannenden Daten selbst erforderlich ist, daher sollte dieser Wert, ähnlich wie bei der Direktive scannable_threshold, nicht mehr als etwa ein Fünftel des PHP zugewiesenen Arbeitsspeichers betragen (phpMussel reduziert das Limit bei Bedarf automatisch, falls PHP nur über wenig Arbeitsspeicher verfügt). Dieser Wert sollte nicht größer als das Gesamtgrößenlimit sein.
+
+##### „max_decompressed_total_size“ `[string]`
+- Maximale Gesamtgröße die sämtliche aus einem einzelnen PDF-Dokument oder einer OLE-Verbunddatei (etwa einem älteren Microsoft Office-Dokument) extrahierten Inhalte nach der Dekomprimierung oder Dekodierung erreichen dürfen, wenn phpMussel den Inhalt dieser Datei untersucht. Sobald diese Größe erreicht ist, werden keine weiteren Inhalte mehr extrahiert. Standardeinstellung = 128MB. Ein Wert von null oder weniger stellt den Standardwert wieder her. Diese Richtlinie dient dazu zu verhindern, dass eine kleine Datei bei der Dekodierung übermäßig viel Arbeitsspeicher beansprucht. Zudem sind PDF-Dokumente durch den für PHP verfügbaren Arbeitsspeicher begrenzt.
 
 ##### „chameleon_from_php“ `[bool]`
 - Suche nach PHP-Headern in Dateien, die weder PHP-Dateien noch erkannte Archive sind. False = Deaktiviert; True = Aktiviert.
@@ -1917,4 +1925,4 @@ Alternativ gibt es einen kurzen (nicht autoritativen) Überblick über die GDPR/
 ---
 
 
-Zuletzt aktualisiert: 25. November 2026 (2026.11.25).
+Zuletzt aktualisiert: 5. Dezember 2026 (2026.12.05).

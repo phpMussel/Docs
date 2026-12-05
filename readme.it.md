@@ -505,6 +505,8 @@ Configurazione (v3)
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -936,6 +938,12 @@ __Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scan
 
 ##### "max_files_in_archives" `[int]`
 - Numero massimo di file da scansionare dagli archivi prima di interrompere la scansione. Predefinito = 0 (nessun massimo).
+
+##### "max_decompressed_entry_size" `[string]`
+- Dimensione massima che un singolo elemento di contenuto può raggiungere una volta decompresso o decodificato nel momento in cui phpMussel esegua la scansione di file compressi (GZ, BZ, LZF), di contenuti all'interno di documenti PDF o, di file composti OLE (come i documenti di versioni precedenti di Microsoft Office). I contenuti che superano queste dimensioni vengono troncati a tale dimensione. Predefinito = 32MB. Un valore pari o inferiore a zero ripristina l'impostazione predefinita (non è stata prevista intenzionalmente un'opzione per indicare "nessun limite" poiché ciò esporrebbe phpMussel al rischio di "bombe di decompressione"). L'esecuzione di una scansione richiede una quantità di memoria svariate volte superiore a quella dei dati analizzati, pertanto, analogamente alla direttiva scannable_threshold, questo valore non dovrebbe superare circa un quinto della memoria allocata a PHP (phpMussel riduce automaticamente il limite qualora la memoria a disposizione di PHP sia scarsa). Questo valore non dovrebbe essere superiore al limite di dimensione totale.
+
+##### "max_decompressed_total_size" `[string]`
+- Dimensione massima complessiva che può raggiungere il contenuto estratto da un singolo documento PDF o file composto OLE (come un documento di versioni precedenti di Microsoft Office) una volta decompresso o decodificato nel momento in cui phpMussel ne analizza il contenuto. Una volta raggiunte queste dimensioni, non viene estratto alcun ulteriore contenuto. Predefinito = 128MB. Un valore pari o inferiore a zero ripristina l'impostazione predefinita. Questa direttiva serve a impedire che un file di piccole dimensioni occupi una quantità eccessiva di memoria una volta decodificato. I documenti PDF sono inoltre limitati in base alla memoria a disposizione di PHP.
 
 ##### "chameleon_from_php" `[bool]`
 - Cercare per PHP magici numeri che non sono riconosciuti PHP file né archivi. False = Disattivato; True = Attivato.
@@ -1906,4 +1914,4 @@ In alternativa, è disponibile una breve panoramica (non autorevole) di GDPR/DSG
 ---
 
 
-Ultimo Aggiornamento: 25 Novembre 2026 (2026.11.25).
+Ultimo Aggiornamento: 5 Dicembre 2026 (2026.12.05).

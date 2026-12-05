@@ -505,6 +505,8 @@ Configuration (v3)
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -937,6 +939,12 @@ __L'ordre logique de l'application.__ Si le type de fichier est listé blanche, 
 ##### « max_files_in_archives » `[int]`
 - Nombre maximal de fichiers à analyser à partir d'archives avant l'abandon de l'analyse. Défaut = 0 (n'est pas un maximum).
 
+##### « max_decompressed_entry_size » `[string]`
+- Taille maximale qu'un élément de contenu peut atteindre après décompression ou décodage lorsque phpMussel analyse des fichiers compressés (GZ, BZ, LZF), ainsi que le contenu de documents PDF et de fichiers composés OLE (tels que les anciens documents Microsoft Office). Le contenu qui dépasserait cette taille est tronqué à cette limite. Défaut = 32Mo. Une valeur égale ou inférieure à zéro rétablit le paramètre par défaut (il n'existe volontairement aucune option « sans limite », car cela exposerait phpMussel à des « bombes de décompression »). L'analyse nécessite une quantité de mémoire nettement supérieure à celle des données analysées ; par conséquent, tout comme pour la directive scannable_threshold, cette valeur ne devrait pas dépasser environ un cinquième de la mémoire allouée à PHP (phpMussel réduit automatiquement cette limite lorsque la mémoire disponible pour PHP est restreinte). Cette valeur ne doit pas dépasser la limite de taille totale.
+
+##### « max_decompressed_total_size » `[string]`
+- Taille combinée maximale à laquelle tout le contenu extrait d'un seul document PDF ou d'un fichier composé OLE (tel qu'un ancien document Microsoft Office) peut être décompressé ou décodé lorsque phpMussel analyse le contenu de ce fichier. Une fois cette taille atteinte, aucun contenu supplémentaire n'est extrait. Défaut = 128Mo. Une valeur égale ou inférieure à zéro rétablit la valeur par défaut. Cette directive a pour but d'empêcher un petit fichier de consommer une quantité excessive de mémoire lors de son décodage. Les documents PDF sont, par ailleurs, limités en fonction de la mémoire dont dispose PHP.
+
 ##### « chameleon_from_php » `[bool]`
 - Vérifier pour les en-têtes PHP dans les fichiers qui ne sont pas de PHP ni reconnue comme archives. False = Désactivé ; True = Activé.
 
@@ -986,7 +994,7 @@ __L'ordre logique de l'application.__ Si le type de fichier est listé blanche, 
 - La limite d'entropie pour les signatures qui utilisent des données normalisées (la valeur par défaut est 7.7). Dans ce contexte, l'entropie est définie comme l'entropie de Shannon du contenu du fichier en cours d'analyse. Lorsque la limite d'entropie et la limite de taille du fichier d'entropie sont dépassées, afin de réduire le risque de faux positifs, certaines signatures qui utilisent des données normalisées seront ignorées.
 
 ##### « entropy_filesize_limit » `[string]`
-- La limite de taille du fichier d'entropie pour les signatures qui utilisent des données normalisées (la valeur par défaut est 256KB). Lorsque la limite d'entropie et la limite de taille du fichier d'entropie sont dépassées, afin de réduire le risque de faux positifs, certaines signatures qui utilisent des données normalisées seront ignorées.
+- La limite de taille du fichier d'entropie pour les signatures qui utilisent des données normalisées (la valeur par défaut est 256Ko). Lorsque la limite d'entropie et la limite de taille du fichier d'entropie sont dépassées, afin de réduire le risque de faux positifs, certaines signatures qui utilisent des données normalisées seront ignorées.
 
 #### « quarantine » (Catégorie)
 Configuration pour la quarantaine.
@@ -1917,4 +1925,4 @@ Alternativement, il y a un bref aperçu (non autorisé) de GDPR/DSGVO disponible
 ---
 
 
-Dernière mise à jour : 25 Novembre 2026 (2026.11.25).
+Dernière mise à jour : 5 Décembre 2026 (2026.12.05).

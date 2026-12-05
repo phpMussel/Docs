@@ -505,6 +505,8 @@ Konfigurasi (v3)
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -937,6 +939,12 @@ __Urutan pemrosesan logis.__ Jika jenis file bertanda putih, jangan memindai dan
 ##### "max_files_in_archives" `[int]`
 - Jumlah maksimum file yang akan dipindai dari dalam arsip sebelum membatalkan pemindaian. Default = 0 (tidak ada maksimal).
 
+##### "max_decompressed_entry_size" `[string]`
+- Ukuran maksimum yang diperbolehkan bagi suatu bagian konten setelah didekompresi atau didekode saat phpMussel memindai file terkompresi (GZ, BZ, LZF), serta konten dalam dokumen PDF dan file majemuk OLE (seperti dokumen Microsoft Office versi lama). Konten yang melebihi ukuran ini akan dipotong hingga mencapai ukuran tersebut. Default = 32MB. Nilai nol atau kurang dari itu akan mengembalikan pengaturan ke default (sengaja tidak disediakan pengaturan untuk "tanpa batas", karena hal tersebut akan membuat phpMussel rentan terhadap "bom dekompresi"). Proses pemindaian membutuhkan memori beberapa kali lebih besar daripada ukuran data yang dipindai, oleh karena itu, seperti halnya direktif scannable_threshold, nilai ini sebaiknya tidak melebihi kira-kira seperlima dari memori yang dialokasikan untuk PHP (phpMussel akan mengurangi batas tersebut secara otomatis jika memori yang tersedia untuk PHP terbatas). Nilai ini tidak boleh melebihi batas ukuran total.
+
+##### "max_decompressed_total_size" `[string]`
+- Ukuran gabungan maksimum yang dapat dicapai oleh seluruh, konten setelah didekompresi atau didekode, yang diekstrak dari satu dokumen PDF atau file majemuk OLE (seperti dokumen Microsoft Office versi lama) saat phpMussel memindai isi file tersebut. Setelah ukuran ini tercapai, konten selanjutnya tidak lagi diekstraksi. Default = 128MB. Nilai nol atau kurang dari itu akan mengembalikan pengaturan ke default. Direktif ini ada untuk mencegah sebuah berkas kecil menghabiskan memori secara berlebihan saat didekode. Dokumen PDF juga dibatasi berdasarkan memori yang tersedia bagi PHP.
+
 ##### "chameleon_from_php" `[bool]`
 - Cari header PHP tidak di dalam file-file PHP atau file terkompress. False = Dinonaktifkan; True = Diaktifkan.
 
@@ -977,7 +985,7 @@ __Urutan pemrosesan logis.__ Jika jenis file bertanda putih, jangan memindai dan
 - Izinkan memimpin dan mengikuti titik-titik dalam nama file? Ini kadang-kadang dapat digunakan untuk menyembunyikan file, atau untuk mengelabui beberapa sistem agar memungkinkan direktori traversal. False = Jangan izinkan [Default]. True = Izinkan.
 
 ##### "block_macros" `[bool]`
-- Cobalah memblokir semua file yang mengandung macro? Beberapa jenis dokumen dan spreadsheet mungkin berisi makro yang dapat dijalankan, sehingga menyediakan vektor berbahaya berpotensi. False = Jangan memblokirnya [Default]; True = Memblokirnya.
+- Cobalah memblokir semua file yang mengandung macro? Beberapa jenis dokumen dan spreadsheet mungkin berisi makro yang dapat dijalankan, sehingga menyediakan vektor berbahaya berpotensi. False = Jangan blokirkan [Default]; True = Blokirkan.
 
 ##### "only_allow_images" `[bool]`
 - Bila diset ke true, file apapun ditemukan oleh pemindai yang bukan gambar akan segera ditandai, tanpa dipindai. Ini dapat membantu mengurangi waktu yang dibutuhkan untuk menyelesaikan pemindaian dalam beberapa kasus. Diset ke false secara default.
@@ -1903,4 +1911,4 @@ Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih l
 ---
 
 
-Terakhir Diperbarui: 25 November 2026 (2026.11.25).
+Terakhir Diperbarui: 5 Desember 2026 (2026.12.05).

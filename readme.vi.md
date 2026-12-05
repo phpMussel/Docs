@@ -505,6 +505,8 @@ Cấu hình (v3)
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -936,6 +938,12 @@ __Thứ tự hợp lý của chế biến.__ Nếu loại tập tin là trên da
 
 ##### "max_files_in_archives" `[int]`
 - Số lượng tập tin tối đa để quét từ trong kho lưu trữ trước khi hủy quét. Mặc định = 0 (không tối đa).
+
+##### "max_decompressed_entry_size" `[string]`
+- Kích thước tối đa mà một thành phần nội dung bất kỳ có thể đạt tới sau khi được giải nén hoặc giải mã trong quá trình phpMussel quét các tập tin nén (GZ, BZ, LZF), cũng như nội dung của các tài liệu PDF và tập tin hợp phần OLE (chẳng hạn như các tài liệu Microsoft Office phiên bản cũ). Nội dung vượt quá kích thước này sẽ bị cắt bớt tại giới hạn kích thước đó. Mặc định = 32MB. Giá trị bằng hoặc nhỏ hơn không sẽ khôi phục thiết lập mặc định (cố ý không có tùy chọn "không giới hạn", vì điều đó sẽ khiến phpMussel dễ bị tấn công bằng các tập tin nén độc hại, hay còn gọi là "bom giải nén"). Quá trình quét đòi hỏi lượng bộ nhớ lớn gấp nhiều lần so với dữ liệu đang được quét, do đó tương tự như chỉ thị scannable_threshold, giá trị này không nên vượt quá khoảng một phần năm tổng bộ nhớ được cấp cho PHP (phpMussel sẽ tự động giảm giới hạn này nếu PHP không còn nhiều bộ nhớ khả dụng). Giá trị này không được vượt quá giới hạn tổng kích thước.
+
+##### "max_decompressed_total_size" `[string]`
+- Tổng kích thước tối đa mà toàn bộ nội dung được trích xuất từ ​​một tập tin PDF hoặc tập tin hợp nhất OLE (chẳng hạn như tập tin Microsoft Office phiên bản cũ) có thể đạt tới sau khi được giải nén hoặc giải mã trong quá trình phpMussel quét nội dung của tập tin đó. Khi đạt đến kích thước này, mọi nội dung tiếp theo sẽ không được trích xuất. Mặc định = 128MB. Giá trị bằng hoặc nhỏ hơn không sẽ khôi phục cài đặt mặc định. Chỉ thị này tồn tại nhằm ngăn chặn một tập tin nhỏ tiêu tốn quá nhiều bộ nhớ khi được giải mã. Các tài liệu PDF còn bị giới hạn tùy theo dung lượng bộ nhớ mà PHP có sẵn.
 
 ##### "chameleon_from_php" `[bool]`
 - Tìm kiếm cho định danh PHP trong các tập tin mà không phải là PHP cũng không phải là kho lưu trữ được công nhận. False = Tắt; True = Trên.
@@ -1901,4 +1909,4 @@ Một số tài nguyên được khuyến khích để tìm hiểu thêm thông 
 ---
 
 
-Lần cuối cập nhật: 2026.11.25.
+Lần cuối cập nhật: 2026.12.05.

@@ -510,6 +510,8 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -943,6 +945,12 @@ __الترتيب المنطقي للمعالجة.__ إذا نوع الملف م�
 ##### <div dir="rtl">"max_files_in_archives" <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد الملفات المطلوب مسحها من داخل الأرشيف قبل إحباط الفحص. افتراضي = 0 (ليس أي حد أقصى).</li></ul></div>
 
+##### <div dir="rtl">"max_decompressed_entry_size" <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>الحد الأقصى للحجم الذي يمكن أن يصل إليه أي عنصر من المحتوى بعد فك ضغطه أو فك ترميزه، وذلك عند قيام phpMussel بفحص الملفات المضغوطة (مثل GZ وBZ وLZF)، أو محتويات مستندات PDF، أو ملفات OLE المركبة (مثل مستندات Microsoft Office القديمة). المحتوى الذي يتجاوز هذا الحجم يتم قصّه عند هذا الحد. افتراضي = 32MB. تؤدي القيمة صفر أو أقل إلى استعادة الإعداد الافتراضي (وقد تم تعمداً عدم توفير خيار "بلا حد"؛ لأن ذلك سيجعل phpMussel عرضةً لهجمات "قنابل فك الضغط"). تتطلب عملية الفحص ذاكرة أكبر بعدة أضعاف من حجم البيانات المراد فحصها؛ لذا، وعلى غرار توجيه scannable_threshold، ينبغي ألا تتجاوز هذه القيمة خُمس الذاكرة المخصصة لـ PHP تقريبًا (يقوم برنامج phpMussel بخفض هذا الحد تلقائيًا في حال كانت الذاكرة المتاحة لـ PHP محدودة). يجب ألا تتجاوز هذه القيمة الحد الأقصى للحجم الإجمالي.</li></ul></div>
+
+##### <div dir="rtl">"max_decompressed_total_size" <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>الحد الأقصى للحجم الإجمالي الذي قد يصل إليه المحتوى المستخرج من مستند PDF واحد أو ملف مركب من نوع OLE (مثل مستندات Microsoft Office القديمة) بعد فك ضغطه أو فك ترميزه، وذلك عند قيام phpMussel بفحص محتويات ذلك الملف. بمجرد الوصول إلى هذا الحجم، لا يتم استخراج أي محتوى إضافي. افتراضي = 128MB. تؤدي القيمة صفر أو أقل إلى استعادة الإعداد الافتراضي. توجد هذه التوجيهة لمنع ملف صغير من استهلاك قدر مفرط من الذاكرة عند فك ترميزه. تخضع مستندات PDF أيضًا لقيود تعتمد على الذاكرة المتاحة لـ PHP.</li></ul></div>
+
 ##### <div dir="rtl">"chameleon_from_php" <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن العنوان PHP في الملفات التي ليست ملفات PHP و لا المحفوظات معترفة بها. صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
 
@@ -956,7 +964,7 @@ __الترتيب المنطقي للمعالجة.__ إذا نوع الملف م�
 <div dir="rtl"><ul><li>اكتشاف رؤوس غير صحيحة في الأرشيفات والملفات المضغوطة. المدعومة: BZ/BZIP2، GZ/GZIP، LZF، RAR، ZIP صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_doc" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>البحث عن المستندات التي عناوينها غير صحيحة (المدعومة: DOC، وزارة النقل، PPS، PPT، XLA، XLS، WIZ). صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
+<div dir="rtl"><ul><li>البحث عن المستندات التي عناوينها غير صحيحة (المدعومة: DOC، DOT، PPS، PPT، XLA، XLS، WIZ). صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_img" <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن الصور التي عناوينها غير صحيحة (المدعومة: BMP، DIB، PNG، GIF، JPEG، JPG، XCF، PSD، PDD، WEBP). صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
@@ -1944,4 +1952,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 ---
 
 
-<div dir="rtl">آخر تحديث: ٢٥ نوفمبر ٢٠٢٦ (٢٠٢٦.١١.٢٥).</div>
+<div dir="rtl">آخر تحديث: ٥ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٠٥).</div>

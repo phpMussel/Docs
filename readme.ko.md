@@ -505,6 +505,8 @@ v3 boilerplate 코드의 구조는 phpMussel 조직의 다양한 phpMussel v3 �
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -936,6 +938,12 @@ __프로세스의 논리적 순서.__ 파일 형식이 화이트리스트에 포
 
 ##### "max_files_in_archives" `[int]`
 - 검사를 중단하기 전에 보관소에서 검사 할 최대 파일 수입니다. 기본 설정 = 0 (최대 값 없음).
+
+##### "max_decompressed_entry_size" `[string]`
+- phpMussel이 압축 파일(GZ, BZ, LZF)이나 PDF 문서, 그리고 OLE 복합 파일(구형 Microsoft Office 문서 등)을 검사할 때, 개별 콘텐츠 항목 하나가 압축 해제되거나 디코딩될 수 있는 최대 크기입니다. 이 크기를 초과하는 콘텐츠는 해당 크기에서 잘립니다. Default / 기본 설정 = 32MB. "0" 이하의 값을 설정하면 기본값으로 복원됩니다("제한 없음"을 위한 설정은 의도적으로 마련되어 있지 않은데, 이는 "압축 폭탄" 공격에 phpMussel이 노출될 위험이 있기 때문입니다). 스캔 작업에는 스캔 대상 데이터보다 몇 배 더 많은 메모리가 필요합니다. 따라서 scannable_threshold 지시어와 마찬가지로, 이 설정값은 PHP에 할당된 메모리의 약 5분의 1을 넘지 않아야 합니다(PHP에서 사용 가능한 메모리가 부족할 경우, phpMussel이 스스로 이 제한값을 낮춥니다). 이 값은 전체 크기 제한을 초과해서는 안 됩니다.
+
+##### "max_decompressed_total_size" `[string]`
+- phpMussel이 단일 PDF 문서나 OLE 복합 파일(예: 구형 Microsoft Office 문서)의 내용을 검사할 때, 해당 파일에서 추출된 모든 콘텐츠가 압축 해제되거나 디코딩된 상태에서 가질 수 있는 최대 합산 크기입니다. 이 크기에 도달하면, 그 이후의 콘텐츠는 추출되지 않습니다. Default / 기본 설정 = 128MB. "0" 이하의 값은 기본값으로 되돌립니다. 이 지시어는 작은 파일이 디코딩될 때 과도한 메모리를 점유하는 것을 막기 위해 존재합니다. PDF 문서는 PHP가 사용할 수 있는 메모리 양에 따라서도 제한을 받습니다.
 
 ##### "chameleon_from_php" `[bool]`
 - 파일도 아니고 PHP 아카이브도 인식 할 수 없는 파일에서 PHP 헤더를 찾습니다. False = 해제; True = 온.
@@ -1902,4 +1910,4 @@ phpMussel은 마케팅이나 광고 목적으로 정보를 수집하거나 처�
 ---
 
 
-최종 업데이트 : 2026년 11월 25일.
+최종 업데이트 : 2026년 12월 5일.

@@ -6,10 +6,10 @@
 - 3. [如何使用](#user-content-SECTION3)
 - 4. [擴展PHPMUSSEL](#user-content-SECTION4)
 - 5. [配置選項](#user-content-SECTION5)
-- 6. [簽名格式](#user-content-SECTION6)
-- 7. [已知的兼容問題](#user-content-SECTION7)
+- 6. [特徵碼格式](#user-content-SECTION6)
+- 7. [已知的相容問題](#user-content-SECTION7)
 - 8. [常見問題（FAQ）](#user-content-SECTION8)
-- 9. [法律信息](#user-content-SECTION9)
+- 9. [法律資訊](#user-content-SECTION9)
 
 *Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project changes, it doesn't make sense for me to spend money for translations. Because I'm the sole author/developer/maintainer for the project and I'm not a ployglot, any translations I produce are very likely to contain errors. Sorry, but realistically, that won't ever change. If you find any such errors/typos/mistakes/etc, your assistance to correct them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too much to handle, just stick with the original English source. If a translation is irredeemably incomprehensible, let me know which, and I can delete it. If you're not sure how to perform pull requests, ask. I can help.*
 
@@ -18,7 +18,7 @@
 
 ### 1. <a name="SECTION1"></a>前言
 
-感謝使用phpMussel，​這是一個根據ClamAV的簽名和其他簽名在上傳完成後來自動檢測木馬/病毒/惡意軟件和其他可能威脅到您系統安全的檔案的PHP腳本。
+感謝使用phpMussel，​這是一個根據ClamAV的特徵碼和其他特徵碼在上傳完成後來自動檢測木馬/病毒/惡意軟體和其他可能威脅到您系統安全的檔案的PHP腳本。
 
 [PHPMUSSEL](https://phpmussel.github.io/) COPYRIGHT 2013 和走向未來 GNU/GPLv2 由 [Caleb M (Maikuolan)](https://github.com/Maikuolan)。
 
@@ -26,9 +26,9 @@
 - <https://www.gnu.org/licenses/>。
 - <https://opensource.org/licenses/>。
 
-謝謝[ClamAV](https://www.clamav.net/)為本腳本提供檔案簽名庫訪問許可。 沒有它，​這個腳本很可能不會存在，​或者其價值有限。
+謝謝[ClamAV](https://www.clamav.net/)為本腳本提供檔案特徵碼庫訪問許可。 沒有它，​這個腳本很可能不會存在，​或者其價值有限。
 
-謝謝GitHub和Bitbucket為項目託管，​還有謝謝這些組織為提供一些簽名：​[PhishTank](https://www.phishtank.com/)，​[NLNetLabs](https://nlnetlabs.nl/)，[Malware.Expert](https://malware.expert/)，​等人。
+謝謝GitHub和Bitbucket為項目託管，​還有謝謝這些組織為提供一些特徵碼：​[PhishTank](https://www.phishtank.com/)，​[NLNetLabs](https://nlnetlabs.nl/)，[Malware.Expert](https://malware.expert/)，​等人。
 
 ---
 
@@ -37,9 +37,9 @@
 
 #### 2.0 與COMPOSER安裝
 
-推薦的安裝phpMussel v3的方法是通過Composer。
+推薦的安裝phpMussel v3的方法是透過 Composer。
 
-為了方便起見，您可以通過舊的主要phpMussel存儲庫安裝最常用的phpMussel依賴項：
+為了方便起見，您可以透過舊的主要phpMussel存儲庫安裝最常用的phpMussel依賴項：
 
 `composer require phpmussel/phpmussel`
 
@@ -61,36 +61,36 @@
 
 `composer require phpmussel/cli`
 
-在phpMussel和PHPMailer之間建立橋樑，使phpMussel可以利用PHPMailer進行雙因素身份驗證，有關阻止的檔案上傳的電子郵件通知，等等：
+在phpMussel和PHPMailer之間建立橋樑，使phpMussel可以利用PHPMailer進行雙因素身份驗證，有關阻止的檔案上傳的電子郵件通知，等：
 
 `composer require phpmussel/phpmailer`
 
-為了使phpMussel能夠檢測到任何東西，您需要安裝簽名。沒有特定的程序包。要安裝簽名，請參閱本文檔的下一部分。
+為了使phpMussel能夠檢測到任何東西，您需要安裝特徵碼。沒有特定的程序包。要安裝特徵碼，請參閱本文檔的下一部分。
 
 作為備選，如果您不想使用Composer，則可以從此處下載預打包的ZIP：
 
 https://github.com/phpMussel/Examples
 
-預先打包的ZIP包含所有上述依賴關係，以及所有標準phpMussel簽名檔案，以及一些示例，這些示例說明瞭如何在實現中使用phpMussel。
+預先打包的ZIP包含所有上述依賴關係，以及所有預設phpMussel特徵碼檔案，以及一些示例，這些示例說明瞭如何在實現中使用phpMussel。
 
-#### <a name="INSTALLING_SIGNATURES"></a>2.1 安裝簽名
+#### <a name="INSTALLING_SIGNATURES"></a>2.1 安裝特徵碼
 
-phpMussel需要簽名來檢測特定的威脅。 安裝簽名有二種主要方法：
+phpMussel需要特徵碼來檢測特定的威脅。 安裝特徵碼有二種主要方法：
 
-1. 使用『SigTool』生成簽名並手動安裝。
-2. 從『phpMussel/Signatures』或『phpMussel/Examples』下載簽名並手動安裝。
+1. 使用『SigTool』生成特徵碼並手動安裝。
+2. 從『phpMussel/Signatures』或『phpMussel/Examples』下載特徵碼並手動安裝。
 
-##### 2.1.0 使用『SigTool』生成簽名並手動安裝。
+##### 2.1.0 使用『SigTool』生成特徵碼並手動安裝。
 
 *看到：[SigTool文檔](https://github.com/phpMussel/SigTool#documentation).*
 
-*另請注意：SigTool僅處理來自ClamAV的簽名。為了獲得其他來源的簽名（例如，專門為phpMussel編寫的簽名，其中包括檢測phpMussel的測試樣本所必需的簽名），此方法將需要通過此處提到的其他方法之一進行補充。*
+*另請注意：SigTool僅處理來自ClamAV的特徵碼。為了獲得其他來源的特徵碼（例如，專門為phpMussel編寫的特徵碼，其中包括檢測phpMussel的測試樣本所必需的特徵碼），此方法將需要透過此處提到的其他方法之一進行補充。*
 
-##### 2.1.1 從『phpMussel/Signatures』或『phpMussel/Examples』下載簽名並手動安裝。
+##### 2.1.1 從『phpMussel/Signatures』或『phpMussel/Examples』下載特徵碼並手動安裝。
 
-首先，去[phpMussel/Signatures](https://github.com/phpMussel/Signatures)。 存儲庫包含各種GZ壓縮的簽名檔案。 下載所需的檔案，解壓縮檔案，並將它們複製到安裝的簽名目錄。
+首先，去[phpMussel/Signatures](https://github.com/phpMussel/Signatures)。 存儲庫包含各種GZ壓縮的特徵碼檔案。 下載所需的檔案，解壓縮檔案，並將它們複製到安裝的特徵碼目錄。
 
-作為備選，從[phpMussel/Examples](https://github.com/phpMussel/Examples)下載最新的ZIP。然後，您可以將簽名從該存檔複製/粘貼到您的安裝中。
+作為備選，從[phpMussel/Examples](https://github.com/phpMussel/Examples)下載最新的ZIP。然後，您可以將特徵碼從該存檔複製/粘貼到您的安裝中。
 
 ---
 
@@ -99,11 +99,11 @@ phpMussel需要簽名來檢測特定的威脅。 安裝簽名有二種主要方�
 
 #### 3.0 配置PHPMUSSEL
 
-安裝phpMussel之後，您將需要一個配置文件，以便對其進行配置。 phpMussel配置文件可以格式化為INI或YML文件。 如果您使用示例ZIP之一，則已經有兩個示例配置文件可用，`phpmussel.ini`和`phpmussel.yml`。 您可以根據需要選擇其中一種，如果您想。 如果您不是使用示例ZIP之一，則需要創建一個新文件。
+安裝phpMussel之後，您將需要一個配置文件，以便對其進行配置。 phpMussel配置文件可以格式化為INI或YML文件。 如果您使用示例ZIP之一，則已經有兩個示例配置文件可用，`phpmussel.ini`和`phpmussel.yml`。 您可以根據需要選擇其中一種，如果您想。 如果您不是使用示例ZIP之一，則需要建立一個新文件。
 
-如果您對phpMussel的標準配置感到滿意，並且不想更改任何內容，則可以使用一個空文件作為您的配置文件。 只需設置要更改的值即可。 其他所有內容都將使用默認值。
+如果您對phpMussel的預設配置感到滿意，並且不想更改任何內容，則可以使用一個空文件作為您的配置文件。 只需設置要更改的值即可。 其他所有內容都將使用預設值。
 
-您可以從前端配置頁面配置所有內容，如果您想。 但是，從v3開始，前端登錄信息將存儲在您的配置文件中。 因此，要登錄到前端，您需要設置一個帳戶。 然後，您可以使用它登錄並配置其他所有內容。
+您可以從前端配置頁面配置所有內容，如果您想。 但是，從v3開始，前端登入資訊將存儲在您的配置文件中。 因此，要登入到前端，您需要設置一個帳戶。 然後，您可以使用它登入並配置其他所有內容。
 
 以下摘錄將使用使用者名稱『admin』和密碼『password』向前端添加一個新帳戶。
 
@@ -123,11 +123,11 @@ user.admin:
  permissions: 1
 ```
 
-您可以根據需要命名配置即可（只要保留其擴展名，以便phpMussel知道其使用的格式）。 您可以將其存儲在任何位置中。 您可以在實例化加載程序時通過提供其路徑來告訴phpMussel在哪裡找到您的配置文件。 如果沒有提供路徑，phpMussel將嘗試在vendor目錄的父目錄中找到它。
+您可以根據需要命名配置即可（只要保留其擴展名，以便phpMussel知道其使用的格式）。 您可以將其存儲在任何位置中。 您可以在實例化加載程序時透過提供其路徑來告訴phpMussel在哪裡找到您的配置文件。 如果沒有提供路徑，phpMussel將嘗試在vendor目錄的父目錄中找到它。
 
 在某些環境（例如Apache）中，甚至可以在配置的前面放置一個點以隱藏它並阻止公共訪問。
 
-有關可用於phpMussel的各種配置指令的更多信息，請參閱本文檔的配置部分。
+有關可用於phpMussel的各種配置指令的更多資訊，請參閱本文檔的配置部分。
 
 #### 3.1 PHPMUSSEL CORE
 
@@ -155,15 +155,15 @@ public function __construct(
 
 第一個參數是配置文件的完整路徑。 當省略時，phpMussel將在vendor目錄的父目錄中查找名為`phpmussel.ini`或`phpmussel.yml`的配置文件。
 
-第二個參數是您允許phpMussel用於緩存和臨時文件存儲的目錄的路徑。 當省略時，phpMussel將在vendor目錄的父目錄中嘗試創建一個要使用的新目錄，名為`phpmussel-cache`。 如果要自己指定此路徑，則最好選擇一個空目錄，以避免不必要地丟失指定目錄中的其他數據。
+第二個參數是您允許phpMussel用於緩存和臨時文件存儲的目錄的路徑。 當省略時，phpMussel將在vendor目錄的父目錄中嘗試建立一個要使用的新目錄，名為`phpmussel-cache`。 如果要自己指定此路徑，則最好選擇一個空目錄，以避免不必要地丟失指定目錄中的其他資料。
 
-第三個參數是phpMussel可以用來隔離的目錄的路徑。 當省略時，phpMussel將在vendor目錄的父目錄中嘗試創建一個要使用的新目錄，名為`phpmussel-quarantine`。 如果要自己指定此路徑，則最好選擇一個空目錄，以避免不必要地丟失指定目錄中的其他數據。 強烈建議您禁止公共訪問用於隔離的目錄。
+第三個參數是phpMussel可以用來隔離的目錄的路徑。 當省略時，phpMussel將在vendor目錄的父目錄中嘗試建立一個要使用的新目錄，名為`phpmussel-quarantine`。 如果要自己指定此路徑，則最好選擇一個空目錄，以避免不必要地丟失指定目錄中的其他資料。 強烈建議您禁止公共訪問用於隔離的目錄。
 
-第四個參數是包含phpMussel簽名檔案的目錄的路徑。 當省略時，phpMussel將在vendor目錄的父目錄中嘗試在名為`phpmussel-signatures`的目錄中查找簽名檔案。
+第四個參數是包含phpMussel特徵碼檔案的目錄的路徑。 當省略時，phpMussel將在vendor目錄的父目錄中嘗試在名為`phpmussel-signatures`的目錄中查找特徵碼檔案。
 
 第五個參數是vendor目錄的路徑。 它永遠不要指向其他任何東西。 當省略時，phpMussel將嘗試自行找到此目錄。 提供此參數是為了便於與不一定具有與典型Composer項目相同結構的實施進行集成。
 
-掃描程序的構造函數僅接受一個參數，這是必需的：實例化的加載程序對象。 由於它是通過引用傳遞的，因此加載程序必須實例化為變量（加載程序實例化實例化到掃描程序的參數中不是使用phpMussel的正確方法）。
+掃描程序的構造函數僅接受一個參數，這是必需的：實例化的加載程序對象。 由於它是透過引用傳遞的，因此加載程序必須實例化為變量（加載程序實例化實例化到掃描程序的參數中不是使用phpMussel的正確方法）。
 
 ```PHP
 public function __construct(\phpMussel\Core\Loader &$Loader)
@@ -334,7 +334,7 @@ public function scan(mixed $Files, int $Format = 0): mixed
 
 第一個參數可以是字符串或數組，並告訴掃描程序應掃描的內容。 它可以是指示特定文件或目錄的字符串，也可以是此類字符串的數組以指定多個文件/目錄。
 
-當為字符串時，它應指向可以在何處找到數據。 當作為陣列時，陣列鍵應指示要掃描的項目的原始名稱，並且值應指向可以找到數據的位置。
+當為字符串時，它應指向可以在何處找到資料。 當作為陣列時，陣列鍵應指示要掃描的項目的原始名稱，並且值應指向可以找到資料的位置。
 
 第二個參數是整數，它告訴掃描程序應如何返回其掃描結果。
 
@@ -345,10 +345,10 @@ public function scan(mixed $Files, int $Format = 0): mixed
 結果 | 說明
 --:|:--
 -5 | 表明由於其他原因，掃描無法完成。
--4 | 表明由於加密而無法掃描數據。
--3 | 表明問題是遇到關於phpMussel簽名檔案。
--2 | 表明損壞數據是檢測中掃描和因此掃描失敗完成。
--1 | 表明擴展或插件需要通過PHP以經營掃描是失踪和因此掃描失敗完成。
+-4 | 表明由於加密而無法掃描資料。
+-3 | 表明問題是遇到關於phpMussel特徵碼檔案。
+-2 | 表明損壞資料是檢測中掃描和因此掃描失敗完成。
+-1 | 表明擴展或插件需要透過 PHP以經營掃描是失踪和因此掃描失敗完成。
 0 | 表明掃描目標不存在和因此沒有任何事為掃描。
 1 | 表明掃描目標是成功掃描和沒有任何問題檢測。
 2 | 表明掃描目標是成功掃描和至少一些問題是檢測。
@@ -427,26 +427,26 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 #### 3.6 2FA（雙因素身份驗證）
 
-通過啟用雙因素身份驗證，可以使前端更安全。 當登錄使用2FA的帳戶時，會向與該帳戶關聯的電子郵件地址發送電子郵件。 此電子郵件包含『2FA代碼』，用戶必須輸入它（以及他們的使用者名稱和密碼），為了能夠使用該帳戶登錄。 這意味著獲取帳戶密碼不足以讓任何黑客或潛在攻擊者能夠帳戶登錄，因為他們還需要訪問帳戶的電子郵件地址才能接收和使用會話的2FA代碼（從而使前端更安全）。
+透過啟用雙因素身份驗證，可以使前端更安全。 當登入使用2FA的帳戶時，會向與該帳戶關聯的電子郵件地址發送電子郵件。 此電子郵件包含『2FA代碼』，用戶必須輸入它（以及他們的使用者名稱和密碼），為了能夠使用該帳戶登入。 這意味著獲取帳戶密碼不足以讓任何黑客或潛在攻擊者能夠帳戶登入，因為他們還需要訪問帳戶的電子郵件地址才能接收和使用會話的2FA代碼（從而使前端更安全）。
 
-在安裝PHPMailer後，您需要通過phpMussel配置頁面或配置文件填充PHPMailer的配置指令。 有關這些配置指令的更多信息包含在本文檔的配置部分中。 在填充PHPMailer配置指令後，將`enable_two_factor`設置為`true`。 現在應啟用雙因素身份驗證。
+在安裝PHPMailer後，您需要透過 phpMussel配置頁面或配置文件填充PHPMailer的配置指令。 有關這些配置指令的更多資訊包含在本文檔的配置部分中。 在填充PHPMailer配置指令後，將`enable_two_factor`設置為`true`。 現在應啟用雙因素身份驗證。
 
-接下來，您需要讓phpMussel知道在使用該帳戶登錄時將2FA代碼發送到何處。 為此，請使用電子郵件地址作為帳戶的使用者名稱（例如，`foo@bar.tld`），或者將電子郵件地址作為使用者名稱的一部分包括在內，就像通常發送電子郵件一樣（例如，`Foo Bar <foo@bar.tld>`）。
+接下來，您需要讓phpMussel知道在使用該帳戶登入時將2FA代碼發送到何處。 為此，請使用電子郵件地址作為帳戶的使用者名稱（例如，`foo@bar.tld`），或者將電子郵件地址作為使用者名稱的一部分包括在內，就像通常發送電子郵件一樣（例如，`Foo Bar <foo@bar.tld>`）。
 
 ---
 
 
 ### 4. <a name="SECTION4"></a>擴展PHPMUSSEL
 
-phpMussel在設計時考慮了可擴展性。 向phpMussel組織中的任何存儲庫拉請求和[貢獻](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md)總是歡迎的。 如果需要，您也可以修改或擴展phpMussel以適合自己的需求（例如，用於特定於您的特定實現的修改或擴展，用於需要phpMussel的新插件和新Composer軟件包，等等）。
+phpMussel在設計時考慮了可擴展性。 向phpMussel組織中的任何存儲庫拉請求和[貢獻](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md)總是歡迎的。 如果需要，您也可以修改或擴展phpMussel以適合自己的需求（例如，用於特定於您的特定實現的修改或擴展，用於需要phpMussel的新插件和新Composer軟體包，等）。
 
 從v3開始，所有phpMussel功能都作為類存在。 這意味著在某些情況下，PHP提供的[對象繼承](https://www.php.net/manual/zh/language.oop5.inheritance.php)機制可能是擴展phpMussel的簡便且適當的方法。
 
 phpMussel還提供了自己的擴展機制。 在v3之前，首選的機制是phpMussel的集成插件系統。 從v3開始，首選的機制是事件編排程序。
 
-用於擴展phpMussel和編寫新插件的樣板代碼可在[樣板庫](https://github.com/phpMussel/plugin-boilerplates)中公開獲得。 還包括[所有當前支持的事件](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events)的列表，以及有關如何使用樣板代碼的更詳細的說明。
+用於擴展phpMussel和編寫新插件的樣板代碼可在[樣板庫](https://github.com/phpMussel/plugin-boilerplates)中公開獲得。 還包括[所有當前支援的事件](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events)的列表，以及有關如何使用樣板代碼的更詳細的說明。
 
-v3樣板代碼的結構與phpMussel組織中各種phpMussel v3存儲庫的結構相同。 這不是巧合。 只要有可能，我建議您將v3樣板代碼用於可擴展性，並使用與phpMussel v3本身相似的設計原理。 如果您選擇公開您的新擴展程序或插件，您可以集成Composer支持，理論上其他人應該有可能以與phpMussel v3完全相同的方式來利用您的擴展程序或插件，只需將其與其他Composer依賴項一起使用，並在實現時應用任何必要的事件處理程序即可​（當然，不要忘了在出版物中包含說明，以便其他人知道可能存在的任何必要事件處理程序，以及正確安裝和使用出版物所必需的任何其他信息）。
+v3樣板代碼的結構與phpMussel組織中各種phpMussel v3存儲庫的結構相同。 這不是巧合。 只要有可能，我建議您將v3樣板代碼用於可擴展性，並使用與phpMussel v3本身相似的設計原理。 如果您選擇公開您的新擴展程序或插件，您可以集成Composer支援，理論上其他人應該有可能以與phpMussel v3完全相同的方式來利用您的擴展程序或插件，只需將其與其他Composer依賴項一起使用，並在實現時應用任何必要的事件處理程序即可​（當然，不要忘了在出版物中包含說明，以便其他人知道可能存在的任何必要事件處理程序，以及正確安裝和使用出版物所必需的任何其他資訊）。
 
 ---
 
@@ -505,6 +505,8 @@ v3樣板代碼的結構與phpMussel組織中各種phpMussel v3存儲庫的結構
 │       max_recursion [int]
 │       block_encrypted_archives [bool]
 │       max_files_in_archives [int]
+│       max_decompressed_entry_size [string]
+│       max_decompressed_total_size [string]
 │       chameleon_from_php [bool]
 │       can_contain_php_file_extensions [string]
 │       chameleon_from_exe [bool]
@@ -595,58 +597,58 @@ v3樣板代碼的結構與phpMussel組織中各種phpMussel v3存儲庫的結構
 ```
 
 #### 『core』 （類別）
-基本配置（任何不屬於其他類別的核心配置）。
+一般設定（任何不屬於其他類別的核心設定）。
 
 ##### 『scan_log』 `[string]`
-- 檔案為記錄在所有掃描結果。 指定一個檔案名稱，或留空以關閉。
+- 用於記錄所有掃描結果的檔案名稱。 請指定一個檔案名稱，或留空以停用。
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『scan_log_serialized』 `[string]`
-- 檔案為記錄在所有掃描結果（它採用序列化格式）。 指定一個檔案名稱，或留空以關閉。
+- 用於記錄所有掃描結果的檔案名稱（使用序列化格式）。 請指定一個檔案名稱，或留空以停用。
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『error_log』 `[string]`
-- 用於記錄檢測到的任何非致命錯誤的檔案。 指定一個檔案名稱，或留空以禁用。
+- 用於記錄偵測到的任何非致命錯誤的檔案。 請指定一個檔案名稱，或留空以停用。
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『outbound_request_log』 `[string]`
-- 用於記錄任何出站請求結果的檔案。 指定一個檔案名稱，或留空以禁用。
+- 用於記錄任何出站請求結果的檔案。 請指定一個檔案名稱，或留空以停用。
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『truncate』 `[string]`
-- 截斷日誌檔案當他們達到一定的大小嗎？ 值是在B/KB/MB/GB/TB，是日誌檔案允許的最大大小直到它被截斷。 默認值為『0KB』將禁用截斷（日誌檔案可以無限成長）。 注意：適用於單個日誌檔案！ 日誌檔案大小不被算集體的。
+- 當日誌檔案達到一定大小時是否截斷？ 該值為日誌檔案在被截斷前允許增長到的最大大小，單位為 B/KB/MB/GB/TB。 預設值 0KB 會停用截斷（日誌檔案可以無限增長）。 注意：適用於單個日誌檔案！ 日誌檔案的大小不合併計算。
 
 ##### 『log_rotation_limit』 `[int]`
-- 日誌輪轉限制了任何時候應該存在的日誌檔案的數量。 當新的日誌檔案被創建時，如果日誌檔案的指定的最大數量已經超過，將執行指定的操作。 您可以在此指定所需的限制。 值為『0』將禁用日誌輪轉。
+- 日誌輪替限制了任意時刻允許存在的日誌檔案數量。 當建立新的日誌檔案時，如果日誌檔案總數超過指定的限制，將執行指定的操作。 您可以在此處指定所需的限制。 值為 0 將停用日誌輪替。
 
 ##### 『log_rotation_action』 `[string]`
-- 日誌輪轉限制了任何時候應該存在的日誌檔案的數量。 當新的日誌檔案被創建時，如果日誌檔案的指定的最大數量已經超過，將執行指定的操作。 您可以在此處指定所需的操作。
+- 日誌輪替限制了任意時刻允許存在的日誌檔案數量。 當建立新的日誌檔案時，如果日誌檔案總數超過指定的限制，將執行指定的操作。 您可以在此處指定所需的操作。
 
 ```
 log_rotation_action
 ├─Delete ("刪除最舊的日誌檔案，直到不再超出限制。")
-└─Archive ("首先歸檔，然後刪除最舊的日誌檔案，直到不再超出限制。")
+└─Archive ("先封存，然後刪除最舊的日誌檔案，直到不再超出限制。")
 ```
 
 ##### 『timezone』 `[string]`
-- 這用於指定要使用的時區（例如，Africa/Cairo、America/New_York、Asia/Tokyo、Australia/Perth、Europe/Berlin、Pacific/Guam、等等）。 指定『SYSTEM』使PHP自動為您處理。
+- 用於指定要使用的時區（例如，Africa/Cairo、America/New_York、Asia/Tokyo、Australia/Perth、Europe/Berlin、Pacific/Guam 等）。 指定「SYSTEM」可讓 PHP 自動為您處理。
 
 ```
 timezone
-├─SYSTEM ("使用系統默認時區。")
+├─SYSTEM ("使用系統預設時區。")
 ├─UTC ("UTC")
 └─…其他
 ```
 
 ##### 『time_offset』 `[int]`
-- 時區偏移量（分鐘）。
+- 時區偏移量，以分鐘為單位。
 
 ##### 『time_format』 `[string]`
-- phpMussel使用的日期符號格式。 可根據要求增加附加選項。
+- phpMussel 使用的日期/時間表示格式。 可根據請求新增其他選項。
 
 ```
 time_format
@@ -729,10 +731,10 @@ __*佔位符 – 解釋 – 基於2024-04-30T18:27:49+08:00的範例。*__<br />
 `{yy}` – 縮寫年份 – 例如，24。<br />
 `{Mon}` – 月份的縮寫名稱（英文） – 例如，Apr。<br />
 `{mm}` – 帶前導零的月份 – 例如，04。<br />
-`{m}` – 月數 – 例如，4。<br />
-`{Day}` – 當天的縮寫名稱（英文） – 例如，Tue。<br />
-`{dd}` – 帶前導零的天數 – 例如，30。<br />
-`{d}` – 天數 – 例如，30。<br />
+`{m}` – 月份數 – 例如，4。<br />
+`{Day}` – 星期幾的縮寫名稱（英文） – 例如，Tue。<br />
+`{dd}` – 帶前導零的日 – 例如，30。<br />
+`{d}` – 日 – 例如，30。<br />
 `{hh}` – 帶前導零的小時（使用24小時制） – 例如，18。<br />
 `{h}` – 小時（使用24小時制） – 例如，18。<br />
 `{ii}` – 帶前導零的分鐘 – 例如，27。<br />
@@ -743,7 +745,7 @@ __*佔位符 – 解釋 – 基於2024-04-30T18:27:49+08:00的範例。*__<br />
 `{t:z}` – 時區（附冒號） – 例如，+08:00。
 
 ##### 『ipaddr』 `[string]`
-- 在哪裡可以找到連接請求IP位址？ （對於Cloudflare等服務有用）。 標準 = REMOTE_ADDR。 警告：不要修改此除非您知道什麼您做著！
+- 在哪裡可以找到連線請求的 IP 位址？（對於 Cloudflare 等服務有用）。 預設 = REMOTE_ADDR。 警告：除非您清楚自己在做什麼，否則請勿變更此項！
 
 ```
 ipaddr
@@ -753,20 +755,20 @@ ipaddr
 ├─HTTP_X_FORWARDED_FOR ("HTTP_X_FORWARDED_FOR (Cloudbric)")
 ├─X-Forwarded-For ("X-Forwarded-For (Squid)")
 ├─Forwarded ("Forwarded")
-├─REMOTE_ADDR ("REMOTE_ADDR (標準)")
+├─REMOTE_ADDR ("REMOTE_ADDR (預設)")
 └─…其他
 ```
 
-也可以看看：
+另請參閱：
 - [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 - [Squid configuration directive forwarded_for](http://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### 『delete_on_sight』 `[bool]`
-- 激活的這個指令將指示腳本馬上刪除任何掃描檔案上傳匹配任何檢測標準，是否通過簽名或任何事其他。 檔案已確定是清潔將會忽略。 如果是存檔，全存檔將會刪除，不管如果違規檔案是只有一個的幾個檔案包含在存檔。 為檔案上傳掃描，按說，它不必要為您激活這個指令，因為按說，PHP將自動清洗內容的它的緩存當執行是完，意思它將按說刪除任何檔案上傳從它向服務器如果不已移動，複製或刪除。 這個指令是添加這里為額外安全為任何人誰的PHP副本可能不始終表現在預期方式。 False【假/負】：之後掃描，忽略檔案【標準】，True【真/正】：之後掃描，如果不清潔，馬上刪除。
+- 啟用此指令將指示指令碼立即嘗試刪除任何被掃描到的、符合任何偵測標準（無論是否透過特徵碼或其他方式）的上傳檔案。 被判定為「乾淨」的檔案不會被處理。 對於壓縮檔，整個壓縮檔將被刪除，無論違規檔案是否只是壓縮檔內多個檔案中的一個。 對於檔案上傳掃描，通常無需啟用此指令，因為通常情況下，PHP 在執行結束後會自動清除其快取內容，這意味著除非檔案已被移動、複製或刪除，否則透過 PHP 上傳到伺服器的檔案通常會被刪除。 此處新增此指令，是為了給那些 PHP 副本可能不總是按預期方式運作的使用者提供額外的安全措施。 False（假） = 掃描後保留檔案【預設】； True（真） = 掃描後，若檔案不乾淨則立即刪除。
 
 ##### 『lang』 `[string]`
-- 指定標準phpMussel語言。
+- 指定 phpMussel 的預設語言。
 
 ```
 lang
@@ -819,22 +821,22 @@ lang
 ```
 
 ##### 『lang_override』 `[bool]`
-- 盡可能根據HTTP_ACCEPT_LANGUAGE進行本地化？True（真）=進行本地化【標準】；False（假）=不要本地化。
+- 盡可能根據 HTTP_ACCEPT_LANGUAGE 進行在地化？ True（真） = 是【預設】； False（假） = 否。
 
 ##### 『scan_cache_expiry』 `[int]`
-- 多長時間應該phpMussel維持掃描結果？ 數值是秒數為維持掃描結果。 標準是21600秒（6小時）； 一個`0`數值將停止維持掃描結果。
+- phpMussel 應快取掃描結果多長時間？ 該值為快取掃描結果的秒數。 預設為 21600 秒（6 小時）；值為 0 將停用掃描結果快取。
 
 ##### 『maintenance_mode』 `[bool]`
-- 啟用維護模式？ True（真）=關閉；False（假）=不關閉【標準】。 它停用一切以外前端。 有時候在更新CMS，框架，等時有用。
+- 啟用維護模式？ True（真） = 是； False（假） = 否【預設】。 除前端外，停用所有功能。 有時在更新 CMS、框架等時會很有用。
 
 ##### 『statistics』 `[bool]`
-- 跟踪phpMussel使用情況統計？ True（真）=跟踪；False（假）=不跟踪【標準】。
+- 追蹤 phpMussel 使用情況統計？ True（真） = 是； False（假） = 否【預設】。
 
 ##### 『hide_version』 `[bool]`
-- 從日誌和頁面輸出中隱藏版本信息嗎？ True（真）=關閉；False（假）=不關閉【標準】。
+- 從日誌和頁面輸出中隱藏版本資訊嗎？ True（真） = 是； False（假） = 否【預設】。
 
 ##### 『disabled_channels』 `[string]`
-- 這可用於防止phpMussel在發送請求時使用特定通道。
+- 此選項可用於阻止 phpMussel 在傳送請求時使用特定通道。
 
 ```
 disabled_channels
@@ -845,277 +847,284 @@ disabled_channels
 ```
 
 ##### 『request_proxy』 `[string]`
-- 如果您希望透過代理發送出站請求，請在此處指定該代理。 如果您不想這，請將此處留空。
+- 如果您希望透過代理傳送出站請求，請在此處指定該代理。 否則，請留空。
 
 ##### 『request_proxyauth』 `[string]`
-- 如果透過代理發送出站請求且該代理需要使用者名稱和密碼，請在此處指定該使用者名稱和密碼（例如，`user:pass`）。 如果您不想這，請將此處留空。
+- 如果透過代理傳送出站請求，且該代理需要使用者名稱和密碼，請在此處指定該使用者名稱和密碼（例如，`user:pass`）。 否則，請留空。
 
 ##### 『default_timeout』 `[int]`
-- 用於外部請求的默認超時？ 標準 = 12秒。
+- 用於外部請求的預設逾時？ 預設 = 12 秒。
 
 #### 『signatures』 （類別）
-簽名，簽名檔案，等的配置。
+
 
 ##### 『active』 `[string]`
-- 活性簽名檔案的列表，以逗號分隔。 注意：首先必須安裝簽名檔案，然後才能激活它們。 為了使測試文件正常工作，必須安裝並激活簽名檔案。
+- 
 
 ##### 『fail_silently』 `[bool]`
-- phpMussel應該報告當簽名檔案是失踪或損壞嗎？ 如果`fail_silently`是關閉，失踪和損壞文件將會報告當掃描，和如果`fail_silently`是激活，失踪和損壞文件將會忽略，有掃描報告為那些文件哪裡沒有問題。 這個應該按說被留下除非您遇到失敗或有其他類似問題。 False（假）=是關閉；True（真）=是激活【默認】。
+- 
 
 ##### 『fail_extensions_silently』 `[bool]`
-- phpMussel應該報告當擴展是失踪嗎？ 如果`fail_extensions_silently`是關閉，失踪擴展將會報告當掃描，和如果`fail_extensions_silently`是激活，失踪擴展將會忽略，有掃描報告為那些檔案哪裡沒有任何問題。 關閉的這個指令可能的可以增加您的安全，但可能還導致一個增加的假陽性。 False（假）=是關閉；True（真）=是激活【默認】。
+- 
 
 ##### 『detect_adware』 `[bool]`
-- phpMussel應該使用簽名為廣告軟件檢測嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『detect_joke_hoax』 `[bool]`
-- phpMussel應該使用簽名為病毒/惡意軟體笑話/惡作劇檢測嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『detect_pua_pup』 `[bool]`
-- phpMussel應該使用簽名為PUP/PUA（可能無用/非通緝程序/軟件）檢測嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『detect_packer_packed』 `[bool]`
-- phpMussel應該使用簽名為打包機和打包數據檢測嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『detect_shell』 `[bool]`
-- phpMussel應該使用簽名為webshell腳本檢測嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『detect_deface』 `[bool]`
-- phpMussel應該使用簽名為污損的污損軟件檢測嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『detect_encryption』 `[bool]`
-- phpMussel應該檢測並阻止加密的文件嗎？ False（假）=不檢查，True（真）=檢查【默認】。
+- 
 
 ##### 『heuristic_threshold』 `[int]`
-- 有某些簽名的phpMussel意味為確定可疑和可能惡意檔案零件被上傳有不在他們自己確定那些檔案被上傳特別是作為惡意。 這個『threshold』數值告訴phpMussel什麼是最大總重量的可疑和潛在惡意檔案零件被上傳允許之前那些檔案是被識別作為惡意。 定義的重量在這個上下文是總數值的可疑和可能惡意檔案零件確定。 作為默認，這個數值將會設置作為3。 一個較低的值通常將結果在一個更高的發生的假陽性但一個更高的發生的惡意檔案被確定，而一個更高的數值將通常結果在一個較低的發生的假陽性但一個較低的數值的惡意檔案被確定。 它是通常最好忽略這個數值除非您遇到關聯問題。
+- 
 
 #### 『files』 （類別）
-在掃描過程中如何處理檔案。
+掃描時如何處理檔案的具體細節。
 
 ##### 『filesize_limit』 `[string]`
-- 檔案大小限在KB。65536 = 64MB【默認】，0 = 沒有限（始終灰名單），任何正數值接受。 這個可以有用當您的PHP配置限內存量一個進程可以佔據或如果您的PHP配置限檔案大小的上傳。
+- 檔案大小限制，單位為 KB。 65536 = 64MB【預設】；0 = 無限制（始終列入灰名單）。 可接受任何（正）數值。 當您的 PHP 設定限制了一個處理程序可佔用的記憶體量，或您的 PHP 設定限制了上傳檔案的大小時，此設定可能會很有用。
 
 ##### 『filesize_response』 `[bool]`
-- 如何處理文件超過文件大小限（如果存在）。 False（假）=白名單；True（真）=黑名單【默認】。
+- 如何處理超過檔案大小限制的檔案（如果存在限制）。 False（假） = 白名單； True（真） = 黑名單【預設】。
 
 ##### 『filetype_whitelist』 `[string]`
 - 白名單：
 
-__這是如何工作的。__ 如果您的系統只允許具體檔案類型被上傳，或如果您的系統明確地否認某些檔案類型，指定那些檔案類型在白名單，黑名單和灰名單可以增加掃描執行速度通過允許腳本跳過某些檔案類型。 格式是CSV（逗號分隔變量）。<br /><br />__進程的邏輯順序。__ 如果檔案類型已白名單，不掃描和不受阻文件，和不匹配文件對照黑名單或灰名單。 如果檔案類型已黑名單，不掃描文件但阻止它無論如何，和不匹配文件對照灰名單。 如果灰名單是空，或如果灰名單不空和檔案類型已灰名單，掃描文件像正常和確定如果阻止它基於掃描結果，但如果灰名單不空和檔案類型不灰名單，過程文件彷彿已黑名單，因此不掃描它但阻止它無論如何。
+__運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或者明確拒絕某些類型的檔案，那麼在白名單、黑名單和灰名單中指定這些檔案類型，可以讓指令碼跳過某些檔案類型，從而提高掃描速度。 格式為CSV（逗號分隔值）。<br /><br />__處理邏輯順序。__ 如果檔案類型在白名單中，則不掃描也不阻止該檔案，並且不將該檔案與黑名單或灰名單進行比對。 如果檔案類型在黑名單中，則不掃描該檔案，但仍然阻止它，並且不將該檔案與灰名單進行比對。 如果灰名單為空，或者灰名單不為空且該檔案類型在灰名單中，則照常掃描該檔案，並根據掃描結果決定是否阻止它；但如果灰名單不為空且該檔案類型不在灰名單中，則將該檔案視為在黑名單中，因此不掃描它，但仍然阻止它。
 
 ##### 『filetype_blacklist』 `[string]`
 - 黑名單：
 
-__這是如何工作的。__ 如果您的系統只允許具體檔案類型被上傳，或如果您的系統明確地否認某些檔案類型，指定那些檔案類型在白名單，黑名單和灰名單可以增加掃描執行速度通過允許腳本跳過某些檔案類型。 格式是CSV（逗號分隔變量）。<br /><br />__進程的邏輯順序。__ 如果檔案類型已白名單，不掃描和不受阻文件，和不匹配文件對照黑名單或灰名單。 如果檔案類型已黑名單，不掃描文件但阻止它無論如何，和不匹配文件對照灰名單。 如果灰名單是空，或如果灰名單不空和檔案類型已灰名單，掃描文件像正常和確定如果阻止它基於掃描結果，但如果灰名單不空和檔案類型不灰名單，過程文件彷彿已黑名單，因此不掃描它但阻止它無論如何。
+__運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或者明確拒絕某些類型的檔案，那麼在白名單、黑名單和灰名單中指定這些檔案類型，可以讓指令碼跳過某些檔案類型，從而提高掃描速度。 格式為CSV（逗號分隔值）。<br /><br />__處理邏輯順序。__ 如果檔案類型在白名單中，則不掃描也不阻止該檔案，並且不將該檔案與黑名單或灰名單進行比對。 如果檔案類型在黑名單中，則不掃描該檔案，但仍然阻止它，並且不將該檔案與灰名單進行比對。 如果灰名單為空，或者灰名單不為空且該檔案類型在灰名單中，則照常掃描該檔案，並根據掃描結果決定是否阻止它；但如果灰名單不為空且該檔案類型不在灰名單中，則將該檔案視為在黑名單中，因此不掃描它，但仍然阻止它。
 
 ##### 『filetype_greylist』 `[string]`
 - 灰名單：
 
-__這是如何工作的。__ 如果您的系統只允許具體檔案類型被上傳，或如果您的系統明確地否認某些檔案類型，指定那些檔案類型在白名單，黑名單和灰名單可以增加掃描執行速度通過允許腳本跳過某些檔案類型。 格式是CSV（逗號分隔變量）。<br /><br />__進程的邏輯順序。__ 如果檔案類型已白名單，不掃描和不受阻文件，和不匹配文件對照黑名單或灰名單。 如果檔案類型已黑名單，不掃描文件但阻止它無論如何，和不匹配文件對照灰名單。 如果灰名單是空，或如果灰名單不空和檔案類型已灰名單，掃描文件像正常和確定如果阻止它基於掃描結果，但如果灰名單不空和檔案類型不灰名單，過程文件彷彿已黑名單，因此不掃描它但阻止它無論如何。
+__運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或者明確拒絕某些類型的檔案，那麼在白名單、黑名單和灰名單中指定這些檔案類型，可以讓指令碼跳過某些檔案類型，從而提高掃描速度。 格式為CSV（逗號分隔值）。<br /><br />__處理邏輯順序。__ 如果檔案類型在白名單中，則不掃描也不阻止該檔案，並且不將該檔案與黑名單或灰名單進行比對。 如果檔案類型在黑名單中，則不掃描該檔案，但仍然阻止它，並且不將該檔案與灰名單進行比對。 如果灰名單為空，或者灰名單不為空且該檔案類型在灰名單中，則照常掃描該檔案，並根據掃描結果決定是否阻止它；但如果灰名單不為空且該檔案類型不在灰名單中，則將該檔案視為在黑名單中，因此不掃描它，但仍然阻止它。
 
 ##### 『check_archives』 `[bool]`
-- 嘗試匹配存檔內容嗎？ False（假）=不匹配；True（真）=匹配【默認】。 已支持：Zip（需要libzip），Tar，Rar（需要rar擴展名）。
+- 嘗試檢查壓縮檔的內容嗎？ False（假） = 不檢查； True（真） = 檢查【預設】。 支援：Zip（需要 libzip）、Tar、Rar（需要 rar 擴充功能）。
 
 ##### 『filesize_archives』 `[bool]`
-- 繼承檔案大小黑名單/白名單在存檔內容嗎？ False（假）=不繼承（剛灰名單一切）；True（真）=繼承【默認】。
+- 將檔案大小黑名單/白名單沿用到壓縮檔內容嗎？ False（假） = 否（僅將所有內容列入灰名單）； True（真） = 是【預設】。
 
 ##### 『filetype_archives』 `[bool]`
-- 繼承檔案類型黑名單/白名單在存檔內容嗎？ False（假）=不繼承（剛灰名單一切）【默認】；True（真）=繼承。
+- 將檔案類型黑名單/白名單沿用到壓縮檔內容嗎？ False（假） = 否（僅將所有內容列入灰名單）【預設】； True（真） = 是。
 
 ##### 『max_recursion』 `[int]`
-- 最大存檔遞歸深度限。 標準=3。
+- 壓縮檔的最大遞迴深度限制。 預設 = 3。
 
 ##### 『block_encrypted_archives』 `[bool]`
-- 檢測和受阻加密的存檔嗎？ 因為phpMussel是不能夠掃描加密的存檔內容，它是可能存檔加密可能的可以使用通過一個攻擊者作為一種手段嘗試繞過phpMussel，殺毒掃描程序和其他這樣的保護。 指示phpMussel受阻任何存檔它發現被加密可能的可以幫助減少任何風險有關聯這些可能性。 False（假）=不受阻；True（真）=受阻【默認】。
+- 偵測並阻止加密的壓縮檔嗎？ 由於 phpMussel 無法掃描加密壓縮檔的內容，攻擊者可能會利用壓縮檔加密來嘗試繞過 phpMussel、防毒掃描程式及其他此類防護措施。 指示 phpMussel 阻止其發現的任何加密壓縮檔，可能有助於降低與此類可能性相關的風險。 False（假） = 否； True（真） = 是【預設】。
 
 ##### 『max_files_in_archives』 `[int]`
-- 在中止掃描之前從檔案中掃描的最大文件數。 標準=0（沒有最大文件數）。
+- 在中斷掃描之前，從壓縮檔內掃描的最大檔案數。 預設 = 0（無上限）。
+
+##### 『max_decompressed_entry_size』 `[string]`
+- 當 phpMussel 掃描壓縮檔案（GZ、BZ、LZF）以及 PDF 文件或 OLE 複合檔案（例如舊版 Microsoft Office 文件）時，單一內容項目經解壓縮或解碼後所能達到的最大大小。 超過此大小的內容將在此處被截斷。 預設值 = 32MB。 設定為 0 或更小的值將恢復為預設值（刻意不提供「無限制」選項，是因為這會讓 phpMussel 暴露於「解壓縮炸彈」攻擊之中）。 由於掃描過程所需的記憶體量約為待掃描資料量的數倍，因此——如同 scannable_threshold 設定——此數值不應超過分配給 PHP 記憶體總量的五分之一左右（若 PHP 可用的記憶體不足，phpMussel 會自動調降此限制）。 此數值不應超過總大小上限。
+
+##### 『max_decompressed_total_size』 `[string]`
+- 當 phpMussel 掃描單一 PDF 文件或 OLE 複合檔案（例如舊版 Microsoft Office 文件）時，從該檔案中提取出的所有內容，在解壓縮或解碼後，其合計大小的上限。 一旦達到此大小，後續內容將不再被擷取。 預設值 = 128MB。 數值為零或更小，將會還原為預設值。 此指令旨在防止小型檔案在解碼時耗用過多記憶體。 此外，PDF 文件還會受到 PHP 可用記憶體量的限制。
 
 ##### 『chameleon_from_php』 `[bool]`
-- 尋找PHP頭在檔案是不PHP檔案也不認可存檔檔案。 False（假）=是關閉；True（真）=是激活。
+- 在既不是 PHP 檔案也不是可識別壓縮檔的檔案中搜尋 PHP 標頭。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 『can_contain_php_file_extensions』 `[string]`
-- 允許包含PHP代碼的檔案擴展名列表，以逗號分隔。 如果啟用了PHP變色龍攻擊檢測，包含PHP代碼的檔案，其擴展名不在此列表中，將被檢測為PHP變色龍攻擊。
+- 允許包含 PHP 程式碼的副檔名清單，以逗號分隔。 如果啟用了 PHP 變色龍攻擊偵測，則包含 PHP 程式碼但其副檔名不在此清單中的檔案，將被偵測為 PHP 變色龍攻擊。
 
 ##### 『chameleon_from_exe』 `[bool]`
-- 尋找可執行頭在檔案是不可執行檔案也不認可存檔檔案和尋找可執行檔案誰的頭是不正確。 False（假）=是關閉；True（真）=是激活。
+- 在既不是可執行檔也不是可識別壓縮檔的檔案中搜尋可執行檔標頭，並搜尋標頭不正確的可執行檔。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 『chameleon_to_archive』 `[bool]`
-- 檢測在存檔和壓縮檔案中的錯誤標頭。已支持：BZ/BZIP2，GZ/GZIP，LZF，RAR，ZIP。 False（假）=是關閉；True（真）=是激活。
+- 偵測壓縮檔和壓縮檔案中不正確的標頭。 支援：BZ/BZIP2、GZ/GZIP、LZF、RAR、ZIP。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 『chameleon_to_doc』 `[bool]`
-- 尋找辦公文檔誰的頭是不正確（已支持：DOC，DOT，PPS，PPT，XLA，XLS，WIZ）。 False（假）=是關閉；True（真）=是激活。
+- 搜尋標頭不正確的辦公文檔（支援：DOC、DOT、PPS、PPT、XLA、XLS、WIZ）。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 『chameleon_to_img』 `[bool]`
-- 尋找圖像誰的頭是不正確（已支持：BMP，DIB，PNG，GIF，JPEG，JPG，XCF，PSD，PDD，WEBP）。 False（假）=是關閉；True（真）=是激活。
+- 搜尋標頭不正確的圖片（支援：BMP、DIB、PNG、GIF、JPEG、JPG、XCF、PSD、PDD、WEBP）。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 『chameleon_to_pdf』 `[bool]`
-- 尋找PDF檔案誰的頭是不正確。 False（假）=是關閉；True（真）=是激活。
+- 搜尋標頭不正確的 PDF 檔案。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 『archive_file_extensions』 `[string]`
-- 認可存檔檔案擴展（格式是CSV；應該只添加或去掉當問題發生；不必要的去掉可能的可以導致假陽性出現為存檔檔案，而不必要的增加將實質上白名單任何事您增加從專用攻擊檢測；修改有慎重；還請注這個無影響在什麼存檔可以和不能被分析在內容級）。 這個名單，作為是作為標準，名單那些格式使用最常見的橫過多數的系統和CMS，但有意是不全面。
+- 可識別的壓縮檔副檔名（格式為 CSV；僅應在出現問題時才增刪；不必要的刪除可能導致壓縮檔檔案出現誤報，而不必要的新增則實質上會把您所新增的副檔名從針對攻擊的偵測中列入白名單；修改時請務必謹慎；另請注意，這不會影響哪些壓縮檔可以在內容層面進行分析）。 預設清單列出了大多數系統和 CMS 中最常用的格式，但有意不追求全面。
 
 ##### 『block_control_characters』 `[bool]`
-- 受阻任何檔案包含任何控製字符嗎（以外換行符）？ 如果您只上傳純文本，您可以激活這個指令以提供某些另外保護在您的系統。 然而，如果您上傳任何事以外純文本，激活這個可能結果在假陽性。 False（假）=不受阻【默認】；True（真）=受阻。
+- 阻止任何包含控制字元（換行符除外）的檔案嗎？ 如果您__*僅*__上傳純文字，則可啟用此選項，為系統提供額外保護。 但是，如果您上傳的是純文字以外的任何內容，啟用此選項可能會導致誤報。 False（假） = 不阻止【預設】； True（真） = 阻止。
 
 ##### 『corrupted_exe』 `[bool]`
-- 損壞檔案和處理錯誤。 False（假）=忽略；True（真）=受阻【默認】。 檢測和受阻潛在的損壞移植可執行【PE】檔案嗎？ 時常（但不始終），當某些零件的一個移植可執行【PE】檔案是損壞或不能被正確處理，它可以建議建議的一個病毒感染。 過程使用通過最殺毒程序以檢測病毒在PE檔案需要處理那些檔案在某些方式，哪裡，如果程序員的一個病毒是意識的，將特別嘗試防止，以允許他們的病毒留不檢測。
+- 損壞的檔案與剖析錯誤。 False（假） = 忽略； True（真） = 阻止【預設】。 偵測並阻止可能已損壞的 PE（可攜式執行檔）嗎？ 通常（但並非總是），當 PE 檔案的某些部分損壞或無法正確剖析時，這可能表示存在病毒感染。 大多數防毒程式用於偵測 PE 檔案中病毒的處理程序需要以特定方式剖析這些檔案，如果病毒作者意識到這一點，就會特意設法阻止，以便讓他們的病毒保持不被偵測到。
 
 ##### 『decode_threshold』 `[string]`
-- 在原始數據中解碼命令的長度限制（如果有任何引人注目性能問題當掃描）。 標準 = 512KB。 零或空值將關閉門檻（去除任何這樣的限基於檔案大小）。
+- 偵測解碼命令所依據的原始資料長度閾值（以防掃描時出現任何明顯的效能問題）。 預設 = 512KB。 值為零或空將停用該閾值（移除基於檔案大小的此類限制）。
 
 ##### 『scannable_threshold』 `[string]`
-- 原始數據讀取和掃描的最大長度（如果有任何引人注目性能問題當掃描）。 標準 = 32MB。 零或空值將關閉門檻。 按說，這個數值應不會少於平均檔案大小的檔案上傳您想和期待收到您的服務器或網站，應不會多於`filesize_limit`指令，和應不會多於大致五分之一的總允許內存分配獲授PHP通過"php.ini"配置檔案。 這個指令存在為嘗試防止phpMussel從用的太多內存（這個將防止它從能夠順利掃描檔案以上的一個特別檔案大小）。
+- phpMussel 被允許讀取和掃描的原始資料長度閾值（以防掃描時出現任何明顯的效能問題）。 預設 = 32MB。 值為零或空將停用該閾值。 通常，此值不應小於您希望並預期伺服器或網站接收的上傳檔案的平均大小，不應大於 `filesize_limit` 指令，也不應大於透過「php.ini」設定檔授予 PHP 的總可用記憶體分配的大約五分之一。 此指令旨在防止 phpMussel 佔用過多記憶體（否則會導致其無法成功掃描超過某一大小的檔案）。
 
 ##### 『allow_leading_trailing_dots』 `[bool]`
-- 允許檔案名稱中的前導和尾隨點嗎？ 這有時可用於隱藏檔案，或欺騙某些系統允許目錄遍歷。 False（假）=不允許【默認】；True（真）=允許。
+- 允許檔案名稱中使用前導點和尾隨點嗎？ 這有時可用於隱藏檔案，或誘使某些系統允許目錄遍歷。 False（假） = 不允許【預設】； True（真） = 允許。
 
 ##### 『block_macros』 `[bool]`
-- 嘗試阻止任何包含宏的檔案嗎？ 某些文檔和電子表格類型可能包含可執行的宏，因此提供了危險的潛在惡意軟體向量。 False（假）=不阻止【默認】；True（真）=阻止。
+- 嘗試阻止任何包含巨集的檔案嗎？ 某些類型的文件與試算表可能包含可執行巨集，從而構成危險的潛在惡意軟體向量。 False（假） = 不阻止【預設】； True（真） = 阻止。
 
 ##### 『only_allow_images』 `[bool]`
-- 設置為true時，掃描程序遇到的任何非圖像檔案將被立即標記，而不會被掃描。 在某些情況下，這可能有助於減少完成掃描所需的時間。 默認情況下設置為false。
+- 設為 true 時，掃描程式遇到的任何非圖片檔案都將被立即標記，而不會被掃描。 在某些情況下，這有助於縮短完成掃描所需的時間。 預設設為 false。
 
 ##### 『entropy_limit』 `[float]`
-- 使用規範化資料的簽名的熵極限（默認為7.7）。 在此上下文中，熵被定義為被掃描檔案內容的香農熵。 當熵限制和熵檔案大小限制都超出時，為了降低假陽性的風險，一些使用標準化資料的簽名將被忽略。
+- 使用正規化資料的特徵碼的熵限制（預設為 7.7）。 在此上下文中，熵定義為被掃描檔案內容的夏農熵。 當熵限制和熵檔案大小限制均被超出時，為降低誤報風險，部分使用正規化資料的特徵碼將被忽略。
 
 ##### 『entropy_filesize_limit』 `[string]`
-- 使用規範化資料的簽名的熵檔案大小限制（默認為256KB）。 當熵限制和熵檔案大小限制都超出時，為了降低假陽性的風險，一些使用標準化資料的簽名將被忽略。
+- 使用正規化資料的特徵碼的熵檔案大小限制（預設為 256KB）。 當熵限制和熵檔案大小限制均被超出時，為降低誤報風險，部分使用正規化資料的特徵碼將被忽略。
 
 #### 『quarantine』 （類別）
-隔離配置。
+
 
 ##### 『quarantine_key』 `[string]`
-- phpMussel能夠隔離被阻止的檔案上傳，如果這個是某物您想。 普通用戶的phpMussel簡單地想保護他們的網站或宿主環境無任何興趣在深深分析任何嘗試檔案上傳應該離開這個功能關閉，但任何用戶有興趣在更深分析的嘗試檔案上傳為目的惡意軟體研究或為類似這樣事情應該激活這個功能。 檢疫的嘗試檔案上傳可以有時還助攻在調試假陽性，如果這個是某物經常發生為您。 以關閉檢疫功能，簡單地離開`quarantine_key`指令空白，或抹去內容的這個指令如果它不已空白。 以激活隔離功能，輸入一些值在這個指令。 `quarantine_key`是一個重要安全功能的隔離功能需要以預防檢疫功能從成為利用通過潛在攻擊者和以預防任何潛在執行的數據存儲在檢疫。 `quarantine_key`應該被處理在同樣方法作為您的密碼：更長是更好，和緊緊保護它。 為獲得最佳效果，在結合使用`delete_on_sight`。
+- 
 
 ##### 『quarantine_max_filesize』 `[string]`
-- 最大允許檔案大小為檔案在檢疫。 檔案大於這個指定數值將不成為檢疫。 這個指令是重要為使它更難為任何潛在攻擊者洪水您的檢疫用非通緝數據潛在的造成過度數據用法在您的虛擬主機服務。 標準 = 2MB。
+- 
 
 ##### 『quarantine_max_usage』 `[string]`
-- 最大內存使用允許為檢疫。 如果總內存已用通過隔離到達這個數值，最老檢疫檔案將會刪除直到總內存已用不再到達這個數值。 這個指令是重要為使它更難為任何潛在攻擊者洪水您的檢疫用非通緝數據潛在的造成過度數據用法在您的虛擬主機服務。 數值是在KB。 標準 = 64MB。
+- 
 
 ##### 『quarantine_max_files』 `[int]`
-- 隔離中可以存在的最大文件數量。 新文件添加到隔離時，如果超過此數量，則舊文件將被刪除，直到剩餘的文件不再超過此數量。 標準 = 100。
+- 
 
 #### 『virustotal』 （類別）
-Virus Total整合的配置。
+
 
 ##### 『vt_public_api_key』 `[string]`
-- 可選的，phpMussel可以掃描檔案使用【Virus Total API】作為一個方法提供一個顯著的改善保護級別針對病毒，木馬，惡意軟體和其他威脅。 作為默認，掃描檔案使用【Virus Total API】是關閉。 以激活它，一個API金鑰從VirusTotal是需要。 因為的顯著好處這個可以提供為您，它是某物我很推薦激活。 請注意，然而，以使用的【Virus Total API】，您必須同意他們的服務條款和您必須堅持所有方針按照說明通過VirusTotal閱讀材料！ 您是不允許使用這個積分功能除非：您已閱讀和您同意服務條款的VirusTotal和它的API。 您已閱讀和您了解至少序言的VirusTotal公共API閱讀材料(一切之後『VirusTotal Public API v2.0』但之前『Contents』）。
+- 
 
-也可以看看：
+另請參閱：
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
 ##### 『vt_suspicion_level』 `[int]`
-- 作為標準，phpMussel將限制什麼文件它掃描通過使用【Virus Total API】為那些文件它考慮作為『可疑』。 您可以可選調整這個局限性通過修改的`vt_suspicion_level`指令數值。
+- 
 
 ```
 vt_suspicion_level
-├─0 (僅掃描具有啟發式權重的文件。): 僅當文件產生啟發式權重時才會掃描文件。
-│ 啟發式權重可能來自暗示感染但不能保證感染的簽名。
-│ 當懷疑有道理但沒有得到證實時，查詢可以作為第二意見。
-├─1 (掃描具啟發式權重的文件、可執行檔案、和可能包含可執行數據的文件。): 此類文件包括Windows PE文件、Linux
-│ ELF文件、Mach-O文件、DOCX文件、ZIP文件、等等。
-└─2 (掃描所有文件。)
+├─0 (僅掃描具有啟發式權重的檔案。): 只有當檔案產生啟發式權重時才會被掃描。
+│ 啟發式權重可能來自旨在擷取與潛在感染相關的常見指紋的特徵碼——儘管這些指紋並不一定代表感染。
+│ 在這種情況下，查詢可以為值得懷疑但無法提供任何確定性的結果提供第二意見。
+├─1 (掃描具有啟發式權重的檔案、可執行檔，以及可能包含可執行資料的檔案。): 可執行檔以及可能包含可執行資料的檔案的範例包括
+│ Windows PE 檔案、Linux ELF 檔案、Mach-O 檔案、DOCX 檔案、ZIP
+│ 檔案等。
+└─2 (掃描所有檔案。)
 ```
 
 ##### 『vt_weighting』 `[int]`
-- phpMussel應使用掃描結果使用【Virus Total API】作為檢測或作為檢測重量嗎？ 這個指令存在，因為，雖說掃描一個檔案使用多AV引擎（例如怎麼樣VirusTotal做） 應結果有一個增加檢測率（和因此在一個更惡意檔案被抓），它可以還結果有更假陽性，和因此，為某些情況，掃描結果可能被更好使用作為一個置信得分而不是作為一個明確結論。 如果一個數值的`0`是使用，掃描結果使用【Virus Total API】將會適用作為檢測，和因此，如果任何AV引擎使用通過VirusTotal標致檔案被掃描作為惡意，phpMussel將考慮檔案作為惡意。 如果任何其他數值是使用，掃描結果使用【Virus Total API】將會適用作為檢測重量，和因此，數的AV引擎使用通過VirusTotal標致檔案被掃描作為惡意將服務作為一個置信得分（或檢測重量） 為如果檔案被掃描應會考慮惡意通過phpMussel（數值使用將代表最低限度的置信得分或重量需要以被考慮惡意）。 一個數值的`0`是使用作為標準。
+- 
 
 ##### 『vt_quota_rate』 `[int]`
-- 根據【Virus Total API】閱讀材料，它是限於最大的`4`請求的任何類型在任何`1`分鐘大致時間。 如果您經營一個『honeyclient』，蜜罐或任何其他自動化將會提供資源為VirusTotal和不只取回報告您是有權一個更高請求率配額。 作為標準，phpMussel將嚴格的堅持這些限制，但因為可能性的這些率配額被增加，這些二指令是提供為您指示phpMussel為什麼限它應堅持。 除非您是指示這樣做，它是不推薦為您增加這些數值，但，如果您遇到問題相關的到達您的率配額，減少這些數值可能有時幫助您解析這些問題。 您的率限是決定作為`vt_quota_rate`請求的任何類型在任何`vt_quota_time`分鐘大致時間。
+- 
 
 ##### 『vt_quota_time』 `[int]`
-- （見上面的說明）。
+- 
 
 #### 『urlscanner』 （類別）
-URL掃描程序的配置。
+
 
 ##### 『google_api_key』 `[string]`
-- 激活Google Safe Browsing API當API金鑰是設置。
+- 
 
-也可以看看：
+另請參閱：
 - [Google API Console](https://console.developers.google.com/)
 
 ##### 『maximum_api_lookups』 `[int]`
-- 最大數值API請求來執行每個掃描迭代。 額外API請求將增加的總要求完成時間每掃描迭代，所以，您可能想來規定一個限以加快全掃描過程。 當設置`0`，沒有最大數值將會應用的。 設置`10`作為默認。
+- 
 
 ##### 『maximum_api_lookups_response』 `[bool]`
-- 該什麼辦如果最大數值API請求已超過？ False（假）=沒做任何事（繼續處理）【默認】；True（真）=標誌/受阻文件。
+- 
 
 ##### 『cache_time』 `[int]`
-- 多長時間（以秒為單位）應API結果被緩存？ 標準是3600秒（1小時）。
+- 
 
 #### 『legal』 （類別）
-法律要求的配置。
+
 
 ##### 『pseudonymise_ip_addresses』 `[bool]`
-- 編寫日誌檔案時使用假名的IP位址嗎？ True（真）=使用假名【標準】；False（假）=不使用假名。
+- 
 
 ##### 『privacy_policy』 `[string]`
-- 要顯示在任何生成的頁面的頁腳中的相關隱私政策的地址。 指定一個URL，或留空以禁用。
+- 
 
 #### 『supplementary_cache_options』 （類別）
-補充緩存選項。 注意：更改這些值可能會使您註銷。
+
 
 ##### 『prefix』 `[string]`
-- 該值將附加到所有緩存條目的鍵的開頭。 標準 = 『phpMussel_』。 當同一服務器上存在多個安裝時，這對於將它們的緩存彼此分開非常有用。
+- 
 
 ##### 『enable_apcu』 `[bool]`
-- 指定是否嘗試使用APCu進行緩存。 標準 = True。
+- 
 
 ##### 『enable_memcached』 `[bool]`
-- 指定是否嘗試使用Memcached進行緩存。 標準 = False。
+- 
 
 ##### 『enable_redis』 `[bool]`
-- 指定是否嘗試使用Redis進行緩存。 標準 = False。
+- 
 
 ##### 『enable_pdo』 `[bool]`
-- 指定是否嘗試使用PDO進行緩存。 標準 = False。
+- 
 
 ##### 『memcached_host』 `[string]`
-- Memcached 主機值。 標準 = localhost。
+- 
 
 ##### 『memcached_port』 `[int]`
-- Memcached 連接埠值。 標準 = 『11211』。
+- 
 
 ##### 『redis_host』 `[string]`
-- Redis 主機值。 標準 = localhost。
+- 
 
 ##### 『redis_port』 `[int]`
-- Redis 連接埠值。 標準 = 『6379』。
+- 
 
 ##### 『redis_timeout』 `[float]`
-- Redis 超時值。 標準 = 『2.5』。
+- 
 
 ##### 『redis_database_number』 `[int]`
-- Redis 資料庫編號。 標準 = 『0』。 注意：不能在 Redis Cluster 中使用 0 以外的值。
+- 
 
 ##### 『pdo_dsn』 `[string]`
-- PDO DSN值。 標準 = 『mysql:dbname=phpmussel;host=localhost;port=3306』。
+- 
 
-__常問問題。__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.zh-Hant.md#user-content-HOW_TO_USE_PDO" hreflang="zh-Hant">『PDO DSN』是什麼？如何能PDO與phpMussel一起使用？</a>*
+__常見問題。__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.zh-Hant.md#user-content-HOW_TO_USE_PDO" hreflang="zh-Hant">「PDO DSN」是什麼？如何將 PDO 與 phpMussel 一起使用？</a>*
 
 ##### 『pdo_username』 `[string]`
-- PDO 使用者名稱。
+- 
 
 ##### 『pdo_password』 `[string]`
-- PDO 密碼。
+- 
 
 #### 『frontend』 （類別）
-前端的配置。
+
 
 ##### 『frontend_log』 `[string]`
-- 前端登錄嘗試的錄音檔案。 指定一個檔案名稱，或留空以禁用。
+- 
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『max_login_attempts』 `[int]`
-- 最大前端登錄嘗試次數。 標準 = 5。
+- 
 
 ##### 『numbers』 `[string]`
-- 您如何喜歡顯示數字？ 選擇最適合示例。
+- 
 
 ```
 numbers
@@ -1166,7 +1175,7 @@ numbers
 ```
 
 ##### 『default_algo』 `[string]`
-- 定義要用於所有未來密碼和會話的算法。
+- 
 
 ```
 default_algo
@@ -1177,7 +1186,7 @@ default_algo
 ```
 
 ##### 『theme』 `[string]`
-- 用於前端的主題。
+- 
 
 ```
 theme
@@ -1193,42 +1202,42 @@ theme
 ```
 
 ##### 『theme_mode』 `[string]`
-- 用於前端的主題模式。
+- 
 
 ```
 theme_mode
-├─normal ("普通的")
-└─inverted ("倒置的")
+├─normal ("正常")
+└─inverted ("反向")
 ```
 
 ##### 『magnification』 `[float]`
-- 字型放大。 標準 = 1。
+- 
 
 ##### 『custom_header』 `[string]`
-- 在所有前端頁面的開頭作為HTML插入。 如果您想在所有此類頁面中包含網站徽標、個性化標題、腳本、或類似，這可能會很有用。
+- 
 
 ##### 『custom_footer』 `[string]`
-- 在所有前端頁面的末尾作為HTML插入。 如果您想在所有此類頁面中包含法律聲明、聯繫鏈接、業務信息、或類似，這可能會很有用。
+- 
 
 #### 『web』 （類別）
-上傳處理程序的配置。
+上傳處理常式的設定。
 
 ##### 『uploads_log』 `[string]`
-- 應該記錄所有阻止的上傳的位置。 指定一個檔案名稱，或留空以關閉。
+- 所有被阻止的上傳應記錄到的位置。請指定一個檔案名稱，或留空以停用此功能。
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『forbid_on_block』 `[bool]`
-- phpMussel應該發送`403`頭隨著檔案上傳受阻信息，或堅持標準`200 OK`？ False（假）=發送`200`；True（真）=發送`403`【標準】。
+- phpMussel 是否應傳送帶有檔案上傳被阻止訊息的 `403` 標頭，還是沿用通常的 `200 OK`？False（假） = 否（`200`）； True（真） = 是（`403`）【預設】。
 
 ##### 『unsupported_media_type_header』 `[bool]`
-- 當上傳因列入黑名單的檔案類型而被阻止時，phpMussel是否應該發送415標頭？ 如果為true（真），此設置將取代`forbid_on_block`。 False（假）=不發送【標準】；True（真）=發送。
+- 當上傳因檔案類型被列入黑名單而被阻止時，phpMussel 是否應傳送 `415` 標頭？當設為 true（真）時，此設定將取代 `forbid_on_block`。False（假） = 否【預設】； True（真） = 是。
 
 ##### 『max_uploads』 `[int]`
-- 最大允許數值的檔案為掃描當檔案上傳掃描之前中止掃描和告訴用戶他們是上傳太多在同一時間！ 提供保護針對一個理論攻擊哪裡一個攻擊者嘗試DDoS您的系統或CMS通過超載phpMussel以減速PHP進程到一個停止。 推薦：10。 您可能想增加或減少這個數值，根據速度的您的硬件。 注意這個數值不交待為或包括存檔內容。
+- 在掃描上傳內容時，phpMussel 在中斷掃描並告知使用者其一次上傳了過多檔案之前，所允許掃描的最大檔案數量！此設定可針對一種理論上的攻擊提供防護：攻擊者試圖透過使 phpMussel 超載、進而讓 PHP 行程減速直至幾乎停滯，來對您的系統或 CMS 實施 DDoS。建議值：10。您或許希望根據硬體的速度調高或調低此數值。請注意，此數值並不考慮也不包含壓縮檔的內容。
 
 ##### 『ignore_upload_errors』 `[bool]`
-- 這個指令按說應會關閉除非它是需要為對功能的phpMussel在您的具體系統。 按說，當是關閉，當phpMussel檢測存在元素在`$_FILES`數組，它將嘗試引發一個掃描的檔案代表通過那些元素，和，如果他們是空或空白，phpMussel將回報一個錯誤信息。 這個是正確行為為phpMussel。 然而，為某些CMS，空元素在`$_FILES`可以發生因之的自然的行為的那些CMS，或錯誤可能會報告當沒有任何，在這種情況，正常行為為phpMussel將會使乾擾為正常行為的那些CMS。 如果這樣的一個情況發生為您，激活這個指令將指示phpMussel不嘗試引發掃描為這樣的空元素，忽略他們當發現和不回報任何關聯錯誤信息，從而允許延續的頁面請求。 False（假）=不忽略；True（真）=忽略。
+- 通常應停用此指令，除非在您的特定系統上，phpMussel 的正常功能需要它。正常情況下，當此指令處於停用狀態時，如果 phpMussel 偵測到 `$_FILES` 陣列() 中存在元素，它會嘗試對相應元素所代表的檔案啟動掃描；如果這些元素為空或空白，phpMussel 將傳回一則錯誤訊息。這是 phpMussel 的正確行為。然而，對某些 CMS 而言，`$_FILES` 中的空元素可能是這些 CMS 自身正常行為的結果，或者在沒有錯誤時也可能回報錯誤，在這種情況下，phpMussel 的正常行為會干擾這些 CMS 的正常行為。如果您遇到這種情況，啟用此選項將指示 phpMussel 不嘗試對這類空元素啟動掃描、發現時忽略它們，並且不傳回任何相關錯誤訊息，從而允許頁面請求繼續進行。False（假） = 關閉； True（真） = 開啟。
 
 ##### 『theme』 `[string]`
 - 用於阻止事件的主題。
@@ -1251,44 +1260,44 @@ theme
 
 ```
 theme_mode
-├─normal ("普通的")
-└─inverted ("倒置的")
+├─normal ("正常")
+└─inverted ("反向")
 ```
 
 ##### 『magnification』 `[float]`
-- 字型放大。 標準 = 1。
+- 字型放大。預設值 = 1。
 
 ##### 『custom_header』 `[string]`
-- 在所有『上傳是否認』頁面的開頭作為HTML插入。 如果您想在所有此類頁面中包含網站徽標、個性化標題、腳本、或類似，這可能會很有用。
+- 在所有「上傳被拒絕」頁面的最開頭以 HTML 形式插入。如果您想在所有此類頁面上加入網站標誌、個人化頁首、指令碼或類似內容，這會很有用。
 
 ##### 『custom_footer』 `[string]`
-- 在所有『上傳是否認』頁面的末尾作為HTML插入。 如果您想在所有此類頁面中包含法律聲明、聯繫鏈接、業務信息、或類似，這可能會很有用。
+- 在所有「上傳被拒絕」頁面的最底部以 HTML 形式插入。如果您想在所有此類頁面上加入法律聲明、聯絡連結、業務資訊或類似內容，這會很有用。
 
 #### 『phpmailer』 （類別）
-PHPMailer的配置（用於雙重認證和電子郵件通知）。
+PHPMailer 設定（用於雙因素驗證和電子郵件通知）。
 
 ##### 『event_log』 `[string]`
-- 用於記錄與PHPMailer相關的所有事件的檔案。 指定一個檔案名稱，或留空以禁用。
+- 用於記錄與 PHPMailer 相關的所有事件的檔案。請指定一個檔案名稱，或留空以停用。
 
-有用的提示：您可以使用時間格式佔位符將日期/時間資訊附加到日誌檔案的名稱。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
+有用提示：您可以使用時間格式佔位符，將日期/時間資訊附加到日誌檔案名稱中。 可用的時間格式佔位符顯示在<a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>處。
 
 ##### 『enable_two_factor』 `[bool]`
-- 該指令確定是否將2FA用於前端帳戶。
+- 此指令決定是否對前端帳戶使用 2FA。
 
 ##### 『enable_notifications』 `[string]`
-- 如果要在阻止上傳時通過電子郵件收到通知，請在此處指定收件人電子郵件地址。
+- 如果要在上傳被阻止時透過電子郵件收到通知，請在此處指定收件人的電子郵件地址。
 
 ##### 『skip_auth_process』 `[bool]`
-- 將此指令設置為`true`會指示PHPMailer跳過通過SMTP發送電子郵件時通常會發生的正常身份驗證過程。 應該避免這種情況，因為跳過此過程可能會將出站電子郵件暴露給MITM攻擊，但在此過程阻止PHPMailer連接到SMTP服務器的情況下可能是必要的。
+- 將此指令設為 `true` 會指示 PHPMailer 跳過透過 SMTP 傳送電子郵件時通常會發生的正常驗證過程。 應當避免這樣做，因為跳過此過程可能會使外寄電子郵件暴露在 MITM 攻擊之下；但在此過程導致 PHPMailer 無法連接到 SMTP 伺服器的情況下，可能有必要這樣做。
 
 ##### 『host』 `[string]`
-- 用於出站電子郵件的SMTP主機。
+- 用於外寄電子郵件的 SMTP 主機。
 
 ##### 『port』 `[int]`
-- 用於出站電子郵件的連接埠號。 標準=587。
+- 用於外寄電子郵件的連接埠號。 預設 = 587。
 
 ##### 『smtp_secure』 `[string]`
-- 通過SMTP發送電子郵件時使用的協定（TLS或SSL）。
+- 透過 SMTP 傳送電子郵件時使用的通訊協定（TLS 或 SSL）。
 
 ```
 smtp_secure
@@ -1298,149 +1307,149 @@ smtp_secure
 ```
 
 ##### 『smtp_auth』 `[bool]`
-- 此指令確定是否對SMTP會話進行身份驗證（通常應該保持不變）。
+- 此指令決定是否對 SMTP 工作階段進行驗證（通常無需變更）。
 
 ##### 『username』 `[string]`
-- 通過SMTP發送電子郵件時使用的使用者名稱。
+- 透過 SMTP 傳送電子郵件時使用的使用者名稱。
 
 ##### 『password』 `[string]`
-- 通過SMTP發送電子郵件時使用的密碼。
+- 透過 SMTP 傳送電子郵件時使用的密碼。
 
 ##### 『set_from_address』 `[string]`
-- 通過SMTP發送電子郵件時引用的發件人地址。
+- 透過 SMTP 傳送電子郵件時使用的寄件人地址。
 
 ##### 『set_from_name』 `[string]`
-- 通過SMTP發送電子郵件時引用的發件人姓名。
+- 透過 SMTP 傳送電子郵件時使用的寄件人名稱。
 
 ##### 『add_reply_to_address』 `[string]`
-- 通過SMTP發送電子郵件時引用的回复地址。
+- 透過 SMTP 傳送電子郵件時使用的回覆地址。
 
 ##### 『add_reply_to_name』 `[string]`
-- 通過SMTP發送電子郵件時引用的回複姓名。
+- 透過 SMTP 傳送電子郵件時使用的回覆名稱。
 
 ---
 
 
-### 6. <a name="SECTION6"></a>簽名格式
+### 6. <a name="SECTION6"></a>特徵碼格式
 
-phpMussel簽名檔案前9個位元組（`[x0-x8]`）是`phpMussel`。 它作為一個『魔術數字』【magic number】，將其標識為簽名檔案（這有助於防止phpMussel意外地嘗試使用文件不是簽名檔案）。 下一個位元組`[x9]`標識簽名檔案的類型。 這一點必須知道以便能夠正確解釋簽名檔案。 以下類型的簽名檔案被認可：
+phpMussel特徵碼檔案前9個位元組（`[x0-x8]`）是`phpMussel`。 它作為一個『魔術數字』【magic number】，將其標識為特徵碼檔案（這有助於防止phpMussel意外地嘗試使用文件不是特徵碼檔案）。 下一個位元組`[x9]`標識特徵碼檔案的類型。 這一點必須知道以便能夠正確解釋特徵碼檔案。 以下類型的特徵碼檔案被認可：
 
 類型 | 位元組 | 說明
 ---|---|---
-`General_Command_Detections` | `0?` | 為CSV（逗號分隔值）簽名檔案。 值（簽名）是在文件中查找的十六進制編碼字符串。 這裡的簽名沒有任何名稱或其他詳細信息（只有要檢測的字符串）。
-`Filename` | `1?` | 為文件名簽名。
-`Hash` | `2?` | 為哈希簽名。
-`Standard` | `3?` | 為與文件內容直接工作的簽名檔案。
-`Standard_RegEx` | `4?` | 為與文件內容直接工作的簽名檔案。 簽名可以包含正則表達式。
-`Normalised` | `5?` | 為用於ANSI標準化文件內容的簽名檔案。
-`Normalised_RegEx` | `6?` | 為用於ANSI標準化文件內容的簽名檔案。 簽名可以包含正則表達式。
-`HTML` | `7?` | 為用於HTML標準化文件內容的簽名檔案。
-`HTML_RegEx` | `8?` | 為用於HTML標準化文件內容的簽名檔案。 簽名可以包含正則表達式。
-`PE_Extended` | `9?` | 為使用PE元數據的簽名檔案（但不PE部分元數據）。
-`PE_Sectional` | `A?` | 為使用PE部分元數據的簽名檔案。
-`Complex_Extended` | `B?` | 為使用各種規則的簽名檔案，基於由phpMussel生成的擴展元數據。
-`URL_Scanner` | `C?` | 為使用URL的簽名檔案。
+`General_Command_Detections` | `0?` | 為CSV（逗號分隔值）特徵碼檔案。 值（特徵碼）是在文件中查找的十六進制編碼字符串。 這裡的特徵碼沒有任何名稱或其他詳細資訊（只有要檢測的字符串）。
+`Filename` | `1?` | 為文件名特徵碼。
+`Hash` | `2?` | 為哈希特徵碼。
+`Standard` | `3?` | 為與文件內容直接工作的特徵碼檔案。
+`Standard_RegEx` | `4?` | 為與文件內容直接工作的特徵碼檔案。 特徵碼可以包含正則表達式。
+`Normalised` | `5?` | 為用於ANSI預設化文件內容的特徵碼檔案。
+`Normalised_RegEx` | `6?` | 為用於ANSI預設化文件內容的特徵碼檔案。 特徵碼可以包含正則表達式。
+`HTML` | `7?` | 為用於HTML預設化文件內容的特徵碼檔案。
+`HTML_RegEx` | `8?` | 為用於HTML預設化文件內容的特徵碼檔案。 特徵碼可以包含正則表達式。
+`PE_Extended` | `9?` | 為使用PE元資料的特徵碼檔案（但不PE部分元資料）。
+`PE_Sectional` | `A?` | 為使用PE部分元資料的特徵碼檔案。
+`Complex_Extended` | `B?` | 為使用各種規則的特徵碼檔案，基於由phpMussel生成的擴展元資料。
+`URL_Scanner` | `C?` | 為使用URL的特徵碼檔案。
 
-下一個位元組`[x10]`是一個換行符`[0A]`，並結束phpMussel簽名檔案頭。
+下一個位元組`[x10]`是一個換行符`[0A]`，並結束phpMussel特徵碼檔案頭。
 
-之後的每個非空行都是簽名或規則。 每個簽名或規則佔用一行。 支持的簽名格式如下所述。
+之後的每個非空行都是特徵碼或規則。 每個特徵碼或規則佔用一行。 支援的特徵碼格式如下所述。
 
-#### *文件名簽名*
-所有文件名簽名跟隨格式：
+#### *文件名特徵碼*
+所有文件名特徵碼跟隨格式：
 
 `NAME:FNRX`
 
-`NAME`是名援引為簽名和`FNRX`是正則表達式匹配文件名（未編碼）為。
+`NAME`是名援引為特徵碼和`FNRX`是正則表達式匹配文件名（未編碼）為。
 
-#### *哈希簽名*
-所有哈希簽名跟隨格式：
+#### *哈希特徵碼*
+所有哈希特徵碼跟隨格式：
 
 `HASH:FILESIZE:NAME`
 
-`HASH`是全文件的哈希（通常是MD5、SHA1、或SHA256），​`FILESIZE`是總文件大小和`NAME`是名援引為簽名。
+`HASH`是全文件的哈希（通常是MD5、SHA1、或SHA256），​`FILESIZE`是總文件大小和`NAME`是名援引為特徵碼。
 
-#### *移植可執行【PE】部分簽名*
-所有移植可執行【PE】部分簽名跟隨格式：
+#### *移植可執行【PE】部分特徵碼*
+所有移植可執行【PE】部分特徵碼跟隨格式：
 
 `SIZE:HASH:NAME`
 
-`HASH`是一個MD5哈希的一個部分的一個移植可執行【PE】文件，​`SIZE`是總大小的該部分和`NAME`是名援引為簽名。
+`HASH`是一個MD5哈希的一個部分的一個移植可執行【PE】文件，​`SIZE`是總大小的該部分和`NAME`是名援引為特徵碼。
 
-#### *移植可執行【PE】擴展簽名*
-所有移植可執行【PE】擴展簽名跟隨格式：
+#### *移植可執行【PE】擴展特徵碼*
+所有移植可執行【PE】擴展特徵碼跟隨格式：
 
 `$VAR:HASH:SIZE:NAME`
 
-`$VAR`是移植可執行【PE】變量名匹配為，​`HASH`是一個MD5哈希的該變量，​`SIZE`是總大小的該變量和`NAME`是名援引為簽名。
+`$VAR`是移植可執行【PE】變量名匹配為，​`HASH`是一個MD5哈希的該變量，​`SIZE`是總大小的該變量和`NAME`是名援引為特徵碼。
 
-#### *複雜擴展簽名*
-複雜擴展簽名是寧不同從其他可能phpMussel簽名類型，​在某種意義上說，​什麼他們匹配針對是指定通過這些簽名他們自己和他們可以匹配針對多重標準。 多重標準是分隔通過【;】和匹配類型和匹配數據的每多重標準是分隔通過【:】以確保格式為這些簽名往往看起來有點像：
+#### *複雜擴展特徵碼*
+複雜擴展特徵碼是寧不同從其他可能phpMussel特徵碼類型，​在某種意義上說，​什麼他們匹配針對是指定透過這些特徵碼他們自己和他們可以匹配針對多重預設。 多重預設是分隔透過【;】和匹配類型和匹配資料的每多重預設是分隔透過【:】以確保格式為這些特徵碼往往看起來有點像：
 
-`$變量1:某些數據;$變量2:某些數據;簽名等等`
+`$變量1:某些資料;$變量2:某些資料;特徵碼等`
 
 可用的「匹配類型」取決於在處理這些特徵碼時，掃描器所能取得的變數。
 
 #### *一切其他*
-所有其他簽名跟隨格式：
+所有其他特徵碼跟隨格式：
 
 `NAME:HEX:FROM:TO`
 
-`NAME`是名援引為簽名和`HEX`是一個十六進制編碼分割的文件意味被匹配通過有關簽名。 `FROM`和`TO`是可選參數，​說明從哪里和向哪裡在源數據匹配針對。
+`NAME`是名援引為特徵碼和`HEX`是一個十六進制編碼分割的文件意味被匹配透過有關特徵碼。 `FROM`和`TO`是可選參數，​說明從哪里和向哪裡在源資料匹配針對。
 
 #### *正則表達式/REGEX*
-任何形式的正則表達式了解和正確地處理通過PHP應還會正確地了解和處理通過phpMussel和它的簽名。 然而，​我將建議採取極端謹慎當寫作新正則表達式為基礎的簽名，​因為，​如果您不完全肯定什麼您被做，​可以有很不規則和/或意外結果。 看一眼的phpMussel源代碼如果您不完全肯定的上下文其中正則表達式語句被處理。 還，​記得，​所有語句（除外為文件名，​存檔元數據和MD5語句）必須是十六進制編碼（和除外為語句句法，​還，​當然）！
+任何形式的正則表達式了解和正確地處理透過 PHP應還會正確地了解和處理透過 phpMussel和它的特徵碼。 然而，​我將建議採取極端謹慎當寫作新正則表達式為基礎的特徵碼，​因為，​如果您不完全肯定什麼您被做，​可以有很不規則和/或意外結果。 看一眼的phpMussel源代碼如果您不完全肯定的上下文其中正則表達式語句被處理。 還，​記得，​所有語句（除外為文件名，​存檔元資料和MD5語句）必須是十六進制編碼（和除外為語句句法，​還，​當然）！
 
 ---
 
 
-### 7. <a name="SECTION7"></a>已知的兼容問題
+### 7. <a name="SECTION7"></a>已知的相容問題
 
-#### 殺毒軟件兼容性
+#### 殺毒軟體相容性
 
-有時phpMussel和其他防病毒解決方案之間存在兼容性問題。 因此，大約每隔幾個月，我對照Virus Total檢查了最新版本的phpMussel代碼庫，為了看那裡是否報告了任何問題。 報告了問題時，我會在文檔中在此處列出報告的問題。
+有時phpMussel和其他防病毒解決方案之間存在相容性問題。 因此，大約每隔幾個月，我對照Virus Total檢查了最新版本的phpMussel代碼庫，為了看那裡是否報告了任何問題。 報告了問題時，我會在文檔中在此處列出報告的問題。
 
 當我最近檢查（2022年5月12日）時，沒有任何問題的報告。
 
-我不檢查簽名檔案，文檔或其他外圍內容。 當其他防病毒解決方案檢測到簽名檔案時，它們總是會引起一些誤報（假陽性）。 因此，我強烈建議，如果您打算在已經存在另一種防病毒解決方案的計算機上安裝phpMussel，將phpMussel簽名檔案列入白名單。
+我不檢查特徵碼檔案，文檔或其他外圍內容。 當其他防病毒解決方案檢測到特徵碼檔案時，它們總是會引起一些誤報（假陽性）。 因此，我強烈建議，如果您打算在已經存在另一種防病毒解決方案的計算機上安裝phpMussel，將phpMussel特徵碼檔案列入白名單。
 
-*也可以看看：​[兼容性圖表](https://maikuolan.github.io/Compatibility-Charts/)。*
+*也可以看看：​[相容性圖表](https://maikuolan.github.io/Compatibility-Charts/)。*
 
 ---
 
 
 ### 8. <a name="SECTION8"></a>常見問題（FAQ）
 
-- [什麼是簽名更新頻率？](#user-content-SIGNATURE_UPDATE_FREQUENCY)
+- [什麼是特徵碼更新頻率？](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [我在使用phpMussel時遇到問題和我不知道該怎麼辦！請幫忙！](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [我想使用phpMussel v3與早於7.2.0的PHP版本；您能幫我嗎？](#user-content-MINIMUM_PHP_VERSION_V3)
 - [我可以使用單個phpMussel安裝來保護多個域嗎？](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [我不想浪費時間安裝這個和確保它在我的網站上功能正常；我可以僱用您這樣做嗎？](#user-content-PAY_YOU_TO_DO_IT)
 - [我可以聘請您或這個項目的任何開發者私人工作嗎？](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [我需要專家修改，​的定制，​等等；您能幫我嗎？](#user-content-SPECIALIST_MODIFICATIONS)
+- [我需要專家修改，​的定制，​等；您能幫我嗎？](#user-content-SPECIALIST_MODIFICATIONS)
 - [我是開發人員，​網站設計師，​或程序員。 我可以接受還是提供與這個項目有關的工作？](#user-content-ACCEPT_OR_OFFER_WORK)
 - [我想為這個項目做出貢獻；我可以這樣做嗎？](#user-content-WANT_TO_CONTRIBUTE)
 - [掃描時如何訪問文件的具體細節？](#user-content-SCAN_DEBUGGING)
 - [黑名單 – 白名單 – 灰名單 – 他們是什麼，我如何使用它們？](#user-content-BLACK_WHITE_GREY)
 - [『PDO DSN』是什麼？如何能PDO與phpMussel一起使用？](#user-content-HOW_TO_USE_PDO)
-- [我的上傳工具是異步的（例如，使用ajax，ajaj，json，等等）。當上傳阻止時，我看不到任何特殊消息或警告。發生了什麼？](#user-content-AJAX_AJAJ_JSON)
+- [我的上傳工具是異步的（例如，使用ajax，ajaj，json，等）。當上傳阻止時，我看不到任何特殊消息或警告。發生了什麼？](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel可以檢測EICAR嗎？](#user-content-DETECT_EICAR)
 
-#### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>什麼是簽名更新頻率？
+#### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>什麼是特徵碼更新頻率？
 
-更新頻率根據相關的簽名檔案而有所不同。 所有的phpMussel簽名檔案的維護者通常盡量保持他們的簽名為最新，​但是因為我們所有人都有各種其他承諾，​和因為我們的生活超越了項目，​和因為我們不得到經濟補償/付款為我們的項目的努力，​無法保證精確的更新時間表。 通常，​簽名被更新每當有足夠的時間。 幫助總是感謝，​如果你願意提供任何。
+更新頻率根據相關的特徵碼檔案而有所不同。 所有的phpMussel特徵碼檔案的維護者通常盡量保持他們的特徵碼為最新，​但是因為我們所有人都有各種其他承諾，​和因為我們的生活超越了項目，​和因為我們不得到經濟補償/付款為我們的項目的努力，​無法保證精確的更新時間表。 通常，​特徵碼被更新每當有足夠的時間。 幫助總是感謝，​如果你願意提供任何。
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>我在使用phpMussel時遇到問題和我不知道該怎麼辦！請幫忙！
 
-- 您使用軟件的最新版本嗎？​您使用簽名檔案的最新版本嗎？​如果這兩個問題的答案是不，​嘗試首先更新一切，​然後檢查問題是否仍然存在。 如果它仍然存在，​繼續閱讀。
+- 您使用軟體的最新版本嗎？​您使用特徵碼檔案的最新版本嗎？​如果這兩個問題的答案是不，​嘗試首先更新一切，​然後檢查問題是否仍然存在。 如果它仍然存在，​繼續閱讀。
 - 您檢查過所有的文檔嗎？​如果沒有做，​請這樣做。 如果文檔不能解決問題，​繼續閱讀。
 - 您檢查過[issues頁面](https://github.com/phpMussel/phpMussel/issues)嗎？​檢查是否已經提到了問題。 如果已經提到了，​請檢查是否提供了任何建議，​想法或解決方案。 按照需要嘗試解決問題。
-- 如果問題仍然存在，請通過在issues頁面上創建新issue尋求幫助。
+- 如果問題仍然存在，請透過在issues頁面上建立新issue尋求幫助。
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>我想使用phpMussel v3與早於7.2.0的PHP版本；您能幫我嗎？
 
 不能。PHP≥7.2是phpMussel v3的最低要求。
 
-*也可以看看：​[兼容性圖表](https://maikuolan.github.io/Compatibility-Charts/)。*
+*也可以看看：​[相容性圖表](https://maikuolan.github.io/Compatibility-Charts/)。*
 
 #### <a name="PROTECT_MULTIPLE_DOMAINS"></a>我可以使用單個phpMussel安裝來保護多個域嗎？
 
@@ -1454,7 +1463,7 @@ phpMussel簽名檔案前9個位元組（`[x0-x8]`）是`phpMussel`。 它作為�
 
 *參考上面。 *
 
-#### <a name="SPECIALIST_MODIFICATIONS"></a>我需要專家修改，​的定制，​等等；您能幫我嗎？
+#### <a name="SPECIALIST_MODIFICATIONS"></a>我需要專家修改，​的定制，​等；您能幫我嗎？
 
 *參考上面。 *
 
@@ -1464,13 +1473,13 @@ phpMussel簽名檔案前9個位元組（`[x0-x8]`）是`phpMussel`。 它作為�
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>我想為這個項目做出貢獻；我可以這樣做嗎？
 
-您可以。 對項目的貢獻是歡迎。 有關詳細信息，​請參閱『CONTRIBUTING.md』。
+您可以。 對項目的貢獻是歡迎。 有關詳細資訊，​請參閱『CONTRIBUTING.md』。
 
 #### <a name="SCAN_DEBUGGING"></a>掃描時如何訪問文件的具體細節？
 
 在啟動掃描之前，​請分配一個數組以用於此目的。
 
-在下面的例子中，​`$Foo` 是分配以用於此目的。 掃描 `/文件/路徑/...` 後，​關於 `/文件/路徑/...` 所包含的文件的信息將包含在 `$Foo` 中。
+在下面的例子中，​`$Foo` 是分配以用於此目的。 掃描 `/文件/路徑/...` 後，​關於 `/文件/路徑/...` 所包含的文件的資訊將包含在 `$Foo` 中。
 
 ```PHP
 <?php
@@ -1484,7 +1493,7 @@ $Results = $Scanner->scan('/文件/路徑/...');
 var_dump($Foo);
 ```
 
-數組是多維的。 元素表示掃描的每個文件。 子元素表示這些文件的詳細信息。 子要素如下：
+數組是多維的。 元素表示掃描的每個文件。 子元素表示這些文件的詳細資訊。 子要素如下：
 
 - Filename (`string`)
 - FromCache (`bool`)
@@ -1524,7 +1533,7 @@ var_dump($Foo);
 
 *‡ - 僅在掃描PE文件時提供。 *
 
-如果您想，​可以通過使用以下命令來破壞此數組：
+如果您想，​可以透過使用以下命令來破壞此數組：
 
 ```PHP
 $Scanner->destroyScanDebugArray($Foo);
@@ -1532,7 +1541,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <a name="BLACK_WHITE_GREY"></a>黑名單 – 白名單 – 灰名單 – 他們是什麼，我如何使用它們？
 
-這些術語在不同的上下文中表達不同的含義。 在phpMussel中，有三個使用這些術語的上下文：​文件大小響應，文件類型響應，和簽名灰名單。
+這些術語在不同的上下文中表達不同的含義。 在phpMussel中，有三個使用這些術語的上下文：​文件大小響應，文件類型響應，和特徵碼灰名單。
 
 為了以最低的處理成本達到理想的效果，phpMussel在實際掃描文件之前可以檢查一些簡單的事情，如文件的大小，名稱和擴展名。 例如；如果文件太大，或者其擴展名表示在我們的網站上我們不想要的文件類型，我們可以立即標記文件，並且不需要掃描它。
 
@@ -1542,21 +1551,21 @@ $Scanner->destroyScanDebugArray($Foo);
 
 在這兩種上下文中，在白名單上意味著它不應該被掃描或標記；在黑名單上意味著它應該被標記（因此不需要掃描它）；和在灰名單上意味著需要進一步的分析來確定是否我們應該標記它（即，它應該被掃描）。
 
-簽名灰名單是基本上應該忽略的簽名列表（這在文檔中已經簡要地提到了）。 當灰名單上的簽名被觸發時，phpMussel繼續通過其簽名工作，並且對於在灰名單上的簽名不要採取任何特殊行動。 沒有簽名黑名單，因為隱含的行為無論和触發簽名的正常的行為是一樣的，並且沒有簽名白名單，因為考慮到phpMussel的正常的工作方式以及它的已有的功能，隱含的行為不會有意義。
+特徵碼灰名單是基本上應該忽略的特徵碼列表（這在文檔中已經簡要地提到了）。 當灰名單上的特徵碼被觸發時，phpMussel繼續透過其特徵碼工作，並且對於在灰名單上的特徵碼不要採取任何特殊行動。 沒有特徵碼黑名單，因為隱含的行為無論和触發特徵碼的正常的行為是一樣的，並且沒有特徵碼白名單，因為考慮到phpMussel的正常的工作方式以及它的已有的功能，隱含的行為不會有意義。
 
-如果您需要解決由特定簽名造成的問題，並且不想禁用或卸載整個簽名檔案，則簽名灰名單很有用。
+如果您需要解決由特定特徵碼造成的問題，並且不想禁用或卸載整個特徵碼檔案，則特徵碼灰名單很有用。
 
 #### <a name="HOW_TO_USE_PDO"></a>『PDO DSN』是什麼？如何能PDO與phpMussel一起使用？
 
-『PDO』 是 『[PHP Data Objects](https://www.php.net/manual/zh/intro.pdo.php)』 的首字母縮寫（它的意思是『PHP數據對象』）。 它為PHP提供了一個接口，使其能夠連接到各種PHP應用程序通常使用的某些資料庫系統。
+『PDO』 是 『[PHP Data Objects](https://www.php.net/manual/zh/intro.pdo.php)』 的首字母縮寫（它的意思是『PHP資料對象』）。 它為PHP提供了一個接口，使其能夠連接到各種PHP應用程序通常使用的某些資料庫系統。
 
-『DSN』 是 『[data source name](https://en.wikipedia.org/wiki/Data_source_name)』 的首字母縮寫（它的意思是『數據源名稱』）。 『PDO DSN』向PDO描述了它應如何連接到資料庫。
+『DSN』 是 『[data source name](https://en.wikipedia.org/wiki/Data_source_name)』 的首字母縮寫（它的意思是『資料源名稱』）。 『PDO DSN』向PDO描述了它應如何連接到資料庫。
 
-phpMussel可以將PDO用於緩存。 為了使其正常工作，您需要相應地配置phpMussel，從而啟用PDO，需要為phpMussel創建一個新資料庫以供使用（如果您尚未想到要供phpMussel使用的資料庫），並需要按照以下結構在資料庫中創建一個新表。
+phpMussel可以將PDO用於緩存。 為了使其正常工作，您需要相應地配置phpMussel，從而啟用PDO，需要為phpMussel建立一個新資料庫以供使用（如果您尚未想到要供phpMussel使用的資料庫），並需要按照以下結構在資料庫中建立一個新表。
 
-當資料庫連接成功時，但是必要的表不存在，表自動創建將嘗試。 但是，此行為尚未經過廣泛測試，因此無法保證成功。
+當資料庫連接成功時，但是必要的表不存在，表自動建立將嘗試。 但是，此行為尚未經過廣泛測試，因此無法保證成功。
 
-當然，這僅在您確實希望phpMussel使用PDO時適用。 如果您對phpMussel使用平面文件緩存（按照其標準配置）或提供的任何其他各種緩存選項感到足夠滿意，則無需費心設置資料庫，資料庫表，等等。
+當然，這僅在您確實希望phpMussel使用PDO時適用。 如果您對phpMussel使用平面文件緩存（按照其預設配置）或提供的任何其他各種緩存選項感到足夠滿意，則無需費心設置資料庫，資料庫表，等。
 
 下面描述的結構使用『phpmussel』作為其資料庫名稱，但是您可以使用任何想要的資料庫名稱，只要在DSN配置中名稱被複製。
 
@@ -1686,53 +1695,53 @@ phpMussel的`pdo_dsn`應配置如下。
 
 請注意， `pdo_username` 和 `pdo_password` 應與您為資料庫選擇的使用者名稱和密碼相同。
 
-#### <a name="AJAX_AJAJ_JSON"></a>我的上傳工具是異步的（例如，使用ajax，ajaj，json，等等）。當上傳阻止時，我看不到任何特殊消息或警告。發生了什麼？
+#### <a name="AJAX_AJAJ_JSON"></a>我的上傳工具是異步的（例如，使用ajax，ajaj，json，等）。當上傳阻止時，我看不到任何特殊消息或警告。發生了什麼？
 
-這很正常。 phpMussel的標準『上傳是否認』頁面作為HTML。 對於典型的同步請求應該足夠了，但是如果您的上傳工具需要一些不同的東西，可能還不夠。 如果您的上傳工具是異步的，或者希望異步提供上傳狀態，為了使phpMussel能夠滿足您的上傳工具的需求，您可以嘗試做一些事情。
+這很正常。 phpMussel的預設『上傳是否認』頁面作為HTML。 對於典型的同步請求應該足夠了，但是如果您的上傳工具需要一些不同的東西，可能還不夠。 如果您的上傳工具是異步的，或者希望異步提供上傳狀態，為了使phpMussel能夠滿足您的上傳工具的需求，您可以嘗試做一些事情。
 
-1. 創建自定義輸出模板以提供HTML以外的東西。
-2. 創建自定義插件以完全繞過標準的『上傳是否認』頁面並在上傳被阻止時讓上傳處理程序執行其他操作（上傳處理程序提供了一些插件掛鉤，可能有用）。
+1. 建立自訂輸出模板以提供HTML以外的東西。
+2. 建立自訂插件以完全繞過預設的『上傳是否認』頁面並在上傳被阻止時讓上傳處理程序執行其他操作（上傳處理程序提供了一些插件掛鉤，可能有用）。
 3. 完全禁用上傳處理程序，而是只從您的上傳工具中調用phpMussel API。
 
 #### <a name="DETECT_EICAR"></a>phpMussel可以檢測EICAR嗎？
 
-可以。 用於檢測EICAR的簽名包含在『phpMussel標準正則表達式簽名檔案』中（`phpmussel_regex.db`）。 只要安裝並激活了該簽名檔案，phpMussel就應該能夠檢測到EICAR。 由於ClamAV資料庫還包含許多專門用於檢測EICAR的簽名，因此ClamAV可以輕鬆檢測EICAR，但是由於phpMussel僅利用了ClamAV提供的全部簽名中的一部分，因此它們本身可能不足以使phpMussel檢測EICAR。 檢測它的能力還可能取決於您的確切配置。
+可以。 用於檢測EICAR的特徵碼包含在『phpMussel預設正則表達式特徵碼檔案』中（`phpmussel_regex.db`）。 只要安裝並激活了該特徵碼檔案，phpMussel就應該能夠檢測到EICAR。 由於ClamAV資料庫還包含許多專門用於檢測EICAR的特徵碼，因此ClamAV可以輕鬆檢測EICAR，但是由於phpMussel僅利用了ClamAV提供的全部特徵碼中的一部分，因此它們本身可能不足以使phpMussel檢測EICAR。 檢測它的能力還可能取決於您的確切配置。
 
 ---
 
 
-### 9. <a name="SECTION9"></a>法律信息
+### 9. <a name="SECTION9"></a>法律資訊
 
 #### 9.0 章節前言
 
-本文檔章節描述了有關該軟件包的使用和實施的可能法律考慮事項，並提供一些基本的相關信息。 這對於一些用戶來說可能很重要，作為確保遵守其運營所在國家可能存在的任何法律要求的一種手段。 一些用戶可能需要根據這些信息調整他們的網站政策。
+本文檔章節描述了有關該軟體包的使用和實施的可能法律考慮事項，並提供一些基本的相關資訊。 這對於一些用戶來說可能很重要，作為確保遵守其運營所在國家可能存在的任何法律要求的一種手段。 一些用戶可能需要根據這些資訊調整他們的網站政策。
 
-首先，請認識到我（軟件包作者）不是律師或合格的法律專業人員。 因此，我無法提供法律建議。 此外，在某些情況下，不同國家和地區的具體法律要求可能會有所不同。 這些不同的法律要求有時可能會相互矛盾​（例如：支持[隱私權](https://zh.wikipedia.org/wiki/%E9%9A%B1%E7%A7%81%E6%AC%8A_(%E8%87%BA%E7%81%A3))和[被遺忘權](https://zh.wikipedia.org/wiki/%E8%A2%AB%E9%81%BA%E5%BF%98%E6%AC%8A)的國家，與支持擴展數據保留的國家相比）。 還要考慮到對軟件包的訪問不限於特定的國家或轄區，因此，軟件包用戶群很可能在地理上多樣化。 這些觀點認為，我無法說明在所有方面對所有用戶『符合法律』意味著什麼。 不過，我希望這裡的信息能夠幫助您自己決定您必須做些什麼為了在軟件包的上下文中符合法律。 如果您對此處的信息有任何疑問或擔憂，或者您需要從法律角度提供更多幫助和建議，我會建議諮詢合格的法律專業人員。
+首先，請認識到我（軟體包作者）不是律師或合格的法律專業人員。 因此，我無法提供法律建議。 此外，在某些情況下，不同國家和地區的具體法律要求可能會有所不同。 這些不同的法律要求有時可能會相互矛盾​（例如：支援[隱私權](https://zh.wikipedia.org/wiki/%E9%9A%B1%E7%A7%81%E6%AC%8A_(%E8%87%BA%E7%81%A3))和[被遺忘權](https://zh.wikipedia.org/wiki/%E8%A2%AB%E9%81%BA%E5%BF%98%E6%AC%8A)的國家，與支援擴展資料保留的國家相比）。 還要考慮到對軟體包的訪問不限於特定的國家或轄區，因此，軟體包用戶群很可能在地理上多樣化。 這些觀點認為，我無法說明在所有方面對所有用戶『符合法律』意味著什麼。 不過，我希望這裡的資訊能夠幫助您自己決定您必須做些什麼為了在軟體包的上下文中符合法律。 如果您對此處的資訊有任何疑問或擔憂，或者您需要從法律角度提供更多幫助和建議，我會建議諮詢合格的法律專業人員。
 
 #### 9.1 法律責任
 
-此軟件包不提供任何擔保（這已由包許可證提及）。 這包括（但不限於）所有責任範圍。 為了您的方便，該軟件包已提供給您。 希望它會有用，它會為你帶來一些好處。 但是，使用或實施該軟件包是您自己的選擇。 您不是被迫使用或實施該軟件包，但是當您這樣做時，您需要對該決定負責。 我，和其他軟件包貢獻者，對於您的決定的後果不承擔法律責任，無論是直接的，間接的，暗示的，還是其他方式。
+此軟體包不提供任何擔保（這已由包許可證提及）。 這包括（但不限於）所有責任範圍。 為了您的方便，該軟體包已提供給您。 希望它會有用，它會為你帶來一些好處。 但是，使用或實施該軟體包是您自己的選擇。 您不是被迫使用或實施該軟體包，但是當您這樣做時，您需要對該決定負責。 我，和其他軟體包貢獻者，對於您的決定的後果不承擔法律責任，無論是直接的，間接的，暗示的，還是其他方式。
 
 #### 9.2 第三方
 
-取決於其確切的配置和實施，在某些情況下，該軟件包可能與第三方進行通信和共享信息。 在某些情況下，某些轄區可能會將此信息定義為『[個人身份信息](https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E5%8F%AF%E8%AD%98%E5%88%A5%E8%B3%87%E8%A8%8A)』（PII）。
+取決於其確切的配置和實施，在某些情況下，該軟體包可能與第三方進行通信和共享資訊。 在某些情況下，某些轄區可能會將此資訊定義為『[個人身份資訊](https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E5%8F%AF%E8%AD%98%E5%88%A5%E8%B3%87%E8%A8%8A)』（PII）。
 
-這些信息如何被這些第三方使用，是受這些第三方制定的各種政策的約束，並且超出了本文檔的範圍。 但是，在所有這些情況下，與這些第三方共享信息可能被禁用。 在所有這些情況下，如果您選擇啟用它，則有責任研究您可能遇到的任何問題（如果您擔心這些第三方的隱私，安全，和PII使用情況）。 如果存在任何疑問，或者您對PII方面的這些第三方的行為不滿意，最好禁用與這些第三方分享的所有信息。
+這些資訊如何被這些第三方使用，是受這些第三方制定的各種政策的約束，並且超出了本文檔的範圍。 但是，在所有這些情況下，與這些第三方共享資訊可能被禁用。 在所有這些情況下，如果您選擇啟用它，則有責任研究您可能遇到的任何問題（如果您擔心這些第三方的隱私，安全，和PII使用情況）。 如果存在任何疑問，或者您對PII方面的這些第三方的行為不滿意，最好禁用與這些第三方分享的所有資訊。
 
-為了透明的目的，共享信息的類型，以及與誰共享，如下所述。
+為了透明的目的，共享資訊的類型，以及與誰共享，如下所述。
 
 ##### 9.2.1 URL掃描程序
 
-上文件上傳中找到的URL可能會與Google安全瀏覽API共享，取決於軟件包的具體配置方式。 Google安全瀏覽API的使用需要API金鑰，因此默認情況下是禁用。
+上文件上傳中找到的URL可能會與Google安全瀏覽API共享，取決於軟體包的具體配置方式。 Google安全瀏覽API的使用需要API金鑰，因此預設情況下是禁用。
 
 *相關配置指令：*
 - `urlscanner` -> `google_api_key`
 
 ##### 9.2.2 VIRUS TOTAL
 
-當phpMussel掃描文件上傳時，這些文件的哈希值可能會與Virus Total API共享，具體取決於軟件包的配置方式。 有計劃在未來的某個時候能夠共享整個文件，但目前該軟件包不支持該功能。 Virus Total API的使用需要API金鑰，因此默認情況下是禁用。
+當phpMussel掃描文件上傳時，這些文件的哈希值可能會與Virus Total API共享，具體取決於軟體包的配置方式。 有計劃在未來的某個時候能夠共享整個文件，但目前該軟體包不支援該功能。 Virus Total API的使用需要API金鑰，因此預設情況下是禁用。
 
-與Virus Total共享的信息（包括文件和相關文件元數據）也可能與其合作夥伴，關聯公司以及其他各方共享用於研究目的。 這在他們的隱私政策中有更詳細的描述。
+與Virus Total共享的資訊（包括文件和相關文件元資料）也可能與其合作夥伴，關聯公司以及其他各方共享用於研究目的。 這在他們的隱私政策中有更詳細的描述。
 
 *看到： [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
 
@@ -1741,11 +1750,11 @@ phpMussel的`pdo_dsn`應配置如下。
 
 #### 9.3 日誌記錄
 
-由於多種原因，日誌記錄是phpMussel的重要組成部分。 當沒有日誌記錄時，可能難以診斷和假陽性，可能很難確定phpMussel在某些情況下的表現如何，而且可能很難確定其不足之處，以及可能需要更改哪些配置或簽名，以使其繼續按預期運行。 無論如何，一些用戶可能不想要記錄，並且它仍然是完全可選的。 在phpMussel中，默認情況下日誌記錄是禁用。 要啟用它，必須相應地配置phpMussel。
+由於多種原因，日誌記錄是phpMussel的重要組成部分。 當沒有日誌記錄時，可能難以診斷和假陽性，可能很難確定phpMussel在某些情況下的表現如何，而且可能很難確定其不足之處，以及可能需要更改哪些配置或特徵碼，以使其繼續按預期運行。 無論如何，一些用戶可能不想要記錄，並且它仍然是完全可選的。 在phpMussel中，預設情況下日誌記錄是禁用。 要啟用它，必須相應地配置phpMussel。
 
-另外，如果日誌記錄在法律上是允許的，並且在法律允許的範圍內（例如，可記錄的信息類型，多長時間，在什麼情況下），可以變化，具體取決於管轄區域和phpMussel的實施上下文（例如，如果您是個人或公司實體經營，如果您在商業或非商業基礎上運營，等等）。 因此，仔細閱讀本節可能對您有用。
+另外，如果日誌記錄在法律上是允許的，並且在法律允許的範圍內（例如，可記錄的資訊類型，多長時間，在什麼情況下），可以變化，具體取決於管轄區域和phpMussel的實施上下文（例如，如果您是個人或公司實體經營，如果您在商業或非商業基礎上運營，等）。 因此，仔細閱讀本節可能對您有用。
 
-phpMussel可以執行多種類型的日誌記錄。 不同類型的日誌記錄涉及不同類型的信息，出於各種原因。
+phpMussel可以執行多種類型的日誌記錄。 不同類型的日誌記錄涉及不同類型的資訊，出於各種原因。
 
 ##### 9.3.0 掃描日誌
 
@@ -1762,7 +1771,7 @@ Sun, 19 Jul 2020 13:33:31 +0800 開始。
 Sun, 19 Jul 2020 13:33:31 +0800 完了。
 ```
 
-掃描日誌條目通常包括以下信息：
+掃描日誌條目通常包括以下資訊：
 - 掃描文件的日期和時間。
 - 掃描的文件的名稱。
 - 文件中檢測到的內容（如果檢測到任何內容）。
@@ -1784,12 +1793,12 @@ Sun, 19 Jul 2020 13:33:31 +0800 完了。
 IP地址: 127.0.0.x
 == 掃描結果（為什麼標記） ==
 檢測phpMussel-Testfile.ASCII.Standard（ascii_standard_testfile.txt）！
-== 哈希簽名重建 ==
+== 哈希特徵碼重建 ==
 dcacac499064454218823fbabff7e09b5b011c0c877ee6f215f35bffb195b6e9:654:ascii_standard_testfile.txt
 検疫為『1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu』。
 ```
 
-這些日誌條目通常包括以下信息：
+這些日誌條目通常包括以下資訊：
 - 上傳被阻止的日期和時間。
 - 上傳源自的IP地址。
 - 文件被阻止的原因（檢測到的內容）。
@@ -1802,12 +1811,12 @@ dcacac499064454218823fbabff7e09b5b011c0c877ee6f215f35bffb195b6e9:654:ascii_stand
 
 ##### 9.3.2 前端日誌記錄
 
-此類日誌記錄涉及前端登錄嘗試，僅在用戶嘗試登錄前端時才會發生（假設啟用了前端訪問）。
+此類日誌記錄涉及前端登入嘗試，僅在用戶嘗試登入前端時才會發生（假設啟用了前端訪問）。
 
-前端日誌條目包含嘗試登錄的用戶的IP地址，嘗試發生的日期和時間以及的結果（登錄成功或失敗）。 前端日誌條目通常看起來像這樣（作為示例）：
+前端日誌條目包含嘗試登入的用戶的IP地址，嘗試發生的日期和時間以及的結果（登入成功或失敗）。 前端日誌條目通常看起來像這樣（作為示例）：
 
 ```
-x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登錄。
+x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登入。
 ```
 
 *相關配置指令：*
@@ -1815,7 +1824,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登錄。
 
 ##### 9.3.3 日誌輪換
 
-您可能希望在一段時間後清除日誌，或者可能被要求依法執行（即，您在法律上允許保留日誌的時間可能受法律限制）。 您可以通過在程序包配置指定的日誌文件名中包含日期/時間標記（例如，`{yyyy}-{mm}-{dd}.log`），​然後啟用日誌輪換來實現此目的（日誌輪換允許您在超出指定限制時對日誌文件執行某些操作）。
+您可能希望在一段時間後清除日誌，或者可能被要求依法執行（即，您在法律上允許保留日誌的時間可能受法律限制）。 您可以透過在程序包配置指定的日誌文件名中包含日期/時間標記（例如，`{yyyy}-{mm}-{dd}.log`），​然後啟用日誌輪換來實現此目的（日誌輪換允許您在超出指定限制時對日誌文件執行某些操作）。
 
 例如：如果法律要求我在30天后刪除日誌，我可以在我的日誌文件的名稱中指定`{dd}.log`（`{dd}`代表天），將`log_rotation_limit`的值設置為30，並將`log_rotation_action`的值設置為`Delete`。
 
@@ -1834,7 +1843,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登錄。
 
 ##### 9.3.5 IP地址『PSEUDONYMISATION』
 
-首先，如果您不熟悉這個術語，『pseudonymisation』是指處理個人數據，使其不能在沒有補充信息的情況下被識別為屬於任何特定的『數據主體』，並規定這些補充信息分開保存，採取技術和組織措施以確保個人數據不能被識別給任何自然人。
+首先，如果您不熟悉這個術語，『pseudonymisation』是指處理個人資料，使其不能在沒有補充資訊的情況下被識別為屬於任何特定的『資料主體』，並規定這些補充資訊分開保存，採取技術和組織措施以確保個人資料不能被識別給任何自然人。
 
 以下資源可以幫助更詳細地解釋它：
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
@@ -1849,41 +1858,41 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 已登錄。
 
 ##### 9.3.6 統計
 
-phpMussel可選擇跟踪統計信息，例如自特定時間以來掃描和阻止的文件總數。 默認情況下此功能是禁用，但可以通過程序包配置啟用此功能。 所跟踪的信息類型不應視為PII。
+phpMussel可選擇跟踪統計資訊，例如自特定時間以來掃描和阻止的文件總數。 預設情況下此功能是禁用，但可以透過程序包配置啟用此功能。 所跟踪的資訊類型不應視為PII。
 
 *相關配置指令：*
 - `general` -> `statistics`
 
 ##### 9.3.7 加密
 
-phpMussel不[加密](https://zh.wikipedia.org/wiki/%E5%8A%A0%E5%AF%86)其緩存或任何日誌信息。 可能會在將來引入緩存和日誌加密，但目前沒有任何具體的計劃。 如果您擔心未經授權的第三方獲取可能包含PII或敏感信息（如緩存或日誌）的phpMussel部分的訪問權限，我建議不要將phpMussel安裝在可公開訪問的位置（例如，在標準`public_html`或等效目錄之外【可用於大多數標準網絡服務器】安裝phpMussel），​也我建議對安裝目錄強制執行適當的限制權限。 如果這還不足以解決您的疑慮，應該配置phpMussel為不會首先收集或記錄引起您關注的信息類型（例如，通過禁用日誌記錄）。
+phpMussel不[加密](https://zh.wikipedia.org/wiki/%E5%8A%A0%E5%AF%86)其緩存或任何日誌資訊。 可能會在將來引入緩存和日誌加密，但目前沒有任何具體的計劃。 如果您擔心未經授權的第三方獲取可能包含PII或敏感資訊（如緩存或日誌）的phpMussel部分的訪問權限，我建議不要將phpMussel安裝在可公開訪問的位置（例如，在預設`public_html`或等效目錄之外【可用於大多數預設網路服務器】安裝phpMussel），​也我建議對安裝目錄強制執行適當的限制權限。 如果這還不足以解決您的疑慮，應該配置phpMussel為不會首先收集或記錄引起您關注的資訊類型（例如，透過禁用日誌記錄）。
 
 #### 9.4 COOKIE
 
-當用戶成功登錄前端時，phpMussel設置cookie以便能夠在後續請求中的記住用戶（即，cookie用於向登錄會話驗證用戶身份）。 在登錄頁面上，cookie警告顯著顯示，警告用戶如果他們參與相關操作將設置cookie。 Cookie不會在代碼庫中的任何其他位置設置。
+當用戶成功登入前端時，phpMussel設置cookie以便能夠在後續請求中的記住用戶（即，cookie用於向登入會話驗證用戶身份）。 在登入頁面上，cookie警告顯著顯示，警告用戶如果他們參與相關操作將設置cookie。 Cookie不會在代碼庫中的任何其他位置設置。
 
 #### 9.5 市場營銷和廣告
 
-phpMussel不收集或處理任何信息用於營銷或廣告目的，既不銷售也不從任何收集或記錄的信息中獲利。 phpMussel不是商業企業，也不涉及任何商業利益，因此做這些事情沒有任何意義。 自項目開始以來就一直如此，今天仍然如此。 此外，做這些事情會對整個項目的精神和預期目的產生反作用，並且只要我繼續維護項目，永遠不會發生。
+phpMussel不收集或處理任何資訊用於營銷或廣告目的，既不銷售也不從任何收集或記錄的資訊中獲利。 phpMussel不是商業企業，也不涉及任何商業利益，因此做這些事情沒有任何意義。 自項目開始以來就一直如此，今天仍然如此。 此外，做這些事情會對整個項目的精神和預期目的產生反作用，並且只要我繼續維護項目，永遠不會發生。
 
 #### 9.6 隱私政策
 
-在某些情況下，您可能需要依法在您網站的所有頁面和部分上清楚地顯示您的隱私政策鏈接。 這可能為了確保用戶充分了解您的隱私慣例，收集的個人身份信息類型以及您打算如何使用它的是很重要。 為了能夠在phpMussel的『上傳是否認』頁面上包含這樣的鏈接，提供了配置指令來指定隱私策略的URL。
+在某些情況下，您可能需要依法在您網站的所有頁面和部分上清楚地顯示您的隱私政策連結。 這可能為了確保用戶充分了解您的隱私慣例，收集的個人身份資訊類型以及您打算如何使用它的是很重要。 為了能夠在phpMussel的『上傳是否認』頁面上包含這樣的連結，提供了配置指令來指定隱私策略的URL。
 
 *相關配置指令：*
 - `legal` -> `privacy_policy`
 
 #### 9.7 GDPR/DSGVO
 
-『通用數據保護條例』（GDPR）是歐盟法規，自2018年5月25日起生效。 該法規的主要目標是向歐盟公民和居民提供有關其個人數據的控制權，並統一歐盟內有關隱私和個人數據的法規。
+『通用資料保護條例』（GDPR）是歐盟法規，自2018年5月25日起生效。 該法規的主要目標是向歐盟公民和居民提供有關其個人資料的控制權，並統一歐盟內有關隱私和個人資料的法規。
 
-該法規包含有關處理任何歐盟『數據主體』（任何已識別或可識別的自然人）的『[個人身份信息](https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E5%8F%AF%E8%AD%98%E5%88%A5%E8%B3%87%E8%A8%8A)』（PII）的具體規定。 為了符合條例，『企業』（按照法規的定義），和任何相關的系統和流程必須默認實現『隱私設計』，​必須使用盡可能高的隱私設置，​必須對任何存儲或處理的信息實施必要的保護措施（數據的 pseudonymisation 或完整 anonymisation ），​必須明確無誤地聲明他們收集的數據類型，​他們如何處理數據，​出於何種原因，​他們保留多長時間，​以及他們是否與任何第三方分享這些數據，​與第三方共享的數據類型，​為什麼，​等等。
+該法規包含有關處理任何歐盟『資料主體』（任何已識別或可識別的自然人）的『[個人身份資訊](https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E5%8F%AF%E8%AD%98%E5%88%A5%E8%B3%87%E8%A8%8A)』（PII）的具體規定。 為了符合條例，『企業』（按照法規的定義），和任何相關的系統和流程必須預設實現『隱私設計』，​必須使用盡可能高的隱私設置，​必須對任何存儲或處理的資訊實施必要的保護措施（資料的 pseudonymisation 或完整 anonymisation ），​必須明確無誤地聲明他們收集的資料類型，​他們如何處理資料，​出於何種原因，​他們保留多長時間，​以及他們是否與任何第三方分享這些資料，​與第三方共享的資料類型，​為什麼，​等。
 
-只有按照條例有合法依據才能處理數據。 一般而言，這意味著為了在合法基礎上處理數據主體的數據，必須遵守法律義務，或者僅在從數據主體獲得明確，明智，明確的同意之後才進行處理。
+只有按照條例有合法依據才能處理資料。 一般而言，這意味著為了在合法基礎上處理資料主體的資料，必須遵守法律義務，或者僅在從資料主體獲得明確，明智，明確的同意之後才進行處理。
 
-因為條例的各個方面可能會及時演變，並為了避免過時信息的傳播，從權威來源中學習可能會更好的，而不是簡單地在包文檔中包含相關信息（這個信息可能最終會過時）。
+因為條例的各個方面可能會及時演變，並為了避免過時資訊的傳播，從權威來源中學習可能會更好的，而不是簡單地在包文檔中包含相關資訊（這個資訊可能最終會過時）。
 
-一些推薦的資源用於了解更多信息：
+一些推薦的資源用於了解更多資訊：
 - [关于欧盟GDPR隐私合规，中国数字营销人不得不知的9大问题](http://www.adexchanger.cn/top_news/28813.html)
 - [史上最严的隐私条例出台，2018年开始执行](https://zhuanlan.zhihu.com/p/20865602)
 - [《欧盟数据保护条例》对中国企业的影响 —- 以阿里巴巴集团为例](https://spiegeler.com/%E3%80%8A%E6%AC%A7%E7%9B%9F%E6%95%B0%E6%8D%AE%E4%BF%9D%E6%8A%A4%E6%9D%A1%E4%BE%8B%E3%80%8B%E5%AF%B9%E4%B8%AD%E5%9B%BD%E4%BC%81%E4%B8%9A%E7%9A%84%E5%BD%B1%E5%93%8D-%E4%BB%A5%E9%98%BF%E9%87%8C/)
@@ -1894,4 +1903,4 @@ phpMussel不收集或處理任何信息用於營銷或廣告目的，既不銷�
 ---
 
 
-最後更新：2026年11月25日。
+最後更新：2026年12月5日。
