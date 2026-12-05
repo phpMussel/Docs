@@ -38,6 +38,17 @@ $loadL10N = function (string $Language) use (&$Vendor) {
     return $L10N;
 };
 
+$htmlToMarkdown = function (string $In) use (&$Data): string {
+    if ($Data->Directionality !== 'rtl') {
+        return str_replace(
+            ['<code>', '<code class="s">', '<code dir="ltr">', '<code dir="rtl">', '<code dir="ltr" translate="no">', '</code>', '<strong>', '</strong>', '<em>', '</em>'],
+            ['`', '`', '`', '`', '`', '`', '__', '__', '*', '*'],
+            html_entity_decode($In)
+        );
+    }
+    return preg_replace('~<code dir="ltr" class="s">([^<]+)</code>~i', '<strong><code dir="ltr">\1</code></strong>', html_entity_decode($In));
+};
+
 if (!isset($_GET['language'])) {
     echo 'No language specified.';
 } else {
@@ -59,26 +70,9 @@ if (!isset($_GET['language'])) {
     $Current = 1;
     foreach ($Loader->ConfigurationDefaults as $Category => $Directives) {
         $First .= ($Current === $Cats ? '└───' : '├───') . $Category . "\n";
-        $Out = $Data->getString('config.' . $Category);
-        if ($Data->Directionality !== 'rtl') {
-            $Out = str_replace(
-                ['<code>', '<code class="s">', '<code dir="ltr">', '<code dir="rtl">', '</code>', '<strong>', '</strong>', '<em>', '</em>'],
-                ['`', '`', '`', '`', '`', '__', '__', '*', '*'],
-                html_entity_decode($Out)
-            );
-        } else {
-            $Out = preg_replace('~<code dir="ltr" class="s">([^<]+)</code>~i', '<strong><code dir="ltr">\1</code></strong>', html_entity_decode($Out));
-        }
+        $Out = $htmlToMarkdown($Data->getString('config.' . $Category));
         if ($Try = $Data->getString('config.' . $Category . '_hint')) {
-            if ($Data->Directionality !== 'rtl') {
-                $Try = str_replace(
-                    ['<code>', '<code class="s">', '<code dir="ltr">', '<code dir="rtl">', '</code>', '<strong>', '</strong>', '<em>', '</em>'],
-                    ['`', '`', '`', '`', '`', '__', '__', '*', '*'],
-                    html_entity_decode($Try)
-                );
-            } else {
-                $Try = preg_replace('~<code dir="ltr" class="s">([^<]+)</code>~i', '<strong><code dir="ltr">\1</code></strong>', html_entity_decode($Try));
-            }
+            $Try = $htmlToMarkdown($Try);
             $Out .= "\n\n" . $Try;
         }
         $Final .= sprintf($Data->getString('category'), $Category, $Out) . "\n\n";
@@ -159,27 +153,11 @@ if (!isset($_GET['language'])) {
                     $HintValue = $Data->getString($Info['hints']);
                 }
                 if ($HintValue !== '') {
-                    if ($Data->Directionality !== 'rtl') {
-                        $HintValue = str_replace(
-                            ['<code>', '<code class="s">', '<code dir="ltr">', '<code dir="rtl">', '</code>', '<strong>', '</strong>', '<em>', '</em>'],
-                            ['`', '`', '`', '`', '`', '__', '__', '*', '*'],
-                            html_entity_decode($HintValue)
-                        );
-                    } else {
-                        $HintValue = preg_replace('~<code dir="ltr" class="s">([^<]+)</code>~i', '<strong><code dir="ltr">\1</code></strong>', html_entity_decode($HintValue));
-                    }
+                    $HintValue = $htmlToMarkdown($HintValue);
                     $Final .= $HintValue . "\n\n";
                 } else {
                     foreach ($Data->arrayFromL10nToArray($Info['hints']) as $HintKey => $HintValue) {
-                        if ($Data->Directionality !== 'rtl') {
-                            $HintValue = str_replace(
-                                ['<code>', '<code class="s">', '<code dir="ltr">', '<code dir="rtl">', '</code>', '<strong>', '</strong>', '<em>', '</em>'],
-                                ['`', '`', '`', '`', '`', '__', '__', '*', '*'],
-                                html_entity_decode($HintValue)
-                            );
-                        } else {
-                            $HintValue = preg_replace('~<code dir="ltr" class="s">([^<]+)</code>~i', '<strong><code dir="ltr">\1</code></strong>', html_entity_decode($HintValue));
-                        }
+                        $HintValue = $htmlToMarkdown($HintValue);
                         if (!is_string($HintKey)) {
                             $Final .= $HintValue . "\n\n";
                             continue;
