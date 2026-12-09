@@ -766,7 +766,7 @@ ipaddr
 
 <div dir="rtl">بھی دیکھو:<ul dir="rtl">
 <li><a dir="ltr" href="https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/">NGINX Reverse Proxy</a></li>
-<li><a dir="ltr" href="http://www.squid-cache.org/Doc/config/forwarded_for/">Squid configuration directive forwarded_for</a></li>
+<li><a dir="ltr" href="https://www.squid-cache.org/Doc/config/forwarded_for/">Squid forwarded_for configuration directive</a></li>
 <li><a dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded">Forwarded - HTTP \| MDN</a></li>
 </ul></div>
 
