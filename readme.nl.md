@@ -5,13 +5,13 @@
 - 2. [HOE TE INSTALLEREN](#user-content-SECTION2)
 - 3. [HOE TE GEBRUIKEN](#user-content-SECTION3)
 - 4. [PHPMUSSEL UITBREIDEN](#user-content-SECTION4)
-- 5. [CONFIGURATIE-OPTIES](#user-content-SECTION5)
-- 6. [SIGNATURE FORMAAT](#user-content-SECTION6)
+- 5. [CONFIGURATIEOPTIES](#user-content-SECTION5)
+- 6. [SIGNATUREFORMAAT](#user-content-SECTION6)
 - 7. [BEKENDE COMPATIBILITEITSPROBLEMEN](#user-content-SECTION7)
 - 8. [VEELGESTELDE VRAGEN (FAQ)](#user-content-SECTION8)
-- 9. [LEGALE INFORMATIE](#user-content-SECTION9)
+- 9. [JURIDISCHE INFORMATIE](#user-content-SECTION9)
 
-*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money for translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Sorry, but realistically, that won't ever change. If you find any such errors/typos/mistakes/etc, your assistance to correct them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too much to handle, just stick with the original English source. If a translation is irredeemably incomprehensible, let me know which, and I can delete it. If you're not sure how to perform pull requests, ask. I can help.*
+*Over de vertalingen: Mijn moedertaal is Engels. Omdat dit een gratis en open-source hobbyproject is dat geen inkomsten genereert, en de te vertalen inhoud waarschijnlijk verandert naarmate de functies en mogelijkheden van het project veranderen, heeft het voor mij geen zin om geld aan vertalingen uit te geven. Omdat ik de enige auteur/ontwikkelaar/beheerder van het project ben en geen polyglot ben, is de kans groot dat vertalingen die ik maak fouten bevatten. Helaas zal dat waarschijnlijk niet veranderen. Als u zulke fouten vindt, wordt uw hulp bij het corrigeren ervan zeer op prijs gesteld. Pull-requests zijn welkom en worden aangemoedigd. Als u anders moeilijk met deze fouten overweg kunt, raadpleeg dan de oorspronkelijke Engelse tekst. Als een vertaling onherstelbaar onbegrijpelijk is, laat me dan weten welke, en ik kan deze verwijderen. Als u niet weet hoe u een pull-request maakt, vraag het dan gerust; ik kan u helpen.*
 
 ---
 
@@ -451,7 +451,7 @@ Je zult merken dat de structuur van de v3-boilerplate-code identiek is aan de st
 ---
 
 
-### 5. <a name="SECTION5"></a>CONFIGURATIE-OPTIES
+### 5. <a name="SECTION5"></a>CONFIGURATIEOPTIES
 
 Hieronder volgt een lijst met de configuratierichtlijnen die door phpMussel zijn geaccepteerd, samen met een beschrijving van hun doel en functie.
 
@@ -1340,7 +1340,7 @@ smtp_secure
 ---
 
 
-### 6. <a name="SECTION6"></a>SIGNATURE FORMAAT
+### 6. <a name="SECTION6"></a>SIGNATUREFORMAAT
 
 De eerste 9 bytes `[x0-x8]` van een phpMussel signatuurbestand zijn `phpMussel`, en fungeren als een "magisch nummer" (magic number), om ze te identificeren als signatuurbestanden (dit helpt om te voorkomen dat phpMussel per ongeluk probeert bestanden te gebruiken die geen signatuurbestanden zijn). De volgende byte `[x9]` identificeert het type signatuurbestand, dat phpMussel moet weten om het signatuurbestand correct te kunnen interpreteren. De volgende typen signatuurbestanden worden herkend:
 
@@ -1607,8 +1607,8 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │             ╔═══════╗      ╔═══╗        ╔═════╗
 │ └─cubrid:host=localhost;port=33000;dbname=example
 │               ╚╤══════╝      ╚╤══╝        ╚╤════╝
-│                │              │            └De naam van de database te
-│                │              │             gebruiken.
+│                │              │            └De naam van de te gebruiken
+│                │              │             database.
 │                │              │
 │                │              └Het poortnummer waarmee verbinding moet worden
 │                │               gemaakt met de host.
@@ -1620,7 +1620,7 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │ ╔═══╗      ╔═══════╗        ╔═════╗
 │ └─dblib:host=localhost;dbname=example
 │   ╚╤══╝      ╚╤══════╝        ╚╤════╝
-│    │          │                └De naam van de database te gebruiken.
+│    │          │                └De naam van de te gebruiken database.
 │    │          │
 │    │          └De host waarmee verbinding wordt gemaakt om de database te
 │    │           vinden.
@@ -1642,14 +1642,14 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │         ╔═════╗
 │ └─ibm:DSN=example
 │           ╚╤════╝
-│            └Met welke gecatalogiseerde database om verbinding mee te maken.
+│            └De gecatalogiseerde database waarmee verbinding wordt gemaakt.
 ├─informix
 │ │
 │ │              ╔═════╗
 │ └─informix:DSN=example
 │                ╚╤════╝
-│                 └Met welke gecatalogiseerde database om verbinding mee te
-│                  maken.
+│                 └De gecatalogiseerde database waarmee verbinding wordt
+│                  gemaakt.
 ├─mysql (Meest aanbevolen!)
 │ │
 │ │              ╔═════╗      ╔═══════╗      ╔══╗
@@ -1662,7 +1662,7 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │                 │            └De host waarmee verbinding wordt gemaakt om de
 │                 │             database te vinden.
 │                 │
-│                 └De naam van de database te gebruiken.
+│                 └De naam van de te gebruiken database.
 ├─oci
 │ │
 │ │            ╔═════╗
@@ -1689,8 +1689,8 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
 │ │            ╔═══════╗      ╔══╗        ╔═════╗
 │ └─pgsql:host=localhost;port=5432;dbname=example
 │              ╚╤══════╝      ╚╤═╝        ╚╤════╝
-│               │              │           └De naam van de database te
-│               │              │            gebruiken.
+│               │              │           └De naam van de te gebruiken
+│               │              │            database.
 │               │              │
 │               │              └Het poortnummer waarmee verbinding moet worden
 │               │               gemaakt met de host.
@@ -1708,7 +1708,7 @@ Afhankelijk van welk databasestuurprogramma wordt gebruikt...
   │               ╔═══════╗ ╔══╗          ╔═════╗
   └─sqlsrv:Server=localhost,1521;Database=example
                   ╚╤══════╝ ╚╤═╝          ╚╤════╝
-                   │         │             └De naam van de database te gebruiken.
+                   │         │             └De naam van de te gebruiken database.
                    │         │
                    │         └Het poortnummer waarmee verbinding moet worden
                    │          gemaakt met de host.
@@ -1736,7 +1736,7 @@ Ja. Een signature voor het detecteren van EICAR is opgenomen in het "phpMussel s
 ---
 
 
-### 9. <a name="SECTION9"></a>LEGALE INFORMATIE
+### 9. <a name="SECTION9"></a>JURIDISCHE INFORMATIE
 
 #### 9.0 SECTIE PREAMBULE
 
@@ -1760,14 +1760,14 @@ Met het oog op transparantie wordt het type informatie dat wordt gedeeld en met 
 
 Sommige aangepaste thema's, evenals de standaard UI ("gebruikersinterface") voor de frontend van phpMussel en de pagina "Upload Geweigerd", kunnen webfonts gebruiken om esthetische redenen. Webfonts zijn standaard uitgeschakeld, maar indien ingeschakeld, vindt directe communicatie plaats tussen de browser van de gebruiker en de service die de webfonts host. Dit kan mogelijk inhouden dat informatie wordt doorgegeven zoals het IP-adres van de gebruiker, user agent, besturingssysteem, en andere details die beschikbaar zijn voor het verzoek. De meeste van deze webfonts worden gehost door de [Google Fonts](https://fonts.google.com/)-service.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `general` -> `disable_webfonts`
 
 ##### 9.2.1 URL SCANNER
 
 URL's die worden gevonden in bestandsuploads kunnen worden gedeeld met de Google Safe Browsing API, afhankelijk van hoe het pakket is geconfigureerd. De Google Safe Browsing API heeft API-sleutels nodig om correct te werken, en is daarom standaard uitgeschakeld.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `urlscanner` -> `google_api_key`
 
 ##### 9.2.2 VIRUS TOTAL
@@ -1778,7 +1778,7 @@ Informatie (inclusief bestanden en gerelateerde bestandsmetadata) die wordt gede
 
 *Zien: [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `virustotal` -> `vt_public_api_key`
 
 #### 9.3 LOGGEN
@@ -1809,7 +1809,7 @@ Een scan log bevat meestal de volgende informatie:
 - De naam van het gescande bestand.
 - Wat werd er in het bestand gedetecteerd (als er iets werd gedetecteerd).
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `general` -> `scan_log`
 - `general` -> `scan_log_serialized`
 
@@ -1839,7 +1839,7 @@ Deze logs bevatten doorgaans de volgende informatie:
 - De checksum en de grootte van het bestand geblokkeerd.
 - Of het bestand in quarantaine is geplaatst en onder welke interne naam.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `web` -> `uploads_log`
 
 ##### 9.3.2 FRONTEND LOGGEN
@@ -1852,7 +1852,7 @@ Een frontend logsinvoer bevat het IP-adres van de gebruiker die probeert in te l
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Ingelogd.
 ```
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `general` -> `frontend_log`
 
 ##### 9.3.3 LOGROTATIE
@@ -1863,7 +1863,7 @@ Bijvoorbeeld: Als ik wettelijk verplicht was om logs na 30 dagen te verwijderen,
 
 Omgekeerd, als u verplicht bent om logs gedurende langere tijd te bewaren, kunt u überhaupt geen logrotatie gebruiken, of kunt u de waarde van `log_rotation_action` op `Archive` zetten, om logbestanden te comprimeren, waardoor de totale hoeveelheid schijfruimte die ze innemen, wordt verminderd.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `general` -> `log_rotation_limit`
 - `general` -> `log_rotation_action`
 
@@ -1871,7 +1871,7 @@ Omgekeerd, als u verplicht bent om logs gedurende langere tijd te bewaren, kunt 
 
 Het is ook mogelijk om afzonderlijke logbestanden af te kappen als ze een bepaalde grootte overschrijden, als dit iets is dat u misschien nodig heeft, of zou willen doen.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `general` -> `truncate`
 
 ##### 9.3.5 IP-ADRES PSEUDONIMISATIE
@@ -1888,14 +1888,14 @@ In sommige omstandigheden kan het wettelijk verplicht zijn om PII die is verzame
 
 phpMussel kan IP-adressen pseudonimiseren wanneer ze worden geregistreerd, als dit iets is dat u misschien nodig heeft, of zou willen doen. Wanneer phpMussel IP-adressen pseudonimiseert, wanneer geregistreerd, het laatste octet van IPv4-adressen, en alles na het tweede deel van IPv6-adressen wordt weergegeven door een "x" (effectief afronding van IPv4-adressen naar het initiële adres van het 24e subnet waar ze in factoreren, en IPv6-adressen naar het initiële adres van het 32e subnet waar ze in factoreren).
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `legal` -> `pseudonymise_ip_addresses`
 
 ##### 9.3.6 STATISTIEKEN
 
 phpMussel is optioneel in staat om statistieken bij te houden, zoals het totale aantal gescande en geblokkeerde bestanden sinds een bepaald tijdstip. Deze functie is standaard uitgeschakeld, maar kan worden ingeschakeld via de pakketconfiguratie. Het type gevolgde informatie moet niet als PII worden beschouwd.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `general` -> `statistics`
 
 ##### 9.3.7 ENCRYPTIE
@@ -1914,7 +1914,7 @@ phpMussel verzamelt of verwerkt geen informatie voor marketing of advertentie do
 
 In sommige omstandigheden kan het wettelijk verplicht zijn om duidelijk een link naar uw privacybeleid te tonen op alle pagina's en secties van uw website. Dit kan belangrijk zijn als middel om ervoor te zorgen dat gebruikers goed geïnformeerd zijn over uw exacte privacypraktijken, de soorten PII die u verzamelt, en hoe u van plan bent om het te gebruiken. Om een dergelijke link op de pagina "Upload Geweigerd" van phpMussel te kunnen opnemen, wordt een configuratie-optie verstrekt om de URL van uw privacybeleid op te geven.
 
-*Relevante configuratie-opties:*
+*Relevante configuratieopties:*
 - `legal` -> `privacy_policy`
 
 #### 9.7 GDPR/DSGVO/AVG
@@ -1936,4 +1936,4 @@ Als alternatief is er een kort (niet-gezaghebbende) overzicht van GDPR/DSGVO/AVG
 ---
 
 
-Laatste Bijgewerkt: 14 December 2026 (2026.12.14).
+Laatst Bijgewerkt: 15 December 2026 (2026.12.15).
