@@ -6,7 +6,7 @@
 - 3. [COMO USAR](#user-content-SECTION3)
 - 4. [ESTENDENDO O PHPMUSSEL](#user-content-SECTION4)
 - 5. [OPÇÕES DE CONFIGURAÇÃO](#user-content-SECTION5)
-- 6. [FORMATOS DE ASSINATURAS](#user-content-SECTION6)
+- 6. [FORMATO DE ASSINATURAS](#user-content-SECTION6)
 - 7. [PROBLEMAS DE COMPATIBILIDADE CONHECIDOS](#user-content-SECTION7)
 - 8. [PERGUNTAS MAIS FREQUENTES (FAQ)](#user-content-SECTION8)
 - 9. [INFORMAÇÃO LEGAL](#user-content-SECTION9)
@@ -745,7 +745,7 @@ __*Espaço reservado – Explicação – Exemplo baseado em 2024-04-30T18:27:49
 `{t:z}` – O fuso horário (com dois pontos) – Por exemplo, +08:00.
 
 ##### "ipaddr" `[string]`
-- Onde encontrar o endereço IP das solicitações recebidas? Útil para serviços como o Cloudflare. Padrão = REMOTE_ADDR. ATENÇÃO: Não altere isso a menos que saiba o que está fazendo!
+- Onde encontrar o endereço IP das solicitações recebidas? Útil para serviços como o Cloudflare. Padrão = REMOTE_ADDR. ATENÇÃO: Não altere isso, a menos que compreenda as consequências.
 
 ```
 ipaddr
@@ -1339,7 +1339,7 @@ smtp_secure
 ---
 
 
-### 6. <a name="SECTION6"></a>FORMATOS DE ASSINATURAS
+### 6. <a name="SECTION6"></a>FORMATO DE ASSINATURAS
 
 Os primeiros 9 bytes `[x0-x8]` de um arquivo de assinaturas para phpMussel são `phpMussel`, e atua como um "número mágico" (magic number), para identificá-los como arquivos de assinaturas (isso ajuda a evitar que o phpMussel tente acidentalmente usar arquivos que não sejam arquivos de assinaturas). O próximo byte `[x9]` identifica o tipo de arquivo de assinaturas, que phpMussel deve saber para poder interpretar corretamente o arquivo de assinaturas. Os seguintes tipos de arquivos de assinaturas são reconhecidos:
 
@@ -1729,23 +1729,23 @@ Sim. Uma assinatura para detectar EICAR está incluída no "arquivo de assinatur
 
 ### 9. <a name="SECTION9"></a>INFORMAÇÃO LEGAL
 
-#### 9.0 PREÂMBULO DE SEÇÃO
+#### 9.0 PREÂMBULO DA SEÇÃO
 
 Esta seção da documentação destina-se a descrever possíveis considerações legais em relação ao uso e implementação do pacote, e fornecer algumas informações básicas relacionadas. Isso pode ser importante para alguns usuários como um meio de garantir a conformidade com quaisquer requisitos legais que possam existir nos países nos quais eles operam, e alguns usuários podem precisar ajustar as políticas do site de acordo com essas informações.
 
-Em primeiro lugar por favor, perceba que eu (o autor do pacote) não sou advogado, nem profissional legal qualificado de qualquer tipo. Portanto, não estou legalmente qualificado para fornecer aconselhamento jurídico. Além disso, em alguns casos, exigências legais exatas podem variar entre diferentes países e jurisdições, e estes requisitos legais variados podem, às vezes, conflitar (como, por exemplo, no caso de países que defendem os [direitos de privacidade](https://pt.wikipedia.org/wiki/Direito_%C3%A0_privacidade) e o [direito de ser esquecido](https://pt.wikipedia.org/wiki/Direito_ao_esquecimento), versus países que favorecem a retenção prolongada de dados). Considere também que o acesso ao pacote não está restrito a países ou jurisdições específicos e, portanto, o pacote userbase é provável que seja geograficamente diverso. Estes pontos considerados, eu não estou em posição de afirmar o que significa ser "legalmente compatível" para todos os usuários, em todos os aspectos. No entanto, espero que as informações aqui contidas o ajudem a chegar a uma decisão sobre o que você deve fazer para permanecer legalmente conforme no contexto do pacote. Se tiver alguma dúvida ou preocupação em relação às informações aqui contidas, ou se você precisar de ajuda e conselhos adicionais de uma perspectiva legal, eu recomendaria consultar um profissional legal qualificado.
+Observe que eu (o autor do pacote) não sou advogado, nem profissional legal qualificado de qualquer tipo. Portanto, não estou legalmente qualificado para fornecer aconselhamento jurídico. Além disso, em alguns casos, exigências legais exatas podem variar entre diferentes países e jurisdições, e esses requisitos legais variados podem, às vezes, entrar em conflito (como, por exemplo, no caso de países que defendem os [direitos de privacidade](https://pt.wikipedia.org/wiki/Direito_%C3%A0_privacidade) e o [direito de ser esquecido](https://pt.wikipedia.org/wiki/Direito_ao_esquecimento), em contraste com países que favorecem a retenção prolongada de dados). Considere também que o acesso ao pacote não está restrito a países ou jurisdições específicos e, portanto, é provável que a base de usuários do pacote seja geograficamente diversa. Considerando esses pontos, não estou em posição de afirmar o que significa estar "em conformidade legal" para todos os usuários, em todos os aspectos. No entanto, espero que as informações aqui contidas o ajudem a decidir o que você deve fazer para permanecer em conformidade com a lei no contexto do pacote. Se tiver alguma dúvida ou preocupação em relação às informações aqui contidas, ou se precisar de ajuda e orientação adicionais de uma perspectiva legal, recomendo consultar um profissional jurídico qualificado.
 
 #### 9.1 RESPONSABILIDADE
 
-Conforme já declarado pela licença do pacote, o pacote é fornecido sem qualquer garantia. Isso inclui (mas não está limitado a) todo o escopo de responsabilidade. O pacote é fornecido a você para sua conveniência, na esperança de que seja útil e que traga algum benefício para você. Entretanto, se você usa ou implementa o pacote, é sua própria escolha. Você não é forçado a usar ou implementar o pacote, mas, quando o faz, você é responsável por essa decisão. Nem eu, nem qualquer outro colaborador do pacote, somos legalmente responsáveis pelas consequências das decisões que você toma, independentemente de ser direto, indireto, implícito, ou de outra forma.
+Conforme já declarado pela licença do pacote, o pacote é fornecido sem qualquer garantia. Isso inclui (mas não se limita a) qualquer responsabilidade. O pacote é fornecido a você para sua conveniência, na esperança de que seja útil e que traga algum benefício para você. No entanto, usar ou implementar o pacote é uma escolha sua. Você não é obrigado a usar ou implementar o pacote, mas, quando o faz, você é responsável por essa decisão. Nem eu nem qualquer outro colaborador do pacote somos legalmente responsáveis pelas consequências das decisões que você toma, sejam elas diretas, indiretas, implícitas ou de outra natureza.
 
 #### 9.2 TERCEIROS
 
-Dependendo de sua configuração e implementação exatas, o pacote pode se comunicar e compartilhar informações com terceiros em alguns casos. Essas informações podem ser definidas como "[informação pessoalmente identificável](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)" (PII) em alguns contextos, por algumas jurisdições.
+Dependendo de sua configuração e implementação exatas, o pacote pode se comunicar e compartilhar informações com terceiros em alguns casos. Essas informações podem ser consideradas "[informação pessoalmente identificável](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)" (PII) em alguns contextos, por algumas jurisdições.
 
-Como esta informação pode ser usada por estes terceiros, está sujeita às várias políticas estabelecidas por esses terceiros, e está fora do escopo desta documentação. Contudo, em todos esses casos, o compartilhamento de informações com esses terceiros pode ser desativado. Em todos esses casos, se você optar por ativá-lo, é sua responsabilidade pesquisar quaisquer preocupações que você possa ter com relação à privacidade, segurança, e uso de PII por esses terceiros. Se houver alguma dúvida, ou se você estiver insatisfeito com a conduta desses terceiros em relação a PII, talvez seja melhor desativar todo o compartilhamento de informações com esses terceiros.
+A forma como essas informações podem ser usadas por esses terceiros está sujeita às várias políticas estabelecidas por eles e está fora do escopo desta documentação. No entanto, em todos esses casos, o compartilhamento de informações com esses terceiros pode ser desativado. Se você optar por ativá-lo, é sua responsabilidade pesquisar quaisquer preocupações que possa ter com relação à privacidade, segurança, e uso de PII por esses terceiros. Se houver alguma dúvida, ou se você estiver insatisfeito com a conduta desses terceiros em relação a PII, talvez seja melhor desativar todo o compartilhamento de informações com esses terceiros.
 
-Para fins de transparência, o tipo de informação compartilhada e com quem está descrito abaixo.
+Para fins de transparência, os tipos de informações compartilhadas e com quem estão descritos abaixo.
 
 ##### 9.2.1 URL ANALISADOR
 
@@ -1897,21 +1897,21 @@ Em algumas circunstâncias, você pode ser legalmente obrigado a exibir claramen
 
 #### 9.7 GDPR/DSGVO
 
-O Regulamento Geral sobre a Proteção de Dados (GDPR) é um regulamento da União Europeia, que entra em vigor em 25 de Maio, 2018. O principal objectivo do regulamento é dar controlo aos cidadãos e residentes da UE relativamente aos seus próprios dados pessoais, e unificar a regulação na UE em matéria de privacidade e dados pessoais.
+O Regulamento Geral sobre a Proteção de Dados (GDPR) é um regulamento da União Europeia, que entrou em vigor em 25 de maio de 2018. O principal objetivo do regulamento é dar aos cidadãos e residentes da UE controle sobre seus próprios dados pessoais e unificar a regulamentação na UE em matéria de privacidade e dados pessoais.
 
-O regulamento contém disposições específicas relativas ao tratamento de "[informações pessoalmente identificáveis](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)" (PII) de quaisquer "titulares de dados" (qualquer identificada ou identificável pessoa natural) da UE ou dentro da mesma. Para estar em conformidade com o regulamento, "empresas" (conforme definido pelo regulamento), e quaisquer sistemas e processos relevantes devem implementar "[privacidade desde a concepção](https://pt.wikipedia.org/wiki/Privacidade_desde_a_concep%C3%A7%C3%A3o)" por padrão, devem usar as configurações de privacidade mais altas possíveis, devem implementar as proteções necessárias para qualquer informação armazenada ou processada (incluindo, mas não limitado a, a implementação de pseudonimização ou anonimização completa de dados), devem declarar clara e inequivocamente os tipos de dados que coletam, como os processam, por quais motivos, por quanto tempo eles o retêm, e se compartilham esses dados com terceiros, os tipos de dados compartilhados com terceiros, como, porque, e assim por diante.
+O regulamento contém disposições específicas relativas ao tratamento de "[informações pessoalmente identificáveis](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)" (PII) de quaisquer "titulares de dados" (qualquer pessoa natural identificada ou identificável) na UE ou proveniente dela. Para estar em conformidade com o regulamento, "empresas" (conforme definido pelo regulamento), e quaisquer sistemas e processos relevantes devem implementar "[privacidade desde a concepção](https://pt.wikipedia.org/wiki/Privacidade_desde_a_concep%C3%A7%C3%A3o)" por padrão, devem usar as configurações de privacidade mais altas possíveis, devem implementar as proteções necessárias para qualquer informação armazenada ou processada (incluindo, mas não limitado a, a implementação de pseudonimização ou anonimização completa de dados), devem declarar clara e inequivocamente os tipos de dados que coletam, como os processam, por quais motivos, por quanto tempo os retêm, se compartilham esses dados com terceiros, quais tipos de dados são compartilhados com terceiros, como, por que e assim por diante.
 
-Os dados não podem ser processados a menos que haja uma base legal para isso, conforme definido pelo regulamento. Geralmente, isso significa que, para processar os dados de um titular de dados de forma legal, ele deve ser feito em conformidade com obrigações legais, ou feito somente após o consentimento explícito, bem informado, e inequívoco ter sido obtido do titular dos dados.
+Os dados não podem ser tratados a menos que haja uma base legal para isso, conforme definido pelo regulamento. Geralmente, isso significa que, para tratar legalmente os dados de um titular, o tratamento deve ser feito em conformidade com obrigações legais ou somente após a obtenção do consentimento explícito, informado e inequívoco do titular dos dados.
 
-Como os aspectos da regulamentação podem evoluir no tempo, a fim de evitar a propagação de informações desatualizadas, pode ser melhor aprender sobre a regulamentação a partir de uma fonte oficial, em vez de simplesmente incluir as informações relevantes aqui na documentação do pacote (o que pode eventualmente desatualizado à medida que a regulamentação evolui).
+Como os aspectos da regulamentação podem evoluir ao longo do tempo, a fim de evitar a propagação de informações desatualizadas, pode ser melhor aprender sobre a regulamentação a partir de uma fonte oficial, em vez de simplesmente incluir as informações relevantes aqui na documentação do pacote (o que pode eventualmente ficar desatualizado à medida que a regulamentação evolui).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (uma parte do site oficial da União Europeia que fornece informações sobre a legislação da UE) fornece informações abrangentes sobre o GDPR/DSGVO, disponível em 24 idiomas diferentes (no momento da escrita deste), e disponível para download em formato PDF. Eu recomendaria definitivamente ler as informações que eles fornecem, a fim de aprender mais sobre GDPR/DSGVO:
+[EUR-Lex](https://eur-lex.europa.eu/) (uma parte do site oficial da União Europeia que fornece informações sobre a legislação da UE) fornece informações abrangentes sobre o GDPR/DSGVO, disponíveis em 24 idiomas diferentes (no momento da escrita deste texto) e para download em formato PDF. Recomendo vivamente ler as informações que fornecem para saber mais sobre o GDPR/DSGVO:
 - [REGULAMENTO (UE) 2016/679 DO PARLAMENTO EUROPEU E DO CONSELHO](https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=celex:32016R0679)
 
-Alternativamente, há uma breve visão geral (não autoritativa) do GDPR/DSGVO disponível na Wikipedia:
+Como alternativa, há uma breve visão geral (não oficial) do GDPR/DSGVO disponível na Wikipedia:
 - [Regulamento Geral sobre a Proteção de Dados](https://pt.wikipedia.org/wiki/Regulamento_Geral_sobre_a_Prote%C3%A7%C3%A3o_de_Dados)
 
 ---
 
 
-Última Atualização: 16 de Dezembro de 2026 (2026.12.16).
+Última Atualização: 18 de Dezembro de 2026 (2026.12.18).
