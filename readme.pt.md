@@ -597,7 +597,7 @@ Configuração (v3)
 ```
 
 #### "core" (Categoria)
-Configuração geral (qualquer configuração principal que não pertença a outras categorias).
+Configuração geral (quaisquer diretivas de configuração básicas que não pertençam a outras categorias).
 
 ##### "scan_log" `[string]`
 - Nome do arquivo para registrar todos os resultados do escaneamentos. Especifique um nome de arquivo, ou deixe branco para desativar.
@@ -615,7 +615,7 @@ Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos 
 Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados para formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "outbound_request_log" `[string]`
-- Um arquivo para registrar os resultados de quaisquer solicitações de saída. Especifique o nome de um arquivo, ou deixe em branco para desabilitar.
+- Um arquivo para registrar os resultados de quaisquer solicitações de saída. Especifique o nome de um arquivo, ou deixe em branco para desativar.
 
 Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados para formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
@@ -630,12 +630,12 @@ Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos 
 
 ```
 log_rotation_action
-├─Delete ("Deletar os arquivos de log mais antigos, até o limite não seja mais excedido.")
-└─Archive ("Primeiramente arquivar, e então deletar os arquivos de log mais antigos, até o limite não seja mais excedido.")
+├─Delete ("Excluir os arquivos de log mais antigos, até que o limite deixe de ser excedido.")
+└─Archive ("Primeiro arquivar e depois excluir os arquivos de log mais antigos, até que o limite deixe de ser excedido.")
 ```
 
 ##### "timezone" `[string]`
-- Isso é usado para especificar o fuso horário a ser usado (por exemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc). Especifique "SYSTEM" para permitir que o PHP lide com isso automaticamente.
+- Isso serve para especificar o fuso horário a ser usado (por exemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc.). Especifique "SYSTEM" para permitir que o PHP lide com isso automaticamente.
 
 ```
 timezone
@@ -922,7 +922,7 @@ __Como isso funciona.__ Se seu sistema só permite certos tipos de arquivos seja
 __Ordem lógica de processamento.__ Se o tipo de arquivo está na whitelist, não escanear e não bloqueia o arquivo, e não escanear o arquivo contra o blacklist ou greylist. Se o tipo de arquivo está na blacklist, não escanear o arquivo, mas bloqueá-lo de qualquer maneira, e não escanear o arquivo contra o greylist. Se o greylist está vazia ou se o greylist não está vazia e o tipo de arquivo é no greylist, escanear o arquivo como por normal e determinar se a bloqueá-lo com base nos resultados do escaneamento, mas se o greylist não está vazia e o tipo de arquivo não é no greylist, tratar o arquivo da mesma maneira como está na blacklist, portanto não verificá-lo, mas bloqueá-lo de qualquer maneira.
 
 ##### "check_archives" `[bool]`
-- Tentativa de escanear os conteúdos dos compactados arquivos? False = Não (Não escanear); True = Sim (Escanear) [Padrão]. Suportados: Zip (requer libzip), Tar, Rar (requer a extensão rar).
+- Tentativa de escanear os conteúdos dos compactados arquivos? False = Não (Não escanear); True = Sim (Escanear) [Padrão]. Suportados: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
 - Herdar o arquivo tamanho blacklist/whitelist para o conteúdo de compactados arquivos? False = Não (greylist tudo); True = Sim [Padrão].
@@ -955,13 +955,13 @@ __Ordem lógica de processamento.__ Se o tipo de arquivo está na whitelist, nã
 - Olha por executável headers em arquivos que são não executáveis nem reconhecidos compactados arquivos e por executáveis cujos headers estão incorretas. False = Inativo; True = Ativo.
 
 ##### "chameleon_to_archive" `[bool]`
-- Detectar headers incorretas em arquivos compactados. Suportados: BZ/BZIP2, GZ/GZIP, LZF, RAR, ZIP. False = Inativo; True = Ativo.
+- Detectar headers incorretas em arquivos compactados. Suportados: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Inativo; True = Ativo.
 
 ##### "chameleon_to_doc" `[bool]`
-- Olha por office documentos cujos headers estão incorretas (Suportados: DOC, DOT, PPS, PPT, XLA, XLS, WIZ). False = Inativo; True = Ativo.
+- Olha por office documentos cujos headers estão incorretas. Suportados: DOC, DOCX, DOT, DOTX, ODP, ODT, ODS, PPS, PPT, PPTX, XLA, XLS, XLSX, WIZ. False = Inativo; True = Ativo.
 
 ##### "chameleon_to_img" `[bool]`
-- Olha por imagens cujos headers estão incorretas (Suportados: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP). False = Inativo; True = Ativo.
+- Olha por imagens cujos headers estão incorretas. Suportados: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Inativo; True = Ativo.
 
 ##### "chameleon_to_pdf" `[bool]`
 - Olha por PDF arquivos cujos headers estão incorretas. False = Inativo; True = Ativo.
@@ -1069,13 +1069,13 @@ Veja também:
 Configuração para requisitos legais.
 
 ##### "pseudonymise_ip_addresses" `[bool]`
-- Pseudonimiza endereços IP ao escrever os arquivos de log? True = Sim [Padrão]; False = Não.
+- Pseudonimizar endereços IP ao gravar os arquivos de log? True = Sim [Padrão]; False = Não.
 
 ##### "privacy_policy" `[string]`
-- O endereço de uma política de privacidade relevante a ser exibida no rodapé de qualquer página gerada. Especifique um URL, ou deixe em branco para desabilitar.
+- O endereço de uma política de privacidade relevante a ser exibida no rodapé de qualquer página gerada. Especifique um URL, ou deixe em branco para desativar.
 
 #### "supplementary_cache_options" (Categoria)
-Opções de cache suplementares. Nota: Alterar estes valores podem potencialmente fazer você ser estar desconectado.
+Opções de cache suplementares. Nota: Alterar esses valores pode, potencialmente, desconectar você.
 
 ##### "prefix" `[string]`
 - O valor especificado aqui será adicionado ao começo das chaves para todas as entradas de cache. Padrão = "phpMussel_". Quando existem várias instalações no mesmo servidor, isso pode ser útil para manter seus caches separados uns dos outros.
@@ -1093,13 +1093,13 @@ Opções de cache suplementares. Nota: Alterar estes valores podem potencialment
 - Especifica se deve tentar usar o PDO para armazenamento em cache. Padrão = False.
 
 ##### "memcached_host" `[string]`
-- Valor da host do Memcached. Padrão = localhost.
+- Valor do host do Memcached. Padrão = localhost.
 
 ##### "memcached_port" `[int]`
 - Valor da porta do Memcached. Padrão = "11211".
 
 ##### "redis_host" `[string]`
-- Valor da host do Redis. Padrão = localhost.
+- Valor do host do Redis. Padrão = localhost.
 
 ##### "redis_port" `[int]`
 - Valor da porta do Redis. Padrão = "6379".
@@ -1125,12 +1125,12 @@ __FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.pt.md#us
 Configuração para o front-end.
 
 ##### "frontend_log" `[string]`
-- Um arquivo para registrar tentativas de login ao front-end. Especifique o nome de um arquivo, ou deixe em branco para desabilitar.
+- Um arquivo para registrar tentativas de login ao front-end. Especifique o nome de um arquivo, ou deixe em branco para desativar.
 
 Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados para formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "max_login_attempts" `[int]`
-- Número máximo de tentativas de login ao front-end. Padrão = 5.
+- Número máximo de tentativas de login no front-end. Padrão = 5.
 
 ##### "numbers" `[string]`
 - Como você prefere que os números sejam exibidos? Selecione o exemplo que parece mais correto para você.
@@ -1286,12 +1286,12 @@ theme_mode
 Configuração para PHPMailer (usado para autenticação de dois fatores e para notificações por e-mail).
 
 ##### "event_log" `[string]`
-- Um arquivo para registrar todos os eventos em relação ao PHPMailer. Especifique o nome de um arquivo, ou deixe em branco para desabilitar.
+- Um arquivo para registrar todos os eventos em relação ao PHPMailer. Especifique o nome de um arquivo, ou deixe em branco para desativar.
 
 Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados para formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "enable_two_factor" `[bool]`
-- Esta diretiva determina se deve usar 2FA para contas front-end.
+- Esta diretiva determina se deve usar 2FA para contas do front-end.
 
 ##### "enable_notifications" `[string]`
 - Se você deseja ser notificado por email quando um carregamento estiver bloqueado, especifique o endereço de e-mail do destinatário aqui.

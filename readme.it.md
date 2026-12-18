@@ -610,12 +610,12 @@ Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "error_log" `[string]`
-- Un file per la registrazione di eventuali errori non fatali rilevati. Specificare un nome di file, o lasciare vuoto per disabilitare.
+- Un file per la registrazione di eventuali errori non fatali rilevati. Specifica un nome di file, o lascia vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "outbound_request_log" `[string]`
-- Un file per la registrazione dei risultati di eventuali richieste in uscita. Specificare un nome di file, o lasciare vuoto per disabilitare.
+- Un file per la registrazione dei risultati di eventuali richieste in uscita. Specifica un nome di file, o lascia vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
@@ -626,16 +626,16 @@ Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file
 - La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare il limite desiderato. Un valore di 0 disabiliterà la rotazione dei log.
 
 ##### "log_rotation_action" `[string]`
-- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare l'azione desiderato.
+- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare l'azione desiderata.
 
 ```
 log_rotation_action
 ├─Delete ("Elimina i file di log più vecchi, finché il limite non viene più superato.")
-└─Archive ("In primo luogo archiviare e quindi, eliminare i file di log più vecchi, finché il limite non viene più superato.")
+└─Archive ("Archivia e poi elimina i file di log più vecchi, finché il limite non viene più superato.")
 ```
 
 ##### "timezone" `[string]`
-- Questo è usato per specificare il fuso orario da usare (per esempio, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, ecc). Specifica "SYSTEM" per consentire a PHP di gestirlo automaticamente.
+- Serve a specificare il fuso orario da utilizzare (per esempio, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, ecc.). Specifica "SYSTEM" per consentire a PHP di gestirlo automaticamente.
 
 ```
 timezone
@@ -645,7 +645,7 @@ timezone
 ```
 
 ##### "time_offset" `[int]`
-- Fuso orario offset in minuti.
+- Scostamento del fuso orario in minuti.
 
 ##### "time_format" `[string]`
 - Il formato della data/ora di notazione usata da phpMussel. Ulteriori opzioni possono essere aggiunti su richiesta.
@@ -745,7 +745,7 @@ __*Segnaposto – Spiegazione – Esempio basato sul 2024-04-30T18:27:49+08:00.*
 `{t:z}` – Il fuso orario (con i due punti) – Per esempio, +08:00.
 
 ##### "ipaddr" `[string]`
-- Dove trovare l'indirizzo IP di collegamento richiesta? (Utile per servizi come Cloudflare). Predefinito = REMOTE_ADDR. AVVISO: Non modificare questa se non sai quello che stai facendo!
+- Dove trovare l'indirizzo IP da cui proviene la richiesta? Utile per servizi come Cloudflare. Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non ne comprendi le conseguenze.
 
 ```
 ipaddr
@@ -847,13 +847,13 @@ disabled_channels
 ```
 
 ##### "request_proxy" `[string]`
-- Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificarlo qui. In caso contrario, lasciare vuoto questo campo.
+- Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificalo qui. In caso contrario, lascia vuoto questo campo.
 
 ##### "request_proxyauth" `[string]`
-- Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lasciare vuoto questo campo.
+- Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lascia vuoto questo campo.
 
 ##### "default_timeout" `[int]`
-- Il tempo scaduto predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
+- Il timeout predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
 
 #### "signatures" (Categoria)
 Configurazione per firme, file di firma, ecc.
@@ -922,7 +922,7 @@ __Come funziona.__ Se il vostro sistema permette solo determinati tipi di file p
 __Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scansiona e non blocca il file, e non verificare il file contra la blacklist o la greylist. Se il tipo di file è nel blacklist, non scansiona il file ma bloccarlo comunque, e non verificar il file contra la greylist. Se il greylist è vuoto o se il greylist non è vuota e il tipo di file è nel greylist, scansiona il file come per normale e determinare se bloccarlo sulla base dei risultati della scansione, ma se il greylist non è vuoto e il tipo di file non è nel greylist, trattare il file come se è nel blacklist, quindi non scansionarlo ma bloccarlo comunque.
 
 ##### "check_archives" `[bool]`
-- Tenta per verifica il contenuti degli archivi? False = No (no verifica); True = Sì (fare verifica) [Predefinito]. Supportato: Zip (richiede libzip), Tar, Rar (richiede l'estensione rar).
+- Tenta per verifica il contenuti degli archivi? False = No (no verifica); True = Sì (fare verifica) [Predefinito]. Supportato: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
 - Eredita file dimensione limite blacklist/whitelist al contenuti degli archivi? False = No (appena greylist tutto); True = Sì [Predefinito].
@@ -955,13 +955,13 @@ __Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scan
 - Cercare per eseguibili magici numeri che non sono riconosciuti eseguibili né archivi e per eseguibili cui non sono corrette. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_archive" `[bool]`
-- Rileva le header errate negli archivi e nei file compressi. Supportato: BZ/BZIP2, GZ/GZIP, LZF, RAR, ZIP. False = Disattivato; True = Attivato.
+- Rileva le header errate negli archivi e nei file compressi. Supportato: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_doc" `[bool]`
-- Cercare per office documenti di cui non sono corrette (Supportato: DOC, DOT, PPS, PPT, XLA, XLS, WIZ). False = Disattivato; True = Attivato.
+- Cercare per office documenti di cui non sono corrette. Supportato: DOC, DOCX, DOT, DOTX, ODP, ODT, ODS, PPS, PPT, PPTX, XLA, XLS, XLSX, WIZ. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_img" `[bool]`
-- Cercare per immagini file di cui non sono corrette (Supportato: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP). False = Disattivato; True = Attivato.
+- Cercare per immagini file di cui non sono corrette. Supportato: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_pdf" `[bool]`
 - Cercare per PDF file di cui non sono corrette. False = Disattivato; True = Attivato.
@@ -1069,13 +1069,13 @@ Guarda anche:
 Configurazione per requisiti legali.
 
 ##### "pseudonymise_ip_addresses" `[bool]`
-- Pseudonimizzare gli indirizzi IP durante la scrivono i file di registro? True = Sì [Predefinito]; False = No.
+- Pseudonimizzare gli indirizzi IP durante la scrittura dei file di registro? True = Sì [Predefinito]; False = No.
 
 ##### "privacy_policy" `[string]`
-- L'indirizzo di una politica sulla privacy pertinente da visualizzare nel piè di pagina delle pagine generate. Specificare un URL, o lasciare vuoto per disabilitare.
+- L'indirizzo di una politica sulla privacy pertinente da visualizzare nel piè di pagina delle pagine generate. Specifica un URL, o lascia vuoto per disabilitare.
 
 #### "supplementary_cache_options" (Categoria)
-Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe potenzialmente disconnettersi.
+Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe causare la tua disconnessione.
 
 ##### "prefix" `[string]`
 - Il valore specificato qui verrà anteposto a tutte le chiavi di ingresso della cache. Predefinito = "phpMussel_". Quando esistono più installazioni sullo stesso server, questo può essere utile per mantenere le loro cache separate l'una dall'altra.
@@ -1105,7 +1105,7 @@ Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe pote
 - Il valore della porta Redis. Predefinito = "6379".
 
 ##### "redis_timeout" `[float]`
-- Il valore del tempo scaduto per Redis. Predefinito = "2.5".
+- Il valore del timeout per Redis. Predefinito = "2.5".
 
 ##### "redis_database_number" `[int]`
 - Il numero del database Redis. Predefinito = 0. Nota: Non è possibile utilizzare valori diversi da 0 con Redis Cluster.
@@ -1125,7 +1125,7 @@ __FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.it.md#us
 Configurazione per il front-end.
 
 ##### "frontend_log" `[string]`
-- File per la registrazione di tentativi di accesso al front-end. Specificare un nome di file, o lasciare vuoto per disabilitare.
+- File per la registrazione di tentativi di accesso al front-end. Specifica un nome di file, o lascia vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
@@ -1184,7 +1184,7 @@ numbers
 ```
 
 ##### "default_algo" `[string]`
-- Definisce quale algoritmo da utilizzare per tutte le password e le sessioni in futuro.
+- Definisce quale algoritmo utilizzare per tutte le password e le sessioni future.
 
 ```
 default_algo
@@ -1283,30 +1283,30 @@ theme_mode
 - Inserito come HTML alla fine di tutte le pagine di "caricamento negato". Questo potrebbe essere utile nel caso in cui desideri includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
 
 #### "phpmailer" (Categoria)
-Configurazione per PHPMailer (utilizzato per l'autenticazione a due fattori e per le notifiche via posta elettronica).
+Configurazione per PHPMailer (utilizzato per l'autenticazione a due fattori e per le notifiche via e-mail).
 
 ##### "event_log" `[string]`
-- Un file per registrare tutti gli eventi in relazione a PHPMailer. Specificare un nome di file, o lasciare vuoto per disabilitare.
+- Un file per registrare tutti gli eventi in relazione a PHPMailer. Specifica un nome di file, o lascia vuoto per disabilitare.
 
 Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "enable_two_factor" `[bool]`
-- Questa direttiva determina se utilizzare 2FA per gli account front-end.
+- Questa direttiva determina se utilizzare 2FA per gli account del front-end.
 
 ##### "enable_notifications" `[string]`
 - Se desideri ricevere una notifica via e-mail quando un caricamento è bloccato, specifica qui l'indirizzo e-mail del destinatario.
 
 ##### "skip_auth_process" `[bool]`
-- Impostando questa direttiva su `true`, PHPMailer salta il normale processo di autenticazione che normalmente si verifica quando si invia una posta elettronica via SMTP. Questo dovrebbe essere evitato, perché saltare questo processo potrebbe esporre la posta elettronica in uscita agli attacchi MITM, ma potrebbe essere necessario nei casi in cui questo processo impedisce a PHPMailer di connettersi a un server SMTP.
+- Impostando questa direttiva su `true`, PHPMailer salta il normale processo di autenticazione che normalmente si verifica quando si invia un'e-mail via SMTP. Questo dovrebbe essere evitato, perché saltare questo processo potrebbe esporre la e-mail in uscita agli attacchi MITM, ma potrebbe essere necessario nei casi in cui questo processo impedisce a PHPMailer di connettersi a un server SMTP.
 
 ##### "host" `[string]`
-- L'host SMTP per utilizzare per la posta elettronica in uscita.
+- L'host SMTP per utilizzare per la e-mail in uscita.
 
 ##### "port" `[int]`
-- Il numero di porta per utilizzare per la posta elettronica in uscita. Predefinito = 587.
+- Il numero di porta per utilizzare per la e-mail in uscita. Predefinito = 587.
 
 ##### "smtp_secure" `[string]`
-- Il protocollo per utilizzare per l'invio di posta elettronica tramite SMTP (TLS o SSL).
+- Il protocollo per utilizzare per l'invio di e-mail tramite SMTP (TLS o SSL).
 
 ```
 smtp_secure
@@ -1319,22 +1319,22 @@ smtp_secure
 - Questa direttiva determina se autenticare le sessioni SMTP (di solito dovrebbe essere lasciato solo).
 
 ##### "username" `[string]`
-- Il nome utente per utilizzare per l'invio di posta elettronica tramite SMTP.
+- Il nome utente per utilizzare per l'invio di e-mail tramite SMTP.
 
 ##### "password" `[string]`
-- La password per utilizzare per l'invio di posta elettronica tramite SMTP.
+- La password per utilizzare per l'invio di e-mail tramite SMTP.
 
 ##### "set_from_address" `[string]`
-- L'indirizzo del mittente per citare quando si invia una posta elettronica tramite SMTP.
+- L'indirizzo del mittente per citare quando si invia un'e-mail tramite SMTP.
 
 ##### "set_from_name" `[string]`
-- Il nome del mittente per citare quando si invia una posta elettronica tramite SMTP.
+- Il nome del mittente per citare quando si invia un'e-mail tramite SMTP.
 
 ##### "add_reply_to_address" `[string]`
-- L'indirizzo di risposta per citare quando si invia una posta elettronica tramite SMTP.
+- L'indirizzo di risposta per citare quando si invia un'e-mail tramite SMTP.
 
 ##### "add_reply_to_name" `[string]`
-- Il nome per la risposta per citare quando si invia una posta elettronica tramite SMTP.
+- Il nome per la risposta per citare quando si invia un'e-mail tramite SMTP.
 
 ---
 

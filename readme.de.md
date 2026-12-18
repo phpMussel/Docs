@@ -610,12 +610,12 @@ Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinfo
 Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> angezeigt.
 
 ##### „error_log“ `[string]`
-- Einer Datei zum Protokollieren aller erkannten Fehler, die nicht schwerwiegend sind. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Eine Datei zum Protokollieren aller erkannten Fehler, die nicht schwerwiegend sind. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
 Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> angezeigt.
 
 ##### „outbound_request_log“ `[string]`
-- Eine Datei zum Protokollieren der Ergebnisse aller ausgehenden Anforderungen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Eine Datei zum Protokollieren der Ergebnisse aller ausgehenden Anfragen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
 Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> angezeigt.
 
@@ -623,23 +623,23 @@ Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinfo
 - Trunkate Protokolldateien, wenn sie eine bestimmte Größe erreichen? Wert ist die maximale Größe in B/KB/MB/GB/TB, die eine Protokolldatei wachsen kann, bevor sie trunkiert wird. Der Standardwert von 0KB deaktiviert die Trunkierung (Protokolldateien können unbegrenzt wachsen). Hinweis: Gilt für einzelne Protokolldateien! Die Größe der Protokolldateien gilt nicht als kollektiv.
 
 ##### „log_rotation_limit“ `[int]`
-- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein dürfen. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien den angegebenen Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier das gewünschte Limit angeben. Ein Wert von 0 deaktiviert die Protokollrotation.
+- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein dürfen. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien das angegebene Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier das gewünschte Limit angeben. Ein Wert von 0 deaktiviert die Protokollrotation.
 
 ##### „log_rotation_action“ `[string]`
-- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein sollten. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien den angegebenen Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier die gewünschte Aktion angeben.
+- Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein sollten. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien das angegebene Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier die gewünschte Aktion angeben.
 
 ```
 log_rotation_action
-├─Delete ("Löschen Sie die ältesten Protokolldateien, bis das Limit nicht mehr überschritten wird.")
-└─Archive ("Zuerst archivieren, und dann löschen Sie die ältesten Protokolldateien, bis das Limit nicht mehr überschritten wird.")
+├─Delete ("Die ältesten Protokolldateien löschen, bis das Limit nicht mehr überschritten wird.")
+└─Archive ("Zuerst archivieren und dann die ältesten Protokolldateien löschen, bis das Limit nicht mehr überschritten wird.")
 ```
 
 ##### „timezone“ `[string]`
-- Gibt welche Zeitzone verwendet werden soll an (z.B., Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, u.s.w.). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
+- Gibt an, welche Zeitzone verwendet werden soll (z. B. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam usw.). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
 
 ```
 timezone
-├─SYSTEM ("System Standard-Zeitzone verwenden.")
+├─SYSTEM ("Standardzeitzone des Systems verwenden.")
 ├─UTC ("UTC")
 └─…Andere
 ```
@@ -648,7 +648,7 @@ timezone
 - Zeitzonenversatz in Minuten.
 
 ##### „time_format“ `[string]`
-- Das Datumsformat verwendet von phpMussel. Zusätzliche Optionen können auf Anfrage hinzugefügt werden.
+- Das von phpMussel verwendete Datumsformat. Zusätzliche Optionen können auf Anfrage hinzugefügt werden.
 
 ```
 time_format
@@ -726,26 +726,26 @@ time_format
 └─…Andere
 ```
 
-__*Platzhalter – Erläuterung – Beispiel basierend auf 2024-04-30T18:27:49+08:00.*__<br />
-`{yyyy}` – Das Jahr – Z.B., 2024.<br />
-`{yy}` – Das abgekürzte Jahr – Z.B., 24.<br />
-`{Mon}` – Der abgekürzte Name des Monats (auf Englisch) – Z.B., Apr.<br />
-`{mm}` – Der Monat mit führenden Nullen – Z.B., 04.<br />
-`{m}` – Der Monat – Z.B., 4.<br />
-`{Day}` – Der abgekürzte Name des Tages (auf Englisch) – Z.B., Tue.<br />
-`{dd}` – Der Tag mit führenden Nullen – Z.B., 30.<br />
-`{d}` – Der Tag – Z.B., 30.<br />
-`{hh}` – Die Stunde mit führenden Nullen (verwendet 24-Stunden-Zeit) – Z.B., 18.<br />
-`{h}` – Die Stunde (verwendet 24-Stunden-Zeit) – Z.B., 18.<br />
-`{ii}` – Die Minute mit führenden Nullen – Z.B., 27.<br />
-`{i}` – Die Minute – Z.B., 27.<br />
-`{ss}` – Die Sekunde mit führenden Nullen – Z.B., 49.<br />
-`{s}` – Die Sekunde – Z.B., 49.<br />
-`{tz}` – Die Zeitzone (ohne Doppelpunkt) – Z.B., +0800.<br />
-`{t:z}` – Die Zeitzone (mit Doppelpunkt) – Z.B., +08:00.
+__*Platzhalter – Erläuterung – Beispiel auf Grundlage von 2024-04-30T18:27:49+08:00.*__<br />
+`{yyyy}` – Das Jahr – Z. B. 2024.<br />
+`{yy}` – Das abgekürzte Jahr – Z. B. 24.<br />
+`{Mon}` – Der abgekürzte Name des Monats (auf Englisch) – Z. B. Apr.<br />
+`{mm}` – Der Monat mit führenden Nullen – Z. B. 04.<br />
+`{m}` – Der Monat – Z. B. 4.<br />
+`{Day}` – Der abgekürzte Name des Tages (auf Englisch) – Z. B. Tue.<br />
+`{dd}` – Der Tag mit führenden Nullen – Z. B. 30.<br />
+`{d}` – Der Tag – Z. B. 30.<br />
+`{hh}` – Die Stunde mit führenden Nullen (im 24-Stunden-Format) – Z. B. 18.<br />
+`{h}` – Die Stunde (im 24-Stunden-Format) – Z. B. 18.<br />
+`{ii}` – Die Minute mit führenden Nullen – Z. B. 27.<br />
+`{i}` – Die Minute – Z. B. 27.<br />
+`{ss}` – Die Sekunde mit führenden Nullen – Z. B. 49.<br />
+`{s}` – Die Sekunde – Z. B. 49.<br />
+`{tz}` – Die Zeitzone (ohne Doppelpunkt) – Z. B. +0800.<br />
+`{t:z}` – Die Zeitzone (mit Doppelpunkt) – Z. B. +08:00.
 
 ##### „ipaddr“ `[string]`
-- Ort der IP-Adresse der aktuellen Verbindung im gesamten Datenstrom (nützlich für Dienste wie Cloudflare). Standardeinstellung = REMOTE_ADDR. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie wissen, was Sie tun!
+- Ort der IP-Adresse der verbindenden Anfragen (nützlich für Dienste wie Cloudflare). Standardeinstellung = REMOTE_ADDR. ACHTUNG: Ändern Sie diesen Wert nur, wenn Sie die Folgen verstehen.
 
 ```
 ipaddr
@@ -821,13 +821,13 @@ lang
 ```
 
 ##### „lang_override“ `[bool]`
-- Nach HTTP_ACCEPT_LANGUAGE lokalisieren wann möglich? True = Ja [Standardeinstellung]; False = Nein.
+- Wenn möglich, nach HTTP_ACCEPT_LANGUAGE lokalisieren? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „scan_cache_expiry“ `[int]`
 - Für wie lange soll phpMussel die Scan-Ergebnisse zwischenspeichern? Wert entspricht der Anzahl Sekunden, wie lange die Scan-Ergebnisse zwischengespeichert werden. Standard ist 21600 Sekunden (6 Stunden); Ein Wert von 0 wird das Zwischenspeichern von Scan-Ergebnissen deaktivieren.
 
 ##### „maintenance_mode“ `[bool]`
-- Deaktiviert alles andere als das Frontend. Manchmal nützlich für die Aktualisierung Ihrer CMS, Frameworks, u.s.w. Wartungsmodus aktivieren? True = Ja; False = Nein [Standardeinstellung].
+- Deaktiviert alles andere als das Frontend. Manchmal nützlich für die Aktualisierung Ihrer CMS, Frameworks, usw. Wartungsmodus aktivieren? True = Ja; False = Nein [Standardeinstellung].
 
 ##### „statistics“ `[bool]`
 - phpMussel-Nutzungsstatistiken verfolgen? True = Ja; False = Nein [Standardeinstellung].
@@ -847,16 +847,16 @@ disabled_channels
 ```
 
 ##### „request_proxy“ `[string]`
-- Wenn Sie möchten dass ausgehende Anfragen über einen Proxy gesendet werden, geben Sie diesen Proxy hier an. Wenn nicht, lassen Sie dieses Feld leer.
+- Wenn Sie möchten, dass ausgehende Anfragen über einen Proxy gesendet werden, geben Sie diesen Proxy hier an. Wenn nicht, lassen Sie dieses Feld leer.
 
 ##### „request_proxyauth“ `[string]`
-- Wenn Sie ausgehende Anfragen über einen Proxy senden und dieser Proxy einen Benutzernamen und ein Passwort erfordert, geben Sie diesen Benutzernamen und dieses Passwort hier an (z.B., `user:pass`). Wenn nicht, lassen Sie dieses Feld leer.
+- Wenn Sie ausgehende Anfragen über einen Proxy senden und dieser Proxy einen Benutzernamen und ein Passwort erfordert, geben Sie diesen Benutzernamen und dieses Passwort hier an (z. B. `user:pass`). Wenn nicht, lassen Sie dieses Feld leer.
 
 ##### „default_timeout“ `[int]`
-- Standardzeitlimit für externe Anforderungen? Standardeinstellung = 12 Sekunden.
+- Standardzeitlimit für externe Anfragen? Standardeinstellung = 12 Sekunden.
 
 #### „signatures“ (Kategorie)
-Konfiguration für Signaturen, Signaturdateien, u.s.w.
+Konfiguration für Signaturen, Signaturdateien, usw.
 
 ##### „active“ `[string]`
 - Eine Liste der aktiven Signaturdateien, die durch Kommas getrennt sind. Hinweis: Signaturdateien müssen zuerst installiert werden, bevor Sie sie aktivieren können. Damit die Testdateien erkannt werden, müssen die phpMussel-Signaturdateien installiert sein.
@@ -922,7 +922,7 @@ __Wie das funktioniert.__ Sofern Ihr System spezielle Dateitypen im Upload erlau
 __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scanne und blockieren nicht die Datei, und überprüfe nicht wenn die Datei in der Whitelist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scanne nicht die Datei aber blockieren sie trotzdem, und überprüfe nicht wenn die Datei in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scanne die Datei wie standardmäßig eingestellt ist und stelle fest, ob diese blockiert werden soll, basierend auf dem Scan, aber wenn die Greylist nicht leer ist und der Dateityp nicht in der Greylist ist, behandel die Datei als ob sie in der Blacklist ist, scanne sie nicht aber blockiere sie trotzdem.
 
 ##### „check_archives“ `[bool]`
-- Soll der Inhalt von Archiven überprüft werden? False = Nein (keine Überprüfung); True = Ja (wird überprüft) [Standardeinstellung]. Unterstützt: Zip (erfordert libzip), Tar, Rar (erfordert die rar-Erweiterung).
+- Soll der Inhalt von Archiven überprüft werden? False = Nein (keine Überprüfung); True = Ja (wird überprüft) [Standardeinstellung]. Unterstützt: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD.
 
 ##### „filesize_archives“ `[bool]`
 - Soll das Blacklisting/Whitelisting der Dateigröße auf den Inhalt des Archivs übertragen werden? False = Nein (alles nur in die Greylist aufnehmen); True = Ja [Standardeinstellung].
@@ -955,13 +955,13 @@ __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist is
 - Suche nach ausführbaren Headern in Dateien, die weder ausführbar noch erkannte Archive sind und nach ausführbaren Dateien, deren Header nicht korrekt sind. False = Deaktiviert; True = Aktiviert.
 
 ##### „chameleon_to_archive“ `[bool]`
-- Identifizieren Sie falsche Header in Archiven und komprimierten Dateien. Unterstützt: BZ/BZIP2, GZ/GZIP, LZF, RAR, ZIP. False = Deaktiviert; True = Aktiviert.
+- Identifizieren Sie falsche Header in Archiven und komprimierten Dateien. Unterstützt: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Deaktiviert; True = Aktiviert.
 
 ##### „chameleon_to_doc“ `[bool]`
-- Suche nach Office-Dokumenten, deren Header nicht korrekt sind (Unterstützt: DOC, DOT, PPS, PPT, XLA, XLS, WIZ). False = Deaktiviert; True = Aktiviert.
+- Suche nach Office-Dokumenten, deren Header nicht korrekt sind. Unterstützt: DOC, DOCX, DOT, DOTX, ODP, ODT, ODS, PPS, PPT, PPTX, XLA, XLS, XLSX, WIZ. False = Deaktiviert; True = Aktiviert.
 
 ##### „chameleon_to_img“ `[bool]`
-- Suche nach Bildern, deren Header nicht korrekt sind (Unterstützt: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP). False = Deaktiviert; True = Aktiviert.
+- Suche nach Bildern, deren Header nicht korrekt sind. Unterstützt: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Deaktiviert; True = Aktiviert.
 
 ##### „chameleon_to_pdf“ `[bool]`
 - Suche nach PDF-Dateien, deren Header nicht korrekt sind. False = Deaktiviert; True = Aktiviert.
@@ -1033,7 +1033,7 @@ vt_suspicion_level
 │ Gewissheit geben, kann die Lookup dazu dienen eine zweite Meinung dienen.
 ├─1 (Scannen Dateien mit heuristischem Gewicht, ausführbare Dateien, und Dateien die möglicherweise ausführbare Daten enthalten.): Beispiele für ausführbare Dateien, und Dateien die möglicherweise
 │ ausführbare Daten enthalten, umfassen Windows PE-Dateien, Linux
-│ ELF-Dateien, Mach-O-Dateien, DOCX-Dateien, ZIP-Dateien, u.s.w.
+│ ELF-Dateien, Mach-O-Dateien, DOCX-Dateien, ZIP-Dateien, usw.
 └─2 (Scannen alle Dateien.)
 ```
 
@@ -1068,13 +1068,13 @@ Siehe auch:
 Konfiguration für gesetzliche Anforderungen.
 
 ##### „pseudonymise_ip_addresses“ `[bool]`
-- Pseudonymisieren IP-Adressen beim Schreiben der Protokolldateien? True = Ja [Standardeinstellung]; False = Nein.
+- IP-Adressen beim Schreiben der Protokolldateien pseudonymisieren? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „privacy_policy“ `[string]`
-- Die Adresse einer relevanten Datenschutz-Bestimmungen, die in der Fußzeile aller generierten Seiten angezeigt werden soll. Geben Sie eine URL ein, oder lassen Sie sie leer, um sie zu deaktivieren.
+- Die Adresse der relevanten Datenschutzbestimmungen, die in der Fußzeile aller generierten Seiten angezeigt werden soll. Geben Sie eine URL ein, oder lassen Sie sie leer, um sie zu deaktivieren.
 
 #### „supplementary_cache_options“ (Kategorie)
-Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann Sie möglicherweise ausloggen.
+Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann dazu führen, dass Sie ausgeloggt werden.
 
 ##### „prefix“ `[string]`
 - Dieser Wert hier wird zu allen Cache-Eintragsschlüsseln vorangestellt. Standardeinstellung = „phpMussel_“. Wenn mehrere Installationen auf demselben Server vorhanden sind, kann dies nützlich sein, um ihre Caches getrennt zu halten.
@@ -1092,47 +1092,47 @@ Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann Sie möglich
 - Dies gibt an, ob PDO für das Caching verwendet werden soll. Standardeinstellung = False.
 
 ##### „memcached_host“ `[string]`
-- Memcached Hostwert. Standardeinstellung = localhost.
+- Memcached-Hostwert. Standardeinstellung = localhost.
 
 ##### „memcached_port“ `[int]`
-- Memcached Portwert. Standardeinstellung = „11211“.
+- Memcached-Portwert. Standardeinstellung = „11211“.
 
 ##### „redis_host“ `[string]`
-- Redis Hostwert. Standardeinstellung = localhost.
+- Redis-Hostwert. Standardeinstellung = localhost.
 
 ##### „redis_port“ `[int]`
-- Redis Portwert. Standardeinstellung = „6379“.
+- Redis-Portwert. Standardeinstellung = „6379“.
 
 ##### „redis_timeout“ `[float]`
-- Redis Timeout-Wert. Standardeinstellung = „2.5“.
+- Redis-Timeout-Wert. Standardeinstellung = „2.5“.
 
 ##### „redis_database_number“ `[int]`
-- Redis Datenbanknummer. Standardeinstellung = 0. Hinweis: Mit Redis Cluster können keine anderen Werte als 0 verwendet werden.
+- Redis-Datenbanknummer. Standardeinstellung = 0. Hinweis: Mit Redis Cluster können keine anderen Werte als 0 verwendet werden.
 
 ##### „pdo_dsn“ `[string]`
-- PDO DSN-Wert. Standardeinstellung = „mysql:dbname=phpmussel;host=localhost;port=3306“.
+- PDO-DSN-Wert. Standardeinstellung = „mysql:dbname=phpmussel;host=localhost;port=3306“.
 
 __FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.de.md#user-content-HOW_TO_USE_PDO" hreflang="de-DE">Was ist ein „PDO DSN“? Wie kann ich PDO mit phpMussel verwenden?</a>*
 
 ##### „pdo_username“ `[string]`
-- PDO Nutzername.
+- PDO-Benutzername.
 
 ##### „pdo_password“ `[string]`
-- PDO Passwort.
+- PDO-Passwort.
 
 #### „frontend“ (Kategorie)
 Konfiguration für das Frontend.
 
 ##### „frontend_log“ `[string]`
-- Datei für die Protokollierung von Frontend Anmelde-Versuchen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Datei für die Protokollierung von Frontend-Anmeldeversuchen. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
 Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> angezeigt.
 
 ##### „max_login_attempts“ `[int]`
-- Maximale Anzahl der Versucht zum Anmelden (Frontend). Standardeinstellung = 5.
+- Maximale Anzahl von Anmeldeversuchen (Frontend). Standardeinstellung = 5.
 
 ##### „numbers“ `[string]`
-- Wie willst du Nummern anzeigen? Wählen Sie das Beispiel aus, das Ihnen am besten entspricht.
+- Wie sollen Zahlen angezeigt werden? Wählen Sie das Beispiel aus, das Ihnen am besten entspricht.
 
 ```
 numbers
@@ -1194,7 +1194,7 @@ default_algo
 ```
 
 ##### „theme“ `[string]`
-- Thema für das Front-End zu verwenden.
+- Für das Frontend zu verwendendes Thema.
 
 ```
 theme
@@ -1210,7 +1210,7 @@ theme
 ```
 
 ##### „theme_mode“ `[string]`
-- Der Modus für das Thema für das Front-End zu verwenden.
+- Für das Thema des Frontends zu verwendender Modus.
 
 ```
 theme_mode
@@ -1222,10 +1222,10 @@ theme_mode
 - Schriftvergrößerung. Standardeinstellung = 1.
 
 ##### „custom_header“ `[string]`
-- Als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte oder Ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Als HTML ganz am Unten aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen oder Ähnliches einfügen möchten.
 
 #### „web“ (Kategorie)
 Konfiguration für den Upload-Handler.

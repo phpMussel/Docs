@@ -745,7 +745,7 @@ __*Placeholder – Explanation – Example based on 2024-04-30T18:27:49+08:00.*_
 `{t:z}` – The timezone (with colon) – E.g., +08:00.
 
 ##### "ipaddr" `[string]`
-- Where to find the IP address of connecting requests? (Useful for services such as Cloudflare). Default = REMOTE_ADDR. WARNING: Don't change this unless you understand the consequences.
+- Where to find the IP address of connecting requests? Useful for services such as Cloudflare. Default = REMOTE_ADDR. WARNING: Don't change this unless you understand the consequences.
 
 ```
 ipaddr
@@ -922,7 +922,7 @@ __How this works.__ If your system allows only specific types of files to be upl
 __Logical order of processing.__ If the filetype is whitelisted, don't scan and don't block the file, and don't check the file against the blacklist or the greylist. If the filetype is blacklisted, don't scan the file but block it anyway, and don't check the file against the greylist. If the greylist is empty or if the greylist is not empty and the filetype is greylisted, scan the file as per normal and determine whether to block it based on the results of the scan, but if the greylist is not empty and the filetype is not greylisted, treat the file as blacklisted, therefore not scanning it but blocking it anyway.
 
 ##### "check_archives" `[bool]`
-- Attempt to check the contents of archives? False = Don't check; True = Check [Default]. Supported: Zip (requires libzip), Tar, Rar (requires the rar extension).
+- Attempt to check the contents of archives? False = Don't check; True = Check [Default]. Supported: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
 - Carry over filesize blacklisting/whitelisting to the contents of archives? False = No (just greylist everything); True = Yes [Default].
@@ -955,13 +955,13 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - Search for executable headers in files that are neither executables nor recognised archives and for executables whose headers are incorrect. False = Off; True = On.
 
 ##### "chameleon_to_archive" `[bool]`
-- Detect incorrect headers in archives and compressed files. Supported: BZ/BZIP2, GZ/GZIP, LZF, RAR, ZIP. False = Off; True = On.
+- Detect incorrect headers in archives and compressed files. Supported: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Off; True = On.
 
 ##### "chameleon_to_doc" `[bool]`
-- Search for office documents whose headers are incorrect (Supported: DOC, DOT, PPS, PPT, XLA, XLS, WIZ). False = Off; True = On.
+- Search for office documents whose headers are incorrect. Supported: DOC, DOCX, DOT, DOTX, ODP, ODT, ODS, PPS, PPT, PPTX, XLA, XLS, XLSX, WIZ. False = Off; True = On.
 
 ##### "chameleon_to_img" `[bool]`
-- Search for images whose headers are incorrect (Supported: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP). False = Off; True = On.
+- Search for images whose headers are incorrect. Supported: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Off; True = On.
 
 ##### "chameleon_to_pdf" `[bool]`
 - Search for PDF files whose headers are incorrect. False = Off; True = On.

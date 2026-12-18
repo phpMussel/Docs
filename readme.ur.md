@@ -922,7 +922,7 @@ __یہ کیسے کام کرتا ہے.__ آپ کے سسٹم صرف فائلوں �
 __یہ کیسے کام کرتا ہے.__ آپ کے سسٹم صرف فائلوں کی مخصوص اقسام اپ لوڈ کیا جا کرنے کی اجازت دیتا ہے، یا آپ کے سسٹم کو واضح طور پر، فائلوں کی بعض اقسام کی تردید کرتے ہیں وائٹ لسٹیں، بلیک لسٹ اور سرمئی فہرستوں میں ان قسم کی فائلوں کی وضاحت جس میں رفتار سکیننگ جائیں کرنے سکرپٹ اجازت دے کر کیا جاتا ہے بڑھا سکتے ہیں اگر تو بعض قسم کی فائلوں کے دوران. ڈاک CSV (علامت سے علاحدہ اقدار) ہے.
 
 ##### <div dir="rtl">"check_archives" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>ابلیھاگاروں کے مندرجات کو چیک کرنے کی کوشش؟ False (جھوٹی) = چیک نہ کریں؛ True (سچے) = چیک کریں [پہلے سے طے شدہ]. تائید: Zip (libzip کی ضرورت ہے)، Tar، Rar (rar توسیع کی ضرورت ہے).</li></ul></div>
+<div dir="rtl"><ul><li>ابلیھاگاروں کے مندرجات کو چیک کرنے کی کوشش؟ False (جھوٹی) = چیک نہ کریں؛ True (سچے) = چیک کریں [پہلے سے طے شدہ]. تائید: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، JAR، LHA/LZH، LZ4، LZF، LZIP، RAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، ZIP، ZSTD.</li></ul></div>
 
 ##### <div dir="rtl">"filesize_archives" <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ابلیھاگاروں کے مندرجات کو فائل بلیک لسٹ / وہسلنگ لے؟ False (جھوٹی) = نہیں (صرف بھوری رنگ کی فہرست میں سب کچھ); True (سچے) = ہاں [پہلے سے طے شدہ].</li></ul></div>
@@ -955,10 +955,10 @@ __یہ کیسے کام کرتا ہے.__ آپ کے سسٹم صرف فائلوں �
 <div dir="rtl"><ul><li>نہ تو چلنے نہ ہی تسلیم کیا آرکائیوز ہیں کہ فائلوں میں اور چلنے جن ہیڈرز غلط ہیں کے لیے کارکردگی قابل ہیڈرز کے لیے تلاش کریں. False (جھوٹی) = بند; True (سچے) = پر.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_archive" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>آرکائیو اور کمپریسڈ فائلوں میں غلط ہیڈر کا پتہ لگائیں. تائید: BZ/BZIP2، GZ/GZIP، LZF، RAR، ZIP False (جھوٹی) = بند; True (سچے) = پر.</li></ul></div>
+<div dir="rtl"><ul><li>آرکائیو اور کمپریسڈ فائلوں میں غلط ہیڈر کا پتہ لگائیں. تائید: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، JAR، LHA/LZH، LZ4، LZF، LZIP، RAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، ZIP، ZSTD. False (جھوٹی) = بند; True (سچے) = پر.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_doc" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>جن ہیڈرز غلط ہیں دفتر کی دستاویزات کے لیے تلاش کریں (تائید: DOC، ڈاٹ، پی پی ایس، PPT، XLA، XLS، جانکار). False (جھوٹی) = بند; True (سچے) = پر.</li></ul></div>
+<div dir="rtl"><ul><li>جن ہیڈرز غلط ہیں دفتر کی دستاویزات کے لیے تلاش کریں (تائید: DOC، DOCX، DOT، DOTX، ODP، ODT، ODS، PPS، PPT، PPTX، XLA، XLS، XLSX، WIZ). False (جھوٹی) = بند; True (سچے) = پر.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_img" <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>جن ہیڈرز ہیں تصاویر کے لیے تلاش غلط (تائید: BMP، DIB، PNG، GIF، JPEG، JPG، XCF، PSD، PDD، WEBP). False (جھوٹی) = بند; True (سچے) = پر.</li></ul></div>
@@ -1947,4 +1947,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۱۶ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۱۶).</div>
+<div dir="rtl">آخری تازہ کاری: ۱۸ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۱۸).</div>

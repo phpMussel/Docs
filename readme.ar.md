@@ -750,7 +750,7 @@ time_format
 <strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع النقطتين) – على سبيل المثال، <span dir="ltr">+08:00</span>.
 
 ##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ (مفيدة للخدمات مثل Cloudflare). الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعلونه!</li></ul></div>
+<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعلونه!</li></ul></div>
 
 ```
 ipaddr
@@ -928,7 +928,7 @@ __كيف يعمل هذا.__ إذا كان النظام يسمح فقط أنوا�
 __الترتيب المنطقي للمعالجة.__ إذا نوع الملف موجود في القائمة البيضاء، لا يفحص ولا تحجب الملف، وعدم التدقيق في ملف ضد القائمة السوداء أو القائمة الرمادية. إذا نوع الملف موجود في القائمة السوداء، لا تفحص الملف ولكن منع ذلك على أي حال، وعدم التدقيق في ملف ضد قائمة رمادية. إذا كانت قائمة رمادية فارغة أو إذا كانت قائمة رمادية ليس فارغا من نوع الملف، مسح الملفات حسب طبيعتها وتحديد ما إذا كان لمنع ذلك بناء على نتائج الفحص، ولكن إذا كانت قائمة رمادية ليس فارغا ونوع الملف هو ليس ملف قائمة رمادية، معالجة الملف على القائمة السوداء، لذلك لا المسح الضوئي ولكن منع ذلك على أي حال.
 
 ##### <div dir="rtl">"check_archives" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>محاولة للتحقق من محتويات المحفوظات؟ = كاذبة لا تحقق. صحيح/True = افحص [افتراضي]. المدعومة: Zip (يتطلب libzip)، Tar، Rar (يتطلب التمديد rar).</li></ul></div>
+<div dir="rtl"><ul><li>محاولة للتحقق من محتويات المحفوظات؟ = كاذبة لا تحقق. صحيح/True = افحص [افتراضي]. المدعومة: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، JAR، LHA/LZH، LZ4، LZF، LZIP، RAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، ZIP، ZSTD.</li></ul></div>
 
 ##### <div dir="rtl">"filesize_archives" <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ترحيل حجم ملف القائمة السوداء / قائمة بيضاء لمحتويات المحفوظات؟ زائفة/False = لا (فقط كل ما يدرجون)؛ صحيح/True = نعم [افتراضي].</li></ul></div>
@@ -961,10 +961,10 @@ __الترتيب المنطقي للمعالجة.__ إذا نوع الملف م�
 <div dir="rtl"><ul><li>البحث عن العناوين قابلة للتنفيذ في الملفات التي ليست التنفيذية ولا المحفوظات المعترف بها والقابلة للتنفيذ التي هي العناوين غير صحيحة. صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_archive" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>اكتشاف رؤوس غير صحيحة في الأرشيفات والملفات المضغوطة. المدعومة: BZ/BZIP2، GZ/GZIP، LZF، RAR، ZIP صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
+<div dir="rtl"><ul><li>اكتشاف رؤوس غير صحيحة في الأرشيفات والملفات المضغوطة. المدعومة: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، JAR، LHA/LZH، LZ4، LZF، LZIP، RAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، ZIP، ZSTD. صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_doc" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>البحث عن المستندات التي عناوينها غير صحيحة (المدعومة: DOC، DOT، PPS، PPT، XLA، XLS، WIZ). صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
+<div dir="rtl"><ul><li>البحث عن المستندات التي عناوينها غير صحيحة (المدعومة: DOC، DOCX، DOT، DOTX، ODP، ODT، ODS، PPS، PPT، PPTX، XLA، XLS، XLSX، WIZ). صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
 
 ##### <div dir="rtl">"chameleon_to_img" <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن الصور التي عناوينها غير صحيحة (المدعومة: BMP، DIB، PNG، GIF، JPEG، JPG، XCF، PSD، PDD، WEBP). صحيح/True = على. زائفة/False = إيقاف.</li></ul></div>
@@ -1951,4 +1951,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 ---
 
 
-<div dir="rtl">آخر تحديث: ١٦ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.١٦).</div>
+<div dir="rtl">آخر تحديث: ١٨ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.١٨).</div>
