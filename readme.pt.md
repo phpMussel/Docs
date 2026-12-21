@@ -1125,7 +1125,7 @@ __FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.pt.md#us
 Configuração para o front-end.
 
 ##### "frontend_log" `[string]`
-- Um arquivo para registrar tentativas de login ao front-end. Especifique o nome de um arquivo, ou deixe em branco para desativar.
+- Um arquivo para registrar tentativas de login no front-end. Especifique o nome de um arquivo, ou deixe em branco para desativar.
 
 Dica útil: Você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados para formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
@@ -1914,4 +1914,4 @@ Como alternativa, há uma breve visão geral (não oficial) do GDPR/DSGVO dispon
 ---
 
 
-Última Atualização: 18 de Dezembro de 2026 (2026.12.18).
+Última Atualização: 20 de Dezembro de 2026 (2026.12.20).

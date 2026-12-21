@@ -18,38 +18,38 @@
 
 ### 1. <a name="SECTION1"></a>前言
 
-感謝使用phpMussel，這是一個根據ClamAV 的特徵碼和其他特徵碼在上傳完成後來自動檢測木馬/病毒/惡意軟體和其他可能威脅到您系統安全的檔案的 PHP指令碼。
+感謝使用 phpMussel，這是一個根據 ClamAV 的特徵碼和其他特徵碼在上傳完成後來自動檢測木馬/病毒/惡意軟體和其他可能威脅到您系統安全的檔案的 PHP 指令碼。
 
 [PHPMUSSEL](https://phpmussel.github.io/) 版權所有 2013 年及以後，GNU/GPLv2，作者： [Caleb M (Maikuolan)](https://github.com/Maikuolan)。
 
-本指令碼是自由軟體；您可以根據自由軟體基金會發布的 GNU 通用公共授權（第 2 版或您選擇的任何更高版本）的條款重新發布和/或修改它。 本指令碼的分發是希望其有用，但不提供任何擔保，甚至不提供適銷性或特定用途適用性的暗示擔保。 有關更多詳情，請參閱 GNU 通用公共授權，該授權位於 `LICENSE.txt` 檔案中，也可從以下位址取得：
+本指令碼是自由軟體；您可以根據自由軟體基金會發布的 GNU 通用公共授權（第 2 版或您選擇的任何更高版本）的條款重新發布和/或修改它。 分發本指令碼是希望其有用，但不提供任何擔保，甚至不提供適銷性或特定用途適用性的暗示擔保。 有關更多詳情，請參閱 GNU 通用公共授權，該授權位於 `LICENSE.txt` 檔案中，也可從以下位址取得：
 - <https://www.gnu.org/licenses/>。
 - <https://opensource.org/licenses/>。
 
-謝謝[ClamAV](https://www.clamav.net/)為本指令碼提供檔案特徵碼庫存取許可。 沒有它，這個指令碼很可能不會存在，或者其價值有限。
+謝謝 [ClamAV](https://www.clamav.net/) 為本指令碼提供檔案特徵碼庫存取許可。 沒有它，這個指令碼很可能不會存在，或者其價值有限。
 
-謝謝GitHub和Bitbucket為項目託管，還有謝謝這些組織為提供一些特徵碼：[PhishTank](https://www.phishtank.com/)，[NLNetLabs](https://nlnetlabs.nl/)，[Malware.Expert](https://malware.expert/)等人。
+謝謝 GitHub 和 Bitbucket 為項目託管，還有謝謝這些組織為提供一些特徵碼：[PhishTank](https://www.phishtank.com/)、[NLNetLabs](https://nlnetlabs.nl/)、[Malware.Expert](https://malware.expert/) 等人。
 
 ---
 
 
 ### 2. <a name="SECTION2"></a>如何安裝
 
-#### 2.0 與COMPOSER安裝
+#### 2.0 使用 COMPOSER 安裝
 
-推薦的安裝phpMussel v3的方法是透過 Composer。
+推薦的安裝 phpMussel v3 的方法是透過 Composer。
 
-為了方便起見，您可以透過舊的主要phpMussel儲存庫安裝最常用的 phpMussel依賴項：
+為了方便起見，您可以透過舊的主要 phpMussel 儲存庫安裝最常用的 phpMussel 依賴項：
 
 `composer require phpmussel/phpmussel`
 
 作為備選，您可以單獨選擇所需的依賴項。您很可能只需要特定的依賴項，而不需要所有。
 
-為了使用phpMussel做任何事情，您需要phpMussel核心代碼庫：
+為了使用 phpMussel 做任何事情，您需要 phpMussel 核心代碼庫：
 
 `composer require phpmussel/core`
 
-提供phpMussel 的前端管理工具：
+提供 phpMussel 的前端管理工具：
 
 `composer require phpmussel/frontend`
 
@@ -57,21 +57,21 @@
 
 `composer require phpmussel/web`
 
-提供了將phpMussel用作交互式CLI模式應用：
+提供了將 phpMussel 用作交互式CLI模式應用：
 
 `composer require phpmussel/cli`
 
-在phpMussel和PHPMailer之間建立橋樑，使phpMussel 可以利用PHPMailer進行雙因素驗證，有關阻止的檔案上傳的電子郵件通知等：
+在 phpMussel 和 PHPMailer 之間建立橋樑，使 phpMussel 可以利用 PHPMailer 進行雙因素驗證，有關阻止的檔案上傳的電子郵件通知等：
 
 `composer require phpmussel/phpmailer`
 
-為了使phpMussel能夠檢測到任何東西，您需要安裝特徵碼。沒有特定的程序包。要安裝特徵碼，請參閱本文檔的下一部分。
+為了使 phpMussel 能夠檢測到任何東西，您需要安裝特徵碼。沒有特定的程序包。要安裝特徵碼，請參閱本文檔的下一部分。
 
-作為備選，如果您不想使用Composer，則可以從此處下載預打包的ZIP：
+作為備選，如果您不想使用 Composer，則可以從此處下載預打包的 ZIP：
 
 https://github.com/phpMussel/Examples
 
-預先打包的ZIP包含所有上述依賴關係，以及所有預設phpMussel特徵碼檔案，以及一些示例，這些示例說明瞭如何在實現中使用phpMussel。
+預先打包的 ZIP 包含所有上述依賴關係，以及所有預設 phpMussel 特徵碼檔案，以及一些示例，這些示例說明瞭如何在實現中使用 phpMussel。
 
 #### <a name="INSTALLING_SIGNATURES"></a>2.1 安裝特徵碼
 
@@ -82,32 +82,32 @@ phpMussel需要特徵碼來檢測特定的威脅。 安裝特徵碼有二種主�
 
 ##### 2.1.0 使用「SigTool」生成特徵碼並手動安裝。
 
-*看到：[SigTool文檔](https://github.com/phpMussel/SigTool#documentation).*
+*看到：[SigTool 文檔](https://github.com/phpMussel/SigTool#documentation).*
 
-*另請注意：SigTool僅處理來自 ClamAV 的特徵碼。為了獲得其他來源的特徵碼（例如，專門為phpMussel編寫的特徵碼，其中包括檢測phpMussel 的測試樣本所必需的特徵碼），此方法將需要透過此處提到的其他方法之一進行補充。*
+*另請注意：SigTool 僅處理來自 ClamAV 的特徵碼。為了獲得其他來源的特徵碼（例如，專門為 phpMussel 編寫的特徵碼，其中包括檢測 phpMussel 的測試樣本所必需的特徵碼），此方法將需要透過此處提到的其他方法之一進行補充。*
 
 ##### 2.1.1 從「phpMussel/Signatures」或「phpMussel/Examples」下載特徵碼並手動安裝。
 
-首先，去[phpMussel/Signatures](https://github.com/phpMussel/Signatures)。 儲存庫包含各種GZ壓縮的特徵碼檔案。 下載所需的檔案，解壓縮檔案，並將它們複製到安裝的特徵碼目錄。
+首先，去 [phpMussel/Signatures](https://github.com/phpMussel/Signatures)。 儲存庫包含各種 GZ 壓縮的特徵碼檔案。 下載所需的檔案，解壓縮檔案，並將它們複製到安裝的特徵碼目錄。
 
-作為備選，從[phpMussel/Examples](https://github.com/phpMussel/Examples)下載最新的ZIP。然後，您可以將特徵碼從該存檔複製/粘貼到您的安裝中。
+作為備選，從 [phpMussel/Examples](https://github.com/phpMussel/Examples) 下載最新的 ZIP。然後，您可以將特徵碼從該存檔複製/粘貼到您的安裝中。
 
 ---
 
 
 ### 3. <a name="SECTION3"></a>如何使用
 
-#### 3.0 配置PHPMUSSEL
+#### 3.0 配置 PHPMUSSEL
 
-安裝phpMussel之後，您將需要一個配置檔案，以便對其進行配置。 phpMussel配置檔案可以格式化為INI或YML檔案。 如果您使用示例ZIP之一，則已經有兩個示例配置檔案可用，`phpmussel.ini`和`phpmussel.yml`。 您可以根據需要選擇其中一種，如果您想。 如果您不是使用示例ZIP之一，則需要建立一個新檔案。
+安裝 phpMussel 之後，您將需要一個配置檔案，以便對其進行配置。 phpMussel 配置檔案可以格式化為 INI 或 YML 檔案。 如果您使用示例 ZIP 之一，則已經有兩個示例配置檔案可用，`phpmussel.ini` 和 `phpmussel.yml`。 您可以根據需要選擇其中一種，如果您想。 如果您不是使用示例 ZIP 之一，則需要建立一個新檔案。
 
 如果您對phpMussel 的預設配置感到滿意，並且不想更改任何內容，則可以使用一個空檔案作為您的配置檔案。 只需設置要更改的值即可。 其他所有內容都將使用預設值。
 
-您可以從前端配置頁面配置所有內容，如果您想。 但是，從v3開始，前端登入資訊將儲存在您的配置檔案中。 因此，要登入到前端，您需要設置一個帳戶。 然後，您可以使用它登入並配置其他所有內容。
+您可以從前端配置頁面配置所有內容，如果您想。 但是，從 v3 開始，前端登入資訊將儲存在您的配置檔案中。 因此，要登入到前端，您需要設置一個帳戶。 然後，您可以使用它登入並配置其他所有內容。
 
 以下摘錄將使用使用者名稱「admin」和密碼「password」向前端新增一個新帳戶。
 
-對於INI檔案：
+對於 INI 檔案：
 
 ```INI
 [user.admin]
@@ -115,7 +115,7 @@ password='$2y$10$FPF5Im9MELEvF5AYuuRMSO.QKoYVpsiu1YU9aDClgrU57XtLof/dK'
 permissions='1'
 ```
 
-對於YML檔案：
+對於 YML 檔案：
 
 ```YAML
 user.admin:
@@ -745,7 +745,7 @@ __*佔位符 – 解釋 – 基於 2024-04-30T18:27:49+08:00 的範例。*__<br 
 `{t:z}` – 時區（附冒號） – 例如，+08:00。
 
 ##### 「ipaddr」 `[string]`
-- 在哪裡可以找到連線請求的 IP 位址？ 對於 Cloudflare 等服務有用。 預設 = REMOTE_ADDR。 警告：除非您清楚自己在做什麼，否則請勿變更此項！
+- 應從哪裡取得連線請求的 IP 位址？對 Cloudflare 等服務有用。 預設值 = REMOTE_ADDR。 警告：除非您了解這樣做的後果，否則請勿變更此項！
 
 ```
 ipaddr
@@ -1124,7 +1124,7 @@ __常見問題。__ *<a href="https://github.com/phpMussel/Docs/blob/master/read
 - 前端登入嘗試的最大次數。預設值 = 5。
 
 ##### 「numbers」 `[string]`
-- 您希望如何顯示數字？請選擇看起來最正確的範例。
+- 您希望如何顯示數字？請選擇在您看來最正確的範例。
 
 ```
 numbers
@@ -1555,19 +1555,19 @@ $Scanner->destroyScanDebugArray($Foo);
 
 如果您需要解決由特定特徵碼造成的問題，並且不想停用或卸載整個特徵碼檔案，則特徵碼灰名單很有用。
 
-#### <a name="HOW_TO_USE_PDO"></a>「PDO DSN」是什麼？如何能PDO與phpMussel一起使用？
+#### <a name="HOW_TO_USE_PDO"></a>「PDO DSN」 是什麼？如何將 PDO 與 phpMussel 一起使用？
 
-「PDO」 是 「[PHP Data Objects](https://www.php.net/manual/zh/intro.pdo.php)」 的首字母縮寫（它的意思是「PHP資料對象」）。 它為PHP提供了一個介面，使其能夠連接到各種PHP應用程序通常使用的某些資料庫系統。
+「PDO」 是 「[PHP Data Objects](https://www.php.net/manual/zh/intro.pdo.php)」 的首字母縮寫（它的意思是「PHP 資料物件」）。 它為PHP提供了一個介面，使其能夠連接到各種 PHP 應用程式通常使用的某些資料庫系統。
 
 「DSN」 是 「[data source name](https://en.wikipedia.org/wiki/Data_source_name)」 的首字母縮寫（它的意思是「資料源名稱」）。 「PDO DSN」向PDO描述了它應如何連接到資料庫。
 
-phpMussel 可以將PDO用於緩存。 為了使其正常工作，您需要相應地配置phpMussel，從而啟用PDO，需要為phpMussel建立一個新資料庫以供使用（如果您尚未想到要供phpMussel使用的資料庫），並需要按照以下結構在資料庫中建立一個新表。
+phpMussel 可以選擇使用 PDO 進行快取。 要使其正常運作，您需要相應地設定 phpMussel（啟用 PDO），為 phpMussel 建立一個要使用的新資料庫（如果您尚未確定要供 phpMussel 使用的資料庫），並按照下面描述的結構在資料庫中建立一個新資料表。
 
-當資料庫連接成功時，但是必要的表不存在，表自動建立將嘗試。 但是，此行為尚未經過廣泛測試，因此無法保證成功。
+當資料庫連線成功，但必要的資料表不存在時，phpMussel 會嘗試自動建立該資料表。 但是，此行為尚未經過廣泛測試，因此無法保證成功。
 
-當然，這僅在您確實希望phpMussel使用PDO時適用。 如果您對phpMussel使用平面檔案緩存（按照其預設配置）或提供的任何其他各種緩存選項感到足夠滿意，則無需費心設置資料庫，資料庫表等。
+當然，這僅在您確實希望 phpMussel 使用 PDO 時適用。 如果您對 phpMussel 使用平面檔案快取（按其預設設定）或所提供的任何其他快取選項感到滿意，就無需設定任何資料庫或資料表。
 
-下面描述的結構使用「phpmussel」作為其資料庫名稱，但是您可以使用任何想要的資料庫名稱，只要在DSN配置中名稱被複製。
+下面描述的結構使用「phpmussel」作為其資料庫名稱，但您可以使用任何想要的資料庫名稱，只要在 DSN 設定中使用相同的名稱即可。
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1581,36 +1581,36 @@ phpMussel 可以將PDO用於緩存。 為了使其正常工作，您需要相應
    ╚═════════════════════════════════════════════════╝
 ```
 
-phpMussel 的`pdo_dsn`應配置如下。
+phpMussel 的 `pdo_dsn` 應配置如下。
 
 ```
-取決於所使用的資料庫驅動程序......
+取決於所使用的資料庫驅動程式……
 ├─4d （警告：實驗性，未經測試，不建議！）
 │ │
 │ │         ╔═══════╗
 │ └─4D:host=localhost;charset=UTF-8
 │           ╚╤══════╝
-│            └要查詢資料庫的主機。
+│            └用於查詢資料庫的主機。
 ├─cubrid
 │ │
 │ │             ╔═══════╗      ╔═══╗        ╔═════╗
 │ └─cubrid:host=localhost;port=33000;dbname=example
 │               ╚╤══════╝      ╚╤══╝        ╚╤════╝
-│                │              │            └要使用的資料庫的名稱。
+│                │              │            └要使用的資料庫名稱。
 │                │              │
-│                │              └連接的主機連接埠號。
+│                │              └用於連接主機的連接埠號。
 │                │
-│                └要查詢資料庫的主機。
+│                └用於查詢資料庫的主機。
 ├─dblib
 │ │
 │ │ ╔═══╗      ╔═══════╗        ╔═════╗
 │ └─dblib:host=localhost;dbname=example
 │   ╚╤══╝      ╚╤══════╝        ╚╤════╝
-│    │          │                └要使用的資料庫的名稱。
+│    │          │                └要使用的資料庫名稱。
 │    │          │
-│    │          └要查詢資料庫的主機。
+│    │          └用於查詢資料庫的主機。
 │    │
-│    └可能的值： 「mssql」， 「sybase」， 「dblib」。
+│    └可能的值：「mssql」、「sybase」、「dblib」。
 ├─firebird
 │ │
 │ │                 ╔═══════════════════╗
@@ -1618,80 +1618,80 @@ phpMussel 的`pdo_dsn`應配置如下。
 │                   ╚╤══════════════════╝
 │                    ├可以是本地資料庫檔案的路徑。
 │                    │
-│                    ├可以連接主機和連接埠號。
+│                    ├也可以指定主機和連接埠號。
 │                    │
-│                    └如果要使用此功能，請參閱Firebird文檔。
+│                    └如果要使用此功能，請參閱 Firebird 文件。
 ├─ibm
 │ │
 │ │         ╔═════╗
 │ └─ibm:DSN=example
 │           ╚╤════╝
-│            └要連接的在目錄中資料庫。
+│            └要連接的已編目資料庫。
 ├─informix
 │ │
 │ │              ╔═════╗
 │ └─informix:DSN=example
 │                ╚╤════╝
-│                 └要連接的在目錄中資料庫。
+│                 └要連接的已編目資料庫。
 ├─mysql （最推薦！）
 │ │
 │ │              ╔═════╗      ╔═══════╗      ╔══╗
 │ └─mysql:dbname=example;host=localhost;port=3306
 │                ╚╤════╝      ╚╤══════╝      ╚╤═╝
-│                 │            │              └連接的主機連接埠號。
+│                 │            │              └用於連接主機的連接埠號。
 │                 │            │
-│                 │            └要查詢資料庫的主機。
+│                 │            └用於查詢資料庫的主機。
 │                 │
-│                 └要使用的資料庫的名稱。
+│                 └要使用的資料庫名稱。
 ├─oci
 │ │
 │ │            ╔═════╗
 │ └─oci:dbname=example
 │              ╚╤════╝
-│               ├可以參考特定的在目錄中資料庫。
+│               ├可以參考特定的已編目資料庫。
 │               │
-│               ├可以連接主機和連接埠號。
+│               ├也可以指定主機和連接埠號。
 │               │
-│               └如果要使用此功能，請參閱Oracle文檔。
+│               └如果要使用此功能，請參閱 Oracle 文件。
 ├─odbc
 │ │
 │ │      ╔═════╗
 │ └─odbc:example
 │        ╚╤════╝
-│         ├可以參考特定的在目錄中資料庫。
+│         ├可以參考特定的已編目資料庫。
 │         │
-│         ├可以連接主機和連接埠號。
+│         ├也可以指定主機和連接埠號。
 │         │
-│         └如果要使用此功能，請參閱ODBC/DB2文檔。
+│         └如果要使用此功能，請參閱 ODBC/DB2 文件。
 ├─pgsql
 │ │
 │ │            ╔═══════╗      ╔══╗        ╔═════╗
 │ └─pgsql:host=localhost;port=5432;dbname=example
 │              ╚╤══════╝      ╚╤═╝        ╚╤════╝
-│               │              │           └要使用的資料庫的名稱。
+│               │              │           └要使用的資料庫名稱。
 │               │              │
-│               │              └連接的主機連接埠號。
+│               │              └用於連接主機的連接埠號。
 │               │
-│               └要查詢資料庫的主機。
+│               └用於查詢資料庫的主機。
 ├─sqlite
 │ │
 │ │        ╔════════╗
 │ └─sqlite:example.db
 │          ╚╤═══════╝
-│           └要使用的本地資料庫檔案的路徑。
+│           └要使用的本地資料庫檔案路徑。
 └─sqlsrv
   │
   │               ╔═══════╗ ╔══╗          ╔═════╗
   └─sqlsrv:Server=localhost,1521;Database=example
                   ╚╤══════╝ ╚╤═╝          ╚╤════╝
-                   │         │             └要使用的資料庫的名稱。
+                   │         │             └要使用的資料庫名稱。
                    │         │
-                   │         └連接的主機連接埠號。
+                   │         └用於連接主機的連接埠號。
                    │
-                   └要查詢資料庫的主機。
+                   └用於查詢資料庫的主機。
 ```
 
-如果不確定如何構造DSN，請嘗試先查看它是否按原樣工作，而不進行任何更改。
+如果不確定 DSN 的某個部分該填什麼，請先檢查它在不做任何更改的情況下是否能正常運作。
 
 請注意， `pdo_username` 和 `pdo_password` 應與您為資料庫選擇的使用者名稱和密碼相同。
 
@@ -1884,11 +1884,11 @@ phpMussel 不收集或處理任何資訊用於營銷或廣告目的，既不銷�
 
 #### 9.7 GDPR/DSGVO
 
-「一般資料保護規則」（GDPR）是歐盟法規，自 2018 年 5 月 25 日起生效。 該法規的主要目標是向歐盟公民和居民提供有關其個人資料的控制權，並統一歐盟內有關隱私和個人資料的法規。
+「一般資料保護規則」（GDPR）是歐盟法規，自 2018 年 5 月 25 日起生效。 該法規的主要目標是賦予歐盟公民和居民對其個人資料的控制權，並統一歐盟內有關隱私和個人資料的法規。
 
-該法規包含有關處理任何歐盟「資料主體」（任何已識別或可識別的自然人）的「[個人身份資訊](https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E5%8F%AF%E8%AD%98%E5%88%A5%E8%B3%87%E8%A8%8A)」（PII）的具體規定。 要符合該規則，「企業」（按照法規的定義），和任何相關的系統和流程必須預設實現「隱私始於設計」，必須使用盡可能高的隱私設置，必須對任何儲存或處理的資訊實施必要的保護措施（包括但不限於對資料進行假名化或完全匿名化），必須清晰且不含歧義地聲明其蒐集的資料類型、處理方式、處理原因、保留時長，以及是否與任何第三方分享這些資料、與第三方分享的資料類型、分享方式、分享原因等。
+該法規包含有關處理任何歐盟「資料主體」（任何已識別或可識別的自然人）的「[個人身份資訊](https://zh.wikipedia.org/wiki/%E5%80%8B%E4%BA%BA%E5%8F%AF%E8%AD%98%E5%88%A5%E8%B3%87%E8%A8%8A)」（PII）的具體規定。 要符合該規則，「企業」（按照法規的定義）以及任何相關的系統和流程必須預設實現「隱私始於設計」，必須使用盡可能高的隱私設定，必須對任何儲存或處理的資訊實施必要的保護措施（包括但不限於對資料進行假名化或完全匿名化），必須清晰且無歧義地聲明其蒐集的資料類型、處理方式、處理原因、保留時長，以及是否與任何第三方分享這些資料、與第三方分享的資料類型、分享方式、分享原因等。
 
-只有在具備該規則所規定的合法依據時，才可以處理資料。 一般而言，這意味著為了在合法基礎上處理資料主體的資料，必須履行法律義務，或僅在取得資料主體明確、知情且不含歧義的同意之後進行處理。
+只有在具備該規則所規定的合法依據時，才可以處理資料。 一般而言，這意味著要在合法基礎上處理資料主體的資料，必須遵守法律義務，或僅在取得資料主體明確、充分知情且無歧義的同意之後才能進行。
 
 由於該規則的各個方面可能會隨時間演變，並為了避免過時資訊的傳播，從權威來源了解該規則可能更好，而不是簡單地在軟體包文件中包含相關資訊（這些資訊最終可能會過時）。
 
@@ -1899,4 +1899,4 @@ phpMussel 不收集或處理任何資訊用於營銷或廣告目的，既不銷�
 ---
 
 
-最後更新：2026 年 12 月 18 日。
+最後更新：2026 年 12 月 20 日。
