@@ -1026,13 +1026,13 @@ Ver también:
 
 ```
 vt_suspicion_level
-├─0 (Escanear solo archivos con peso heurísticos.): Los archivos se escanearán solo si tienen algún peso heurístico. Se puede
+├─0 ("Escanear solo archivos con peso heurísticos."): Los archivos se escanearán solo si tienen algún peso heurístico. Se puede
 │ incurrir peso heurístico a través de firmas destinadas a capturar huellas
 │ digitales comunes asociadas con una infección potencial que no
 │ necesariamente garantiza una infección. La búsqueda, en tales casos, puede
 │ servir para proporcionar una segunda opinión para los resultados que
 │ justifican la sospecha pero que de otro modo no brindan ninguna certeza.
-├─1 (Escanear los archivos con peso heurísticos, archivos ejecutables, y archivos que potencialmente contengan datos ejecutables.): Ejemplos de archivos ejecutables, y archivos que potencialmente contienen
+├─1 ("Escanear los archivos con peso heurísticos, archivos ejecutables, y archivos que potencialmente contengan datos ejecutables."): Ejemplos de archivos ejecutables, y archivos que potencialmente contienen
 │ datos ejecutables, incluyen archivos Windows PE, archivos ELF Linux,
 │ archivos Mach-O, archivos DOCX, archivos ZIP, etc.
 └─2 (Escanear todos los archivos.)

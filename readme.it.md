@@ -1026,13 +1026,13 @@ Guarda anche:
 
 ```
 vt_suspicion_level
-├─0 (Analizza solo i file con peso euristico.): I file verranno scansionati solo se hanno un peso euristico. Il peso
+├─0 ("Analizza solo i file con peso euristico."): I file verranno scansionati solo se hanno un peso euristico. Il peso
 │ euristico può derivare da firme destinate a rilevare impronte digitali
 │ comuni associate a potenziali infezioni che non garantiscono necessariamente
 │ l'infezione. L'uso dell'API, in questi casi, può servire a fornire una
 │ seconda opinione per risultati che giustificano il sospetto ma non
 │ forniscono alcuna certezza.
-├─1 (Scansiona file con peso euristico, file eseguibili, e file potenzialmente contenenti dati eseguibili.): Esempi di file eseguibili e file potenzialmente contenenti dati eseguibili
+├─1 ("Scansiona file con peso euristico, file eseguibili, e file potenzialmente contenenti dati eseguibili."): Esempi di file eseguibili e file potenzialmente contenenti dati eseguibili
 │ includono file Windows PE, file Linux ELF, file Mach-O, file DOCX, file ZIP,
 │ ecc.
 └─2 (Scansiona tutti i file.)

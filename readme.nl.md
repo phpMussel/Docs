@@ -1026,14 +1026,14 @@ Zie ook:
 
 ```
 vt_suspicion_level
-├─0 (Scan alleen bestanden met heuristisch gewicht.): Bestanden worden alleen gescand als ze een heuristisch gewicht hebben.
+├─0 ("Scan alleen bestanden met heuristisch gewicht."): Bestanden worden alleen gescand als ze een heuristisch gewicht hebben.
 │ Heuristisch gewicht kan worden verkregen uit signatures die bedoeld zijn om
 │ veelvoorkomende vingerafdrukken op te vangen die verband houden met een
 │ mogelijke infectie die niet noodzakelijkerwijs een infectie garandeert. De
 │ zoekopdracht kan in dergelijke gevallen dienen om een second opinion te
 │ geven voor resultaten die een verdenking rechtvaardigen, maar verder geen
 │ absoluut vertrouwen bieden.
-├─1 (Scan bestanden met heuristisch gewicht, uitvoerbare bestanden, en bestanden die mogelijk uitvoerbare gegevens bevatten.): Voorbeelden van uitvoerbare bestanden, en bestanden die mogelijk uitvoerbare
+├─1 ("Scan bestanden met heuristisch gewicht, uitvoerbare bestanden, en bestanden die mogelijk uitvoerbare gegevens bevatten."): Voorbeelden van uitvoerbare bestanden, en bestanden die mogelijk uitvoerbare
 │ gegevens bevatten, omvatten Windows PE-bestanden, Linux ELF-bestanden,
 │ Mach-O-bestanden, DOCX-bestanden, ZIP-bestanden, enz.
 └─2 (Scan alle bestanden.)

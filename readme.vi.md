@@ -1026,14 +1026,14 @@ Xem thêm:
 
 ```
 vt_suspicion_level
-├─0 (Chỉ quét các tập tin có trọng số heuristic.): Các tập tin sẽ chỉ được quét nếu chúng chịu một số
+├─0 ("Chỉ quét các tập tin có trọng số heuristic."): Các tập tin sẽ chỉ được quét nếu chúng chịu một số
 │ trọng số heuristic. Trọng số heuristic có thể phát sinh từ
 │ các chữ ký nhằm bắt dấu vân tay phổ biến gợi ý lây
 │ nhiễm nhưng không đảm bảo lây nhiễm. Đối với các kết
 │ quả chứng minh sự nghi ngờ nhưng không cung cấp bất kỳ sự
 │ chắc chắn nào, việc tra cứu có thể phục vụ để đưa ra ý
 │ kiến thứ hai.
-├─1 (Quét các tập tin có trọng số heuristic, tập tin thực thi, và tập tin có khả năng chứa dữ liệu thực thi.): Ví dụ về tập tin thực thi, và tập tin có khả năng chứa
+├─1 ("Quét các tập tin có trọng số heuristic, tập tin thực thi, và tập tin có khả năng chứa dữ liệu thực thi."): Ví dụ về tập tin thực thi, và tập tin có khả năng chứa
 │ dữ liệu thực thi, bao gồm tập tin Windows PE, tập tin Linux ELF,
 │ tập tin Mach-O, tập tin DOCX, tập tin ZIP, vv.
 └─2 (Quét tất cả các tập tin.)

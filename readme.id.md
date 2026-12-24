@@ -1026,13 +1026,13 @@ Lihat juga:
 
 ```
 vt_suspicion_level
-├─0 (Pindai hanya file dengan bobot heuristik.): File akan dipindai hanya jika memiliki bobot heuristik. Bobot heuristik
+├─0 ("Pindai hanya file dengan bobot heuristik."): File akan dipindai hanya jika memiliki bobot heuristik. Bobot heuristik
 │ dapat ditimbulkan dari tanda tangan yang dimaksudkan untuk menangkap sidik
 │ jari umum yang terkait dengan infeksi potensial yang tidak selalu menjamin
 │ infeksi. Pencarian, dalam kasus tersebut, dapat berfungsi untuk memberikan
 │ pendapat kedua untuk hasil yang membenarkan kecurigaan tetapi tidak
 │ memberikan kepastian apa pun.
-├─1 (Pindai file dengan bobot heuristik, file yang dapat dieksekusi, dan file yang berpotensi berisi data yang dapat dieksekusi.): Contoh file yang dapat dieksekusi, dan file yang berpotensi berisi data yang
+├─1 ("Pindai file dengan bobot heuristik, file yang dapat dieksekusi, dan file yang berpotensi berisi data yang dapat dieksekusi."): Contoh file yang dapat dieksekusi, dan file yang berpotensi berisi data yang
 │ dapat dieksekusi, termasuk file Windows PE, file Linux ELF, file Mach-O,
 │ file DOCX, file ZIP, dsb.
 └─2 (Pindai semua file.)
@@ -1130,7 +1130,7 @@ Konfigurasi untuk front-end.
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "max_login_attempts" `[int]`
-- Jumlah maksimum upaya memasukkan ke front-end. Default = 5.
+- Jumlah maksimum upaya login ke front-end. Default = 5.
 
 ##### "numbers" `[string]`
 - Bagaimana Anda ingin nomor ditampilkan? Pilih contoh yang paling sesuai untuk Anda.
@@ -1291,7 +1291,7 @@ Konfigurasi untuk PHPMailer (digunakan untuk autentikasi dua-faktor dan untuk pe
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "enable_two_factor" `[bool]`
-- Direktif ini menentukan apakah akan menggunakan 2FA untuk akun depan.
+- Direktif ini menentukan apakah akan menggunakan 2FA untuk akun front-end.
 
 ##### "enable_notifications" `[string]`
 - Jika Anda ingin diberi tahu melalui email saat upload diblokir, tentukan alamat email penerima di sini.

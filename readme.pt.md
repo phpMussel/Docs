@@ -856,7 +856,7 @@ disabled_channels
 - Tempo limite padrão a ser usado para solicitações externas? Padrão = 12 segundos.
 
 #### "signatures" (Categoria)
-Configuração para assinaturas, arquivos de assinatura, etc.
+Configuração para assinaturas, arquivos de assinaturas, etc.
 
 ##### "active" `[string]`
 - Uma lista dos arquivos de assinaturas ativos, delimitados por vírgulas. Nota: Arquivos de assinatura devem ser instalados primeiro, antes de você poder ativá-los. Para que os arquivos de teste funcionem corretamente, os arquivos de assinatura devem ser instalados e ativados.
@@ -1026,13 +1026,13 @@ Veja também:
 
 ```
 vt_suspicion_level
-├─0 (Analisar apenas arquivos com peso heurístico.): Arquivos serão analisados apenas se incorrerem em algum peso heurístico. O
+├─0 ("Analisar apenas arquivos com peso heurístico."): Arquivos serão analisados apenas se incorrerem em algum peso heurístico. O
 │ peso heurístico pode ser incorrido por meio de assinaturas destinadas a
 │ capturar impressões digitais comuns associadas a possíveis infecções que
 │ não garantem necessariamente a infecção. A pesquisa, nesses casos, pode
 │ servir para fornecer uma segunda opinião para resultados que justificam a
 │ suspeita, mas não fornecem nenhuma certeza.
-├─1 (Analisar arquivos com peso heurístico, arquivos executáveis, e arquivos potencialmente contendo dados executáveis.): Exemplos de arquivos executáveis, e arquivos potencialmente contendo dados
+├─1 ("Analisar arquivos com peso heurístico, arquivos executáveis, e arquivos potencialmente contendo dados executáveis."): Exemplos de arquivos executáveis, e arquivos potencialmente contendo dados
 │ executáveis, incluem arquivos Windows PE, arquivos Linux ELF, arquivos
 │ Mach-O, arquivos DOCX, arquivos ZIP, etc.
 └─2 (Analisar todos os arquivos.)

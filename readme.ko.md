@@ -427,9 +427,9 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 #### 3.6 2단계 인증
 
-2단계 인증 ("2FA")을 활성화해서 프론트엔드를 더 안전하게 만들 수 있습니다. 2FA가 활성화된 계정으로 로그인하면 해당 계정과 연결된 이메일 주소로 이메일이 전송됩니다. 이 이메일에는 사용자가 해당 계정으로 로그인하기 위해 사용자 이름과 비밀번호에 추가로 입력해야 하는 "2FA 코드"가 포함되어 있습니다. 이는 세션과 연결된 2FA 코드를 받고 이용하기 위해서는 계정과 연결된 이메일 주소에도 액세스할 수 있어야 하므로 계정 비밀번호를 얻는 것만으로는 해커나 잠재적 공격자가 해당 계정으로 로그인하기에 충분하지 않다는 것을 의미합니다. 따라서 프론트엔드를 더 안전하게 만듭니다.
+2단계 인증 ("2FA")을 활성화해서 프론트엔드를 더 안전하게 만들 수 있습니다. 2FA를 사용하는 계정에 로그인하면 해당 계정과 연결된 이메일 주소로 이메일이 전송됩니다. 이 이메일에는 "2FA 코드"가 포함되어 있습니다. 사용자는 이 계정으로 로그인하기 위해 사용자 이름과 비밀번호 외에도 해당 코드를 입력해야 합니다. 즉, 해커나 잠재적 공격자가 해당 계정에 로그인하려면 계정 비밀번호만으로는 충분하지 않습니다. 세션과 관련된 2FA 코드를 수신하고 활용하려면 해당 계정과 연결된 이메일 주소에 대한 액세스 권한이 있어야합니다.
 
-PHPMailer를 설치한 후 phpMussel 구성 페이지나 구성 파일을 통해 PHPMailer에 대한 구성 지시문을 채워야 합니다. 이러한 구성 지시문에 대한 더 많은 정보는 이 문서의 구성 섹션에 포함되어 있습니다. PHPMailer 구성 지시문을 채운 후 `enable_two_factor`를 `true`로 설정하세요. 이제 2단계 인증이 활성화되었을 것입니다.
+PHPMailer를 설치한 후 phpMussel 구성 페이지 또는 구성 파일을 통해 PHPMailer의 구성 지시문을 채워야합니다. 이러한 구성 지시문에 대한 자세한 내용은 이 설명서의 구성 섹션에 포함되어 있습니다. PHPMailer 설정 지시어를 채운 후에는 `enable_two_factor`를 `true`로 설정하십시오. 이제 2FA가 활성화되어야 합니다.
 
 다음으로, phpMussel이 해당 계정으로 로그인할 때 어디로 2FA 코드를 보낼지 알 수 있도록 이메일 주소를 계정과 연결해야 합니다. 이렇게 하려면 이메일 주소를 계정의 사용자 이름으로 사용하거나 (`foo@bar.tld`처럼) 일반적으로 이메일을 보낼 때처럼 이메일 주소를 사용자 이름에 포함시키세요 (`Foo Bar <foo@bar.tld>`처럼).
 
@@ -602,22 +602,22 @@ v3 boilerplate 코드의 구조는 phpMussel 조직의 다양한 phpMussel v3 �
 ##### "scan_log" `[string]`
 - 모든 검사 결과를 기록할 파일의 이름. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "scan_log_serialized" `[string]`
 - 모든 검사 결과를 기록할 파일의 이름 (serialize된 형식 사용). 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "error_log" `[string]`
 - 감지된 치명적이지 않은 오류를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "outbound_request_log" `[string]`
 - 아웃바운드 요청의 결과를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "truncate" `[string]`
 - 로그 파일이 특정 크기에 도달하면 truncate할까요? 값은 로그 파일이 truncate되기 전에 커질 수 있는 B/KB/MB/GB/TB 단위의 최대 크기입니다. 기본값인 0KB는 truncation을 비활성화합니다 (로그 파일이 무한정 커질 수 있음). 참고: 개별 로그 파일에 적용됩니다! 로그 파일의 크기는 전체적으로 고려되지 않습니다.
@@ -745,7 +745,7 @@ __*Placeholder – 설명 – 2024-04-30T18:27:49+08:00 기준 예시.*__<br />
 `{t:z}` – 시간대 (콜론 있음) – 예: +08:00.
 
 ##### "ipaddr" `[string]`
-- 연결 요청의 IP 주소를 어디에서 찾을 것인가에 대해 (Cloudflare와 같은 서비스에 유용합니다). Default (기본 설정) = REMOTE_ADDR. 주의: 당신이 무엇을하고 있는지 모르는 한이를 변경하지 마십시오.
+- 연결 요청의 IP 주소를 어디에서 찾을 것인가에 대해 (Cloudflare와 같은 서비스에 유용합니다). Default (기본 설정) = REMOTE_ADDR. 주의: 당신이 무엇을 하고 있는지 모르는 한 이를 변경하지 마십시오.
 
 ```
 ipaddr
@@ -759,7 +759,7 @@ ipaddr
 └─…다른
 ```
 
-또한보십시오:
+참조:
 - [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
@@ -821,7 +821,7 @@ lang
 ```
 
 ##### "lang_override" `[bool]`
-- 가능할 때마다 HTTP_ACCEPT_LANGUAGE에 따라 현지화 하시겠습니까? True = 예 (Default / 기본값); False = 아니오.
+- 가능할 때마다 HTTP_ACCEPT_LANGUAGE에 따라 현지화하시겠습니까? True = 예 (Default / 기본값); False = 아니오.
 
 ##### "scan_cache_expiry" `[int]`
 - phpMussel는 스캐닝 결과를 얼마 동안 캐시해야합니까? 초이며, 기본값은 21,600 초 (6 시간)로되어 있습니다. 0으로 설정하면 캐시 비활성화됩니다.
@@ -1017,7 +1017,7 @@ Virus Total 통합 설정.
 ##### "vt_public_api_key" `[string]`
 - 옵션이지만, phpMussel은 Virus Total API를 사용하여 파일을 검색 할 수 있습니다. 바이러스, 트로이 목마, 악성 코드 및 기타 공격에 매우 효과적으로 작동합니다. 기본적으로 Virus Total API를 사용한 스캐닝은 비활성화되어 있습니다. 활성화하려면 Virus Total의 API 키가 필요합니다. 이점이 매우 크기 때문에 사용하는 것이 좋습니다. Virus Total API의 사용에 있어서는 Virus Total 문서에있는대로 이용 규정 및 지침을 준수하지 않으면 안됩니다. 이 통합 기능을 사용하기 위해서는: Virus Total와 API의 서비스 규정을 읽고 동의해야합니다. 최소 Virus Total Public API 문서의 전문을 읽고 이해하여 (VirusTotalPublic API v2.0 이후 Contents "콘텐츠"이전까지).
 
-또한보십시오:
+참조:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
@@ -1026,13 +1026,13 @@ Virus Total 통합 설정.
 
 ```
 vt_suspicion_level
-├─0 (휴리스틱 가중치가 있는 파일만 검사합니다.): 휴리스틱 가중치가 발생하는 경우에만 파일이
+├─0 ("휴리스틱 가중치가 있는 파일만 검사합니다."): 휴리스틱 가중치가 발생하는 경우에만 파일이
 │ 검색됩니다. 감염을 암시하지만 감염을 보장하지는 않는
 │ 지문을 포착하기 위한 서명에서 휴리스틱 가중치가
 │ 발생할 수 있습니다. 의심을 정당화하지만 확실성을
 │ 제공하지 않는 결과의 경우 검색을 통해 두 번째 의견을
 │ 제공할 수 있습니다.
-├─1 (휴리스틱 가중치가 있는 파일, 실행 파일, 및 잠재적으로 실행 가능 데이터가 포함된 파일을 검사합니다.): 실행 파일 및 잠재적으로 실행 데이터를 포함하는 파일의
+├─1 ("휴리스틱 가중치가 있는 파일, 실행 파일, 및 잠재적으로 실행 가능 데이터가 포함된 파일을 검사합니다."): 실행 파일 및 잠재적으로 실행 데이터를 포함하는 파일의
 │ 예로는 Windows PE 파일, Linux ELF 파일, Mach-O 파일, DOCX 파일,
 │ ZIP 파일, 등이 있습니다.
 └─2 (모든 파일을 스캔합니다.)
@@ -1053,7 +1053,7 @@ URL 스캐너 설정.
 ##### "google_api_key" `[string]`
 - 필요한 API 키가 정의되면, API는 Google Safe Browsing API 조회가 활성화됩니다.
 
-또한보십시오:
+참조:
 - [Google API Console](https://console.developers.google.com/)
 
 ##### "maximum_api_lookups" `[int]`
@@ -1069,10 +1069,10 @@ URL 스캐너 설정.
 법적 요구 사항 설정.
 
 ##### "pseudonymise_ip_addresses" `[bool]`
-- 로그 파일을 쓸 때 가명으로 하다 IP 주소? True = 예 (Default / 기본 설정); False = 아니오.
+- 로그 파일을 쓸 때 IP 주소를 가명화하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
 ##### "privacy_policy" `[string]`
-- 생성 된 페이지의 꼬리말에 표시 할 관련 개인 정보 정책 방침의 주소입니다. URL 지정, 또는 사용하지 않으려면 비워 두십시오.
+- 생성된 페이지의 바닥글에 표시할 관련 개인정보 처리방침의 주소입니다. URL을 지정하거나, 사용하지 않으려면 비워 두십시오.
 
 #### "supplementary_cache_options" (카테고리)
 보충 캐시 옵션. 참고: 이 값을 변경하면 잠재적으로 로그아웃될 수 있습니다.
@@ -1113,7 +1113,7 @@ URL 스캐너 설정.
 ##### "pdo_dsn" `[string]`
 - PDO DSN 값. Default (기본값) = "mysql:dbname=phpmussel;host=localhost;port=3306".
 
-__자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야합니까?</a>*
+__자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야 합니까?</a>*
 
 ##### "pdo_username" `[string]`
 - PDO 사용자 이름.
@@ -1127,7 +1127,7 @@ __자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master
 ##### "frontend_log" `[string]`
 - 프론트 엔드 로그인 시도를 기록하는 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "max_login_attempts" `[int]`
 - 로그인 시도 최대 횟수입니다 (프론트 엔드). Default / 기본 설정 = 5.
@@ -1234,7 +1234,7 @@ theme_mode
 ##### "uploads_log" `[string]`
 - 차단된 모든 업로드를 기록해야 하는 위치. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "forbid_on_block" `[bool]`
 - 업로드 파일이 차단 된 메시지와 함께 phpMussel에서 403 헤더를 보내야하거나 일반 200 좋은지에 대해. False = 아니오 (200); True = 예 (403) [Default / 기본 설정].
@@ -1288,7 +1288,7 @@ PHPMailer 설정 (이중 인증 및 이메일 알림에 사용됩니다).
 ##### "event_log" `[string]`
 - PHPMailer와 관련된 모든 이벤트를 기록하는 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두세요.
 
-유용한 팁: 시간 형식 placeholder를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 placeholder는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
+유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
 ##### "enable_two_factor" `[bool]`
 - 이 지시문은 프런트 엔드 계정에 2FA를 사용할지 여부를 결정합니다.
@@ -1429,7 +1429,7 @@ phpMussel과 일부 안티바이러스 공급 업체 간의 호환성 문제는 
 ### 8. <a name="SECTION8"></a>자주 묻는 질문 (FAQ)
 
 - [서명은 얼마나 자주 업데이트됩니까?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
-- [phpMussel을 사용하는 데 문제가 발생했지만 무엇을 해야할지 모르겠어요! 도와주세요!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
+- [phpMussel을 사용하는 데 문제가 발생했지만 무엇을 해야 할지 모르겠어요! 도와주세요!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [7.2.0보다 오래된 PHP 버전에서 phpMussel v3을 사용하고 싶습니다; 도울 수 있니?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [단일 phpMussel 설치를 사용하여 여러 도메인을 보호 할 수 있습니까?](#user-content-PROTECT_MULTIPLE_DOMAINS)
 - [나는 이것을 설치하거나 그것이 내 웹 사이트상에서 동작하는 것을 보장하는 시간을 보내고, 하고 싶지 않아; 그것을 할 수 있습니까? 나는 당신을 고용 할 수 있습니까?](#user-content-PAY_YOU_TO_DO_IT)
@@ -1439,7 +1439,7 @@ phpMussel과 일부 안티바이러스 공급 업체 간의 호환성 문제는 
 - [나는 프로젝트에 공헌하고 싶다; 이것은 수 있습니까?](#user-content-WANT_TO_CONTRIBUTE)
 - [파일을 검사할 때 파일에 대한 특정 세부 정보에 액세스하는 방법은 무엇인가요?](#user-content-SCAN_DEBUGGING)
 - [블랙리스트 – 화이트리스트 – 그레이리스트 – 그들은 무엇이며 어떻게 사용합니까?](#user-content-BLACK_WHITE_GREY)
-- ["PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야합니까?](#user-content-HOW_TO_USE_PDO)
+- ["PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야 합니까?](#user-content-HOW_TO_USE_PDO)
 - [내 업로드 기능이 비동기입니다 (예를 들어, ajax, ajaj, json 등을 사용합니다). 업로드가 차단되면 특별한 메시지 나 경고가 표시되지 않습니다. 무슨 일이야?](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel이 EICAR를 감지 할 수 있습니까?](#user-content-DETECT_EICAR)
 
@@ -1447,7 +1447,7 @@ phpMussel과 일부 안티바이러스 공급 업체 간의 호환성 문제는 
 
 업 데이트 빈도는 서명 파일에 따라 다릅니다. phpMussel 서명 파일의 모든 메인테이너가 자주 업 데이트를 시도하지만, 우리의 여러분에게는 그 밖에도 다양한 노력이있어, 우리는 프로젝트 외부에서 생활하고 있으며, 아무도 재정적으로 보상되지 않는, 따라서 정확한 업 데이트 일정은 보장되지 않습니다. 일반적으로 충분한 시간이 있으면 서명이 업 데이트됩니다. 당신이 뭔가를 제공 할 수 있다면, 원조는 항상 높게 평가됩니다.
 
-#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>phpMussel을 사용하는 데 문제가 발생했지만 무엇을 해야할지 모르겠어요! 도와주세요!
+#### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>phpMussel을 사용하는 데 문제가 발생했지만 무엇을 해야 할지 모르겠어요! 도와주세요!
 
 - 당신은 최신 소프트웨어 버전을 사용하고 있습니까? 당신은 최신 서명 파일 버전을 사용하고 있습니까? 그렇지 않은 경우, 먼저 업 데이트하십시오. 문제가 해결되지 여부를 확인하십시오. 그것이 계속되면 읽어보십시오.
 - 당신은 문서를 확인 했습니까? 만약 그렇지 않으면, 그렇지하십시오. 문서를 사용하여 문제를 해결할 수 없는 경우, 계속 읽어보십시오.
@@ -1478,11 +1478,11 @@ phpMussel과 일부 안티바이러스 공급 업체 간의 호환성 문제는 
 
 #### <a name="ACCEPT_OR_OFFER_WORK"></a>나는 개발자, 웹 사이트 디자이너, 또는 프로그래머입니다. 이 프로젝트 관련 작업을 할 수 있습니까?
 
-예. 우리의 라이센스는이를 금지하지 않습니다.
+예. 우리의 라이선스는 이를 금지하지 않습니다.
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>나는 프로젝트에 공헌하고 싶다; 이것은 수 있습니까?
 
-예. 프로젝트에 기여 환영합니다. 자세한 내용은 "CONTRIBUTING.md"를 참조하십시오.
+예. 프로젝트에 기여를 환영합니다. 자세한 내용은 "CONTRIBUTING.md"를 참조하십시오.
 
 #### <a name="SCAN_DEBUGGING"></a>파일을 검사할 때 파일에 대한 특정 세부 정보에 액세스하는 방법은 무엇인가요?
 
@@ -1564,7 +1564,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 서명 파일 전체를 비활성화하거나 제거하지 않고 특정 서명에 의해 발생한 문제를 해결해야하는 경우 서명 그레이리스트가 도움이됩니다.
 
-#### <a name="HOW_TO_USE_PDO"></a>"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야합니까?
+#### <a name="HOW_TO_USE_PDO"></a>"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야 합니까?
 
 "PDO"는 "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)"의 약어입니다 (PHP 데이터 객체). PHP가 다양한 PHP 응용 프로그램에서 일반적으로 사용하는 일부 데이터베이스 시스템에 연결할 수 있도록 인터페이스를 제공합니다.
 
@@ -1893,11 +1893,11 @@ phpMussel은 마케팅이나 광고 목적으로 정보를 수집하거나 처�
 
 #### 9.7 GDPR/DSGVO
 
-일반 데이터 보호 규정 (GDPR)은 2018 년 5 월 25 일부터 효력을 발생하는 유럽 연합 (EU)의 규정입니다. 이 규정의 주요 목표는 EU 시민과 주민들에게 개인 정보를 통제하고 프라이버시 및 개인 정보와 관련하여 EU 내 규정을 통일하는 것입니다.
+일반 데이터 보호 규정 (GDPR)은 2018 년 5 월 25 일부터 효력을 발생한 유럽 연합 (EU)의 규정입니다. 이 규정의 주요 목표는 EU 시민과 주민들에게 개인 정보를 통제하고 프라이버시 및 개인 정보와 관련하여 EU 내 규정을 통일하는 것입니다.
 
-이 규정에는 유럽 연합 (EU)의 "데이터 주체"에 대한 "[개인 식별 정보](https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4)"(PII) 처리와 관련된 특정 조항이 포함되어 있습니다 ("데이터 주체"는 식별 된 또는 식별 가능한 자연인을 의미합니다). 규정을 준수하려면 "기업"(규정에 정의 된대로) 및 관련 시스템 및 프로세스가 수행해야하는 몇 가지 사항이 있습니다 : 표준으로 "디자인에 의한 개인 정보 보호"구현; 최대한 높은 개인 정보 설정 사용; 저장된 정보 나 처리 된 정보에 대한 안전 장치 구현 (여기에는 다음이 포함됩니다 : 데이터의 pseudonymisation 또는 완전한 anonymisation 구현); 데이터 수집 유형, 처리 방법, 이유, 보유 기간 및 제 3 자와의 공유 여부를 모호하지 않게 선언하십시오; 제 3 자와 공유하는 데이터의 유형, 방법, 이유 등을 설명합니다.
+이 규정에는 유럽 연합 (EU)의 "데이터 주체"에 대한 "[개인 식별 정보](https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4)"(PII) 처리와 관련된 특정 조항이 포함되어 있습니다 ("데이터 주체"는 식별 된 또는 식별 가능한 자연인을 의미합니다). 규정을 준수하려면 "기업"(규정에 정의된대로) 및 관련 시스템 및 프로세스가 수행해야 하는 몇 가지 사항이 있습니다 : 표준으로 "디자인에 의한 개인 정보 보호"구현; 최대한 높은 개인 정보 설정 사용; 저장된 정보 나 처리 된 정보에 대한 안전 장치 구현 (여기에는 다음이 포함됩니다 : 데이터의 pseudonymisation 또는 완전한 anonymisation 구현); 데이터 수집 유형, 처리 방법, 이유, 보유 기간 및 제 3 자와의 공유 여부를 모호하지 않게 선언하십시오; 제 3 자와 공유하는 데이터의 유형, 방법, 이유 등을 설명합니다.
 
-규정에 정의 된대로 합법적 인 근거가없는 한 데이터를 처리 할 수 없습니다. 이것은 다음을 의미합니다 : 처리는 법적 의무를 준수하여 수행되어야합니다, 또는, 명백하고, 정보에 입각하고, 모호하지 않은 동의가 데이터 주체로부터 얻어진 후에 만 그것을 행한다.
+규정에 정의된 대로 합법적인 근거가 없는 한 데이터를 처리할 수 없습니다. 이것은 다음을 의미합니다: 처리는 법적 의무를 준수하여 수행되어야 합니다. 또는 명백하고, 정보에 입각한, 모호하지 않은 동의를 데이터 주체로부터 얻은 경우에만 처리합니다.
 
 규제의 일부 측면은 시간이 지남에 따라 변경 될 수 있습니다. 구식 정보의 확산을 피하기 위해, 관련 정보를 여기에 포함하는 대신 권위있는 출처에서 규제에 대해 배우는 것이 더 좋습니다 (여기에 포함 된 정보가 오래 될 수 있습니다).
 

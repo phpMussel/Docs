@@ -128,16 +128,17 @@ if (!isset($_GET['language'])) {
                 $Iterant = 1;
                 foreach ($Choices as $Choice => $Value) {
                     $Value = $Data->getString($Value) ?: $Value;
-                    if ($Type === 'string') {
-                        $Value = '"' . $Value . '"';
-                    } elseif ($Type === 'bool') {
-                        $Value = $Value ? 'true' : 'false';
-                    }
                     if (strpos($Value, "\n")) {
                         $Value = explode("\n", $Value);
+                        $Value[0] = '"' . $Value[0] . '"';
                         $Value[1] = wordwrap($Value[1], 76, ($Iterant === $Number ? "\n  " : "\n│ "));
                         $Final .= ($Iterant === $Number ? '└─' : '├─') . $Choice . ' (' . $Value[0] . '): ' . $Value[1] . "\n";
                     } else {
+                        if ($Type === 'string') {
+                            $Value = '"' . $Value . '"';
+                        } elseif ($Type === 'bool') {
+                            $Value = $Value ? 'true' : 'false';
+                        }
                         $Final .= ($Iterant === $Number ? '└─' : '├─') . $Choice . ' (' . $Value . ")\n";
                     }
                     $Iterant++;

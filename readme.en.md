@@ -1026,13 +1026,13 @@ See also:
 
 ```
 vt_suspicion_level
-├─0 (Scan only files with heuristic weight.): Files will be scanned only if they incur some heuristic weight. Heuristic
+├─0 ("Scan only files with heuristic weight."): Files will be scanned only if they incur some heuristic weight. Heuristic
 │ weight can be incurred from signatures intended to catch common fingerprints
 │ associated with potential infection which don't necessarily guarantee
 │ infection. The lookup, in such cases, can serve to provide a second opinion
 │ for results which justify suspicion but don't otherwise provide any
 │ certainty.
-├─1 (Scan files with heuristic weight, executable files, and files potentially containing executable data.): Examples of executable files, and files potentially containing executable
+├─1 ("Scan files with heuristic weight, executable files, and files potentially containing executable data."): Examples of executable files, and files potentially containing executable
 │ data, includes Windows PE files, Linux ELF files, Mach-O files, DOCX files,
 │ ZIP files, etc.
 └─2 (Scan all files.)

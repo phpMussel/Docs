@@ -1026,12 +1026,12 @@ Siehe auch:
 
 ```
 vt_suspicion_level
-├─0 (Scannen nur Dateien mit heuristischem Gewicht.): Dateien werden nur gescannt wenn sie ein heuristisches Gewicht haben.
+├─0 ("Scannen nur Dateien mit heuristischem Gewicht."): Dateien werden nur gescannt wenn sie ein heuristisches Gewicht haben.
 │ Heuristisches Gewicht kann aus Signaturen entstehen die gemeinsame
 │ Fingerabdrücke erfassen, die eine Infektion nahelegen aber keine Infektion
 │ garantieren. Für Ergebnissen die einen Verdacht rechtfertigen aber keine
 │ Gewissheit geben, kann die Lookup dazu dienen eine zweite Meinung dienen.
-├─1 (Scannen Dateien mit heuristischem Gewicht, ausführbare Dateien, und Dateien die möglicherweise ausführbare Daten enthalten.): Beispiele für ausführbare Dateien, und Dateien die möglicherweise
+├─1 ("Scannen Dateien mit heuristischem Gewicht, ausführbare Dateien, und Dateien die möglicherweise ausführbare Daten enthalten."): Beispiele für ausführbare Dateien, und Dateien die möglicherweise
 │ ausführbare Daten enthalten, umfassen Windows PE-Dateien, Linux
 │ ELF-Dateien, Mach-O-Dateien, DOCX-Dateien, ZIP-Dateien, usw.
 └─2 (Scannen alle Dateien.)
