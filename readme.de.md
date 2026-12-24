@@ -1844,35 +1844,35 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - „admin“ - Eingeloggt.
 
 ##### 9.3.3 PROTOKOLLROTATION
 
-Möglicherweise möchten Sie Protokolle nach einer gewissen Zeit löschen, oder müssen dies gesetzlich tun (d.h., die Zeitspanne, die für die Aufbewahrung von Protokolldateien gesetzlich zulässig ist, kann gesetzlich beschränkt sein). Sie können dies erreichen, indem Sie Datums/Zeitmarkierungen in die Namen Ihrer Protokolldateien einfügen, die in Ihrer Paketkonfiguration festgelegt sind (z.B., `{yyyy}-{mm}-{dd}.log`), und dann Aktivieren der Protokollrotation (Protokollrotation ermöglicht es Ihnen, einige Aktionen in Protokolldateien durchzuführen, wenn bestimmte Limits überschritten werden).
+Möglicherweise möchten Sie Protokolle nach einer bestimmten Zeit löschen oder sind gesetzlich dazu verpflichtet (d.h. die Zeitspanne, für die Sie Protokolle rechtmäßig aufbewahren dürfen, kann gesetzlich begrenzt sein). Sie können dies erreichen, indem Sie Datums-/Zeitmarkierungen in die Namen Ihrer Protokolldateien aufnehmen, wie in Ihrer Paketkonfiguration angegeben (z.B. `{yyyy}-{mm}-{dd}.log`), und dann die Protokollrotation aktivieren (mit der Protokollrotation können Sie eine Aktion auf Protokolldateien ausführen, wenn festgelegte Limits überschritten werden).
 
-Beispielsweise: Wenn ich gesetzlich dazu verpflichtet wäre, Protokolldateien nach 30 Tagen zu löschen, könnte ich `{dd}.log` in den Namen meiner Protokolldateien angeben (`{dd}` steht für Tage), setze den Wert von `log_rotation_limit` auf 30, und setze den Wert von `log_rotation_action` auf `Delete`.
+Beispielsweise: Wenn ich gesetzlich dazu verpflichtet wäre, Protokolle nach 30 Tagen zu löschen, könnte ich `{dd}.log` in den Namen meiner Protokolldateien angeben (`{dd}` steht für Tage), den Wert von `log_rotation_limit` auf 30 und den Wert von `log_rotation_action` auf `Delete` setzen.
 
-Umgekehrt, wenn Sie Protokolldateien für einen längeren Zeitraum aufbewahren müssen, Sie könnten entweder überhaupt keine Protokollrotation verwenden, oder Sie könnten den Wert von `log_rotation_action` auf `Archive` setzen, um Protokolldateien zu komprimieren, wodurch der Gesamtbetrag des belegten Speicherplatzes reduziert wird.
+Umgekehrt können Sie, wenn Sie Protokolle über einen längeren Zeitraum aufbewahren müssen, entweder überhaupt keine Protokollrotation verwenden oder den Wert von `log_rotation_action` auf `Archive` setzen, um Protokolldateien zu komprimieren und so den insgesamt belegten Speicherplatz zu verringern.
 
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `log_rotation_limit`
 - `general` -> `log_rotation_action`
 
-##### 9.3.4 PROTOKOLL-TRUNKIERUNG
+##### 9.3.4 PROTOKOLL-KÜRZUNG
 
-Es ist auch möglich, um einzelne Protokolldateien zu trunkieren, wenn sie eine bestimmte Größe überschreiten, falls Sie dies benötigen oder tun möchten.
+Es ist auch möglich, einzelne Protokolldateien zu kürzen, wenn sie eine bestimmte Größe überschreiten, falls Sie dies benötigen oder möchten.
 
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `truncate`
 
-##### 9.3.5 IP-ADRESSE PSEUDONYMISIERUNG
+##### 9.3.5 PSEUDONYMISIERUNG VON IP-ADRESSEN
 
-Erstens, wenn Sie mit dem Begriff nicht vertraut sind, „Pseudonymisierung“ bezieht sich auf die Verarbeitung personenbezogener Daten, so dass sie ohne zusätzliche Informationen nicht mehr für eine bestimmte Person identifiziert werden können, und vorausgesetzt, dass diese zusätzlichen Informationen getrennt aufbewahrt werden, und vorbehaltlich technischer und organisatorischer Maßnahmen, um sicherzustellen, dass personenbezogene Daten für keine natürliche Person identifiziert werden können.
+Zunächst, falls Ihnen der Begriff nicht vertraut ist: „Pseudonymisierung“ bezeichnet die Verarbeitung personenbezogener Daten in einer Weise, dass sie ohne Hinzuziehung zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können, sofern diese zusätzlichen Informationen gesondert aufbewahrt werden und technischen und organisatorischen Maßnahmen unterliegen, die gewährleisten, dass die personenbezogenen Daten keiner natürlichen Person zugewiesen werden können.
 
-Die folgenden Ressourcen können helfen, es genauer zu erklären:
+Die folgenden Ressourcen können helfen, sie genauer zu erklären:
 - [[johner-institut.de] Anonymisierung und Pseudonymisierung](https://www.johner-institut.de/blog/gesundheitswesen/anonymisierung-und-pseudonymisierung/)
-- [[datenschutzbeauftragter-info.de] Pseudonymisierung – was ist das eigentlich?](https://www.datenschutzbeauftragter-info.de/pseudonymisierung-was-ist-das-eigentlich/)
+- [[datenschutzbeauftragter-info.de] Pseudonymisierung – was ist das eigentlich?](https://www.dr-datenschutz.de/pseudonymisierung-wie-funktioniert-das-eigentlich/)
 - [[Wikipedia] Anonymisierung und Pseudonymisierung](https://de.wikipedia.org/wiki/Anonymisierung_und_Pseudonymisierung)
 
-Unter gewissen Umständen sind Sie gesetzlich dazu verpflichtet, alle PII, die gesammelt, verarbeitet oder gespeichert werden, zu anonymisieren oder zu pseudonymisieren. Obwohl dieses Konzept schon seit einiger Zeit besteht, erwähnt und ermutigt die GDPR/DSGVO ausdrücklich die „Pseudonymisierung“ der PII.
+Unter bestimmten Umständen können Sie gesetzlich verpflichtet sein, alle erhobenen, verarbeiteten oder gespeicherten personenbezogenen Daten zu anonymisieren oder zu pseudonymisieren. Obwohl dieses Konzept schon seit einiger Zeit existiert, erwähnt die GDPR/DSGVO die „Pseudonymisierung“ ausdrücklich und fördert sie besonders.
 
-phpMussel ist in der Lage, IP-Adressen zu pseudonymisieren, wenn Sie sie protokollieren, wenn Sie dies benötigen oder tun möchten. Wenn phpMussel IP-Adressen pseudonymisiert, wird das letzte Oktett von IPv4-Adressen und alles nach dem zweiten Teil von IPv6-Adressen durch ein „x“ dargestellt (runden effektiv IPv4-Adressen in Subnetz 24 und IPv6-Adressen in Subnetz 32 ab).
+phpMussel ist in der Lage, IP-Adressen beim Protokollieren zu pseudonymisieren, falls Sie dies benötigen oder möchten. Wenn phpMussel IP-Adressen beim Protokollieren pseudonymisiert, werden das letzte Oktett von IPv4-Adressen und alles nach dem zweiten Teil von IPv6-Adressen durch ein „x“ ersetzt (wodurch IPv4-Adressen effektiv auf die Anfangsadresse des 24er-Subnetzes, zu dem sie gehören, und IPv6-Adressen auf die Anfangsadresse des 32er-Subnetzes, zu dem sie gehören, abgerundet werden).
 
 *Relevante Konfigurationsdirektiven:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1925,4 +1925,4 @@ Alternativ gibt es bei Wikipedia einen kurzen (nicht maßgeblichen) Überblick �
 ---
 
 
-Zuletzt aktualisiert: 18. Dezember 2026 (2026.12.18).
+Zuletzt aktualisiert: 25. Dezember 2026 (2026.12.25).

@@ -1841,11 +1841,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Conectado.
 
 ##### 9.3.3 ROTAÇÃO DE REGISTRO
 
-Você pode querer purgar os registros após um período de tempo, ou pode ser obrigado a fazê-lo por lei (ou seja, a quantidade de tempo permitida legalmente para você manter registros pode ser limitada por lei). Você pode conseguir isso incluindo marcadores de data/hora nos nomes de seus arquivos de log conforme especificado pela sua configuração de pacote (por exemplo, `{yyyy}-{mm}-{dd}.log`) e, em seguida, ativando a rotação de registro (a rotação de registro permite que você execute alguma ação nos arquivos de log quando os limites especificados são excedidos).
+Você pode querer apagar os registros após certo período, ou pode ser obrigado a fazê-lo por lei (ou seja, o período pelo qual você pode manter registros legalmente pode ser limitado por lei). Você pode conseguir isso incluindo marcadores de data/hora nos nomes de seus arquivos de log conforme especificado pela sua configuração de pacote (por exemplo, `{yyyy}-{mm}-{dd}.log`) e, em seguida, ativando a rotação de registro (a rotação de registro permite que você execute alguma ação nos arquivos de log quando os limites especificados são excedidos).
 
-Por exemplo: Se eu fosse legalmente obrigado a deletar registros após 30 dias, eu poderia especificar `{dd}.log` nos nomes dos meus arquivos de log (`{dd}` representa dias), definir o valor de `log_rotation_limit` para 30 e, em seguida, definir o valor de `log_rotation_action` para `Delete`.
+Por exemplo, se eu fosse legalmente obrigado a excluir registros após 30 dias, poderia especificar `{dd}.log` nos nomes dos meus arquivos de log (`{dd}` representa dias), definir o valor de `log_rotation_limit` como 30 e, em seguida, definir o valor de `log_rotation_action` como `Delete`.
 
-Por outro lado, se você precisar reter o registros por um longo período de tempo, você poderia optar por não usar a rotação de registro em tudo, ou você pode definir o valor de `log_rotation_action` para `Archive`, para compactar arquivos de log, reduzindo assim a quantidade total de espaço em disco que eles ocupam.
+Por outro lado, se você precisar reter registros por um longo período, pode optar por não usar a rotação de registros, ou pode definir o valor de `log_rotation_action` como `Archive`, para compactar arquivos de log, reduzindo assim a quantidade total de espaço em disco que eles ocupam.
 
 *Diretivas de configuração relevantes:*
 - `general` -> `log_rotation_limit`
@@ -1860,11 +1860,11 @@ Também é possível truncar arquivos de log individuais quando eles excedem um 
 
 ##### 9.3.5 PSEUDONIMIZAÇÃO DE ENDEREÇOS IP
 
-Em primeiro lugar, se você não estiver familiarizado com o termo, "pseudonimização" refere-se ao processamento de dados pessoais como tal que não pode ser identificado a nenhuma pessoa específica sem informações suplementares, e desde que tais informações suplementares sejam mantidas separadamente e sujeitas a medidas técnicas e organizacionais para assegurar que os dados pessoais não possam ser identificados a nenhuma pessoa natural.
+Em primeiro lugar, se você não estiver familiarizado com o termo, "pseudonimização" refere-se ao tratamento de dados pessoais de tal forma que eles não possam mais ser atribuídos a um titular de dados específico sem recorrer a informações suplementares, desde que essas informações suplementares sejam mantidas separadamente e sujeitas a medidas técnicas e organizacionais destinadas a garantir que os dados pessoais não sejam atribuídos a uma pessoa natural identificada ou identificável.
 
-Em algumas circunstâncias, você pode ser legalmente obrigado a anonimizar ou pseudonimizar qualquer PII coletada, processada ou armazenada. Embora este conceito já existe há algum tempo, o GDPR/DSGVO menciona notavelmente, e especificamente incentiva a "pseudonimização".
+Em algumas circunstâncias, você pode ser legalmente obrigado a anonimizar ou pseudonimizar qualquer PII coletada, processada ou armazenada. Embora esse conceito exista há algum tempo, o GDPR/DSGVO menciona expressamente a "pseudonimização" e a incentiva de forma específica.
 
-O phpMussel é capaz de pseudonimizar endereços IP ao registrá-los, se isso for algo que você possa precisar ou desejar fazer. Quando o phpMussel pseudonimiza os endereços IP, quando registrado, o octeto final dos endereços IPv4, e tudo após a segunda parte dos endereços IPv6 é representado por um "x" (efetivamente arredondando endereços IPv4 para o endereço inicial da 24ª sub-rede em que eles são fatorados em, e endereços IPv6 para o endereço inicial da 32ª sub-rede em que eles são fatorados em).
+O phpMussel é capaz de pseudonimizar endereços IP ao registrá-los, se isso for algo que você possa precisar ou desejar fazer. Quando o phpMussel pseudonimiza endereços IP ao registrá-los, o último octeto dos endereços IPv4 e tudo o que vem após a segunda parte dos endereços IPv6 são representados por um "x" (na prática, arredondando os endereços IPv4 para o endereço inicial da sub-rede /24 em que se encontram e os endereços IPv6 para o endereço inicial da sub-rede /32 em que se encontram).
 
 *Diretivas de configuração relevantes:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1914,4 +1914,4 @@ Como alternativa, há uma breve visão geral (não oficial) do GDPR/DSGVO dispon
 ---
 
 
-Última Atualização: 20 de Dezembro de 2026 (2026.12.20).
+Última Atualização: 25 de Dezembro de 2026 (2026.12.25).

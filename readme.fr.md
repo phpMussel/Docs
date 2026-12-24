@@ -1848,11 +1848,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Connecté.
 
 ##### 9.3.3 ROTATION DES JOURNAUX
 
-Vous voudrez peut-être purger les journaux après un certain temps, ou peut être requis de le faire par la loi (c'est à dire, la durée légale de la conservation des journaux peut être limitée par la loi). Vous pouvez y parvenir en incluant des marqueurs de date/heure dans les noms de vos fichiers journaux (par exemple, `{yyyy}-{mm}-{dd}.log`), conformément à la configuration de votre package, puis en activant la rotation des journaux (la rotation des journaux vous permet d'effectuer des actions sur les fichiers journaux lorsque les limites spécifiées sont dépassées).
+Vous voudrez peut-être purger les journaux après un certain temps, ou la loi peut vous y obliger (c'est-à-dire que la durée légale de conservation des journaux peut être limitée par la loi). Vous pouvez y parvenir en incluant des marqueurs de date/heure dans les noms de vos fichiers journaux (par exemple, `{yyyy}-{mm}-{dd}.log`), conformément à la configuration de votre paquet, puis en activant la rotation des journaux (la rotation des journaux vous permet d'effectuer des actions sur les fichiers journaux lorsque les limites spécifiées sont dépassées).
 
-Par exemple : Si j'étais légalement tenu de supprimer les journaux après 30 jours, je pourrais spécifier `{dd}.log` dans les noms de mes fichiers journaux (`{dd}` représente les jours), définir la valeur de `log_rotation_limit` à 30, et définir la valeur de `log_rotation_action` à `Delete`.
+Par exemple : si j'étais légalement tenu de supprimer les journaux après 30 jours, je pourrais spécifier `{dd}.log` dans les noms de mes fichiers journaux (`{dd}` représente les jours), définir la valeur de `log_rotation_limit` à 30, et définir la valeur de `log_rotation_action` à `Delete`.
 
-À l'inverse, si vous devez conserver les journaux pendant une période prolongée, vous ne pouvez pas utiliser la rotation des journaux, ou vous pouvez définir la valeur de `log_rotation_action` à `Archive`, pour compresser les fichiers journaux, réduisant ainsi la quantité totale d'espace disque qu'ils occupent.
+À l'inverse, si vous devez conserver les journaux pendant une période prolongée, vous pouvez ne pas utiliser la rotation des journaux, ou vous pouvez définir la valeur de `log_rotation_action` à `Archive`, pour compresser les fichiers journaux, réduisant ainsi la quantité totale d'espace disque qu'ils occupent.
 
 *Directives de configuration pertinentes :*
 - `general` -> `log_rotation_limit`
@@ -1860,22 +1860,22 @@ Par exemple : Si j'étais légalement tenu de supprimer les journaux après 30 
 
 ##### 9.3.4 TRONCATION DES JOURNAUX
 
-Il est également possible de tronquer des fichiers journaux individuels lorsqu'ils dépassent une certaine taille, si c'est quelque chose que vous pourriez avoir besoin ou que vous voulez faire.
+Il est également possible de tronquer des fichiers journaux individuels lorsqu'ils dépassent une certaine taille, si vous en avez besoin ou si vous le souhaitez.
 
 *Directives de configuration pertinentes :*
 - `general` -> `truncate`
 
 ##### 9.3.5 PSEUDONYMISATION D'ADRESSE IP
 
-Premièrement, si vous n'êtes pas familier avec le terme, « pseudonymisation » se réfère au traitement des données personnelles en tant que tel, il ne peut plus être identifié à une personne concernée sans information supplémentaire, et à condition que ces informations supplémentaires soient conservées séparément, et soumis à des mesures techniques et organisationnelles pour s'assurer que les données personnelles ne peuvent être identifiées à aucune personnes naturelles.
+Tout d'abord, si vous n'êtes pas familier avec le terme, « pseudonymisation » désigne le traitement de données à caractère personnel de telle façon que celles-ci ne puissent plus être attribuées à une personne concernée précise sans avoir recours à des informations supplémentaires, pour autant que ces informations supplémentaires soient conservées séparément et soumises à des mesures techniques et organisationnelles afin de garantir que les données à caractère personnel ne soient pas attribuées à une personne physique identifiée ou identifiable.
 
 Les ressources suivantes peuvent aider à l'expliquer plus en détail :
 - [[les-infostrateges.com] RGPD : entre anonymisation et pseudonymisation](https://www.les-infostrateges.com/actu/18012505/rgpd-entre-anonymisation-et-pseudonymisation)
 - [[Wikipedia] Pseudonymisation](https://fr.wikipedia.org/wiki/Pseudonymisation)
 
-Dans certaines circonstances, vous pouvez être légalement requis d'anonymiser ou de pseudonymiser toute PII collectée, traitée, ou stockée. Bien que ce concept existe depuis longtemps, le GDPR/DSGVO mentionne notamment, et encourage spécifiquement la « pseudonymisation ».
+Dans certaines circonstances, vous pouvez être légalement tenu d'anonymiser ou de pseudonymiser toute PII collectée, traitée ou stockée. Bien que ce concept existe depuis longtemps, le GDPR/DSGVO mentionne expressément la « pseudonymisation » et l'encourage spécifiquement.
 
-phpMussel est capable de pseudonymiser les adresses IP lors de la connexion, si c'est quelque chose que vous pourriez avoir besoin ou que vous voulez faire. Lorsque phpMussel pseudonymise les adresses IP, lorsqu'il est connecté, l'octet final des adresses IPv4, et tout ce qui suit la deuxième partie des adresses IPv6 est représenté par un « x » (arrondir efficacement les adresses IPv4 à l'adresse initiale du 24ème sous-réseau dans lequel elles sont factorisées, et les adresses IPv6 à l'adresse initiale du 32ème sous-réseau dans lequel elles sont factorisées).
+phpMussel est capable de pseudonymiser les adresses IP lors de leur journalisation, si vous en avez besoin ou si vous le souhaitez. Lorsque phpMussel pseudonymise les adresses IP lors de leur journalisation, l'octet final des adresses IPv4 et tout ce qui suit la deuxième partie des adresses IPv6 sont remplacés par un « x » (ce qui revient, en pratique, à arrondir les adresses IPv4 à l'adresse initiale du sous-réseau /24 dans lequel elles se trouvent, et les adresses IPv6 à l'adresse initiale du sous-réseau /32 dans lequel elles se trouvent).
 
 *Directives de configuration pertinentes :*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1925,4 +1925,4 @@ Sinon, il existe un bref aperçu (non officiel) de GDPR/DSGVO disponible sur Wik
 ---
 
 
-Dernière mise à jour : 18 Décembre 2026 (2026.12.18).
+Dernière mise à jour : 25 Décembre 2026 (2026.12.25).

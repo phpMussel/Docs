@@ -1840,11 +1840,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Conectado.
 
 ##### 9.3.3 ROTACIÓN DE REGISTROS
 
-Es posible que desee purgar los registros después de un período de tiempo, o posible la ley lo requiera (es decir, la cantidad de tiempo que está legalmente permitido para conservar los registros puede estar limitada por la ley). Puede lograr esto incluyendo marcadores de fecha/hora en los nombres de sus archivos de registro según lo especificado por la configuración de su paquete (por ejemplo, `{yyyy}-{mm}-{dd}.log`), y luego habilitar la rotación de registros (la rotación de registros le permite realizar alguna acción en los archivos de registro cuando se exceden los límites especificados).
+Es posible que desee purgar los registros transcurrido cierto tiempo, o que la ley se lo exija (es decir, el tiempo durante el cual se permite legalmente conservar los registros puede estar limitado por ley). Puede lograrlo incluyendo marcadores de fecha/hora en los nombres de sus archivos de registro, según lo especificado en la configuración del paquete (por ejemplo, `{yyyy}-{mm}-{dd}.log`), y luego habilitar la rotación de registros (la rotación de registros le permite realizar alguna acción en los archivos de registro cuando se exceden los límites especificados).
 
-Por ejemplo: Si se me exigiera legalmente que borrara los registros después de 30 días, podría especificar `{dd}.log` en los nombres de mis archivos de registro (`{dd}` representa días), establecer el valor de `log_rotation_limit` en 30, y establecer el valor de `log_rotation_action` en `Delete`.
+Por ejemplo: si se me exigiera legalmente borrar los registros después de 30 días, podría especificar `{dd}.log` en los nombres de mis archivos de registro (`{dd}` representa días), establecer el valor de `log_rotation_limit` en 30, y establecer el valor de `log_rotation_action` en `Delete`.
 
-Por el contrario, si está obligado a conservar registros por un período prolongado de tiempo, puede no utilizar la rotación de registros, o puede establecer el valor de `log_rotation_action` en `Archive`, para comprimir archivos de registro, lo que reduce la cantidad total de espacio en disco que ocupan.
+Por el contrario, si está obligado a conservar registros durante un período prolongado, puede no utilizar la rotación de registros o establecer el valor de `log_rotation_action` en `Archive`, para comprimir los archivos de registro, lo que reduce el espacio total en disco que ocupan.
 
 *Directivas de configuración relevantes:*
 - `general` -> `log_rotation_limit`
@@ -1852,23 +1852,23 @@ Por el contrario, si está obligado a conservar registros por un período prolon
 
 ##### 9.3.4 TRUNCAMIENTO DE REGISTROS
 
-También es posible truncar archivos de registro individuales cuando exceden un cierto tamaño, si esto es algo que podría necesitar o querer hacer.
+También es posible truncar archivos de registro individuales cuando superan un tamaño determinado, si lo necesita o lo desea.
 
 *Directivas de configuración relevantes:*
 - `general` -> `truncate`
 
 ##### 9.3.5 SEUDONIMIZACIÓN DE DIRECCIONES IP
 
-Primeramente, si no está familiarizado con el término, "seudonimización" se refiere al procesamiento de datos personales como tal que ya no se puede identificar a ningún sujeto de datos específico sin información adicional, y siempre que dicha información adicional se mantenga por separado y esté sujeta a medidas técnicas y organizativas para garantizar que los datos personales no puedan identificarse a ninguna persona física.
+En primer lugar, si no está familiarizado con el término, "seudonimización" se refiere al tratamiento de datos personales de tal manera que ya no puedan atribuirse a un interesado específico sin utilizar información adicional, siempre que dicha información adicional figure por separado y esté sujeta a medidas técnicas y organizativas destinadas a garantizar que los datos personales no se atribuyan a una persona física identificada o identificable.
 
 Los siguientes recursos pueden ayudar a explicarlo con más detalle:
 - [[confilegal.com] La importancia del seudonimización en el nuevo Reglamento de Protección de Datos](https://confilegal.com/20170129-la-importancia-del-seudonimizacion-en-el-nuevo-reglamento-de-proteccion-de-datos/)
 - [[forlopd.es] ¿Cómo me protege la seudonimización?](https://www.forlopd.es/web/blog/index.php/seudonimizacion-y-proteccion-de-datos/)
 - [[Wikipedia] Seudonimización](https://es.wikipedia.org/wiki/Seudonimizaci%C3%B3n)
 
-En algunas circunstancias, se le puede ser legalmente requerido anonimizar o seudonimizar cualquier PII recopilada, procesada, o almacenada. Aunque este concepto ha existe desde hace bastante tiempo, GDPR/DSGVO menciona especialmente, y específicamente alienta "seudonimización".
+En algunas circunstancias, se le puede exigir legalmente anonimizar o seudonimizar cualquier PII recopilada, tratada o almacenada. Aunque este concepto existe desde hace bastante tiempo, el GDPR/DSGVO menciona expresamente la "seudonimización" y la fomenta de manera específica.
 
-phpMussel es capaz de seudonimizar las direcciones IP cuando las registra, si es algo que podría necesitar o querer hacer. Cuando phpMussel seudonimizar de direcciones IP, cuando se registra, el octeto final de las direcciones IPv4, y todo lo que ocurre después de la segunda parte de las direcciones IPv6 está representado por una "x" (redondeando efectivamente las direcciones IPv4 a la dirección inicial de la 24 subred en la que tienen en cuenta, y las direcciones IPv6 a la dirección inicial de la 32 subred en la que tienen en cuenta).
+phpMussel puede seudonimizar las direcciones IP cuando las registra, si es algo que usted pueda necesitar o querer. Cuando phpMussel seudonimiza las direcciones IP al registrarlas, el último octeto de las direcciones IPv4 y todo lo que sigue a la segunda parte de las direcciones IPv6 se representa con una "x" (lo que equivale, en la práctica, a redondear las direcciones IPv4 a la dirección inicial de la subred /24 en la que se incluyen, y las direcciones IPv6 a la dirección inicial de la subred /32 en la que se incluyen).
 
 *Directivas de configuración relevantes:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1918,4 +1918,4 @@ Alternativamente, hay una breve descripción (no oficial) de GDPR/DSGVO disponib
 ---
 
 
-Última Actualización: 18 de Diciembre de 2026 (2026.12.18).
+Última Actualización: 25 de Diciembre de 2026 (2026.12.25).

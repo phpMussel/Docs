@@ -1911,4 +1911,4 @@ Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih l
 ---
 
 
-Terakhir Diperbarui: 24 Desember 2026 (2026.12.24).
+Terakhir Diperbarui: 25 Desember 2026 (2026.12.25).
