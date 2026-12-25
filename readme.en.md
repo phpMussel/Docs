@@ -922,7 +922,7 @@ __How this works.__ If your system allows only specific types of files to be upl
 __Logical order of processing.__ If the filetype is whitelisted, don't scan and don't block the file, and don't check the file against the blacklist or the greylist. If the filetype is blacklisted, don't scan the file but block it anyway, and don't check the file against the greylist. If the greylist is empty or if the greylist is not empty and the filetype is greylisted, scan the file as per normal and determine whether to block it based on the results of the scan, but if the greylist is not empty and the filetype is not greylisted, treat the file as blacklisted, therefore not scanning it but blocking it anyway.
 
 ##### "check_archives" `[bool]`
-- Attempt to check the contents of archives? False = Don't check; True = Check [Default]. Supported: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD.
+- Attempt to check the contents of archives? False = Don't check; True = Check [Default]. Supported: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
 - Carry over filesize blacklisting/whitelisting to the contents of archives? False = No (just greylist everything); True = Yes [Default].
@@ -940,10 +940,10 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - Maximum number of files to scan from within archives before aborting the scan. Default = 0 (no maximum).
 
 ##### "max_decompressed_entry_size" `[string]`
-- Maximum size that any single piece of content may be decompressed or decoded to when phpMussel scans compressed files (GZ, BZ, LZF), and the contents of PDF documents and OLE compound files (such as legacy Microsoft Office documents). Content which would exceed this size is cut off at this size. Default = 32MB. A value of zero or less restores the default (there is deliberately no setting for "no limit", because that would leave phpMussel exposed to decompression bombs). Scanning needs several times as much memory as the data being scanned, so, like the scannable_threshold directive, this value shouldn't be more than roughly one fifth of the memory allocated to PHP (phpMussel reduces the limit by itself when PHP has little memory available). This value shouldn't be more than the total size limit.
+- Maximum size that any single piece of content may be decompressed or decoded to when phpMussel scans compressed files (such as GZ, BZ, XZ, Zstandard, LZMA, Z and LZF), the files within archives (such as ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR and AR), and the contents of PDF documents and OLE compound files (such as legacy Microsoft Office documents). TAR archives aren't affected, because their contents aren't compressed. Content which would exceed this size is cut off at this size. Default = 32MB. A value of zero or less restores the default (there is deliberately no setting for "no limit", because that would leave phpMussel exposed to decompression bombs). Scanning needs several times as much memory as the data being scanned, so, like the scannable_threshold directive, this value shouldn't be more than roughly one fifth of the memory allocated to PHP (phpMussel reduces the limit by itself when PHP has little memory available). This value shouldn't be more than the total size limit.
 
 ##### "max_decompressed_total_size" `[string]`
-- Maximum combined size that all of the content extracted from a single PDF document or OLE compound file (such as a legacy Microsoft Office document) may be decompressed or decoded to when phpMussel scans the contents of that file. Once this size is reached, any further content isn't extracted. Default = 128MB. A value of zero or less restores the default. This directive exists to stop a small file from using up excessive memory when decoded. PDF documents are additionally limited according to the memory that PHP has available.
+- Maximum combined size that all of the content extracted from a single archive (such as ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR or AR), PDF document or OLE compound file (such as a legacy Microsoft Office document) may be decompressed or decoded to when phpMussel scans the contents of that file. Once this size is reached, any further content isn't extracted. Default = 128MB. A value of zero or less restores the default. This directive exists to stop a small file from using up excessive memory when decoded. Like the entry size limit, it's reduced automatically when PHP has little memory available.
 
 ##### "chameleon_from_php" `[bool]`
 - Search for PHP headers in files that are neither PHP files nor recognised archives. False = Off; True = On.
@@ -955,10 +955,10 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - Search for executable headers in files that are neither executables nor recognised archives and for executables whose headers are incorrect. False = Off; True = On.
 
 ##### "chameleon_to_archive" `[bool]`
-- Detect incorrect headers in archives and compressed files. Supported: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Off; True = On.
+- Detect incorrect headers in archives and compressed files. Supported: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Off; True = On.
 
 ##### "chameleon_to_doc" `[bool]`
-- Search for office documents whose headers are incorrect. Supported: DOC, DOCX, DOT, DOTX, ODP, ODT, ODS, PPS, PPT, PPTX, XLA, XLS, XLSX, WIZ. False = Off; True = On.
+- Search for office documents whose headers are incorrect. Supported: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Off; True = On.
 
 ##### "chameleon_to_img" `[bool]`
 - Search for images whose headers are incorrect. Supported: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Off; True = On.
@@ -1403,7 +1403,30 @@ All other signatures follow the format:
 
 `NAME:HEX:FROM:TO`
 
-Where NAME is the name to cite for that signature and HEX is a hexadecimal-encoded segment of the file intended to be matched by the given signature. FROM and TO are optional parameters, indicating from which and to which positions in the source data to check against.
+Where NAME is the name to cite for that signature and HEX is a hexadecimal-encoded segment of the file intended to be matched by the given signature. FROM and TO are optional parameters, indicating from which and to which positions in the source data to check against. When omitted (or when `*`), no restriction applies, and the signature is checked against all of the source data. For signatures which don't contain regular expressions, HEX can optionally be split into multiple parts by using `>` as a separator, in which case each part must be found, one after the other and in the same order.
+
+Offsets are counted in bytes of the data that the signature file works with (as per the types listed above, whether that's the file content, the ANSI-normalised file content, or the HTML-normalised file content). The following values are accepted for FROM and TO:
+
+Value | Valid for | Description
+---|---|---
+`*` | FROM, TO | No restriction.
+`N` (a whole number) | FROM | Skip the first N bytes.
+`N` (a whole number) | TO | Check only N bytes, starting from wherever FROM puts the start (so TO is a number of bytes to check after FROM, not a position counted from the start of the data).
+`A` | FROM | The signature must match at the very start of the data.
+`Z` | TO | The signature must match at the very end of the data (`A` and `Z` can be combined).
+`SEn` | FROM | Check only the section numbered n (counting from 0) of the file, ignoring TO.
+`Sn` | FROM | Start from the beginning of the section numbered n (counting from 0).
+`Sn+N` | FROM | Start N bytes after the beginning of the section numbered n.
+`SL` | FROM | Start from the beginning of the last section.
+`SL+N` | FROM | Start N bytes after the beginning of the last section.
+
+Notes:
+
+- Sections exist only for Portable Executable (PE) files. When the file has no section that the signature refers to, the signature is checked against all of the data.
+- When a `+N` value is followed by something other than a number (e.g., `SL+0,4000`, where other scanners would use the second number as a "maximum shift"), only the first number is used, and the rest is ignored (the signature is checked from that start position onwards, without a maximum shift).
+- Section values refer to the file as it is on disk, so they're meaningful mainly in signature files which work directly with the file content.
+- Anything else that can't be read as a number is treated as zero.
+- For signatures which contain regular expressions, `A` and `Z` are applied as start-of-data (`\A`) and end-of-data (`$`) anchors.
 
 #### *REGEX (REGULAR EXPRESSIONS)*
 Any form of regex understood and correctly processed by PHP should also be correctly understood and processed by phpMussel and its signatures. However, I'd suggest taking extreme caution when writing new regex-based signatures, because if you're not entirely sure what you're doing, there could be highly irregular and/or unexpected results. Take a look at the phpMussel source-code if you're not entirely sure about the context in which regular expressions are parsed. Also, remember that all patterns (with exception to filename, archive metadata, and MD5 patterns) must be hexadecimally encoded (foregoing pattern syntax, of course)!

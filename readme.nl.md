@@ -922,7 +922,7 @@ __Hoe dit werkt.__ Als uw systeem vergunningen alleen specifieke bestandstypen t
 __Logische volgorde van de verwerking.__ Als het bestandstype is op de whitelist, niet scannen en niet blokkeren het bestand, en niet controleer het bestand tegen de blacklist of de greylist. Als het bestandstype is op de blacklist, niet scannen het bestand maar blokkeren het niettemin, en niet controleer het bestand tegen de greylist. Als de greylist is leeg of als de greylist is niet leeg en het bestandstype is op de greylist, scannen het bestand als per normaal en bepalen als om het gebaseerd op de resultaten van de scan te blokkeren, maar als de greylist is niet leeg en het bestandstype is niet op de greylist, behandel het bestand alsof op de blacklist, dus om het niet te scannen, maar toch blokkeren het niettemin.
 
 ##### "check_archives" `[bool]`
-- Om de inhoud van archieven proberen te controleer? False = Nee (niet doen controleer); True = Ja (doen controleer) [Standaard]. Ondersteunde: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD.
+- Om de inhoud van archieven proberen te controleer? False = Nee (niet doen controleer); True = Ja (doen controleer) [Standaard]. Ondersteunde: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
 - Erven het bestandsgrootte blacklist/whitelist staat om de inhoud van archieven? False = Nee (gewoon greylist alles); True = Ja [Standaard].
@@ -955,10 +955,10 @@ __Logische volgorde van de verwerking.__ Als het bestandstype is op de whitelist
 - Zoeken naar PHP header in bestanden die niet zijn executables noch herkende archieven en naar executables waarvan de headers zijn onjuist. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_archive" `[bool]`
-- Detecteer onjuiste headers in archieven en gecomprimeerde bestanden. Ondersteunde: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZF, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Uitgeschakeld; True = Ingeschakeld.
+- Detecteer onjuiste headers in archieven en gecomprimeerde bestanden. Ondersteunde: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_doc" `[bool]`
-- Zoeken naar office documenten waarvan headers zijn onjuist. Ondersteunde: DOC, DOCX, DOT, DOTX, ODP, ODT, ODS, PPS, PPT, PPTX, XLA, XLS, XLSX, WIZ. False = Uitgeschakeld; True = Ingeschakeld.
+- Zoeken naar office documenten waarvan headers zijn onjuist. Ondersteunde: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_img" `[bool]`
 - Zoeken naar beelden waarvan headers zijn onjuist. Ondersteunde: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Uitgeschakeld; True = Ingeschakeld.

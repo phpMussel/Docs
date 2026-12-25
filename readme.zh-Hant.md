@@ -916,7 +916,7 @@ __運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或
 __運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或者明確拒絕某些類型的檔案，那麼在白名單、黑名單和灰名單中指定這些檔案類型，可以讓指令碼跳過某些檔案類型，從而提高掃描速度。 格式為 CSV（逗號分隔值）。<br /><br />__處理邏輯順序。__ 如果檔案類型在白名單中，則不掃描也不阻止該檔案，並且不將該檔案與黑名單或灰名單進行比對。 如果檔案類型在黑名單中，則不掃描該檔案，但仍然阻止它，並且不將該檔案與灰名單進行比對。 如果灰名單為空，或者灰名單不為空且該檔案類型在灰名單中，則照常掃描該檔案，並根據掃描結果決定是否阻止它；但如果灰名單不為空且該檔案類型不在灰名單中，則將該檔案視為在黑名單中，因此不掃描它，但仍然阻止它。
 
 ##### 「check_archives」 `[bool]`
-- 嘗試檢查壓縮檔的內容嗎？ False（假） = 不檢查； True（真） = 檢查【預設】。 支援：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZF、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。
+- 嘗試檢查壓縮檔的內容嗎？ False（假） = 不檢查； True（真） = 檢查【預設】。 支援：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、ISO、JAR、LHA/LZH、LZF、LZMA、PHAR、RAR、TAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、Z、ZIP、ZSTD。
 
 ##### 「filesize_archives」 `[bool]`
 - 將檔案大小黑名單/白名單沿用到壓縮檔內容嗎？ False（假） = 否（僅將所有內容列入灰名單）； True（真） = 是【預設】。
@@ -949,10 +949,10 @@ __運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或
 - 在既不是可執行檔也不是可識別壓縮檔的檔案中搜尋可執行檔標頭，並搜尋標頭不正確的可執行檔。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 「chameleon_to_archive」 `[bool]`
-- 偵測壓縮檔和壓縮檔案中不正確的標頭。 支援：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZF、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。 False（假） = 關閉； True（真） = 開啟。
+- 偵測壓縮檔和壓縮檔案中不正確的標頭。 支援：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 「chameleon_to_doc」 `[bool]`
-- 搜尋標頭不正確的辦公文檔。 支援：DOC、DOCX、DOT、DOTX、ODP、ODT、ODS、PPS、PPT、PPTX、XLA、XLS、XLSX、WIZ。 False（假） = 關閉； True（真） = 開啟。
+- 搜尋標頭不正確的辦公文檔。 支援：DOC、DOCM、DOCX、DOT、DOTM、DOTX、ODF、ODG、ODP、ODS、ODT、OTG、OTP、OTS、OTT、POT、POTM、POTX、PPA、PPAM、PPS、PPSM、PPSX、PPT、PPTM、PPTX、SLDM、SLDX、WIZ、XLA、XLAM、XLM、XLS、XLSB、XLSM、XLSX、XLT、XLTM、XLTX、XLW。 False（假） = 關閉； True（真） = 開啟。
 
 ##### 「chameleon_to_img」 `[bool]`
 - 搜尋標頭不正確的圖片。 支援：BMP、DIB、PNG、GIF、JPEG、JPG、XCF、PSD、PDD、WEBP。 False（假） = 關閉； True（真） = 開啟。

@@ -58,24 +58,6 @@ In the translated readmes, instructions that tell users to click a particular bu
 
 Comparing what's actually mentioned in the authoritative source (`readme.en.md`) against what's revealed by recent conversation contexts, recent changes and commits (at `phpMussel/Core`), changelogs, etc may reveal potential `GAPS.md` tasks which aren't yet listed in this file, and comparing what's actually mentioned against an analysis of the codebase may likewise reveal such potential tasks, or at least may reveal unanswered questions worth discussing which may in turn reveal such potential tasks. This would be worth doing.
 
-## 6. Update the lists of supported formats
-
-The "Supported:" lists in the `check_archives`, `chameleon_to_archive` and `chameleon_to_doc` directive descriptions (whose source text is in `phpMussel/FrontEnd/l10n/<language>.yml`, from which the readmes are generated) have fallen behind what `phpMussel/Core` actually supports.
-
-- Archive and compressed formats which the Core handlers can read but which aren't listed: TAR, ISO 9660 (including Joliet, Rock Ridge and zisofs), PHAR, Z (LZW) and LZMA (legacy `.lzma`).
-- Office formats handled by the chameleon attack detection (`CHAMELEON_OFFICE_OLE`, `CHAMELEON_OFFICE_OOXML` and `CHAMELEON_OFFICE_ODF` in `Scanner.php`) but which aren't listed for `chameleon_to_doc`: macro-enabled and template variants (e.g., DOCM, DOTM, XLSM, XLSB, XLTX, PPTM, POTX, PPSX, SLDX) and the other OpenDocument types (ODG, ODF, OTT, OTS, OTP, OTG), among others.
-- The reverse should also be checked: whether every format listed is actually supported (e.g., LZF and LZIP are listed for `chameleon_to_archive`, whereas the `CHAMELEON_ARCHIVES` table in `Scanner.php` contains no LZF entry).
-
-Because the English strings are the source for every translation, the English string should be corrected first, and the other languages then updated to match.
-
-## 7. Update the `max_decompressed_entry_size` and `max_decompressed_total_size` descriptions
-
-The descriptions of these directives only mention GZ, BZ and LZF (and, for the entry size, PDF documents and OLE compound files). In `phpMussel/Core`, both limits are now applied across many more handlers (e.g., 7z, XZ, Zstandard, CAB, ISO and LHA). The wording should be revised so that it correctly describes where the limits apply, preferably without a hard-coded list that would become outdated again.
-
-## 8. Document the signature offset syntax
-
-Section 6 of the readme ("Signature format") describes `FROM` and `TO` only as "positions in the source data". `Scanner::dataConfineByOffsets()` in `phpMussel/Core` accepts several forms, including plain numeric offsets, `*` (no limit), `A` and `Z` (anchors), `SE<n>`, `SL`, `S<n>` and the `+offset` forms (e.g., `SL+100`, `S1+50`). None of these are documented. Should document: the accepted forms, what each means (relative to what), the units (bytes), how they interact with plain and regex signatures, and that anything after a comma in a `+offset` form (e.g., the "maximum shift" in `SL+0,4000`, as used by some ClamAV signatures) is ignored. The behaviour should be verified against the code and tests before writing.
-
 ## 9. Document the limits of regular expression signatures
 
 The "REGEX (REGULAR EXPRESSIONS)" part of section 6 says that any regex understood by PHP should work in signatures. It doesn't mention:
@@ -103,3 +85,9 @@ Section 7 of the readme ("Known compatibility problems") says the most recent ch
 ## 14. Check what's documented about PDF and OLE scanning
 
 The PDF handler was rewritten (including exposing object streams and embedded files), and the OLE handler exposes embedded objects. To check: whether the readme adequately describes what is scanned inside PDF documents and OLE compound files, and what happens when limits are reached.
+
+## 15. Sync translations of the revised directive descriptions
+
+The English descriptions of the `max_decompressed_entry_size` and `max_decompressed_total_size` directives (`phpMussel/FrontEnd/l10n/en.yml` and `readme.en.md`) were revised to cover all the archive and compressed formats that these limits now apply to, and to note that the limits are reduced automatically when PHP has little memory available. The translations (in the FrontEnd l10n files and in the other readmes) still contain the earlier wording, and should be updated to match.
+
+Likewise, the new subsection about signature offsets (under "EVERYTHING ELSE" in section 6 of `readme.en.md`) exists only in English. Not all of the translated readmes contain that part of section 6, so check which ones do.

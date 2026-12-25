@@ -916,7 +916,7 @@ __运作方式。__ 如果您的系统只允许上传特定类型的文件，或
 __运作方式。__ 如果您的系统只允许上传特定类型的文件，或者明确拒绝某些类型的文件，那么在白名单、黑名单和灰名单中指定这些文件类型，可以让脚本跳过某些文件类型，从而提高扫描速度。 格式为 CSV（逗号分隔值）。<br /><br />__处理逻辑顺序。__ 如果文件类型在白名单中，则不扫描也不阻止该文件，并且不将该文件与黑名单或灰名单进行比对。 如果文件类型在黑名单中，则不扫描该文件，但仍然阻止它，并且不将该文件与灰名单进行比对。 如果灰名单为空，或者灰名单不为空且该文件类型在灰名单中，则照常扫描该文件，并根据扫描结果决定是否阻止它；但如果灰名单不为空且该文件类型不在灰名单中，则将该文件视为在黑名单中，因此不扫描它，但仍然阻止它。
 
 ##### “check_archives” `[bool]`
-- 尝试检查压缩包的内容吗？ False（假） = 不检查； True（真） = 检查【默认】。 支持：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZF、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。
+- 尝试检查压缩包的内容吗？ False（假） = 不检查； True（真） = 检查【默认】。 支持：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、ISO、JAR、LHA/LZH、LZF、LZMA、PHAR、RAR、TAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、Z、ZIP、ZSTD。
 
 ##### “filesize_archives” `[bool]`
 - 将文件大小黑名单/白名单沿用到压缩包内容吗？ False（假） = 否（仅将所有内容列入灰名单）； True（真） = 是【默认】。
@@ -949,10 +949,10 @@ __运作方式。__ 如果您的系统只允许上传特定类型的文件，或
 - 在既不是可执行文件也不是可识别压缩包的文件中搜索可执行文件头，并搜索文件头不正确的可执行文件。 False（假） = 关闭； True（真） = 开启。
 
 ##### “chameleon_to_archive” `[bool]`
-- 检测压缩包和压缩文件中不正确的文件头。 支持：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZF、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。 False（假） = 关闭； True（真） = 开启。
+- 检测压缩包和压缩文件中不正确的文件头。 支持：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。 False（假） = 关闭； True（真） = 开启。
 
 ##### “chameleon_to_doc” `[bool]`
-- 搜索文件头不正确的办公文档。 支持：DOC、DOCX、DOT、DOTX、ODP、ODT、ODS、PPS、PPT、PPTX、XLA、XLS、XLSX、WIZ。 False（假） = 关闭； True（真） = 开启。
+- 搜索文件头不正确的办公文档。 支持：DOC、DOCM、DOCX、DOT、DOTM、DOTX、ODF、ODG、ODP、ODS、ODT、OTG、OTP、OTS、OTT、POT、POTM、POTX、PPA、PPAM、PPS、PPSM、PPSX、PPT、PPTM、PPTX、SLDM、SLDX、WIZ、XLA、XLAM、XLM、XLS、XLSB、XLSM、XLSX、XLT、XLTM、XLTX、XLW。 False（假） = 关闭； True（真） = 开启。
 
 ##### “chameleon_to_img” `[bool]`
 - 搜索文件头不正确的图像。 支持：BMP、DIB、PNG、GIF、JPEG、JPG、XCF、PSD、PDD、WEBP。 False（假） = 关闭； True（真） = 开启。
