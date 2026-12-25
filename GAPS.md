@@ -58,10 +58,6 @@ In the translated readmes, instructions that tell users to click a particular bu
 
 Comparing what's actually mentioned in the authoritative source (`readme.en.md`) against what's revealed by recent conversation contexts, recent changes and commits (at `phpMussel/Core`), changelogs, etc may reveal potential `GAPS.md` tasks which aren't yet listed in this file, and comparing what's actually mentioned against an analysis of the codebase may likewise reveal such potential tasks, or at least may reveal unanswered questions worth discussing which may in turn reveal such potential tasks. This would be worth doing.
 
-## 12. Check how encrypted content is described
-
-`block_encrypted_archives` is applied in several places in `Scanner.php`, and the detection of encrypted legacy Office documents (OLE) was added recently. The directive's description only mentions archives. To check against the code which kinds of encrypted content the directive covers (archives, OLE compound files, PDF), and revise the description if needed.
-
 ## 13. Refresh the anti-virus compatibility notice
 
 Section 7 of the readme ("Known compatibility problems") says the most recent check was on 2022.05.12, while also saying that checks happen "every few months". Either perform a new check and update the date, or reword the notice so that it doesn't imply regular checks that aren't happening.
@@ -75,3 +71,5 @@ The PDF handler was rewritten (including exposing object streams and embedded fi
 The English descriptions of the `max_decompressed_entry_size` and `max_decompressed_total_size` directives (`phpMussel/FrontEnd/l10n/en.yml` and `readme.en.md`) were revised to cover all the archive and compressed formats that these limits now apply to, and to note that the limits are reduced automatically when PHP has little memory available. The translations (in the FrontEnd l10n files and in the other readmes) still contain the earlier wording, and should be updated to match.
 
 Likewise, the new subsection about signature offsets (under "EVERYTHING ELSE" in section 6 of `readme.en.md`) exists only in English. Not all of the translated readmes contain that part of section 6, so check which ones do.
+
+The `block_encrypted_archives` directive description (in `phpMussel/FrontEnd/l10n/en.yml` and `readme.en.md`) and the English text of the "Detected encrypted archive" response (in `phpMussel/Core/l10n/en.yml`) were revised, because the directive now also covers encrypted PDF documents and encrypted Microsoft Office documents. The translations of both still contain the earlier wording.

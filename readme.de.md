@@ -371,7 +371,7 @@ array(3) {
   ["c845b950f38399ae7fe4b3107cab5b46ac7c3e184dddfec97d4d164c00cb584a:491:coex_testfile.rtf"]=>
   string(53) "Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)!"
   ["d45d5d9df433aefeacaece6162b835e6474d6fcb707d24971322ec429707c58f:185:encrypted.zip"]=>
-  string(77) "Detected encrypted archive; Encrypted archives not permitted (encrypted.zip)!"
+  string(105) "Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!"
 }
 ```
 
@@ -380,7 +380,7 @@ Geben Sie 4 um die Scanergebnisse als Zeichenfolge mit lesbarem Text zurückzuge
 *Beispielausgabe:*
 
 ```
-Detected phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)! Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)! Detected encrypted archive; Encrypted archives not permitted (encrypted.zip)!
+Detected phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)! Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)! Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!
 ```
 
 Geben Sie *jede anderen Wert* um formatierten Text zurückzugeben an (d.h., die Scanergebnisse dass wenn Verwendung von CLI gesehen werden).
@@ -394,7 +394,7 @@ string(1826) "Fri, 17 Jul 2020 18:50:47 +0800 Started.
 ─→ Checking "coex_testfile.rtf".
 ──→ Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)!
 ─→ Checking "encrypted.zip".
-──→ Detected encrypted archive; Encrypted archives not permitted (encrypted.zip)!
+──→ Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!
 ─→ Checking "exe_standard_testfile.exe".
 ──→ Filetype blacklisted (exe_standard_testfile.exe)!
 ─→ Checking "general_standard_testfile.txt".

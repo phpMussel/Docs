@@ -371,7 +371,7 @@ array(3) {
   ["c845b950f38399ae7fe4b3107cab5b46ac7c3e184dddfec97d4d164c00cb584a:491:coex_testfile.rtf"]=>
   string(53) "Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)!"
   ["d45d5d9df433aefeacaece6162b835e6474d6fcb707d24971322ec429707c58f:185:encrypted.zip"]=>
-  string(77) "Detected encrypted archive; Encrypted archives not permitted (encrypted.zip)!"
+  string(105) "Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!"
 }
 ```
 
@@ -380,7 +380,7 @@ Specify 4 to return the scan results as a string of human-readable text (like 3,
 *Example output:*
 
 ```
-Detected phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)! Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)! Detected encrypted archive; Encrypted archives not permitted (encrypted.zip)!
+Detected phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)! Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)! Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!
 ```
 
 Specify *any other value* to return formatted text (i.e., the scan results seen when using CLI).
@@ -394,7 +394,7 @@ string(1826) "Fri, 17 Jul 2020 18:50:47 +0800 Started.
 ─→ Checking "coex_testfile.rtf".
 ──→ Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)!
 ─→ Checking "encrypted.zip".
-──→ Detected encrypted archive; Encrypted archives not permitted (encrypted.zip)!
+──→ Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!
 ─→ Checking "exe_standard_testfile.exe".
 ──→ Filetype blacklisted (exe_standard_testfile.exe)!
 ─→ Checking "general_standard_testfile.txt".
@@ -425,7 +425,7 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### Partial scans
 
-Sometimes, phpMussel can't scan everything that a target contains. This can happen when the target is larger than `scannable_threshold`, when the contents of a compressed file or archive are cut off at one of the limits applied while unpacking it (such as `max_decompressed_entry_size` and `max_decompressed_total_size`), or when an archive is encrypted and `block_encrypted_archives` is disabled. In such cases, the target isn't blocked, and what could be scanned is reported as having no problems. To tell the difference between "no problems found" and "no problems found, but not everything could be checked", the scanner keeps track of such targets:
+Sometimes, phpMussel can't scan everything that a target contains. This can happen when the target is larger than `scannable_threshold`, when the contents of a compressed file or archive are cut off at one of the limits applied while unpacking it (such as `max_decompressed_entry_size` and `max_decompressed_total_size`), or when an archive or document is encrypted and `block_encrypted_archives` is disabled. In such cases, the target isn't blocked, and what could be scanned is reported as having no problems. To tell the difference between "no problems found" and "no problems found, but not everything could be checked", the scanner keeps track of such targets:
 
 - `$Scanner->wasPartial()` returns `true` when any target in the most recent scan could only be scanned partially.
 - `$Loader->ScanResultsPartial` is an array of the targets which were only partially scanned. Its keys are the names of the targets (as used in the scan results), and its values are arrays of the reasons why: `scannable_threshold` (the size limit for scannable data), `decompression_limit` (decompressing was cut off), `archive_limit` (the contents of an archive were cut off) or `encrypted` (the content was encrypted).
@@ -944,7 +944,7 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - Maximum recursion depth limit for archives. Default = 3.
 
 ##### "block_encrypted_archives" `[bool]`
-- Detect and block encrypted archives? Because phpMussel isn't able to scan the contents of encrypted archives, it's possible that archive encryption may be employed by an attacker as a means of attempting to bypass phpMussel, anti-virus scanners and other such protections. Instructing phpMussel to block any archives that it discovers to be encrypted could potentially help reduce any risk associated with these such possibilities. False = No; True = Yes [Default].
+- Detect and block encrypted archives and other encrypted containers (such as password-protected PDF documents and Microsoft Office documents)? Because phpMussel isn't able to scan the contents of encrypted archives and containers, it's possible that encryption may be employed by an attacker as a means of attempting to bypass phpMussel, anti-virus scanners and other such protections. Instructing phpMussel to block any archives and containers that it discovers to be encrypted could potentially help reduce any risk associated with these such possibilities. When they aren't blocked, the scan is reported as only partial. False = No; True = Yes [Default].
 
 ##### "max_files_in_archives" `[int]`
 - Maximum number of files to scan from within archives before aborting the scan. Default = 0 (no maximum).
@@ -1775,7 +1775,7 @@ Archives and compressed files can be used to hide malicious content, and can als
 - **Size limits:** The `max_decompressed_entry_size` and `max_decompressed_total_size` directives limit how large unpacked content can become. Content beyond the limits is cut off (what's within the limits is still scanned), and the scan is marked as partial (see [the scanner API](#user-content-SECTION3)). The limits are reduced automatically when PHP has little memory available.
 - **Number of files:** The `max_files_in_archives` directive limits the number of files that will be scanned from within a single archive (default is no limit).
 - **Layers and time:** Compressed data inside compressed data (e.g., a GZ file which contains a BZ file which contains...) is unpacked to a maximum of 16 layers, and unpacking compressed files is subject to a time budget (one third of PHP's `max_execution_time` when PHP limits execution time, otherwise 30 seconds).
-- **Encryption:** Because the contents of encrypted archives can't be scanned, the `block_encrypted_archives` directive can be used to block them.
+- **Encryption:** Because the contents of encrypted archives (and of other encrypted containers, such as password-protected PDF documents and Microsoft Office documents) can't be scanned, the `block_encrypted_archives` directive can be used to block them.
 
 Most formats are unpacked by phpMussel's own code, but some depend on PHP extensions (ZIP on `zip`, RAR on `rar`, LZF on `lzf` and BZ on `bz2`; some formats use `zlib` for deflate-compressed content). When an extension is missing, whatever depends upon it can't be unpacked.
 
