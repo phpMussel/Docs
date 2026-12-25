@@ -4,7 +4,7 @@
 <div dir="rtl"><ul>
  <li>١. <a href="#user-content-SECTION1">مقدمة</a></li>
  <li>٢. <a href="#user-content-SECTION2">كيفية التحميل</a></li>
- <li>٣. <a href="#user-content-SECTION3">كيفية الإستخدام</a></li>
+ <li>٣. <a href="#user-content-SECTION3">كيفية الاستخدام</a></li>
  <li>٤. <a href="#user-content-SECTION4">تمديد PHPMUSSEL</a></li>
  <li>٥. <a href="#user-content-SECTION5">خيارات التكوين/التهيئة</a></li>
  <li>٦. <a href="#user-content-SECTION6">شكل/تنسيق التوقيع</a></li>
@@ -81,17 +81,17 @@ https://github.com/phpMussel/Examples
 <div dir="rtl">التوقيعات مطلوبة من قبل phpMussel للكشف عن تهديدات محددة. هناك 2 طرق رئيسية لتثبيت التوقيعات:<br /><br /></div>
 
 <div dir="rtl"><ul>
- <li>١. توليد التوقيعات باستخدام "SigTool" وتثبيت يدويا.</li>
- <li>٢. تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويا.</li>
+ <li>١. توليد التوقيعات باستخدام "SigTool" وتثبيت يدويًا.</li>
+ <li>٢. تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا.</li>
 </ul></div>
 
-##### <div dir="rtl">٢.١.٠ توليد التوقيعات باستخدام "SigTool" وتثبيت يدويا.</div>
+##### <div dir="rtl">٢.١.٠ توليد التوقيعات باستخدام "SigTool" وتثبيت يدويًا.</div>
 
 <div dir="rtl">نرى: <a href="https://github.com/phpMussel/SigTool#documentation">وثائق SigTool</a>.<br /><br /></div>
 
 <div dir="rtl">لاحظ أيضًا: يعالج SigTool التوقيعات من ClamAV فقط. من أجل الحصول على التوقيع من مصادر أخرى، مثل تلك المكتوبة خصيصًا لـ phpMussel، والتي تتضمن التوقيعات اللازمة للكشف عن عينات اختبار phpMussel، يجب استكمال هذه الطريقة بإحدى الطرق الأخرى المذكورة هنا.<br /><br /></div>
 
-##### <div dir="rtl">٢.١.١ تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويا.</div>
+##### <div dir="rtl">٢.١.١ تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا.</div>
 
 <div dir="rtl">أولا، اذهب إلى <a dir="ltr" href="https://github.com/phpMussel/Signatures">phpMussel/Signatures</a>. يحتوي المستودع على ملفات توقيع GZ مضغوط مختلفة. تحميل الملفات التي تحتاج إليها، فك ضغطها، ونسخها إلى دليل التوقيعات من التثبيت الخاص بك.<br /><br /></div>
 
@@ -100,7 +100,7 @@ https://github.com/phpMussel/Examples
 ---
 
 
-### <div dir="rtl">٣. <a name="SECTION3"></a>كيفية الإستخدام</div>
+### <div dir="rtl">٣. <a name="SECTION3"></a>كيفية الاستخدام</div>
 
 #### <div dir="rtl">٣.٠ CONFIGURING PHPMUSSEL</div>
 
@@ -615,7 +615,7 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
 ##### <div dir="rtl">"error_log" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>ملف لتسجيل أي أخطاء غير مميتة المكتشفة. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
+<div dir="rtl"><ul><li>ملف لتسجيل أي أخطاء غير مميتة يتم اكتشافها. تحديد اسم الملف، أو اتركه فارغا لتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
@@ -625,7 +625,7 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام العناصر النائبة لتنسيق الوقت. يتم عرض العناصر النائبة لتنسيق الوقت المتوفرة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
 ##### <div dir="rtl">"truncate" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>اقتطاع ملفات السجل عندما تصل إلى حجم معين؟ القيمة هي الحجم الأقصى في بايت/كيلوبايت/ميغابايت/غيغابايت/تيرابايت الذي قد ينمو ملفات السجل إلى قبل اقتطاعه. القيمة الافتراضية 0KB تعطيل اقتطاع (ملفات السجل يمكن أن تنمو إلى أجل غير مسمى). ملاحظة: ينطبق على ملفات السجل الفردية! ولا يعتبر حجمها جماعيا.</li></ul></div>
+<div dir="rtl"><ul><li>اقتطاع ملفات السجل عندما تصل إلى حجم معين؟ القيمة هي الحجم الأقصى في بايت/كيلوبايت/ميغابايت/غيغابايت/تيرابايت الذي قد تنمو إليه ملفات السجل قبل اقتطاعها. القيمة الافتراضية 0KB تعطل الاقتطاع (ملفات السجل يمكن أن تنمو إلى أجل غير مسمى). ملاحظة: ينطبق على ملفات السجل الفردية! ولا يُعتبر حجمها جماعيًا.</li></ul></div>
 
 ##### <div dir="rtl">"log_rotation_limit" <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد تدوير السجل عدد ملفات السجل التي يجب أن تكون موجودة في أي وقت. عند إنشاء ملفات السجل الجديدة، إذا تجاوز العدد الإجمالي لبيانات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الحد المرغوب هنا. ستعمل القيمة 0 على تعطيل تدوير السجل.</li></ul></div>
@@ -650,7 +650,7 @@ timezone
 ```
 
 ##### <div dir="rtl">"time_offset" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>المنطقة الزمنية تعويض في غضون دقائق.</li></ul></div>
+<div dir="rtl"><ul><li>إزاحة المنطقة الزمنية بالدقائق.</li></ul></div>
 
 ##### <div dir="rtl">"time_format" <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>شكل التواريخ المستخدم من قبل phpMussel. ويمكن إضافة خيارات إضافية عند الطلب.</li></ul></div>
@@ -735,7 +735,7 @@ time_format
 <strong><code dir="ltr">{yyyy}</code></strong> – السنة – على سبيل المثال، 2024.<br />
 <strong><code dir="ltr">{yy}</code></strong> – السنة المختصرة – على سبيل المثال، 24.<br />
 <strong><code dir="ltr">{Mon}</code></strong> – اسم الشهر المختصر (باللغة الإنجليزية) – على سبيل المثال، Apr.<br />
-<strong><code dir="ltr">{mm}</code></strong> – الشهر الذي مع الأصفار البادئة – على سبيل المثال، 04.<br />
+<strong><code dir="ltr">{mm}</code></strong> – الشهر مع الأصفار البادئة – على سبيل المثال، 04.<br />
 <strong><code dir="ltr">{m}</code></strong> – الشهر – على سبيل المثال، 4.<br />
 <strong><code dir="ltr">{Day}</code></strong> – اسم اليوم المختصر (باللغة الإنجليزية) – على سبيل المثال، Tue.<br />
 <strong><code dir="ltr">{dd}</code></strong> – اليوم مع الأصفار البادئة – على سبيل المثال، 30.<br />
@@ -750,7 +750,7 @@ time_format
 <strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع النقطتين) – على سبيل المثال، <span dir="ltr">+08:00</span>.
 
 ##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعلونه!</li></ul></div>
+<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعله!</li></ul></div>
 
 ```
 ipaddr
@@ -1124,10 +1124,10 @@ vt_suspicion_level
 __FAQ.__ <em><a href="https://github.com/phpMussel/Docs/blob/master/readme.ar.md#user-content-HOW_TO_USE_PDO" hreflang="ar">ما هو "PDO DSN"؟ كيف يمكنني استخدام PDO مع phpMussel؟</a></em>
 
 ##### <div dir="rtl">"pdo_username" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>PDO اسم المستخدم.</li></ul></div>
+<div dir="rtl"><ul><li>اسم مستخدم PDO.</li></ul></div>
 
 ##### <div dir="rtl">"pdo_password" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>PDO كلمه السر.</li></ul></div>
+<div dir="rtl"><ul><li>كلمة مرور PDO.</li></ul></div>
 
 #### <div dir="rtl">"frontend" (التصنيف)<br /></div>
 <div dir="rtl">التكوين للواجهة الأمامية.<br /><br /></div>
@@ -1141,7 +1141,7 @@ __FAQ.__ <em><a href="https://github.com/phpMussel/Docs/blob/master/readme.ar.md
 <div dir="rtl"><ul><li>الحد الأقصى لعدد محاولات تسجيل الدخول (front-end). الافتراضي = 5.</li></ul></div>
 
 ##### <div dir="rtl">"numbers" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>كيف تفضل الأرقام ليتم عرضها؟ حدد المثال الذي يبدو أكثر صحيح لك.</li></ul></div>
+<div dir="rtl"><ul><li>كيف تفضل الأرقام ليتم عرضها؟ حدد المثال الذي يبدو الأكثر صحة لك.</li></ul></div>
 
 ```
 numbers
@@ -1192,7 +1192,7 @@ numbers
 ```
 
 ##### <div dir="rtl">"default_algo" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>يحدد الخوارزمية التي سيتم استخدامها لكل كلمات المرور والجلسات المستقبلية.</li></ul></div>
+<div dir="rtl"><ul><li>يحدد الخوارزمية التي سيتم استخدامها لجميع كلمات المرور والجلسات المستقبلية.</li></ul></div>
 
 ```
 default_algo
@@ -1231,10 +1231,10 @@ theme_mode
 <div dir="rtl"><ul><li>تكبير الخط. افتراضي = 1.</li></ul></div>
 
 ##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>تم إدراجها بتنسيق HTML في بداية جميع الصفحات الأمامية. قد يكون هذا مفيدًا في حالة رغبتك في تضمين شعار موقع ويب أو رأس مخصص أو نصوص أو ما شابه ذلك في جميع هذه الصفحات.</li></ul></div>
+<div dir="rtl"><ul><li>يتم إدراجها بتنسيق HTML في بداية جميع الصفحات الأمامية. قد يكون هذا مفيدًا في حالة رغبتك في تضمين شعار موقع ويب أو رأس مخصص أو نصوص أو ما شابه ذلك في جميع هذه الصفحات.</li></ul></div>
 
 ##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>تم إدراجها بتنسيق HTML في الجزء السفلي من جميع الصفحات الأمامية. قد يكون هذا مفيدًا في حالة رغبتك في تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه ذلك في كل هذه الصفحات.</li></ul></div>
+<div dir="rtl"><ul><li>يتم إدراجها بتنسيق HTML في الجزء السفلي من جميع الصفحات الأمامية. قد يكون هذا مفيدًا في حالة رغبتك في تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه ذلك في كل هذه الصفحات.</li></ul></div>
 
 #### <div dir="rtl">"web" (التصنيف)<br /></div>
 <div dir="rtl">التكوين لمعالج التحميل.<br /><br /></div>
@@ -1437,11 +1437,11 @@ smtp_secure
 ### <div dir="rtl">٨. <a name="SECTION8"></a>أسئلة وأجوبة (FAQ)</div>
 
 <div dir="rtl"><ul>
- <li><a href="#user-content-SIGNATURE_UPDATE_FREQUENCY">عدد المرات التي يتم تحديثها التوقيعات؟</a></li>
+ <li><a href="#user-content-SIGNATURE_UPDATE_FREQUENCY">ما عدد المرات التي يتم فيها تحديث التوقيعات؟</a></li>
  <li><a href="#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO">لقد واجهت مشكلة! أنا لا أعرف ما يجب القيام به! الرجاء المساعدة!</a></li>
  <li><a href="#user-content-MINIMUM_PHP_VERSION_V3">أريد استخدام phpMussel v3 مع نسخة PHP كبار السن من 7.2.0؛ يمكنك أن تساعد؟</a></li>
  <li><a href="#user-content-PROTECT_MULTIPLE_DOMAINS">هل يمكنني استخدام تثبيت phpMussel واحد لحماية نطاقات متعددة؟</a></li>
- <li><a href="#user-content-PAY_YOU_TO_DO_IT">أنا لا أريد أن تضيع الوقت مع تثبيت هذا أو ضمان أنه يعمل لموقع الويب الخاص بي؛ يمكنني دفع لك أن تفعل ذلك بالنسبة لي؟</a></li>
+ <li><a href="#user-content-PAY_YOU_TO_DO_IT">أنا لا أريد أن أضيع الوقت في تثبيت هذا أو ضمان أنه يعمل لموقع الويب الخاص بي؛ هل يمكنني أن أدفع لك لتفعل ذلك بالنسبة لي؟</a></li>
  <li><a href="#user-content-HIRE_FOR_PRIVATE_WORK">هل يمكنني توظيفك أو أي من مطوري هذا المشروع للعمل الخاص؟</a></li>
  <li><a href="#user-content-SPECIALIST_MODIFICATIONS">أنا بحاجة إلى تعديلات متخصصة، والتخصيصات، الخ؛ يمكنك أن تساعد؟</a></li>
  <li><a href="#user-content-ACCEPT_OR_OFFER_WORK">أنا مطور، مصمم موقع، أو مبرمج. هل يمكنني قبول أو عرض العمل المتعلق بهذا المشروع؟</a></li>
@@ -1453,14 +1453,14 @@ smtp_secure
  <li><a href="#user-content-DETECT_EICAR">هل يستطيع phpMussel اكتشاف EICAR؟</a></li>
 </ul></div>
 
-#### <div dir="rtl"><a name="SIGNATURE_UPDATE_FREQUENCY"></a>عدد المرات التي يتم تحديثها التوقيعات؟<br /><br /></div>
+#### <div dir="rtl"><a name="SIGNATURE_UPDATE_FREQUENCY"></a>ما عدد المرات التي يتم فيها تحديث التوقيعات؟<br /><br /></div>
 
 <div dir="rtl">أنه يختلف. نحن نحاول قدر الإمكان، ولكن نظرا لالتزامات أخرى، حياتنا اليومية، وعدم حصولهم على رواتبهم، تحديث الجدول الزمني الدقيق لا يمكن أن تكون مضمونة. ورحب المساعدة دائما.<br /><br /></div>
 
 #### <div dir="rtl"><a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>لقد واجهت مشكلة! أنا لا أعرف ما يجب القيام به! الرجاء المساعدة!</div>
 <div dir="rtl"><ul>
- <li>تحقق مما إذا كنت تستخدم أحدث إصدار من البرنامج والتوقيع الملفات.</li>
- <li>قراءة الوثائق. قد تكون هناك إجابات هناك.</li>
+ <li>تحقق مما إذا كنت تستخدم أحدث إصدار من البرنامج وملفات التوقيع.</li>
+ <li>اقرأ الوثائق. قد تكون هناك إجابات هناك.</li>
  <li>قراءة <strong><a href="https://github.com/phpMussel/phpMussel/issues">صفحة المشكلات</a></strong>. قد تكون هناك إجابات هناك.</li>
  <li>لا يوجد حتى الآن إجابات؟ يرجى طلب المساعدة عبر صفحة القضايا.</li>
 </ul></div>
@@ -1475,7 +1475,7 @@ smtp_secure
 
 <div dir="rtl">نعم.<br /><br /></div>
 
-#### <div dir="rtl"><a name="PAY_YOU_TO_DO_IT"></a>أنا لا أريد أن تضيع الوقت مع تثبيت هذا أو ضمان أنه يعمل لموقع الويب الخاص بي؛ يمكنني دفع لك أن تفعل ذلك بالنسبة لي؟<br /><br /></div>
+#### <div dir="rtl"><a name="PAY_YOU_TO_DO_IT"></a>أنا لا أريد أن أضيع الوقت في تثبيت هذا أو ضمان أنه يعمل لموقع الويب الخاص بي؛ هل يمكنني أن أدفع لك لتفعل ذلك بالنسبة لي؟<br /><br /></div>
 
 <div dir="rtl">ربما. وينظر في ذلك على أساس كل حالة على حدة. أخبرنا احتياجاتك وما تقدمه. سنخبرك بما إذا كنا نستطيع مساعدتك أم لا.<br /><br /></div>
 
@@ -1934,7 +1934,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 
 #### <div dir="rtl">٩.٧ GDPR/DSGVO<br /><br /></div>
 
-<div dir="rtl">يعد اللائحة العامة لحماية البيانات (GDPR) لائحة خاصة بالاتحاد الأوروبي، والتي تدخل حيز التنفيذ اعتبارًا من 25 مايو 2018. الهدف الأساسي من التنظيم هو إعطاء السيطرة على المواطنين والمقيمين في الاتحاد الأوروبي فيما يتعلق ببياناتهم الشخصية، وتوحيد الأنظمة داخل الاتحاد الأوروبي فيما يتعلق بالخصوصية والبيانات الشخصية.<br /><br /></div>
+<div dir="rtl">تُعدّ اللائحة العامة لحماية البيانات (GDPR) لائحة خاصة بالاتحاد الأوروبي، والتي تدخل حيز التنفيذ اعتبارًا من 25 مايو 2018. الهدف الأساسي من اللائحة هو منح المواطنين والمقيمين في الاتحاد الأوروبي السيطرة على بياناتهم الشخصية، وتوحيد الأنظمة داخل الاتحاد الأوروبي فيما يتعلق بالخصوصية والبيانات الشخصية.<br /><br /></div>
 
 <div dir="rtl">تحتوي اللائحة على أحكام محددة تتعلق بمعالجة "معلومات التعريف الشخصية" لأي "موضوعات بيانات" تابعة للاتحاد الأوروبي (أي شخص طبيعي محدد أو قابل للتحديد). من أجل الامتثال للأنظمة، "الشركات" (كما هو محدد في اللائحة)، وكذلك أي أنظمة وعمليات ذات صلة، يجب تنفيذ "الخصوصية حسب التصميم" بشكل افتراضي، يجب استخدام أعلى إعدادات الخصوصية الممكنة، يجب تنفيذ الضمانات اللازمة لأية معلومات مخزنة أو معالجتها (بما في ذلك، على سبيل المثال لا الحصر، تنفيذ "pseudonymisation" أو "anonymisation" الكامل للبيانات)، يجب أن يعلن بوضوح وبشكل لا لبس فيه أنواع البيانات التي يجمعونها، كيفية معالجتها، لأي أسباب، إلى متى تحتفظ بها، وإذا شاركوا هذه البيانات مع أطراف ثالثة، وأنواع البيانات المشتركة مع أطراف ثالثة، وكيف، ولماذا، وما إلى ذلك.<br /><br /></div>
 
@@ -1951,4 +1951,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 ---
 
 
-<div dir="rtl">آخر تحديث: ١٨ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.١٨).</div>
+<div dir="rtl">آخر تحديث: ٢٥ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٢٥).</div>
