@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Partial scans
+
+Sometimes, phpMussel can't scan everything that a target contains. This can happen when the target is larger than `scannable_threshold`, when the contents of a compressed file or archive are cut off at one of the limits applied while unpacking it (such as `max_decompressed_entry_size` and `max_decompressed_total_size`), or when an archive is encrypted and `block_encrypted_archives` is disabled. In such cases, the target isn't blocked, and what could be scanned is reported as having no problems. To tell the difference between "no problems found" and "no problems found, but not everything could be checked", the scanner keeps track of such targets:
+
+- `$Scanner->wasPartial()` returns `true` when any target in the most recent scan could only be scanned partially.
+- `$Loader->ScanResultsPartial` is an array of the targets which were only partially scanned. Its keys are the names of the targets (as used in the scan results), and its values are arrays of the reasons why: `scannable_threshold` (the size limit for scannable data), `decompression_limit` (decompressing was cut off), `archive_limit` (the contents of an archive were cut off) or `encrypted` (the content was encrypted).
+- The formatted text returned for targets with no problems (e.g., the output when using CLI-mode) says "No problems found, but the scan was only partial." instead of "No problems found."
+
+The other return formats (integers, booleans, and text without formatting) are unaffected.
+
 *See also: [How to access specific details about files when they are scanned?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 TWO-FACTOR AUTHENTICATION
@@ -1431,6 +1441,16 @@ Notes:
 #### *REGEX (REGULAR EXPRESSIONS)*
 Any form of regex understood and correctly processed by PHP should also be correctly understood and processed by phpMussel and its signatures. However, I'd suggest taking extreme caution when writing new regex-based signatures, because if you're not entirely sure what you're doing, there could be highly irregular and/or unexpected results. Take a look at the phpMussel source-code if you're not entirely sure about the context in which regular expressions are parsed. Also, remember that all patterns (with exception to filename, archive metadata, and MD5 patterns) must be hexadecimally encoded (foregoing pattern syntax, of course)!
 
+Because patterns are hexadecimally encoded, long runs of "any byte" are written as pairs of any characters, e.g., `(?:..){11060,}` for "at least 11060 bytes". PCRE (the regular expression engine used by PHP) compiles every repetition of a group separately and limits the compiled size of a pattern, so a pattern which repeats a group thousands of times can fail to compile ("regular expression is too large"). A signature which can't be compiled can never match anything, and PHP won't tell you.
+
+To avoid this, phpMussel automatically rewrites such repeats when loading regular expression signatures for file content, normalised data and HTML-normalised data. Repeats written exactly as `(?:..){N}`, `(?:..){N,}` or `(?:..){N,M}` are rewritten into equivalent forms which compile to a much smaller size (e.g., `(?:..){11060,}` becomes `.{22120}(?:..)*`, and `(?:..){400,500}` becomes `.{800}(?:..){0,100}`), whenever N is 256 or more. Some limits apply:
+
+- Only repeats of exactly `(?:..)` are rewritten, and only when 2N doesn't exceed 65535 (otherwise, the pattern is left as it is, and may still fail to compile).
+- Only the required part of a repeat (N) is made smaller. The optional part of a range (M minus N) isn't, so a range which allows several thousand optional bytes can still fail to compile.
+- Filename signatures, and any other regular expressions, aren't rewritten.
+- When writing new signatures, use `.{2N}` (rather than `(?:..){N}`) to match a run of N bytes, and `(?:..)*` for a run of any length.
+- This behaviour has only been tested on PHP 7.3 and above (PHP 7.2 uses an older version of PCRE).
+
 ---
 
 
@@ -1465,6 +1485,7 @@ I don't check the signature files, documentation, or other peripheral content. T
 - [What is a "PDO DSN"? How can I use PDO with phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [My upload facility is asynchronous (e.g., uses ajax, ajaj, json, etc). I don't see any special message or warning when an upload is blocked. What's going on?](#user-content-AJAX_AJAJ_JSON)
 - [Can phpMussel detect EICAR?](#user-content-DETECT_EICAR)
+- [How does phpMussel protect itself when scanning archives and compressed files?](#user-content-ARCHIVE_SAFEGUARDS)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>How frequently are signatures updated?
 
@@ -1743,6 +1764,20 @@ This is normal. phpMussel's standard "Upload Denied" page is served as HTML, whi
 #### <a name="DETECT_EICAR"></a>Can phpMussel detect EICAR?
 
 Yes. A signature for detecting EICAR is included in the "phpMussel standard regular expressions signature file" (`phpmussel_regex.db`). As long as that signature file is installed and activated, phpMussel should be able to detect EICAR. Since the ClamAV database also includes numerous signatures specifically for detecting EICAR, ClamAV can easily detect EICAR, but since phpMussel utilises only a reduced subset of the total signatures provided by ClamAV, they mightn't by themselves be sufficient for phpMussel to detect EICAR. The ability to detect it may also depend on your exact configuration.
+
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>How does phpMussel protect itself when scanning archives and compressed files?
+
+Archives and compressed files can be used to hide malicious content, and can also be used to attack the scanner itself (e.g., by a very small file which expands into an enormous amount of data, by archives nested inside archives to a ridiculous depth, or by an archive which contains a copy of itself). phpMussel applies several safeguards against these:
+
+- **Recursion depth:** Archives within archives are scanned only to the depth specified by `max_recursion` (default is 3). Anything nested more deeply is detected as "Recursion depth limit exceeded".
+- **Quines:** In the context of archives, a "quine" is an archive or compressed file which contains an exact copy of itself (or of any archive that contains it), which would make a scanner that unpacks archives recursively run until it ran out of resources. These are detected as "Quine", and aren't unpacked further.
+- **Size limits:** The `max_decompressed_entry_size` and `max_decompressed_total_size` directives limit how large unpacked content can become. Content beyond the limits is cut off (what's within the limits is still scanned), and the scan is marked as partial (see [the scanner API](#user-content-SECTION3)). The limits are reduced automatically when PHP has little memory available.
+- **Number of files:** The `max_files_in_archives` directive limits the number of files that will be scanned from within a single archive (default is no limit).
+- **Layers and time:** Compressed data inside compressed data (e.g., a GZ file which contains a BZ file which contains...) is unpacked to a maximum of 16 layers, and unpacking compressed files is subject to a time budget (one third of PHP's `max_execution_time` when PHP limits execution time, otherwise 30 seconds).
+- **Encryption:** Because the contents of encrypted archives can't be scanned, the `block_encrypted_archives` directive can be used to block them.
+
+Most formats are unpacked by phpMussel's own code, but some depend on PHP extensions (ZIP on `zip`, RAR on `rar`, LZF on `lzf` and BZ on `bz2`; some formats use `zlib` for deflate-compressed content). When an extension is missing, whatever depends upon it can't be unpacked.
 
 ---
 

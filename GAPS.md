@@ -58,22 +58,6 @@ In the translated readmes, instructions that tell users to click a particular bu
 
 Comparing what's actually mentioned in the authoritative source (`readme.en.md`) against what's revealed by recent conversation contexts, recent changes and commits (at `phpMussel/Core`), changelogs, etc may reveal potential `GAPS.md` tasks which aren't yet listed in this file, and comparing what's actually mentioned against an analysis of the codebase may likewise reveal such potential tasks, or at least may reveal unanswered questions worth discussing which may in turn reveal such potential tasks. This would be worth doing.
 
-## 9. Document the limits of regular expression signatures
-
-The "REGEX (REGULAR EXPRESSIONS)" part of section 6 says that any regex understood by PHP should work in signatures. It doesn't mention:
-
-- The size limit that PCRE places on compiled patterns, which large counted repeats such as `(?:..){11060,}` can exceed (a pattern that fails to compile never matches).
-- The safeguard in `phpMussel/Core` which rewrites such repeats into an equivalent, smaller form, and the cases where it can't (e.g., repeat counts above 32767, or repeated groups other than `(?:..)`).
-- Differences between PCRE versions (PHP 7.2 uses the older PCRE; PHP 7.3 and above use PCRE2), if they're considered worth documenting (the Core tests for large patterns fail on 7.2, cause not yet established).
-
-## 10. Document the archive handler safeguards
-
-The readme doesn't explain the protections that the archive and compressed file handling provides against hostile input, beyond the individual configuration directives. Candidates for a short subsection: quine detection (an archive containing a copy of itself), the recursion depth limit, decompression limits and how they interact with available memory (`memoryHeadroom()`), and which handlers are implemented natively rather than via PHP extensions.
-
-## 11. Document partial scan results
-
-`phpMussel/Core` now tracks content that couldn't be fully scanned (e.g., limit cut-offs, and encrypted content marked as partial) in `ScanResultsPartial`, and provides a message hook for it. The plugin and hook documentation in the readme doesn't mention it. To check against the code: the hook name and parameters, when results are marked partial, and how this appears in the scan results given to users.
-
 ## 12. Check how encrypted content is described
 
 `block_encrypted_archives` is applied in several places in `Scanner.php`, and the detection of encrypted legacy Office documents (OLE) was added recently. The directive's description only mentions archives. To check against the code which kinds of encrypted content the directive covers (archives, OLE compound files, PDF), and revise the description if needed.
