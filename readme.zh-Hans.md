@@ -1476,6 +1476,8 @@ phpMussel特征码文件前9个字节（`[x0-x8]`）是`phpMussel`。 它作为�
 - [“PDO DSN”是什么？如何将 PDO 与 phpMussel 一起使用？](#user-content-HOW_TO_USE_PDO)
 - [我的上传工具是异步的（例如，使用ajax，ajaj，json等）。当上传阻止时，我看不到任何特殊消息或警告。发生了什么？](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel 可以检测EICAR吗？](#user-content-DETECT_EICAR)
+- [phpMussel 在扫描压缩包和压缩文件时如何保护自身？](#user-content-ARCHIVE_SAFEGUARDS)
+- [phpMussel 会扫描 PDF 文档和 Microsoft Office 文档中的哪些内容？](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>特征码多久更新一次？
 
@@ -1749,6 +1751,35 @@ phpMussel 的 `pdo_dsn` 应配置如下。
 #### <a name="DETECT_EICAR"></a>phpMussel 可以检测EICAR吗？
 
 可以。 用于检测EICAR的特征码包含在“phpMussel标准正则表达式特征码文件”中（`phpmussel_regex.db`）。 只要安装并激活了该特征码文件，phpMussel就应该能够检测到EICAR。 由于ClamAV数据库还包含许多专门用于检测EICAR的特征码，因此ClamAV 可以轻松检测EICAR，但是由于phpMussel仅利用了ClamAV提供的全部特征码中的一部分，因此它们本身可能不足以使phpMussel检测EICAR。 检测它的能力还可能取决于您的确切配置。
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>phpMussel 在扫描压缩包和压缩文件时如何保护自身？
+
+压缩包和压缩文件可用于隐藏恶意内容，也可用于攻击扫描程序本身（例如，一个非常小的文件膨胀成极其庞大的数据量，把压缩包层层嵌套至极其夸张的深度，或者压缩包中包含自身的副本）。 针对这些情况，phpMussel 采取了多项安全防护措施：
+
+- **递归深度：** 压缩包内的压缩包只会扫描到 `max_recursion` 指定的深度（默认为 3）。 任何嵌套层级更深的内容都会被检测为“已超过递归深度限制”。
+- **Quine：** 就压缩包而言，“Quine”是指包含自身精确副本（或包含它的任何压缩包的精确副本）的压缩包或压缩文件；这会让递归解包压缩包的扫描程序一直运行，直到资源耗尽。 这类文件会被检测为“Quine”，并且不会被继续解包。
+- **大小限制：** `max_decompressed_entry_size` 和 `max_decompressed_total_size` 指令限制了已解包内容的大小上限。 超出限制的内容会被截断（限制范围内的内容仍会被扫描），并且该扫描会被标记为部分扫描（请参阅[扫描程序 API](#user-content-SECTION3)）。 当 PHP 可用内存不足时，这些限制会自动降低。
+- **文件数量：** `max_files_in_archives` 指令限制从单个压缩包内扫描的文件数量（默认不设限制）。
+- **层数与时间：** 压缩数据内部的压缩数据（例如，一个 GZ 文件包含一个 BZ 文件，而该 BZ 文件又包含……）最多只会解包 16 层，并且解包压缩文件受时间预算限制（当 PHP 限制执行时间时，为 PHP 的 `max_execution_time` 的三分之一；否则为 30 秒）。
+- **加密：** 由于无法扫描加密压缩包（以及其他加密容器，例如受密码保护的 PDF 文档和 Microsoft Office 文档）的内容，可以使用 `block_encrypted_archives` 指令来阻止它们。
+
+大多数格式由 phpMussel 自身的代码解包，但有些格式依赖 PHP 扩展（ZIP 依赖 `zip`，RAR 依赖 `rar`，LZF 依赖 `lzf`，BZ 依赖 `bz2`；有些格式使用 `zlib` 处理 deflate 压缩的内容）。 当某个扩展缺失时，依赖该扩展的格式就无法解包。
+
+#### <a name="PDF_OLE_SCANNING"></a>phpMussel 会扫描 PDF 文档和 Microsoft Office 文档中的哪些内容？
+
+每个文件首先都会作为一个整体被扫描。 对于按原样存储的内容，这已经足够；但对于以转换后的形式（例如压缩）存储的内容则不够，因为如果不先解码，特征码就无法看到这些内容。 因此，对于 PDF 文档和 OLE 复合文件（后者的二进制格式既用于 DOC、XLS 和 PPT 等旧版 Microsoft Office 文档，也用于现代 Office 文档中的 `vbaProject.bin` 宏部件），phpMussel 会解码此类内容并一并扫描，其处理方式与处理压缩包内容的方式大致相同：
+
+- **PDF 文档：**
+  - 嵌入的文件（按其真实名称扫描；如果它们本身是压缩包或文档，则还会被依次扫描）。
+  - JavaScript。
+  - 对象流的解码后内容，因为否则压缩会让特征码看不到诸如启动和打开操作之类的内容。
+  - 不依赖文档的交叉引用数据（在恶意文件中，这些数据经常被损坏或伪造）。 相反，会检查文件中找到的每一个对象，包括增量更新遗留下来的已被取代的修订。
+- **OLE 复合文件：**
+  - VBA 宏源代码（以压缩形式存储，扫描时会被解压）。
+  - 文档中嵌入的对象（例如，嵌入到 Word 或 Excel 文档中的文件，以及 PowerPoint 演示文稿的嵌入对象），这些对象也会被依次扫描，包括其中的任何宏。
+  - 现代 Office 文档（DOCX、XLSX、PPTX 等）和 OpenDocument 文件是 ZIP 压缩包，因此会按压缩包扫描，包括其中的任何宏部件。
+
+适用的限制与压缩包相同：`max_decompressed_entry_size` 和 `max_decompressed_total_size` 指令限制解码内容的总量（超出限制的内容会被截断，并且扫描会被标记为部分扫描）；从单个 PDF 文档所能获取的条目数量有限；当启用 `block_encrypted_archives` 时，加密的 PDF 文档和 Office 文档会被阻止（否则，由于无法扫描加密内容，扫描会被标记为部分扫描）。 有关部分扫描的报告方式，请参阅[扫描程序 API](#user-content-SECTION3)。
 
 ---
 

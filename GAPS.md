@@ -32,6 +32,8 @@ Because the documentation has been written slowly over numerous years, the taste
 
 The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contain numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
 
+*Note for zh-Hans/zh-Hant: the section 6 offsets text added during task 4 uses 节 for PE "section", while the existing PE sectional signature headings use 部分. Reconcile this terminology when performing this task.*
+
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.de.md
@@ -130,8 +132,6 @@ Need to translate those FAQ entries into the other READMEs at the appropriate lo
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
-- readme.zh-Hans.md
-- readme.zh-Hant.md
 
 ## 6. Sync section 3.5's new sub-section "Partial scans" to the other READMEs.
 
