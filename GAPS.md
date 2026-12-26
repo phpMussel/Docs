@@ -111,8 +111,6 @@ Needs to be translated into the other READMEs at the appropriate locations (the 
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
-- readme.zh-Hans.md
-- readme.zh-Hant.md
 
 ## 5. Sync the new FAQ entries `PDF_OLE_SCANNING` and `ARCHIVE_SAFEGUARDS` to the other READMEs.
 
