@@ -50,22 +50,14 @@ The English version of the documentation is the original, authoritative source. 
 - readme.zh-Hans.md
 - readme.zh-Hant.md
 
-## 4. Check UI label references against the l10n data
+## 3. Check UI label references against the l10n data
 
 In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`phpMussel/FrontEnd/l10n/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (section 2) and tone audits (section 1) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
 
-## 5. Look for new `GAPS.md` tasks.
-
-Comparing what's actually mentioned in the authoritative source (`readme.en.md`) against what's revealed by recent conversation contexts, recent changes and commits (at `phpMussel/Core`), changelogs, etc may reveal potential `GAPS.md` tasks which aren't yet listed in this file, and comparing what's actually mentioned against an analysis of the codebase may likewise reveal such potential tasks, or at least may reveal unanswered questions worth discussing which may in turn reveal such potential tasks. This would be worth doing.
-
-## 15. Sync translations of the revised directive descriptions
+## 4. Sync translations of the revised directive descriptions
 
 The English descriptions of the `max_decompressed_entry_size` and `max_decompressed_total_size` directives (`phpMussel/FrontEnd/l10n/en.yml` and `readme.en.md`) were revised to cover all the archive and compressed formats that these limits now apply to, and to note that the limits are reduced automatically when PHP has little memory available. The translations (in the FrontEnd l10n files and in the other readmes) still contain the earlier wording, and should be updated to match.
 
 Likewise, the new subsection about signature offsets (under "EVERYTHING ELSE" in section 6 of `readme.en.md`) exists only in English. Not all of the translated readmes contain that part of section 6, so check which ones do.
-
-The `block_encrypted_archives` directive description (in `phpMussel/FrontEnd/l10n/en.yml` and `readme.en.md`) and the English text of the "Detected encrypted archive" response (in `phpMussel/Core/l10n/en.yml`) were revised, because the directive now also covers encrypted PDF documents and encrypted Microsoft Office documents. The translations of both still contain the earlier wording.
-
-The notice in section 7 of `readme.en.md` ("Known compatibility problems") was reworded so that it no longer promises checks at a particular interval (it now says that the checks happen "when I'm able to"). The translations still contain the earlier wording.
 
 The new FAQ entry about what is scanned inside PDF documents and Microsoft Office documents (`PDF_OLE_SCANNING`) exists only in English, as does the FAQ entry about archive safeguards (`ARCHIVE_SAFEGUARDS`), and the "Partial scans" and regular expression limits parts added to section 3 and section 6.

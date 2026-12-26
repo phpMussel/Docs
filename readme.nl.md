@@ -1416,7 +1416,7 @@ Elke vorm van reguliere expressie begrepen en correct verwerkt door moet ook cor
 
 #### ANTI-VIRUS SOFTWARECOMPATIBILITEIT
 
-Compatibiliteitsproblemen tussen phpMussel en sommige antivirusleveranciers zijn in het verleden soms bekend, dus om de paar maanden of daaromtrent, controleer ik de nieuwste beschikbare versies van de phpMussel-codebase tegen Virus Total, om te zien of daar problemen worden gemeld. Wanneer daar problemen worden gemeld, vermeld ik de gerapporteerde problemen hier in de documentatie.
+Compatibiliteitsproblemen tussen phpMussel en sommige antivirusleveranciers zijn in het verleden soms bekend. Wanneer ik de gelegenheid heb, controleer ik de laatst beschikbare versie van de phpMussel-codebase via VirusTotal, en als daar problemen worden gemeld, vermeld ik die hier.
 
 Toen ik het laatst controleerde (2026.12.26), werden er geen problemen gemeld.
 

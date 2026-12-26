@@ -1416,7 +1416,7 @@ Bất kỳ cách thức biểu thức chính quy hiểu và xử lý một cách
 
 #### KHẢ NĂNG TƯƠNG THÍCH PHẦN MỀM CHỐNG VI RÚT
 
-Các vấn đề tương thích giữa phpMussel và một số nhà cung cấp chống vi-rút đã được biết là đôi khi xảy ra trong quá khứ, vì vậy xấp xỉ cứ sau vài tháng, tôi kiểm tra các phiên bản mới nhất của cơ sở mã phpMussel chống lại Virus Total, để xem liệu có bất kỳ vấn đề nào được báo cáo ở đó không. Khi các vấn đề được báo cáo ở đó, tôi liệt kê các vấn đề được báo cáo ở đây, trong tài liệu.
+Các vấn đề tương thích giữa phpMussel và một số nhà cung cấp chống vi-rút đã được biết là đôi khi xảy ra trong quá khứ. Khi có điều kiện, tôi sẽ kiểm tra phiên bản mới nhất hiện có của mã nguồn phpMussel trên VirusTotal, và nếu phát hiện vấn đề gì, tôi sẽ ghi chú lại tại đây.
 
 Khi tôi kiểm tra gần đây nhất (2026.12.26), không có vấn đề nào được báo cáo.
 

@@ -1416,7 +1416,7 @@ Toute forme de regex comprise et préparé correctement par PHP devrait aussi ê
 
 #### LOGICIELS ANTI-VIRUS COMPATIBILITÉ
 
-Des problèmes de compatibilité entre phpMussel et certains fournisseurs d'antivirus se sont parfois produits dans le passé, ainsi, tous les quelques mois ou à peu près, je vérifie si des problèmes ont été signalés sur Virus Total par rapport aux dernières versions disponibles de la base de code phpMussel. Lorsque des problèmes sont signalés, j'énumère les problèmes signalés ici, dans la documentation.
+Des problèmes de compatibilité entre phpMussel et certains fournisseurs d'antivirus se sont parfois produits dans le passé. Lorsque je le pourrai, je vérifierai la dernière version disponible de la base de code phpMussel par rapport à Virus Total, et si des problèmes y sont signalés, je les note ici.
 
 La dernière fois que j'ai vérifié (2026.12.26), aucun problème n'a été signalé.
 

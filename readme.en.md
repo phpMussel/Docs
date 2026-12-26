@@ -1458,7 +1458,7 @@ To avoid this, phpMussel automatically rewrites such repeats when loading regula
 
 #### ANTI-VIRUS SOFTWARE COMPATIBILITY
 
-Compatibility problems between phpMussel and some anti-virus vendors have been known to occur sometimes in the past, so when I'm able to, I check the latest available versions of the phpMussel codebase against Virus Total, to see whether any problems are reported there. When problems are reported there, I list the reported problems here, in the documentation.
+Compatibility problems between phpMussel and some anti-virus vendors have been known to occur sometimes in the past. When I'm able to, I'll check the latest available version of the phpMussel codebase against Virus Total, and if any problems are reported there, I note them here.
 
 When I most recently checked (2026.12.26), no problems were reported.
 

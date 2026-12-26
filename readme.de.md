@@ -1414,7 +1414,7 @@ Jede Form von regulären Ausdrücken, die von PHP verstanden und korrekt ausgef�
 
 #### KOMPATIBILITÄT ZU ANTIVIREN-SOFTWARE
 
-Kompatibilitätsprobleme zwischen phpMussel und einigen Antiviren-Anbietern sind in der Vergangenheit aufgetreten, daher überprüfe ich etwa alle paar Monate die aktuellsten verfügbaren Versionen der phpMussel-Codebasis auf Virus Total, um festzustellen, ob dort Probleme gemeldet werden. Wenn dort Probleme gemeldet werden, ich liste die gemeldeten Probleme hier in der Dokumentation.
+Kompatibilitätsprobleme zwischen phpMussel und einigen Antiviren-Anbietern sind in der Vergangenheit aufgetreten. Sobald es mir möglich ist, werde ich die aktuell verfügbare Version der phpMussel-Codebasis bei VirusTotal überprüfen, und sollten dort Probleme gemeldet werden, werde ich diese hier vermerken.
 
 Bei meiner letzten Überprüfung (2026.12.26) wurden keine Probleme gemeldet.
 
