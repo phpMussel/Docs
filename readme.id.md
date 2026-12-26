@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Pemindaian parsial
+
+Terkadang, phpMussel tidak dapat memindai semua yang dikandung suatu target. Ini dapat terjadi ketika target lebih besar dari `scannable_threshold`, ketika isi file terkompresi atau arsip terpotong di salah satu batas yang diterapkan saat membongkarnya (seperti `max_decompressed_entry_size` dan `max_decompressed_total_size`), atau ketika arsip atau dokumen terenkripsi dan `block_encrypted_archives` dinonaktifkan. Dalam kasus seperti itu, target tidak diblokir, dan apa yang dapat dipindai dilaporkan sebagai tidak bermasalah. Untuk membedakan antara "tidak ditemukan masalah" dan "tidak ditemukan masalah, tetapi tidak semuanya dapat diperiksa", pemindai mencatat target semacam itu:
+
+- `$Scanner->wasPartial()` mengembalikan `true` ketika ada target dalam pemindaian terakhir yang hanya dapat dipindai sebagian.
+- `$Loader->ScanResultsPartial` adalah array target yang hanya dipindai sebagian. Kuncinya adalah nama target (seperti yang digunakan dalam hasil pemindaian), dan nilainya adalah array alasan: `scannable_threshold` (batas ukuran untuk data yang dapat dipindai), `decompression_limit` (dekompresi terpotong), `archive_limit` (isi arsip terpotong) atau `encrypted` (konten terenkripsi).
+- Teks terformat yang dikembalikan untuk target tanpa masalah (misalnya, output saat menggunakan mode CLI) berbunyi "No problems found, but the scan was only partial." alih-alih "No problems found."
+
+Format hasil lainnya (bilangan bulat, boolean, dan teks tanpa pemformatan) tidak terpengaruh.
+
 *Lihat juga: [Bagaimana cara mengakses rincian spesifik tentang file saat dipindai?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 AUTENTIKASI DUA FAKTOR
@@ -1405,8 +1415,41 @@ Semua tanda tangan yang lain mengikuti format ini:
 
 Di mana NAMA adalah nama yang mengutip tanda tangan ini dan HEX adalah sebuah segmen heksadesimal-dikodekan dari data yang dimaksudkan untuk dicocokkan oleh tanda tangan yang diberikan. FROM dan TO adalah parameter opsional, mengindikasikan dari mana dan kemana posisi dari sumber file untuk cek.
 
+Offset dihitung dalam byte data yang digunakan oleh file tanda tangan (sesuai jenis yang tercantum di atas, apakah itu konten file, konten file yang dinormalisasi ANSI, atau konten file yang dinormalisasi HTML). Nilai berikut diterima untuk FROM dan TO:
+
+Nilai | Berlaku untuk | Deskripsi
+---|---|---
+`*` | FROM, TO | Tanpa batasan.
+`N` (bilangan bulat) | FROM | Lewati N byte pertama.
+`N` (bilangan bulat) | TO | Periksa hanya N byte, mulai dari tempat FROM menetapkan awal (jadi TO adalah jumlah byte yang diperiksa setelah FROM, bukan posisi yang dihitung dari awal data).
+`A` | FROM | Tanda tangan harus cocok pada awal data.
+`Z` | TO | Tanda tangan harus cocok pada akhir data (`A` dan `Z` dapat digabungkan).
+`SEn` | FROM | Periksa hanya bagian bernomor n (dihitung dari 0) dari file, dengan mengabaikan TO.
+`Sn` | FROM | Mulai dari awal bagian bernomor n (dihitung dari 0).
+`Sn+N` | FROM | Mulai N byte setelah awal bagian bernomor n.
+`SL` | FROM | Mulai dari awal bagian terakhir.
+`SL+N` | FROM | Mulai N byte setelah awal bagian terakhir.
+
+Catatan:
+
+- Bagian hanya ada untuk file Portable Executable (PE). Ketika file tidak memiliki bagian yang dirujuk oleh tanda tangan, tanda tangan diperiksa terhadap semua data.
+- Ketika nilai `+N` diikuti oleh sesuatu selain angka (misalnya, `SL+0,4000`, di mana pemindai lain akan menggunakan angka kedua sebagai "pergeseran maksimum"), hanya angka pertama yang digunakan, dan sisanya diabaikan (tanda tangan diperiksa dari posisi awal itu dan seterusnya, tanpa pergeseran maksimum).
+- Nilai bagian merujuk ke file sebagaimana adanya di disk, jadi maknanya terutama pada file tanda tangan yang bekerja langsung dengan konten file.
+- Apa pun yang tidak dapat dibaca sebagai angka dianggap nol.
+- Untuk tanda tangan yang berisi ekspresi reguler, `A` dan `Z` diterapkan sebagai jangkar awal data (`\A`) dan akhir data (`$`).
+
 #### *REGEX (REGULAR EXPRESSIONS)*
 Setiap bentuk dari regex mengerti dan dengan benar diproses oleh PHP seharusnya bisa dengan benar dimengerti dan diproses oleh phpMussel dan tanda tangannya. Bagaimanapun, saya menyarankan peringatan ekstrim ketika menuliskan tanda tangan berbasis regex baru karena, jika Anda tidak yakin apa yang Anda lakukan dapat menghasilkan hal yang tidak diinginkan. Coba lihat source-code phpMussel dan jika Anda tidak yakin tentang konteks dari statemen regex diparsing. Juga ingat bahwa semua pola (dengan pengecualian ke nama data, metadata terkompres dan pola MD5) harus diencode heksadesimal (sintaksis pola sebelumnya, tentu saja)!
+
+Karena pola dikodekan secara heksadesimal, deretan panjang "byte apa saja" ditulis sebagai pasangan karakter apa saja, misalnya, `(?:..){11060,}` untuk "setidaknya 11060 byte". PCRE (mesin ekspresi reguler yang digunakan oleh PHP) mengompilasi setiap pengulangan grup secara terpisah dan membatasi ukuran hasil kompilasi suatu pola, sehingga pola yang mengulangi grup ribuan kali dapat gagal dikompilasi ("regular expression is too large"). Tanda tangan yang tidak dapat dikompilasi tidak akan pernah cocok dengan apa pun, dan PHP tidak akan memberi tahu Anda.
+
+Untuk menghindarinya, phpMussel secara otomatis menulis ulang pengulangan semacam itu saat memuat tanda tangan ekspresi reguler untuk konten file, data normalisasi, dan data normalisasi HTML. Pengulangan yang ditulis persis sebagai `(?:..){N}`, `(?:..){N,}` atau `(?:..){N,M}` ditulis ulang menjadi bentuk setara yang dikompilasi menjadi ukuran yang jauh lebih kecil (misalnya, `(?:..){11060,}` menjadi `.{22120}(?:..)*`, dan `(?:..){400,500}` menjadi `.{800}(?:..){0,100}`), setiap kali N adalah 256 atau lebih. Beberapa batasan berlaku:
+
+- Hanya pengulangan dari persis `(?:..)` yang ditulis ulang, dan hanya ketika 2N tidak melebihi 65535 (jika tidak, pola dibiarkan apa adanya, dan mungkin masih gagal dikompilasi).
+- Hanya bagian wajib dari pengulangan (N) yang dibuat lebih kecil. Bagian opsional dari rentang (M dikurangi N) tidak, jadi rentang yang memungkinkan beberapa ribu byte opsional masih dapat gagal dikompilasi.
+- Tanda tangan nama file, dan ekspresi reguler lainnya, tidak ditulis ulang.
+- Saat menulis tanda tangan baru, gunakan `.{2N}` (bukan `(?:..){N}`) untuk mencocokkan deretan N byte, dan `(?:..)*` untuk deretan apa pun panjangnya.
+- Perilaku ini hanya telah diuji pada PHP 7.3 dan di atasnya (PHP 7.2 menggunakan versi PCRE yang lebih lama).
 
 ---
 
@@ -1442,6 +1485,8 @@ Saya tidak memeriksa file tanda tangan, dokumentasi, atau konten periferal lainn
 - [Apa itu "PDO DSN"? Bagaimana saya bisa menggunakan PDO dengan phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Fasilitas upload saya tidak sinkron (misalnya, menggunakan ajax, ajaj, json, dsb). Saya tidak melihat pesan atau peringatan khusus ketika upload diblokir. Apa yang sedang terjadi?](#user-content-AJAX_AJAJ_JSON)
 - [Bisakah phpMussel mendeteksi EICAR?](#user-content-DETECT_EICAR)
+- [Bagaimana phpMussel melindungi diri saat memindai arsip dan file terkompresi?](#user-content-ARCHIVE_SAFEGUARDS)
+- [Apa yang dipindai phpMussel di dalam dokumen PDF dan dokumen Microsoft Office?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Seberapa sering tanda tangan diperbarui?
 
@@ -1722,6 +1767,35 @@ Ini normal. Halaman "Upload Ditolak" standar phpMussel disajikan sebagai HTML, y
 #### <a name="DETECT_EICAR"></a>Bisakah phpMussel mendeteksi EICAR?
 
 Ya. Tanda tangan untuk mendeteksi EICAR disertakan dalam "file tanda tangan ekspresi reguler standar phpMussel" (`phpmussel_regex.db`). Selama file tanda tangan tersebut diinstal dan diaktifkan, phpMussel seharusnya dapat mendeteksi EICAR. Karena database ClamAV juga menyertakan banyak tanda tangan khusus untuk mendeteksi EICAR, ClamAV dapat dengan mudah mendeteksi EICAR, tetapi karena phpMussel hanya menggunakan sebagian kecil dari total tanda tangan yang disediakan oleh ClamAV, mereka mungkin saja tidak cukup untuk phpMussel mendeteksi EICAR. Kemampuan untuk mendeteksinya mungkin juga bergantung pada konfigurasi Anda.
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>Bagaimana phpMussel melindungi diri saat memindai arsip dan file terkompresi?
+
+Arsip dan file terkompresi dapat digunakan untuk menyembunyikan konten berbahaya, dan juga dapat digunakan untuk menyerang pemindai itu sendiri (misalnya, dengan file yang sangat kecil yang mengembang menjadi jumlah data yang sangat besar, dengan arsip yang bersarang di dalam arsip hingga kedalaman yang tidak masuk akal, atau dengan arsip yang berisi salinan dirinya sendiri). phpMussel menerapkan beberapa pengaman terhadap itu:
+
+- **Kedalaman rekursi:** Arsip di dalam arsip hanya dipindai hingga kedalaman yang ditentukan oleh `max_recursion` (bawaannya adalah 3). Apa pun yang bersarang lebih dalam terdeteksi sebagai "Recursion depth limit exceeded".
+- **Quine:** Dalam konteks arsip, "quine" adalah arsip atau file terkompresi yang berisi salinan persis dirinya sendiri (atau dari arsip apa pun yang memuatnya), yang akan membuat pemindai yang membongkar arsip secara rekursif terus berjalan sampai kehabisan sumber daya. Ini terdeteksi sebagai "Quine", dan tidak dibongkar lebih lanjut.
+- **Batas ukuran:** Direktif `max_decompressed_entry_size` dan `max_decompressed_total_size` membatasi seberapa besar konten yang dibongkar. Konten di luar batas dipotong (apa yang ada dalam batas tetap dipindai), dan pemindaian ditandai sebagai parsial (lihat [API pemindai](#user-content-SECTION3)). Batas-batas itu dikurangi secara otomatis saat PHP memiliki memori sedikit.
+- **Jumlah file:** Direktif `max_files_in_archives` membatasi jumlah file yang akan dipindai dari dalam satu arsip (bawaannya tanpa batas).
+- **Lapisan dan waktu:** Data terkompresi di dalam data terkompresi (misalnya, file GZ yang berisi file BZ yang berisi...) dibongkar hingga maksimum 16 lapisan, dan pembongkaran file terkompresi tunduk pada anggaran waktu (sepertiga dari `max_execution_time` PHP ketika PHP membatasi waktu eksekusi, jika tidak 30 detik).
+- **Enkripsi:** Karena isi arsip terenkripsi (dan kontainer terenkripsi lainnya, seperti dokumen PDF dan dokumen Microsoft Office yang dilindungi kata sandi) tidak dapat dipindai, direktif `block_encrypted_archives` dapat digunakan untuk memblokirnya.
+
+Sebagian besar format dibongkar oleh kode phpMussel sendiri, tetapi beberapa bergantung pada ekstensi PHP (ZIP pada `zip`, RAR pada `rar`, LZF pada `lzf` dan BZ pada `bz2`; beberapa format menggunakan `zlib` untuk konten terkompresi deflate). Ketika ekstensi hilang, apa pun yang bergantung padanya tidak dapat dibongkar.
+
+#### <a name="PDF_OLE_SCANNING"></a>Apa yang dipindai phpMussel di dalam dokumen PDF dan dokumen Microsoft Office?
+
+Setiap file dipindai terlebih dahulu secara keseluruhan. Itu cukup untuk konten yang disimpan apa adanya, tetapi tidak untuk konten yang disimpan dalam bentuk yang diubah (misalnya dikompresi), yang tidak dapat dilihat oleh tanda tangan tanpa didekodekan terlebih dahulu. Untuk dokumen PDF dan file gabungan OLE (format biner yang digunakan oleh dokumen Microsoft Office lama seperti DOC, XLS dan PPT, dan oleh bagian makro `vbaProject.bin` di dalam dokumen Office modern), phpMussel karena itu mendekodekan konten tersebut dan memindainya juga, dengan memperlakukannya hampir sama seperti memperlakukan isi arsip:
+
+- **Dokumen PDF:**
+  - File yang disematkan (dipindai dengan nama aslinya, dan, jika itu sendiri adalah arsip atau dokumen, dipindai secara bergiliran).
+  - JavaScript.
+  - Konten yang didekodekan dari aliran objek, karena kompresi jika tidak menyembunyikan hal-hal seperti tindakan peluncuran dan pembukaan dari tanda tangan.
+  - Data referensi silang dokumen tidak diandalkan (sering rusak atau dipalsukan dalam file berbahaya). Sebagai gantinya, setiap objek yang ditemukan di file diperiksa, termasuk revisi yang digantikan yang ditinggalkan oleh pembaruan inkremental.
+- **File gabungan OLE:**
+  - Kode sumber makro VBA (yang disimpan terkompresi, dan didekompresi untuk pemindaian).
+  - Objek yang disematkan dalam dokumen (misalnya, file yang disematkan dalam dokumen Word atau Excel, dan objek yang disematkan dari presentasi PowerPoint), yang selanjutnya dipindai, termasuk makro apa pun di dalamnya.
+  - Dokumen Office modern (DOCX, XLSX, PPTX dan sebagainya) dan file OpenDocument adalah arsip ZIP, dan dipindai sebagai arsip, termasuk bagian makro apa pun di dalamnya.
+
+Batas yang sama berlaku seperti untuk arsip: direktif `max_decompressed_entry_size` dan `max_decompressed_total_size` membatasi berapa banyak konten yang didekodekan (konten di luar batas dipotong, dan pemindaian ditandai sebagai parsial), jumlah entri yang diekspos dari satu dokumen PDF dibatasi, dan dokumen PDF serta dokumen Office yang terenkripsi diblokir saat `block_encrypted_archives` diaktifkan (jika tidak, pemindaian ditandai sebagai parsial, karena konten terenkripsi tidak dapat dipindai). Lihat [API pemindai](#user-content-SECTION3) untuk cara pemindaian parsial dilaporkan.
 
 ---
 

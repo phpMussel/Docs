@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Scansioni parziali
+
+A volte, phpMussel non può scansionare tutto ciò che un bersaglio contiene. Questo può accadere quando il bersaglio è più grande di `scannable_threshold`, quando il contenuto di un file compresso o di un archivio viene troncato in uno dei limiti applicati durante l'estrazione (come `max_decompressed_entry_size` e `max_decompressed_total_size`), o quando un archivio o un documento è crittografato e `block_encrypted_archives` è disabilitato. In tali casi, il bersaglio non viene bloccato e ciò che è stato possibile scansionare viene segnalato come senza problemi. Per distinguere tra "nessun problema trovato" e "nessun problema trovato, ma non tutto è stato controllato", lo scanner tiene traccia di tali bersagli:
+
+- `$Scanner->wasPartial()` restituisce `true` quando qualsiasi bersaglio nell'ultima scansione poteva essere scansionato solo parzialmente.
+- `$Loader->ScanResultsPartial` è un array dei bersagli che sono stati scansionati solo parzialmente. Le sue chiavi sono i nomi dei bersagli (come usati nei risultati della scansione), e i suoi valori sono array dei motivi: `scannable_threshold` (il limite di dimensione per i dati scansionabili), `decompression_limit` (la decompressione è stata troncata), `archive_limit` (il contenuto di un archivio è stato troncato) o `encrypted` (il contenuto era crittografato).
+- Il testo formattato restituito per i bersagli senza problemi (ad esempio, l'output quando si usa la modalità CLI) dice "No problems found, but the scan was only partial." invece di "No problems found."
+
+Gli altri formati di ritorno (interi, booleani e testo senza formattazione) non sono interessati.
+
 *Guarda anche: [Come accedere a dettagli specifici sui file quando vengono scansionati?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 AUTENTICAZIONE A DUE FATTORI
@@ -1405,8 +1415,41 @@ Tutte le altre firme seguono il formato:
 
 Dove NOME è il nome per citare per quella firma e HEX è un esadecimale codificato segmento del file destinato essere verificato dal pertinente firma. FROM e TO sono opzionali parametri, indicando da cui ea cui posizioni nei sorgenti dati per verificare contra.
 
+Gli offset sono contati in byte dei dati con cui lavora il file di firma (secondo i tipi elencati sopra, che si tratti del contenuto del file, del contenuto del file normalizzato ANSI o del contenuto del file normalizzato HTML). Per FROM e TO sono accettati i seguenti valori:
+
+Valore | Valido per | Descrizione
+---|---|---
+`*` | FROM, TO | Nessuna restrizione.
+`N` (un numero intero) | FROM | Salta i primi N byte.
+`N` (un numero intero) | TO | Controlla solo N byte, partendo da dove FROM mette l'inizio (quindi TO è un numero di byte da controllare dopo FROM, non una posizione contata dall'inizio dei dati).
+`A` | FROM | La firma deve corrispondere all'inizio esatto dei dati.
+`Z` | TO | La firma deve corrispondere alla fine esatta dei dati (`A` e `Z` possono essere combinati).
+`SEn` | FROM | Controlla solo la sezione numero n (contando da 0) del file, ignorando TO.
+`Sn` | FROM | Inizia dall'inizio della sezione numero n (contando da 0).
+`Sn+N` | FROM | Inizia N byte dopo l'inizio della sezione numero n.
+`SL` | FROM | Inizia dall'inizio dell'ultima sezione.
+`SL+N` | FROM | Inizia N byte dopo l'inizio dell'ultima sezione.
+
+Note:
+
+- Le sezioni esistono solo per i file Portable Executable (PE). Quando il file non ha la sezione a cui si riferisce la firma, la firma viene controllata rispetto a tutti i dati.
+- Quando un valore `+N` è seguito da qualcosa di diverso da un numero (ad esempio, `SL+0,4000`, dove altri scanner userebbero il secondo numero come "spostamento massimo"), viene usato solo il primo numero e il resto viene ignorato (la firma viene controllata da quella posizione di partenza in poi, senza spostamento massimo).
+- I valori di sezione si riferiscono al file così com'è su disco, quindi sono significativi principalmente nei file di firma che lavorano direttamente con il contenuto del file.
+- Qualsiasi altra cosa che non può essere letta come numero viene trattata come zero.
+- Per le firme che contengono espressioni regolari, `A` e `Z` vengono applicati come ancore di inizio dei dati (`\A`) e fine dei dati (`$`).
+
 #### *REGEX (REGULAR EXPRESSIONS)*
 Ogni forma di regex correttamente capito da PHP anche dovrebbe essere correttamente capito da phpMussel el sue firme. Ma, io suggerirei di prendere estrema cautela quando scrittura nuove regex basato firme, perché, se non sei certo quello stai facendo, ci possono essere molto irregolari e/o inaspettati risultati. Occhiata al sorgente codice di phpMussel se non sei certo sul contesto in cui le regolari espressioni dichiarazioni vengono parsato. Anche, ricordare che tutti i espressioni (ad eccezione per i file nomi, archivio metadati e l'MD5 espressioni) deve essere esadecimale codificato (tranne sintassi, naturalmente)!
+
+Poiché i modelli sono codificati esadecimalmente, le lunghe sequenze di "qualsiasi byte" vengono scritte come coppie di qualsiasi carattere, ad esempio `(?:..){11060,}` per "almeno 11060 byte". PCRE (il motore di espressioni regolari usato da PHP) compila ogni ripetizione di un gruppo separatamente e limita la dimensione compilata di un modello, quindi un modello che ripete un gruppo migliaia di volte può non riuscire a compilarsi ("regular expression is too large"). Una firma che non può essere compilata non potrà mai corrispondere a nulla, e PHP non te lo dirà.
+
+Per evitarlo, phpMussel riscrive automaticamente tali ripetizioni quando carica le firme delle espressioni regolari per il contenuto del file, i dati normalizzati e i dati normalizzati HTML. Le ripetizioni scritte esattamente come `(?:..){N}`, `(?:..){N,}` o `(?:..){N,M}` vengono riscritte in forme equivalenti che si compilano in una dimensione molto più piccola (ad esempio, `(?:..){11060,}` diventa `.{22120}(?:..)*`, e `(?:..){400,500}` diventa `.{800}(?:..){0,100}`), ogni volta che N è 256 o più. Si applicano alcuni limiti:
+
+- Vengono riscritte solo le ripetizioni di esattamente `(?:..)`, e solo quando 2N non supera 65535 (altrimenti, il modello viene lasciato com'è e potrebbe comunque non compilarsi).
+- Viene ridotta solo la parte obbligatoria di una ripetizione (N). La parte facoltativa di un intervallo (M meno N) non lo è, quindi un intervallo che consente diverse migliaia di byte facoltativi può comunque non compilarsi.
+- Le firme dei nomi di file e qualsiasi altra espressione regolare non vengono riscritte.
+- Quando si scrivono nuove firme, usare `.{2N}` (piuttosto che `(?:..){N}`) per corrispondere a una sequenza di N byte, e `(?:..)*` per una sequenza di qualsiasi lunghezza.
+- Questo comportamento è stato testato solo su PHP 7.3 e successivi (PHP 7.2 usa una versione precedente di PCRE).
 
 ---
 
@@ -1442,6 +1485,8 @@ Non controllo i file di firma, la documentazione o altri contenuti periferici. I
 - [Che cos'è un "DSN PDO"? Come posso usare PDO con phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Mia funzionalità di caricamento è asincrona (ad esempio, utilizza ajax, ajaj, json, ecc). Non vedo alcun messaggio o avviso speciale quando un caricamento è bloccato. Cosa sta succedendo?](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel può rilevare EICAR?](#user-content-DETECT_EICAR)
+- [Come si protegge phpMussel quando scansiona archivi e file compressi?](#user-content-ARCHIVE_SAFEGUARDS)
+- [Cosa scansiona phpMussel all'interno di documenti PDF e documenti Microsoft Office?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Con quale frequenza vengono aggiornate le firme?
 
@@ -1723,6 +1768,35 @@ Questa è normale. La pagina standard "Caricamento Negato" di phpMussel è servi
 #### <a name="DETECT_EICAR"></a>phpMussel può rilevare EICAR?
 
 Sì. Una firma per rilevare EICAR è inclusa nel "file di firma delle espressioni regolari standard phpMussel" (`phpmussel_regex.db`). Finché il file di firma è installato e attivato, phpMussel dovrebbe essere in grado di rilevare EICAR. Poiché il database ClamAV include anche numerose firme specifiche per il rilevamento di EICAR, ClamAV può facilmente rilevare EICAR, ma poiché phpMussel utilizza solo un sottoinsieme ridotto delle firme totali fornite da ClamAV, potrebbero non essere da sole sufficienti a phpMussel per rilevare EICAR. La capacità di rilevarlo può anche dipendere dalla tua configurazione esatta.
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>Come si protegge phpMussel quando scansiona archivi e file compressi?
+
+Gli archivi e i file compressi possono essere usati per nascondere contenuti malevoli, e possono anche essere usati per attaccare lo scanner stesso (ad esempio, con un file molto piccolo che si espande in una quantità enorme di dati, con archivi annidati dentro archivi fino a una profondità assurda, o con un archivio che contiene una copia di se stesso). phpMussel applica diverse protezioni contro questo:
+
+- **Profondità di ricorsione:** Gli archivi dentro gli archivi vengono scansionati solo fino alla profondità specificata da `max_recursion` (il valore predefinito è 3). Tutto ciò che è annidato più in profondità viene rilevato come "Recursion depth limit exceeded".
+- **Quine:** Nel contesto degli archivi, un "quine" è un archivio o un file compresso che contiene una copia esatta di se stesso (o di qualsiasi archivio che lo contiene), il che farebbe funzionare uno scanner che estrae archivi ricorsivamente fino all'esaurimento delle risorse. Questi vengono rilevati come "Quine" e non vengono estratti ulteriormente.
+- **Limiti di dimensione:** Le direttive `max_decompressed_entry_size` e `max_decompressed_total_size` limitano quanto può diventare grande il contenuto estratto. Il contenuto oltre i limiti viene troncato (ciò che è entro i limiti viene comunque scansionato), e la scansione viene contrassegnata come parziale (vedere [l'API dello scanner](#user-content-SECTION3)). I limiti vengono ridotti automaticamente quando PHP ha poca memoria disponibile.
+- **Numero di file:** La direttiva `max_files_in_archives` limita il numero di file che verranno scansionati da un singolo archivio (il valore predefinito è nessun limite).
+- **Livelli e tempo:** I dati compressi dentro dati compressi (ad esempio, un file GZ che contiene un file BZ che contiene...) vengono estratti fino a un massimo di 16 livelli, e l'estrazione dei file compressi è soggetta a un budget di tempo (un terzo del `max_execution_time` di PHP quando PHP limita il tempo di esecuzione, altrimenti 30 secondi).
+- **Crittografia:** Poiché il contenuto degli archivi crittografati (e di altri contenitori crittografati, come documenti PDF e documenti Microsoft Office protetti da password) non può essere scansionato, la direttiva `block_encrypted_archives` può essere usata per bloccarli.
+
+La maggior parte dei formati viene estratta dal codice proprio di phpMussel, ma alcuni dipendono da estensioni PHP (ZIP da `zip`, RAR da `rar`, LZF da `lzf` e BZ da `bz2`; alcuni formati usano `zlib` per contenuti compressi con deflate). Quando un'estensione manca, tutto ciò che dipende da essa non può essere estratto.
+
+#### <a name="PDF_OLE_SCANNING"></a>Cosa scansiona phpMussel all'interno di documenti PDF e documenti Microsoft Office?
+
+Ogni file viene prima scansionato nella sua interezza. Questo è sufficiente per il contenuto memorizzato così com'è, ma non per il contenuto memorizzato in forma trasformata (compresso, ad esempio), che le firme non possono vedere senza che venga prima decodificato. Per i documenti PDF e i file composti OLE (il formato binario usato dai documenti legacy di Microsoft Office come DOC, XLS e PPT, e dalle parti macro `vbaProject.bin` all'interno dei documenti Office moderni), phpMussel quindi decodifica tale contenuto e lo scansiona anche, trattandolo più o meno allo stesso modo in cui tratta il contenuto di un archivio:
+
+- **Documenti PDF:**
+  - I file incorporati (scansionati con i loro nomi reali e, se sono essi stessi archivi o documenti, scansionati a loro volta).
+  - JavaScript.
+  - Il contenuto decodificato dei flussi di oggetti, perché la compressione altrimenti nasconde alle firme cose come le azioni di avvio e apertura.
+  - Non ci si affida ai dati di riferimento incrociato del documento (sono frequentemente danneggiati o falsificati nei file malevoli). Invece, viene esaminato ogni oggetto trovato nel file, comprese le revisioni superate lasciate dagli aggiornamenti incrementali.
+- **File composti OLE:**
+  - Il codice sorgente delle macro VBA (che è memorizzato compresso e viene decompresso per la scansione).
+  - Gli oggetti incorporati nel documento (ad esempio, i file incorporati nei documenti Word o Excel, e gli oggetti incorporati delle presentazioni PowerPoint), che vengono a loro volta scansionati, comprese eventuali macro al loro interno.
+  - I documenti Office moderni (DOCX, XLSX, PPTX e così via) e i file OpenDocument sono archivi ZIP, e vengono scansionati come tali, comprese eventuali parti macro al loro interno.
+
+Si applicano gli stessi limiti degli archivi: le direttive `max_decompressed_entry_size` e `max_decompressed_total_size` limitano quanto contenuto viene decodificato (il contenuto oltre i limiti viene troncato, e la scansione viene contrassegnata come parziale), il numero di voci esposte da un singolo documento PDF è limitato, e i documenti PDF e i documenti Office crittografati vengono bloccati quando `block_encrypted_archives` è abilitato (altrimenti, la scansione viene contrassegnata come parziale, perché il contenuto crittografato non può essere scansionato). Vedere [l'API dello scanner](#user-content-SECTION3) per come vengono segnalate le scansioni parziali.
 
 ---
 

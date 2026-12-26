@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Analyses partielles
+
+Parfois, phpMussel ne peut pas analyser tout ce que contient une cible. Cela peut se produire lorsque la cible est plus grande que `scannable_threshold`, lorsque le contenu d'un fichier compressé ou d'une archive est coupé à l'une des limites appliquées lors de son déballage (comme `max_decompressed_entry_size` et `max_decompressed_total_size`), ou lorsqu'une archive ou un document est chiffré et que `block_encrypted_archives` est désactivé. Dans de tels cas, la cible n'est pas bloquée, et ce qui a pu être analysé est signalé comme sans problème. Pour distinguer « aucun problème détecté » de « aucun problème détecté, mais tout n'a pas pu être vérifié », l'analyseur tient un registre de ces cibles :
+
+- `$Scanner->wasPartial()` renvoie `true` lorsqu'une cible quelconque de l'analyse la plus récente n'a pu être analysée que partiellement.
+- `$Loader->ScanResultsPartial` est un tableau des cibles qui n'ont été analysées que partiellement. Ses clés sont les noms des cibles (tels qu'utilisés dans les résultats d'analyse), et ses valeurs sont des tableaux des raisons : `scannable_threshold` (la limite de taille pour les données analysables), `decompression_limit` (la décompression a été coupée), `archive_limit` (le contenu d'une archive a été coupé) ou `encrypted` (le contenu était chiffré).
+- Le texte formaté renvoyé pour les cibles sans problème (par exemple, la sortie en mode CLI) indique « No problems found, but the scan was only partial. » au lieu de « No problems found. »
+
+Les autres formats de retour (entiers, booléens et texte sans formatage) ne sont pas affectés.
+
 *Voir également : [Comment accéder à des détails spécifiques sur les fichiers lorsqu'ils sont analysés ?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 AUTHENTIFICATION À DEUX FACTEURS
@@ -1406,8 +1416,41 @@ Toutes les autres signatures suivez le format :
 
 Où NOM est le nom à citer pour la signature et HEX est un hexadécimal codé segment du fichier destiné à être identifié par la signature donnée. FROM et TO sont optionnel paramètres, indication de laquelle et à laquelle les positions dans les source données pour vérifier contre.
 
+Les décalages sont comptés en octets des données avec lesquelles le fichier de signature travaille (selon les types indiqués ci-dessus, qu'il s'agisse du contenu du fichier, du contenu du fichier normalisé en ANSI ou du contenu du fichier normalisé en HTML). Les valeurs suivantes sont acceptées pour FROM et TO :
+
+Valeur | Valide pour | Description
+---|---|---
+`*` | FROM, TO | Aucune restriction.
+`N` (un nombre entier) | FROM | Ignorer les N premiers octets.
+`N` (un nombre entier) | TO | Ne vérifier que N octets, à partir de l'endroit où FROM place le début (ainsi, TO est un nombre d'octets à vérifier après FROM, et non une position comptée depuis le début des données).
+`A` | FROM | La signature doit correspondre au tout début des données.
+`Z` | TO | La signature doit correspondre à la toute fin des données (`A` et `Z` peuvent être combinés).
+`SEn` | FROM | Ne vérifier que la section numéro n (en comptant à partir de 0) du fichier, en ignorant TO.
+`Sn` | FROM | Commencer au début de la section numéro n (en comptant à partir de 0).
+`Sn+N` | FROM | Commencer N octets après le début de la section numéro n.
+`SL` | FROM | Commencer au début de la dernière section.
+`SL+N` | FROM | Commencer N octets après le début de la dernière section.
+
+Remarques :
+
+- Les sections n'existent que pour les fichiers Portable Executable (PE). Lorsque le fichier n'a pas la section à laquelle la signature fait référence, la signature est vérifiée par rapport à toutes les données.
+- Lorsqu'une valeur `+N` est suivie d'autre chose qu'un nombre (par exemple, `SL+0,4000`, où d'autres analyseurs utiliseraient le second nombre comme « décalage maximal »), seul le premier nombre est utilisé et le reste est ignoré (la signature est vérifiée à partir de cette position de départ, sans décalage maximal).
+- Les valeurs de section se réfèrent au fichier tel qu'il est sur le disque, elles n'ont donc de sens principalement dans les fichiers de signature qui travaillent directement avec le contenu du fichier.
+- Tout autre élément qui ne peut pas être lu comme un nombre est traité comme zéro.
+- Pour les signatures qui contiennent des expressions régulières, `A` et `Z` sont appliqués comme ancres de début de données (`\A`) et de fin de données (`$`).
+
 #### *REGEX (REGULAR EXPRESSIONS)*
 Toute forme de regex comprise et préparé correctement par PHP devrait aussi être correctement compris et préparé par phpMussel et ses signatures. Mais, je vous suggère de prendre une extrême prudence lors de l'écriture de nouvelles regex basé signatures, parce, si vous n'êtes pas entièrement sûr de ce que vous faites, il peut y avoir très irréguliers et/ou inattendus résultats. Jetez un oeil à la phpMussel source code si vous n'êtes pas entièrement sûr sur le contexte dans lequel regex déclarations sont analysés. Aussi, rappeler toutes les déclarations (à l'exception de nom de fichier, métadonnées d'archives et MD5 déclarations) doit être de codé de hexadécimale (à l'exception de déclaration syntaxe, bien sûr) !
+
+Étant donné que les motifs sont encodés en hexadécimal, les longues séquences d'« octet quelconque » s'écrivent sous forme de paires de caractères quelconques, par exemple `(?:..){11060,}` pour « au moins 11060 octets ». PCRE (le moteur d'expressions régulières utilisé par PHP) compile chaque répétition d'un groupe séparément et limite la taille compilée d'un motif, de sorte qu'un motif qui répète un groupe des milliers de fois peut échouer à la compilation (« regular expression is too large »). Une signature qui ne peut pas être compilée ne peut jamais correspondre à quoi que ce soit, et PHP ne vous le dira pas.
+
+Pour éviter cela, phpMussel réécrit automatiquement de telles répétitions lors du chargement des signatures d'expressions régulières pour le contenu de fichier, les données normalisées et les données normalisées en HTML. Les répétitions écrites exactement comme `(?:..){N}`, `(?:..){N,}` ou `(?:..){N,M}` sont réécrites en formes équivalentes qui se compilent en une taille bien plus petite (par exemple, `(?:..){11060,}` devient `.{22120}(?:..)*`, et `(?:..){400,500}` devient `.{800}(?:..){0,100}`), chaque fois que N est de 256 ou plus. Certaines limites s'appliquent :
+
+- Seules les répétitions de exactement `(?:..)` sont réécrites, et seulement lorsque 2N ne dépasse pas 65535 (sinon, le motif est laissé tel quel et peut toujours échouer à la compilation).
+- Seule la partie obligatoire d'une répétition (N) est réduite. La partie facultative d'une plage (M moins N) ne l'est pas, de sorte qu'une plage qui autorise plusieurs milliers d'octets facultatifs peut toujours échouer à la compilation.
+- Les signatures de noms de fichiers et toute autre expression régulière ne sont pas réécrites.
+- Lors de l'écriture de nouvelles signatures, utilisez `.{2N}` (plutôt que `(?:..){N}`) pour correspondre à une séquence de N octets, et `(?:..)*` pour une séquence de toute longueur.
+- Ce comportement n'a été testé que sur PHP 7.3 et supérieur (PHP 7.2 utilise une version plus ancienne de PCRE).
 
 ---
 
@@ -1443,6 +1486,8 @@ Je ne vérifie pas les fichiers de signature, la documentation ou tout autre con
 - [Qu'est-ce qu'un « PDO DSN » ? Comment utiliser PDO avec phpMussel ?](#user-content-HOW_TO_USE_PDO)
 - [Ma fonctionnalité de téléchargement est asynchrone (par exemple, utilise ajax, ajaj, json, etc). Je ne vois aucun message ni avertissement spécial lorsqu'un téléchargement est bloqué. Que se passe-t-il ?](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel peut-il détecter EICAR ?](#user-content-DETECT_EICAR)
+- [Comment phpMussel se protège-t-il lors de l'analyse d'archives et de fichiers compressés ?](#user-content-ARCHIVE_SAFEGUARDS)
+- [Que scanne phpMussel à l'intérieur des documents PDF et des documents Microsoft Office ?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>À quelle fréquence les signatures sont-elles mises à jour ?
 
@@ -1730,6 +1775,35 @@ C'est normal. La page « Téléchargement Refusé » standard de phpMussel est
 #### <a name="DETECT_EICAR"></a>phpMussel peut-il détecter EICAR ?
 
 Oui. Une signature pour détecter EICAR est incluse dans le « fichier de signature d'expressions régulières standard de phpMussel » (`phpmussel_regex.db`). Tant que ce fichier de signature est installé et activé, phpMussel devrait être capable de détecter EICAR. Étant donné que la base de données ClamAV comprend également de nombreuses signatures spécifiquement pour la détection d'EICAR, ClamAV peut facilement détecter EICAR, mais puisque phpMussel n'utilise qu'un sous-ensemble réduit du total des signatures fournies par ClamAV, elles pourraient ne pas être suffisantes à elles seules pour que phpMussel détecte EICAR. La capacité de le détecter peut également dépendre de votre configuration exacte.
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>Comment phpMussel se protège-t-il lors de l'analyse d'archives et de fichiers compressés ?
+
+Les archives et les fichiers compressés peuvent être utilisés pour cacher du contenu malveillant, et peuvent aussi être utilisés pour attaquer l'analyseur lui-même (par exemple, par un fichier très petit qui se développe en une quantité énorme de données, par des archives imbriquées dans des archives jusqu'à une profondeur ridicule, ou par une archive qui contient une copie d'elle-même). phpMussel applique plusieurs protections contre cela :
+
+- **Profondeur de récursion :** Les archives dans les archives ne sont analysées que jusqu'à la profondeur spécifiée par `max_recursion` (la valeur par défaut est 3). Tout ce qui est imbriqué plus profondément est détecté comme « Recursion depth limit exceeded ».
+- **Quines :** Dans le contexte des archives, un « quine » est une archive ou un fichier compressé qui contient une copie exacte de lui-même (ou de toute archive qui le contient), ce qui ferait qu'un analyseur qui décompresse les archives récursivement s'exécuterait jusqu'à épuisement des ressources. Ceux-ci sont détectés comme « Quine » et ne sont pas déballés davantage.
+- **Limites de taille :** Les directives `max_decompressed_entry_size` et `max_decompressed_total_size` limitent la taille que le contenu déballé peut atteindre. Le contenu au-delà des limites est coupé (ce qui est dans les limites est encore analysé), et l'analyse est marquée comme partielle (voir [l'API de l'analyseur](#user-content-SECTION3)). Les limites sont réduites automatiquement lorsque PHP dispose de peu de mémoire.
+- **Nombre de fichiers :** La directive `max_files_in_archives` limite le nombre de fichiers qui seront analysés à l'intérieur d'une seule archive (par défaut, aucune limite).
+- **Couches et durée :** Les données compressées dans des données compressées (par exemple, un fichier GZ qui contient un fichier BZ qui contient...) sont déballées jusqu'à un maximum de 16 couches, et le déballage des fichiers compressés est soumis à un budget de temps (un tiers du `max_execution_time` de PHP lorsque PHP limite le temps d'exécution, sinon 30 secondes).
+- **Chiffrement :** Étant donné que le contenu des archives chiffrées (et d'autres conteneurs chiffrés, comme les documents PDF et les documents Microsoft Office protégés par mot de passe) ne peut pas être analysé, la directive `block_encrypted_archives` peut être utilisée pour les bloquer.
+
+La plupart des formats sont déballés par le propre code de phpMussel, mais certains dépendent d'extensions PHP (ZIP de `zip`, RAR de `rar`, LZF de `lzf` et BZ de `bz2` ; certains formats utilisent `zlib` pour le contenu compressé avec deflate). Lorsqu'une extension manque, tout ce qui en dépend ne peut pas être déballé.
+
+#### <a name="PDF_OLE_SCANNING"></a>Que scanne phpMussel à l'intérieur des documents PDF et des documents Microsoft Office ?
+
+Chaque fichier est d'abord analysé dans son ensemble. Cela suffit pour le contenu qui est stocké tel quel, mais pas pour le contenu qui est stocké sous une forme transformée (compressé, par exemple), que les signatures ne peuvent pas voir sans qu'il soit d'abord décodé. Pour les documents PDF et les fichiers composés OLE (le format binaire utilisé par les anciens documents Microsoft Office tels que DOC, XLS et PPT, et par les parties de macro `vbaProject.bin` dans les documents Office modernes), phpMussel décode donc ce contenu et l'analyse aussi, en le traitant à peu près de la même manière qu'il traite le contenu d'une archive :
+
+- **Documents PDF :**
+  - Les fichiers incorporés (analysés sous leur vrai nom et, s'ils sont eux-mêmes des archives ou des documents, analysés à leur tour).
+  - Le JavaScript.
+  - Le contenu décodé des flux d'objets, car la compression cache sinon des choses comme les actions de lancement et d'ouverture aux signatures.
+  - Il n'est pas fait confiance aux données de référence croisée du document (elles sont fréquemment endommagées ou falsifiées dans les fichiers malveillants). Chaque objet trouvé dans le fichier est examiné à la place, y compris les révisions remplacées laissées par les mises à jour incrémentielles.
+- **Fichiers composés OLE :**
+  - Le code source des macros VBA (qui est stocké compressé et qui est décompressé pour l'analyse).
+  - Les objets incorporés dans le document (par exemple, les fichiers incorporés dans les documents Word ou Excel, et les objets incorporés des présentations PowerPoint), qui sont à leur tour analysés, y compris les macros qu'ils contiennent.
+  - Les documents Office modernes (DOCX, XLSX, PPTX et ainsi de suite) et les fichiers OpenDocument sont des archives ZIP, et sont analysés comme telles, y compris les parties de macro qu'ils contiennent.
+
+Les mêmes limites que pour les archives s'appliquent : les directives `max_decompressed_entry_size` et `max_decompressed_total_size` limitent la quantité de contenu décodée (le contenu au-delà des limites est coupé et l'analyse est marquée comme partielle), le nombre d'entrées exposées depuis un seul document PDF est limité, et les documents PDF et documents Office chiffrés sont bloqués lorsque `block_encrypted_archives` est activé (sinon, l'analyse est marquée comme partielle, car le contenu chiffré ne peut pas être analysé). Voir [l'API de l'analyseur](#user-content-SECTION3) pour savoir comment les analyses partielles sont signalées.
 
 ---
 

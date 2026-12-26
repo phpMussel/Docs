@@ -101,11 +101,6 @@ Needs to be translated into the other READMEs at the appropriate locations (the 
 
 *Progress (line removed when done):*
 - readme.ar.md
-- readme.de.md
-- readme.es.md
-- readme.fr.md
-- readme.id.md
-- readme.it.md
 - readme.ja.md
 - readme.ko.md
 - readme.nl.md
@@ -120,11 +115,6 @@ Need to translate those FAQ entries into the other READMEs at the appropriate lo
 
 *Progress (line removed when done):*
 - readme.ar.md
-- readme.de.md
-- readme.es.md
-- readme.fr.md
-- readme.id.md
-- readme.it.md
 - readme.ja.md
 - readme.ko.md
 - readme.nl.md
@@ -139,11 +129,6 @@ Need to translate that sub-section into the other READMEs at the appropriate loc
 
 *Progress (line removed when done):*
 - readme.ar.md
-- readme.de.md
-- readme.es.md
-- readme.fr.md
-- readme.id.md
-- readme.it.md
 - readme.ja.md
 - readme.ko.md
 - readme.nl.md
