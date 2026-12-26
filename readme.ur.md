@@ -1479,7 +1479,7 @@ smtp_secure
 ---
 
 
-### <div dir="rtl">۸. <a name="SECTION8">اکثر پوچھے گئے سوالات (FAQ)</div>
+### <div dir="rtl">۸. <a name="SECTION8"></a>اکثر پوچھے گئے سوالات (FAQ)</div>
 
 <div dir="rtl"><ul>
  <li><a href="#user-content-SIGNATURE_UPDATE_FREQUENCY">دستخط کیسے بیشتر اپ ڈیٹ کر رہے ہیں؟</a></li>
@@ -1818,7 +1818,7 @@ $Scanner->destroyScanDebugArray($Foo);
 ---
 
 
-### <div dir="rtl">۹. <a name="SECTION9">قانونی معلومات</div>
+### <div dir="rtl">۹. <a name="SECTION9"></a>قانونی معلومات</div>
 
 #### <div dir="rtl">۹.۰ سیکشن پریامبل<br /><br /></div>
 
