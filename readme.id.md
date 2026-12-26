@@ -1417,7 +1417,7 @@ Setiap bentuk dari regex mengerti dan dengan benar diproses oleh PHP seharusnya 
 
 Masalah kompatibilitas antara phpMussel dan beberapa vendor anti-virus telah diketahui terjadi di masa lalu, jadi setiap beberapa bulan atau sekitar itu, saya memeriksa versi terbaru dari basis kode phpMussel terhadap Total Virus, untuk melihat apakah ada masalah dilaporkan di sana. Ketika masalah dilaporkan di sana, saya daftar masalah yang dilaporkan di sini, dalam dokumentasi.
 
-Ketika saya baru-baru ini memeriksa (2022.05.12), tidak ada masalah dilaporkan.
+Ketika saya baru-baru ini memeriksa (2026.12.26), tidak ada masalah dilaporkan.
 
 Saya tidak memeriksa file tanda tangan, dokumentasi, atau konten periferal lainnya. File tanda tangan selalu menyebabkan beberapa kesalahan positif ketika solusi anti-virus lain mendeteksi mereka, jadi saya akan sangat menyarankan, bahwa jika Anda berencana untuk menginstal phpMussel di mesin di mana solusi anti-virus lain sudah ada, untuk daftar file tanda tangan phpMussel di daftar putih Anda.
 
@@ -1911,4 +1911,4 @@ Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih l
 ---
 
 
-Terakhir Diperbarui: 25 Desember 2026 (2026.12.25).
+Terakhir Diperbarui: 26 Desember 2026 (2026.12.26).
