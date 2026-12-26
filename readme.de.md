@@ -934,7 +934,7 @@ __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist is
 - Maximale Grenze der Rekursionstiefe von Archiven. Standardwert = 3.
 
 ##### „block_encrypted_archives“ `[bool]`
-- Verschlüsselte Archive erkennen und blockieren? Denn phpMussel ist nicht in der Lage, die Inhalte von verschlüsselten Archiven zu scannen. Es ist möglich, dass Archiv-Verschlüsselung von Angreifern zum Umgehen von phpMussel, Antiviren-Scanner und weiterer solcher Schutzlösungen verwendet wird. Die Anweisung, dass phpMussel verschlüsselte Archive blockiert kann möglicherweise helfen, die Risiken, die mit dieser Möglichkeit verbunden sind, zu verringern. False = Nein; True = Ja [Standardeinstellung].
+- Verschlüsselte Archive und andere verschlüsselte Container (wie etwa passwortgeschützte PDF-Dokumente und Microsoft Office-Dokumente) erkennen und blockieren? Denn phpMussel ist nicht in der Lage, die Inhalte von verschlüsselten Archiven und Containern zu scannen. Es ist möglich, dass Verschlüsselung von Angreifern zum Umgehen von phpMussel, Antiviren-Scanner und weiterer solcher Schutzlösungen verwendet wird. Diese zu blockieren könnte dazu beitragen derartige Risiken zu verringern. Wenn sie nicht blockiert sind, wird der Scan als lediglich unvollständig gemeldet. False = Nein; True = Ja [Standardeinstellung].
 
 ##### „max_files_in_archives“ `[int]`
 - Maximale Anzahl Dateien, die aus Archiven gescannt werden sollen, bevor der Scan abgebrochen wird. Standardwert = 0 (kein Maximum).

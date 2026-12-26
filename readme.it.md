@@ -934,7 +934,7 @@ __Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scan
 - Massimo ricorsione profondità limite per gli archivi. Predefinito = 3.
 
 ##### "block_encrypted_archives" `[bool]`
-- Rilevi e blocchi archivi criptati? Perché phpMussel non è in grado di verifica del contenuto degli archivi criptati, è possibile che la archivi criptati può essere usato da un attaccante verifieracome mezzo di tenta di bypassare phpMussel, verificatore anti-virus e altri tali protezioni. Istruire phpMussel di bloccare qualsiasi archivi criptati che si trovato potrebbe potenzialmente contribuire a ridurre il rischio associato a questi tali possibilità. False = No; True = Sì [Predefinito].
+- Rilevi e blocchi archivi crittografati e altri contenitori crittografati (come documenti PDF e documenti Microsoft Office protetti da password)? Perché phpMussel non è in grado di verifica del contenuto degli archivi e contenitori crittografati, è possibile che la crittografia può essere usato da un attaccante verifieracome mezzo di tenta di bypassare phpMussel, verificatore anti-virus e altri tali protezioni. Bloccarli potrebbe contribuire a ridurre tali rischi. Quando non sono bloccati, la scansione viene segnalata come solo parziale. False = No; True = Sì [Predefinito].
 
 ##### "max_files_in_archives" `[int]`
 - Numero massimo di file da scansionare dagli archivi prima di interrompere la scansione. Predefinito = 0 (nessun massimo).

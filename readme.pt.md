@@ -934,7 +934,7 @@ __Ordem lógica de processamento.__ Se o tipo de arquivo está na whitelist, nã
 - Máxima recursão profundidade limite por compactados arquivos. Padrão = 3.
 
 ##### "block_encrypted_archives" `[bool]`
-- Detectar e bloquear compactados arquivos criptografados? Porque phpMussel não é capaz de analisar o conteúdo de arquivos criptografados, é possível que a criptografia de arquivo pode ser empregado por um atacante como meio de tentar contornar phpMussel, analisadores antivírus e outras dessas protecções. Instruindo phpMussel para bloquear quaisquer arquivos que ele descobrir a ser criptografada poderia ajudar a reduzir o risco associado a essas tais possibilidades. False = Não; True = Sim [Padrão].
+- Detectar e bloquear arquivos compactados criptografados e outros contêineres criptografados (como documentos PDF e documentos do Microsoft Office protegidos por senha)? Porque phpMussel não é capaz de analisar o conteúdo de arquivos compactados e contêineres criptografados, é possível que a criptografia pode ser empregado por um atacante como meio de tentar contornar phpMussel, analisadores antivírus e outras dessas protecções. Bloqueá-los poderia ajudar a reduzir tais riscos. Quando não estão bloqueados, a escaneamento é registrada como apenas parcial. False = Não; True = Sim [Padrão].
 
 ##### "max_files_in_archives" `[int]`
 - Número máximo de arquivos a serem analisados dentro dos arquivos antes de abortar o escaneamento. Padrão = 0 (nenhum máximo).

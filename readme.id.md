@@ -934,7 +934,7 @@ __Urutan pemrosesan logis.__ Jika jenis file bertanda putih, jangan memindai dan
 - Batas kedalaman rekursi maksimum untuk arsip. Default = 3.
 
 ##### "block_encrypted_archives" `[bool]`
-- Mendeteksi dan memblokir dienkripsi arsip? Karena phpMussel tidak mampu memindai isi arsip dienkripsi, itu mungkin bahwa enkripsi arsip dapat digunakan oleh penyerang sebagai sarana mencoba untuk memotong phpMussel, anti-virus pemindai dan perlindungan mirip lainnya. Menginstruksikan phpMussel untuk memblokir setiap arsip dienkripsi ditemukan akan berpotensi membantu mengurangi risiko terkait dengan kemungkinan tersebut. False = Tidak; True = Ya [Default].
+- Mendeteksi dan memblokir arsip terenkripsi serta kontainer terenkripsi lainnya (seperti dokumen PDF dan dokumen Microsoft Office yang dilindungi kata sandi)? Karena phpMussel tidak mampu memindai isi arsip dan kontainer terenkripsi, itu mungkin bahwa enkripsi dapat digunakan oleh penyerang sebagai sarana mencoba untuk memotong phpMussel, anti-virus pemindai dan perlindungan mirip lainnya. Memblokir hal-hal ini dapat membantu mengurangi risiko tersebut. Jika tidak diblokir, pemindaian dilaporkan hanya bersifat parsial. False = Tidak; True = Ya [Default].
 
 ##### "max_files_in_archives" `[int]`
 - Jumlah maksimum file yang akan dipindai dari dalam arsip sebelum membatalkan pemindaian. Default = 0 (tidak ada maksimal).
