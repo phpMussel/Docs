@@ -1458,7 +1458,7 @@ To avoid this, phpMussel automatically rewrites such repeats when loading regula
 
 #### ANTI-VIRUS SOFTWARE COMPATIBILITY
 
-Compatibility problems between phpMussel and some anti-virus vendors have been known to occur sometimes in the past, so every few months or thereabouts, I check the latest available versions of the phpMussel codebase against Virus Total, to see whether any problems are reported there. When problems are reported there, I list the reported problems here, in the documentation.
+Compatibility problems between phpMussel and some anti-virus vendors have been known to occur sometimes in the past, so when I'm able to, I check the latest available versions of the phpMussel codebase against Virus Total, to see whether any problems are reported there. When problems are reported there, I list the reported problems here, in the documentation.
 
 When I most recently checked (2026.12.26), no problems were reported.
 
@@ -1486,6 +1486,7 @@ I don't check the signature files, documentation, or other peripheral content. T
 - [My upload facility is asynchronous (e.g., uses ajax, ajaj, json, etc). I don't see any special message or warning when an upload is blocked. What's going on?](#user-content-AJAX_AJAJ_JSON)
 - [Can phpMussel detect EICAR?](#user-content-DETECT_EICAR)
 - [How does phpMussel protect itself when scanning archives and compressed files?](#user-content-ARCHIVE_SAFEGUARDS)
+- [What does phpMussel scan inside PDF documents and Microsoft Office documents?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>How frequently are signatures updated?
 
@@ -1778,6 +1779,23 @@ Archives and compressed files can be used to hide malicious content, and can als
 - **Encryption:** Because the contents of encrypted archives (and of other encrypted containers, such as password-protected PDF documents and Microsoft Office documents) can't be scanned, the `block_encrypted_archives` directive can be used to block them.
 
 Most formats are unpacked by phpMussel's own code, but some depend on PHP extensions (ZIP on `zip`, RAR on `rar`, LZF on `lzf` and BZ on `bz2`; some formats use `zlib` for deflate-compressed content). When an extension is missing, whatever depends upon it can't be unpacked.
+
+
+#### <a name="PDF_OLE_SCANNING"></a>What does phpMussel scan inside PDF documents and Microsoft Office documents?
+
+Every file is first scanned as a whole. That's enough for content which is stored as it is, but not for content which is stored in a transformed form (compressed, for example), which signatures can't see without it being decoded first. For PDF documents and OLE compound files (the binary format used by legacy Microsoft Office documents such as DOC, XLS and PPT, and by the `vbaProject.bin` macro parts inside modern Office documents), phpMussel therefore decodes such content and scans it too, treating it much the same as it treats the contents of an archive:
+
+- **PDF documents:**
+  - Embedded files (scanned under their real names, and, if they're archives or documents themselves, scanned in turn).
+  - JavaScript.
+  - The decoded content of object streams, because compression otherwise hides things such as launch and open actions from signatures.
+  - The document's cross-reference data isn't relied upon (it's frequently damaged or forged in malicious files). Every object found in the file is looked at instead, including superseded revisions left behind by incremental updates.
+- **OLE compound files:**
+  - VBA macro source code (which is stored compressed, and is decompressed for scanning).
+  - Objects embedded in the document (e.g., files embedded in Word or Excel documents, and the embedded objects of PowerPoint presentations), which are in turn scanned, including any macros inside of them.
+  - Modern Office documents (DOCX, XLSX, PPTX and so on) and OpenDocument files are ZIP archives, and are scanned as such, including any macro parts inside of them.
+
+The same limits apply as for archives: the `max_decompressed_entry_size` and `max_decompressed_total_size` directives limit how much content is decoded (content beyond the limits is cut off, and the scan is marked as partial), the number of entries exposed from a single PDF document is limited, and encrypted PDF documents and Office documents are blocked when `block_encrypted_archives` is enabled (otherwise, the scan is marked as partial, because the encrypted content can't be scanned). See [the scanner API](#user-content-SECTION3) for how partial scans are reported.
 
 ---
 
