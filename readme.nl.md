@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Gedeeltelijke scans
+
+Soms kan phpMussel niet alles scannen wat een doel bevat. Dit kan gebeuren wanneer het doel groter is dan `scannable_threshold`, wanneer de inhoud van een gecomprimeerd bestand of archief wordt afgekapt bij een van de limieten die tijdens het uitpakken worden toegepast (zoals `max_decompressed_entry_size` en `max_decompressed_total_size`), of wanneer een archief of document versleuteld is en `block_encrypted_archives` is uitgeschakeld. In zulke gevallen wordt het doel niet geblokkeerd, en wat gescand kon worden, wordt als zonder problemen gemeld. Om onderscheid te maken tussen "geen problemen gevonden" en "geen problemen gevonden, maar niet alles kon worden gecontroleerd", houdt de scanner zulke doelen bij:
+
+- `$Scanner->wasPartial()` geeft `true` terug wanneer een doel in de meest recente scan slechts gedeeltelijk kon worden gescand.
+- `$Loader->ScanResultsPartial` is een array van de doelen die slechts gedeeltelijk werden gescand. De sleutels zijn de namen van de doelen (zoals gebruikt in de scanresultaten), en de waarden zijn arrays van de redenen: `scannable_threshold` (de groottelimiet voor scanbare gegevens), `decompression_limit` (het decomprimeren werd afgekapt), `archive_limit` (de inhoud van een archief werd afgekapt) of `encrypted` (de inhoud was versleuteld).
+- De opgemaakte tekst die wordt teruggegeven voor doelen zonder problemen (bijvoorbeeld de uitvoer bij gebruik van de CLI-modus) zegt "No problems found, but the scan was only partial." in plaats van "No problems found."
+
+De andere retourformaten (gehele getallen, booleaanse waarden en tekst zonder opmaak) worden niet beïnvloed.
+
 *Zie ook: [Hoe krijgt u toegang tot specifieke gegevens over bestanden als ze worden gescand?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 TWEE-FACTOR AUTHENTICATIE
@@ -1406,8 +1416,41 @@ Alle andere signatures volgt het formaat:
 
 Waar NAME is de naam te noemen voor dat signature en HEX is een hexadecimale gecodeerd segment van het bestand bestemd om te worden gecontroleerd door de gegeven signature. FROM en TO optioneel parameters zijn, aangeeft van waaruit en waaraan in de brongegevens om te controleren tegen.
 
+Offsets worden geteld in bytes van de gegevens waarmee het signatuurbestand werkt (zoals bij de hierboven genoemde typen, of dat nu de bestandsinhoud, de ANSI-genormaliseerde bestandsinhoud of de HTML-genormaliseerde bestandsinhoud is). De volgende waarden worden geaccepteerd voor FROM en TO:
+
+Waarde | Geldig voor | Beschrijving
+---|---|---
+`*` | FROM, TO | Geen beperking.
+`N` (een geheel getal) | FROM | De eerste N bytes overslaan.
+`N` (een geheel getal) | TO | Controleer alleen N bytes, beginnend waar FROM het begin plaatst (TO is dus een aantal bytes om na FROM te controleren, geen positie geteld vanaf het begin van de gegevens).
+`A` | FROM | De signature moet overeenkomen helemaal aan het begin van de gegevens.
+`Z` | TO | De signature moet overeenkomen helemaal aan het einde van de gegevens (`A` en `Z` kunnen worden gecombineerd).
+`SEn` | FROM | Controleer alleen de sectie met nummer n (geteld vanaf 0) van het bestand, en negeer TO.
+`Sn` | FROM | Begin aan het begin van de sectie met nummer n (geteld vanaf 0).
+`Sn+N` | FROM | Begin N bytes na het begin van de sectie met nummer n.
+`SL` | FROM | Begin aan het begin van de laatste sectie.
+`SL+N` | FROM | Begin N bytes na het begin van de laatste sectie.
+
+Opmerkingen:
+
+- Secties bestaan alleen voor Portable Executable (PE)-bestanden. Wanneer het bestand de sectie niet heeft waarnaar de signature verwijst, wordt de signature tegen alle gegevens gecontroleerd.
+- Wanneer een `+N`-waarde wordt gevolgd door iets anders dan een getal (bijvoorbeeld `SL+0,4000`, waarbij andere scanners het tweede getal als "maximale verschuiving" zouden gebruiken), wordt alleen het eerste getal gebruikt en wordt de rest genegeerd (de signature wordt vanaf die startpositie gecontroleerd, zonder maximale verschuiving).
+- Sectiewaarden verwijzen naar het bestand zoals het op schijf staat, dus ze zijn voornamelijk zinvol in signatuurbestanden die rechtstreeks met de bestandsinhoud werken.
+- Alles wat niet als getal kan worden gelezen, wordt als nul behandeld.
+- Voor signatures die reguliere expressies bevatten, worden `A` en `Z` toegepast als ankers voor begin van gegevens (`\A`) en einde van gegevens (`$`).
+
 #### *REGEX (REGULAR EXPRESSIONS)*
 Elke vorm van reguliere expressie begrepen en correct verwerkt door moet ook correct worden begrepen en verwerkt door phpMussel en signatures. Echter, Ik stel voor het nemen van extreem voorzichtigheid bij het schrijven van nieuwe signatures op basis van reguliere expressie, omdat, als u niet helemaal zeker wat u doet, kan er zeer onregelmatig en/of onverwachte resultaten worden. Neem een kijkje op de phpMussel broncode als u niet helemaal zeker over de context waarin regex verklaringen geïnterpreteerd worden. Ook, vergeet niet dat alle patronen (met uitzondering van bestandsnaam, archief metadata en MD5 patronen) moet hexadecimaal gecodeerd worden (voorgaande patroon syntaxis, natuurlijk)!
+
+Omdat patronen hexadecimaal zijn gecodeerd, worden lange reeksen van "elke willekeurige byte" geschreven als paren van willekeurige tekens, bijvoorbeeld `(?:..){11060,}` voor "ten minste 11060 bytes". PCRE (de engine voor reguliere expressies die door PHP wordt gebruikt) compileert elke herhaling van een groep apart en beperkt de gecompileerde grootte van een patroon, dus een patroon dat een groep duizenden keren herhaalt, kan niet worden gecompileerd ("regular expression is too large"). Een signature die niet kan worden gecompileerd, kan nooit ergens mee overeenkomen, en PHP zal het je niet vertellen.
+
+Om dit te voorkomen, herschrijft phpMussel zulke herhalingen automatisch bij het laden van signatures van reguliere expressies voor bestandsinhoud, genormaliseerde gegevens en HTML-genormaliseerde gegevens. Herhalingen die precies als `(?:..){N}`, `(?:..){N,}` of `(?:..){N,M}` zijn geschreven, worden herschreven naar equivalente vormen die naar een veel kleinere grootte compileren (bijvoorbeeld `(?:..){11060,}` wordt `.{22120}(?:..)*`, en `(?:..){400,500}` wordt `.{800}(?:..){0,100}`), wanneer N 256 of meer is. Er gelden enkele beperkingen:
+
+- Alleen herhalingen van precies `(?:..)` worden herschreven, en alleen wanneer 2N niet meer dan 65535 is (anders blijft het patroon zoals het is, en kan het nog steeds niet worden gecompileerd).
+- Alleen het verplichte deel van een herhaling (N) wordt kleiner gemaakt. Het optionele deel van een bereik (M min N) niet, dus een bereik dat enkele duizenden optionele bytes toestaat, kan nog steeds niet worden gecompileerd.
+- Signatures voor bestandsnamen en alle andere reguliere expressies worden niet herschreven.
+- Gebruik bij het schrijven van nieuwe signatures `.{2N}` (in plaats van `(?:..){N}`) om een reeks van N bytes te vinden, en `(?:..)*` voor een reeks van willekeurige lengte.
+- Dit gedrag is alleen getest op PHP 7.3 en hoger (PHP 7.2 gebruikt een oudere versie van PCRE).
 
 ---
 
@@ -1443,6 +1486,8 @@ Ik geen signatuurbestanden, documentatie of andere randinhoud controleer. De sig
 - [Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Mijn uploadfaciliteit is asynchroon (b.v., gebruikt ajax, ajaj, json, enz). Ik zie geen speciaal bericht of waarschuwing wanneer een upload is geblokkeerd. Wat is er aan de hand?](#user-content-AJAX_AJAJ_JSON)
 - [Kan phpMussel EICAR detecteren?](#user-content-DETECT_EICAR)
+- [Hoe beschermt phpMussel zichzelf bij het scannen van archieven en gecomprimeerde bestanden?](#user-content-ARCHIVE_SAFEGUARDS)
+- [Wat scant phpMussel in PDF-documenten en Microsoft Office-documenten?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Hoe vaak worden signatures bijgewerkt?
 
@@ -1732,6 +1777,35 @@ Dit is normaal. De standaardpagina "Upload Geweigerd" van phpMussel wordt als HT
 #### <a name="DETECT_EICAR"></a>Kan phpMussel EICAR detecteren?
 
 Ja. Een signature voor het detecteren van EICAR is opgenomen in het "phpMussel standard regular expressions signature file" (`phpmussel_regex.db`). Zolang dat signatuurbestand is geïnstalleerd en geactiveerd, zou phpMussel moeten kunnen EICAR detecteren. Omdat de ClamAV-database ook tal van signatures bevat die specifiek zijn bedoeld voor het detecteren van EICAR, ClamAV kan gemakkelijk EICAR detecteren, maar aangezien phpMussel slechts een beperkte subset van de totale signatures die door ClamAV worden geleverd gebruikt, zijn ze op zichzelf misschien niet voldoende voor phpMussel om EICAR te detecteren. De mogelijkheid om het te detecteren kan ook afhangen van uw exacte configuratie.
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>Hoe beschermt phpMussel zichzelf bij het scannen van archieven en gecomprimeerde bestanden?
+
+Archieven en gecomprimeerde bestanden kunnen worden gebruikt om schadelijke inhoud te verbergen, en ze kunnen ook worden gebruikt om de scanner zelf aan te vallen (bijvoorbeeld door een heel klein bestand dat uitgroeit tot een enorme hoeveelheid gegevens, door archieven die tot een absurde diepte in archieven zijn genest, of door een archief dat een kopie van zichzelf bevat). phpMussel past verschillende beveiligingen toe hiertegen:
+
+- **Recursiediepte:** Archieven in archieven worden alleen gescand tot de diepte die is opgegeven door `max_recursion` (de standaardwaarde is 3). Alles wat dieper is genest, wordt gedetecteerd als "Recursion depth limit exceeded".
+- **Quines:** In de context van archieven is een "quine" een archief of gecomprimeerd bestand dat een exacte kopie van zichzelf bevat (of van een archief dat het bevat), waardoor een scanner die archieven recursief uitpakt zou blijven draaien tot de bronnen op zijn. Deze worden gedetecteerd als "Quine" en niet verder uitgepakt.
+- **Groottelimieten:** De richtlijnen `max_decompressed_entry_size` en `max_decompressed_total_size` beperken hoe groot uitgepakte inhoud kan worden. Inhoud boven de limieten wordt afgekapt (wat binnen de limieten valt, wordt nog steeds gescand), en de scan wordt als gedeeltelijk gemarkeerd (zie [de scanner-API](#user-content-SECTION3)). De limieten worden automatisch verlaagd wanneer PHP weinig geheugen beschikbaar heeft.
+- **Aantal bestanden:** De richtlijn `max_files_in_archives` beperkt het aantal bestanden dat uit één archief wordt gescand (de standaardwaarde is geen limiet).
+- **Lagen en tijd:** Gecomprimeerde gegevens in gecomprimeerde gegevens (bijvoorbeeld een GZ-bestand dat een BZ-bestand bevat dat ...) worden uitgepakt tot maximaal 16 lagen, en het uitpakken van gecomprimeerde bestanden is onderworpen aan een tijdsbudget (een derde van de `max_execution_time` van PHP wanneer PHP de uitvoeringstijd beperkt, anders 30 seconden).
+- **Versleuteling:** Omdat de inhoud van versleutelde archieven (en van andere versleutelde containers, zoals met een wachtwoord beveiligde PDF-documenten en Microsoft Office-documenten) niet kan worden gescand, kan de richtlijn `block_encrypted_archives` worden gebruikt om ze te blokkeren.
+
+De meeste formaten worden uitgepakt door phpMussels eigen code, maar sommige zijn afhankelijk van PHP-extensies (ZIP van `zip`, RAR van `rar`, LZF van `lzf` en BZ van `bz2`; sommige formaten gebruiken `zlib` voor deflate-gecomprimeerde inhoud). Wanneer een extensie ontbreekt, kan alles wat ervan afhangt niet worden uitgepakt.
+
+#### <a name="PDF_OLE_SCANNING"></a>Wat scant phpMussel in PDF-documenten en Microsoft Office-documenten?
+
+Elk bestand wordt eerst als geheel gescand. Dat is genoeg voor inhoud die wordt opgeslagen zoals ze is, maar niet voor inhoud die in een omgezette vorm wordt opgeslagen (bijvoorbeeld gecomprimeerd), die signatures niet kunnen zien zonder dat ze eerst wordt gedecodeerd. Voor PDF-documenten en OLE-samengestelde bestanden (het binaire formaat dat wordt gebruikt door oudere Microsoft Office-documenten zoals DOC, XLS en PPT, en door de `vbaProject.bin`-macroparts in moderne Office-documenten) decodeert phpMussel daarom zulke inhoud en scant die ook, waarbij het ze ongeveer op dezelfde manier behandelt als de inhoud van een archief:
+
+- **PDF-documenten:**
+  - Ingebedde bestanden (gescand onder hun echte namen, en als ze zelf archieven of documenten zijn, op hun beurt gescand).
+  - JavaScript.
+  - De gedecodeerde inhoud van objectstromen, omdat compressie anders dingen zoals start- en openacties voor signatures verbergt.
+  - De kruisverwijzingsgegevens van het document worden niet vertrouwd (ze zijn vaak beschadigd of vervalst in schadelijke bestanden). In plaats daarvan wordt elk object dat in het bestand wordt gevonden bekeken, inclusief eerdere versies die zijn achtergelaten door incrementele updates.
+- **OLE-samengestelde bestanden:**
+  - VBA-macrobroncode (die gecomprimeerd wordt opgeslagen en voor het scannen wordt gedecomprimeerd).
+  - Objecten die in het document zijn ingebed (bijvoorbeeld bestanden die in Word- of Excel-documenten zijn ingebed, en de ingebedde objecten van PowerPoint-presentaties), die op hun beurt worden gescand, inclusief eventuele macro's daarin.
+  - Moderne Office-documenten (DOCX, XLSX, PPTX enzovoort) en OpenDocument-bestanden zijn ZIP-archieven en worden als zodanig gescand, inclusief eventuele macroparts daarin.
+
+Dezelfde limieten gelden als voor archieven: de richtlijnen `max_decompressed_entry_size` en `max_decompressed_total_size` beperken hoeveel inhoud wordt gedecodeerd (inhoud boven de limieten wordt afgekapt en de scan wordt als gedeeltelijk gemarkeerd), het aantal items dat uit één PDF-document wordt blootgesteld is beperkt, en versleutelde PDF-documenten en Office-documenten worden geblokkeerd wanneer `block_encrypted_archives` is ingeschakeld (anders wordt de scan als gedeeltelijk gemarkeerd, omdat de versleutelde inhoud niet kan worden gescand). Zie [de scanner-API](#user-content-SECTION3) voor hoe gedeeltelijke scans worden gemeld.
 
 ---
 

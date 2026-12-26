@@ -103,11 +103,7 @@ Needs to be translated into the other READMEs at the appropriate locations (the 
 - readme.ar.md
 - readme.ja.md
 - readme.ko.md
-- readme.nl.md
-- readme.pt.md
-- readme.ru.md
 - readme.ur.md
-- readme.vi.md
 
 ## 5. Sync the new FAQ entries `PDF_OLE_SCANNING` and `ARCHIVE_SAFEGUARDS` to the other READMEs.
 
@@ -117,11 +113,7 @@ Need to translate those FAQ entries into the other READMEs at the appropriate lo
 - readme.ar.md
 - readme.ja.md
 - readme.ko.md
-- readme.nl.md
-- readme.pt.md
-- readme.ru.md
 - readme.ur.md
-- readme.vi.md
 
 ## 6. Sync section 3.5's new sub-section "Partial scans" to the other READMEs.
 
@@ -131,11 +123,7 @@ Need to translate that sub-section into the other READMEs at the appropriate loc
 - readme.ar.md
 - readme.ja.md
 - readme.ko.md
-- readme.nl.md
-- readme.pt.md
-- readme.ru.md
 - readme.ur.md
-- readme.vi.md
 
 ## 7. Sync translations of the revised directive descriptions
 

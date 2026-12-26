@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Quét một phần
+
+Đôi khi, phpMussel không thể quét mọi thứ mà một mục tiêu chứa. Điều này có thể xảy ra khi mục tiêu lớn hơn `scannable_threshold`, khi nội dung của một tập tin nén hoặc tệp lưu trữ bị cắt tại một trong các giới hạn được áp dụng khi giải nén nó (như `max_decompressed_entry_size` và `max_decompressed_total_size`), hoặc khi một tệp lưu trữ hoặc tài liệu được mã hóa và `block_encrypted_archives` bị tắt. Trong những trường hợp như vậy, mục tiêu không bị chặn, và những gì có thể được quét được báo cáo là không có vấn đề. Để phân biệt giữa "không tìm thấy vấn đề" và "không tìm thấy vấn đề, nhưng không thể kiểm tra mọi thứ", máy quét theo dõi các mục tiêu như vậy:
+
+- `$Scanner->wasPartial()` trả về `true` khi bất kỳ mục tiêu nào trong lần quét gần nhất chỉ có thể được quét một phần.
+- `$Loader->ScanResultsPartial` là một mảng các mục tiêu chỉ được quét một phần. Khóa của nó là tên của các mục tiêu (như được sử dụng trong kết quả quét), và giá trị của nó là mảng các lý do: `scannable_threshold` (giới hạn kích thước cho dữ liệu có thể quét), `decompression_limit` (quá trình giải nén bị cắt), `archive_limit` (nội dung của một tệp lưu trữ bị cắt) hoặc `encrypted` (nội dung được mã hóa).
+- Văn bản đã định dạng được trả về cho các mục tiêu không có vấn đề (ví dụ, đầu ra khi sử dụng chế độ CLI) ghi "No problems found, but the scan was only partial." thay vì "No problems found."
+
+Các định dạng trả về khác (số nguyên, boolean và văn bản không định dạng) không bị ảnh hưởng.
+
 *Xem thêm: [Làm thế nào để truy cập chi tiết cụ thể về các tập tin khi chúng được quét?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 2FA (XÁC THỰC HAI YẾU TỐ)
@@ -1406,8 +1416,41 @@ Tất cả các chữ ký khác làm theo các định dạng:
 
 NAME là tên cho các chữ ký và HEX là một phân khúc thập lục phân mã hóa của các tập tin dự định để được xuất hiện bởi các chữ ký. FROM và TO là thông số tùy chọn, cho thấy nơi trong nguồn dữ liệu, bắt đầu và kết thúc, để kiểm tra lại.
 
+Độ lệch được đếm bằng byte của dữ liệu mà tập tin chữ ký làm việc cùng (theo các loại được liệt kê ở trên, cho dù đó là nội dung tập tin, nội dung tập tin đã chuẩn hóa ANSI, hay nội dung tập tin đã chuẩn hóa HTML). Các giá trị sau được chấp nhận cho FROM và TO:
+
+Giá trị | Hợp lệ cho | Mô tả
+---|---|---
+`*` | FROM, TO | Không giới hạn.
+`N` (số nguyên) | FROM | Bỏ qua N byte đầu tiên.
+`N` (số nguyên) | TO | Chỉ kiểm tra N byte, bắt đầu từ nơi FROM đặt điểm bắt đầu (vì vậy TO là số byte cần kiểm tra sau FROM, không phải vị trí được đếm từ đầu dữ liệu).
+`A` | FROM | Chữ ký phải khớp ngay đầu dữ liệu.
+`Z` | TO | Chữ ký phải khớp ngay cuối dữ liệu (`A` và `Z` có thể được kết hợp).
+`SEn` | FROM | Chỉ kiểm tra phần có số n (đếm từ 0) của tập tin, bỏ qua TO.
+`Sn` | FROM | Bắt đầu từ đầu phần có số n (đếm từ 0).
+`Sn+N` | FROM | Bắt đầu N byte sau đầu phần có số n.
+`SL` | FROM | Bắt đầu từ đầu phần cuối cùng.
+`SL+N` | FROM | Bắt đầu N byte sau đầu phần cuối cùng.
+
+Ghi chú:
+
+- Các phần chỉ tồn tại đối với tập tin Portable Executable (PE). Khi tập tin không có phần mà chữ ký đề cập đến, chữ ký được kiểm tra trên toàn bộ dữ liệu.
+- Khi một giá trị `+N` được theo sau bởi thứ gì đó không phải là số (ví dụ, `SL+0,4000`, nơi các máy quét khác sẽ dùng số thứ hai làm "độ dịch chuyển tối đa"), chỉ số đầu tiên được sử dụng, và phần còn lại bị bỏ qua (chữ ký được kiểm tra từ vị trí bắt đầu đó trở đi, không có độ dịch chuyển tối đa).
+- Các giá trị phần đề cập đến tập tin như nó có trên đĩa, vì vậy chúng chủ yếu có ý nghĩa trong các tập tin chữ ký làm việc trực tiếp với nội dung tập tin.
+- Bất kỳ thứ gì khác không thể đọc được như một số được coi là không.
+- Đối với các chữ ký chứa biểu thức chính quy, `A` và `Z` được áp dụng như neo đầu dữ liệu (`\A`) và cuối dữ liệu (`$`).
+
 #### *BIỂU THỨC CHÍNH QUY*
 Bất kỳ cách thức biểu thức chính quy hiểu và xử lý một cách chính xác qua PHP cũng nên được hiểu hiểu và xử lý một cách chính xác bởi phpMussel và chữ ký của nó. Tuy nhiên, tôi muốn đề nghị lấy hết sức thận trọng khi viết chữ ký biểu thức chính quy mới, bởi vì, nếu bạn không hoàn toàn chắc chắn bạn đang làm gì vậy, có thể có kết quả rất bất thường hay bất ngờ. Nhìn vào các mã nguồn nếu bạn không hoàn toàn về bối cảnh rằng họ đang phân tích cú pháp. Ngoài ra, nhớ lại rằng tất cả mọi thứ (ngoại trừ tên tập tin, cú pháp, siêu dữ liệu kho lưu trữ và mẫu MD5) phải được mã hóa hệ thập lục phân!
+
+Vì các mẫu được mã hóa theo hệ thập lục phân, các chuỗi dài "bất kỳ byte nào" được viết dưới dạng các cặp ký tự bất kỳ, ví dụ, `(?:..){11060,}` cho "ít nhất 11060 byte". PCRE (công cụ biểu thức chính quy được PHP sử dụng) biên dịch từng lần lặp của một nhóm riêng biệt và giới hạn kích thước biên dịch của một mẫu, vì vậy một mẫu lặp lại một nhóm hàng nghìn lần có thể không biên dịch được ("regular expression is too large"). Một chữ ký không thể biên dịch sẽ không bao giờ khớp với bất cứ thứ gì, và PHP sẽ không cho bạn biết.
+
+Để tránh điều này, phpMussel tự động viết lại các lần lặp như vậy khi tải các chữ ký biểu thức chính quy cho nội dung tập tin, dữ liệu đã chuẩn hóa và dữ liệu đã chuẩn hóa HTML. Các lần lặp được viết chính xác là `(?:..){N}`, `(?:..){N,}` hoặc `(?:..){N,M}` được viết lại thành các dạng tương đương biên dịch ra kích thước nhỏ hơn nhiều (ví dụ, `(?:..){11060,}` trở thành `.{22120}(?:..)*`, và `(?:..){400,500}` trở thành `.{800}(?:..){0,100}`), bất cứ khi nào N là 256 hoặc lớn hơn. Một số giới hạn được áp dụng:
+
+- Chỉ các lần lặp của chính xác `(?:..)` được viết lại, và chỉ khi 2N không vượt quá 65535 (nếu không, mẫu được giữ nguyên, và có thể vẫn không biên dịch được).
+- Chỉ phần bắt buộc của một lần lặp (N) được làm nhỏ hơn. Phần tùy chọn của một phạm vi (M trừ N) thì không, vì vậy một phạm vi cho phép vài nghìn byte tùy chọn vẫn có thể không biên dịch được.
+- Chữ ký tên tập tin, và bất kỳ biểu thức chính quy nào khác, không được viết lại.
+- Khi viết chữ ký mới, hãy dùng `.{2N}` (thay vì `(?:..){N}`) để khớp một chuỗi N byte, và `(?:..)*` cho một chuỗi có độ dài bất kỳ.
+- Hành vi này mới chỉ được thử nghiệm trên PHP 7.3 trở lên (PHP 7.2 sử dụng phiên bản PCRE cũ hơn).
 
 ---
 
@@ -1443,6 +1486,8 @@ Tôi không kiểm tra các tập tin chữ ký, tài liệu hoặc nội dung n
 - ["PDO DSN" là gì? Làm cách nào tôi có thể sử dụng PDO với phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Chức năng tải lên của tôi không đồng bộ (ví dụ, sử dụng ajax, ajaj, json, vv). Tôi không thấy bất kỳ thông báo hoặc cảnh báo đặc biệt nào khi tải lên bị chặn. Chuyện gì đang xảy ra vậy?](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel có thể phát hiện EICAR không?](#user-content-DETECT_EICAR)
+- [phpMussel tự bảo vệ như thế nào khi quét tệp lưu trữ và tập tin nén?](#user-content-ARCHIVE_SAFEGUARDS)
+- [phpMussel quét những gì bên trong tài liệu PDF và tài liệu Microsoft Office?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Tần suất cập nhật chữ ký là bao nhiêu?
 
@@ -1720,6 +1765,35 @@ Lưu ý rằng `pdo_username` và `pdo_password` phải giống với tên ngư�
 #### <a name="DETECT_EICAR"></a>phpMussel có thể phát hiện EICAR không?
 
 Vâng. Chữ ký để phát hiện EICAR được bao gồm trong "tập tin chữ ký biểu thức chính quy chuẩn phpMussel" (`phpmussel_regex.db`). Miễn là tập tin chữ ký đó được cài đặt và kích hoạt, phpMussel sẽ có thể phát hiện EICAR. Vì cơ sở dữ liệu ClamAV cũng bao gồm nhiều chữ ký đặc biệt để phát hiện EICAR, ClamAV có thể dễ dàng phát hiện EICAR, nhưng vì phpMussel chỉ sử dụng một tập hợp con nhỏ hơn trong tổng số chữ ký do ClamAV cung cấp, có thể bản thân chúng sẽ không đủ để phpMussel phát hiện ra EICAR. Khả năng phát hiện nó cũng có thể phụ thuộc vào cấu hình chính xác của bạn.
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>phpMussel tự bảo vệ như thế nào khi quét tệp lưu trữ và tập tin nén?
+
+Tệp lưu trữ và tập tin nén có thể được dùng để giấu nội dung độc hại, và cũng có thể được dùng để tấn công chính máy quét (ví dụ, bằng một tập tin rất nhỏ phình ra thành một lượng dữ liệu khổng lồ, bằng các tệp lưu trữ lồng trong tệp lưu trữ đến độ sâu vô lý, hoặc bằng một tệp lưu trữ chứa bản sao của chính nó). phpMussel áp dụng một số biện pháp bảo vệ chống lại điều này:
+
+- **Độ sâu đệ quy:** Tệp lưu trữ nằm trong tệp lưu trữ chỉ được quét đến độ sâu được chỉ định bởi `max_recursion` (mặc định là 3). Bất cứ thứ gì lồng sâu hơn được phát hiện là "Recursion depth limit exceeded".
+- **Quine:** Trong ngữ cảnh tệp lưu trữ, "quine" là một tệp lưu trữ hoặc tập tin nén chứa bản sao chính xác của chính nó (hoặc của bất kỳ tệp lưu trữ nào chứa nó), điều này sẽ khiến một máy quét giải nén tệp lưu trữ một cách đệ quy chạy cho đến khi cạn kiệt tài nguyên. Những thứ này được phát hiện là "Quine", và không được giải nén thêm.
+- **Giới hạn kích thước:** Các chỉ thị `max_decompressed_entry_size` và `max_decompressed_total_size` giới hạn mức độ lớn mà nội dung đã giải nén có thể đạt tới. Nội dung vượt quá giới hạn bị cắt (những gì trong giới hạn vẫn được quét), và lần quét được đánh dấu là một phần (xem [API của máy quét](#user-content-SECTION3)). Các giới hạn được giảm tự động khi PHP có ít bộ nhớ khả dụng.
+- **Số lượng tập tin:** Chỉ thị `max_files_in_archives` giới hạn số lượng tập tin sẽ được quét từ bên trong một tệp lưu trữ (mặc định là không giới hạn).
+- **Lớp và thời gian:** Dữ liệu nén bên trong dữ liệu nén (ví dụ, một tập tin GZ chứa một tập tin BZ chứa...) được giải nén đến tối đa 16 lớp, và việc giải nén tập tin nén phải tuân theo ngân sách thời gian (một phần ba `max_execution_time` của PHP khi PHP giới hạn thời gian thực thi, nếu không thì 30 giây).
+- **Mã hóa:** Vì nội dung của tệp lưu trữ được mã hóa (và của các vùng chứa được mã hóa khác, như tài liệu PDF và tài liệu Microsoft Office được bảo vệ bằng mật khẩu) không thể được quét, chỉ thị `block_encrypted_archives` có thể được dùng để chặn chúng.
+
+Hầu hết các định dạng được giải nén bởi mã riêng của phpMussel, nhưng một số phụ thuộc vào tiện ích mở rộng của PHP (ZIP phụ thuộc `zip`, RAR phụ thuộc `rar`, LZF phụ thuộc `lzf` và BZ phụ thuộc `bz2`; một số định dạng dùng `zlib` cho nội dung nén deflate). Khi thiếu tiện ích mở rộng, bất cứ thứ gì phụ thuộc vào nó không thể được giải nén.
+
+#### <a name="PDF_OLE_SCANNING"></a>phpMussel quét những gì bên trong tài liệu PDF và tài liệu Microsoft Office?
+
+Mỗi tập tin trước tiên được quét toàn bộ. Điều đó đủ cho nội dung được lưu trữ nguyên trạng, nhưng không đủ cho nội dung được lưu trữ ở dạng đã biến đổi (chẳng hạn như đã nén), mà các chữ ký không thể nhìn thấy nếu không giải mã trước. Đối với tài liệu PDF và tệp hợp nhất OLE (định dạng nhị phân được các tài liệu Microsoft Office cũ như DOC, XLS và PPT sử dụng, và được các phần macro `vbaProject.bin` bên trong tài liệu Office hiện đại sử dụng), phpMussel do đó giải mã nội dung đó và cũng quét nó, xử lý nó gần giống như cách nó xử lý nội dung của một tệp lưu trữ:
+
+- **Tài liệu PDF:**
+  - Tập tin nhúng (được quét dưới tên thật của chúng, và nếu bản thân chúng là tệp lưu trữ hoặc tài liệu, được quét tiếp theo lượt).
+  - JavaScript.
+  - Nội dung đã giải mã của các luồng đối tượng, vì nếu không, nén sẽ che giấu những thứ như hành động khởi chạy và mở khỏi các chữ ký.
+  - Dữ liệu tham chiếu chéo của tài liệu không được tin cậy (nó thường bị hỏng hoặc bị làm giả trong các tập tin độc hại). Thay vào đó, mọi đối tượng được tìm thấy trong tập tin đều được xem xét, bao gồm cả các bản sửa đổi bị thay thế còn sót lại từ các cập nhật tăng dần.
+- **Tệp hợp nhất OLE:**
+  - Mã nguồn macro VBA (được lưu trữ ở dạng nén, và được giải nén để quét).
+  - Các đối tượng được nhúng trong tài liệu (ví dụ, tập tin được nhúng trong tài liệu Word hoặc Excel, và các đối tượng được nhúng của bài trình bày PowerPoint), lần lượt được quét, bao gồm cả bất kỳ macro nào bên trong chúng.
+  - Tài liệu Office hiện đại (DOCX, XLSX, PPTX và vân vân) và tập tin OpenDocument là tệp lưu trữ ZIP, và được quét như vậy, bao gồm cả bất kỳ phần macro nào bên trong chúng.
+
+Các giới hạn tương tự được áp dụng như đối với tệp lưu trữ: các chỉ thị `max_decompressed_entry_size` và `max_decompressed_total_size` giới hạn lượng nội dung được giải mã (nội dung vượt quá giới hạn bị cắt, và lần quét được đánh dấu là một phần), số lượng mục được đưa ra từ một tài liệu PDF bị giới hạn, và tài liệu PDF và tài liệu Office được mã hóa bị chặn khi `block_encrypted_archives` được bật (nếu không, lần quét được đánh dấu là một phần, vì nội dung được mã hóa không thể được quét). Xem [API của máy quét](#user-content-SECTION3) để biết cách quét một phần được báo cáo.
 
 ---
 

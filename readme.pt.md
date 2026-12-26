@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### Verificações parciais
+
+Às vezes, o phpMussel não consegue verificar tudo o que um alvo contém. Isso pode acontecer quando o alvo é maior que `scannable_threshold`, quando o conteúdo de um arquivo compactado ou arquivo de armazenamento é cortado em um dos limites aplicados ao descompactá-lo (como `max_decompressed_entry_size` e `max_decompressed_total_size`), ou quando um arquivo de armazenamento ou documento está criptografado e `block_encrypted_archives` está desativado. Nesses casos, o alvo não é bloqueado, e o que pôde ser verificado é relatado como sem problemas. Para distinguir entre "nenhum problema encontrado" e "nenhum problema encontrado, mas nem tudo pôde ser verificado", o scanner mantém um registro desses alvos:
+
+- `$Scanner->wasPartial()` retorna `true` quando qualquer alvo na verificação mais recente só pôde ser verificado parcialmente.
+- `$Loader->ScanResultsPartial` é um array dos alvos que foram verificados apenas parcialmente. Suas chaves são os nomes dos alvos (como usados nos resultados da verificação), e seus valores são arrays dos motivos: `scannable_threshold` (o limite de tamanho para dados verificáveis), `decompression_limit` (a descompactação foi cortada), `archive_limit` (o conteúdo de um arquivo de armazenamento foi cortado) ou `encrypted` (o conteúdo estava criptografado).
+- O texto formatado retornado para alvos sem problemas (por exemplo, a saída ao usar o modo CLI) diz "No problems found, but the scan was only partial." em vez de "No problems found."
+
+Os outros formatos de retorno (inteiros, booleanos e texto sem formatação) não são afetados.
+
 *Veja também: [Como acessar detalhes específicos sobre os arquivos quando eles são escaneados?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 AUTENTICAÇÃO DE DOIS FATORES
@@ -1405,8 +1415,41 @@ Todas as outras assinaturas seguir o formato:
 
 Onde NOME é o nome para citar por essa assinatura e HEX é um hexadecimal codificado segmento do arquivo intentado a ser correspondido pela dado assinatura. TO e FROM são opcionais parâmetros, indicando de onde e para quais posições nos origem dados para verificar contra.
 
+Os deslocamentos são contados em bytes dos dados com os quais o arquivo de assinaturas trabalha (conforme os tipos listados acima, seja o conteúdo do arquivo, o conteúdo do arquivo normalizado em ANSI ou o conteúdo do arquivo normalizado em HTML). Os seguintes valores são aceitos para FROM e TO:
+
+Valor | Válido para | Descrição
+---|---|---
+`*` | FROM, TO | Sem restrição.
+`N` (um número inteiro) | FROM | Ignorar os primeiros N bytes.
+`N` (um número inteiro) | TO | Verificar apenas N bytes, começando de onde FROM coloca o início (assim, TO é uma quantidade de bytes a verificar após FROM, não uma posição contada desde o início dos dados).
+`A` | FROM | A assinatura deve corresponder exatamente ao início dos dados.
+`Z` | TO | A assinatura deve corresponder exatamente ao fim dos dados (`A` e `Z` podem ser combinados).
+`SEn` | FROM | Verificar apenas a seção número n (contando a partir de 0) do arquivo, ignorando TO.
+`Sn` | FROM | Começar do início da seção número n (contando a partir de 0).
+`Sn+N` | FROM | Começar N bytes após o início da seção número n.
+`SL` | FROM | Começar do início da última seção.
+`SL+N` | FROM | Começar N bytes após o início da última seção.
+
+Notas:
+
+- As seções existem apenas para arquivos Portable Executable (PE). Quando o arquivo não tem a seção à qual a assinatura se refere, a assinatura é verificada em todos os dados.
+- Quando um valor `+N` é seguido por algo diferente de um número (por exemplo, `SL+0,4000`, onde outros scanners usariam o segundo número como "deslocamento máximo"), apenas o primeiro número é usado e o restante é ignorado (a assinatura é verificada a partir dessa posição inicial, sem deslocamento máximo).
+- Os valores de seção se referem ao arquivo como está no disco, então fazem sentido principalmente em arquivos de assinaturas que trabalham diretamente com o conteúdo do arquivo.
+- Qualquer outra coisa que não possa ser lida como um número é tratada como zero.
+- Para assinaturas que contêm expressões regulares, `A` e `Z` são aplicados como âncoras de início dos dados (`\A`) e fim dos dados (`$`).
+
 #### *REGEX (REGULAR EXPRESSIONS)*
 Qualquer forma de regex compreendido e processado corretamente pelo PHP também deve ser correctamente compreendido e processado por phpMussel e suas assinaturas. Mas, eu sugiro tomar extremo cuidado quando escrevendo novas assinaturas baseadas regex, porque, se você não está inteiramente certo do que está fazendo, isto pode tem altamente irregulares e inesperadas resultados. Olha para o código-fonte de phpMussel Se você não está totalmente certo sobre o contexto em que as regex declarações são processada. Além, lembre-se que todos isso (com exceção para arquivo nome, compactado arquivo metadados, MD5 a sintaxe) deve ser codificado hexadecimalmente!
+
+Como os padrões são codificados em hexadecimal, longas sequências de "qualquer byte" são escritas como pares de quaisquer caracteres, por exemplo, `(?:..){11060,}` para "pelo menos 11060 bytes". O PCRE (o mecanismo de expressões regulares usado pelo PHP) compila cada repetição de um grupo separadamente e limita o tamanho compilado de um padrão, então um padrão que repete um grupo milhares de vezes pode não compilar ("regular expression is too large"). Uma assinatura que não pode ser compilada nunca corresponderá a nada, e o PHP não avisará você.
+
+Para evitar isso, o phpMussel reescreve automaticamente essas repetições ao carregar assinaturas de expressões regulares para o conteúdo do arquivo, os dados normalizados e os dados normalizados em HTML. Repetições escritas exatamente como `(?:..){N}`, `(?:..){N,}` ou `(?:..){N,M}` são reescritas em formas equivalentes que compilam para um tamanho muito menor (por exemplo, `(?:..){11060,}` se torna `.{22120}(?:..)*`, e `(?:..){400,500}` se torna `.{800}(?:..){0,100}`), sempre que N for 256 ou mais. Alguns limites se aplicam:
+
+- Apenas repetições de exatamente `(?:..)` são reescritas, e apenas quando 2N não excede 65535 (caso contrário, o padrão é deixado como está e pode ainda falhar ao compilar).
+- Apenas a parte obrigatória de uma repetição (N) é reduzida. A parte opcional de um intervalo (M menos N) não é, então um intervalo que permite vários milhares de bytes opcionais pode ainda falhar ao compilar.
+- Assinaturas de nomes de arquivo e quaisquer outras expressões regulares não são reescritas.
+- Ao escrever novas assinaturas, use `.{2N}` (em vez de `(?:..){N}`) para corresponder a uma sequência de N bytes, e `(?:..)*` para uma sequência de qualquer comprimento.
+- Esse comportamento só foi testado no PHP 7.3 e posteriores (o PHP 7.2 usa uma versão mais antiga do PCRE).
 
 ---
 
@@ -1442,6 +1485,8 @@ Não verifico os arquivos de assinatura, a documentação ou outro conteúdo per
 - [O que é um "PDO DSN"? Como posso usar o PDO com o phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Meu recurso de carregar é assíncrono (p.e., usa ajax, ajaj, json, etc). Não vejo nenhuma mensagem ou aviso especial quando um carregamento é bloqueado. O que está acontecendo?](#user-content-AJAX_AJAJ_JSON)
 - [O phpMussel pode detectar o EICAR?](#user-content-DETECT_EICAR)
+- [Como o phpMussel se protege ao verificar arquivos de armazenamento e arquivos compactados?](#user-content-ARCHIVE_SAFEGUARDS)
+- [O que o phpMussel verifica dentro de documentos PDF e documentos do Microsoft Office?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Com que frequência as assinaturas são atualizadas?
 
@@ -1723,6 +1768,35 @@ Isto é normal. A página "Carregar Negado" padrão do phpMussel é servida como
 #### <a name="DETECT_EICAR"></a>O phpMussel pode detectar o EICAR?
 
 Sim. Uma assinatura para detectar EICAR está incluída no "arquivo de assinaturas de expressões regulares padrão do phpMussel" (`phpmussel_regex.db`). Enquanto esse arquivo de assinaturas estiver instalado e ativado, o phpMussel deve ser capaz de detectar o EICAR. Visto que o banco de dados do ClamAV também inclui várias assinaturas especificamente para detectar EICAR, o ClamAV pode detectar facilmente EICAR, mas como o phpMussel utiliza apenas um subconjunto reduzido das assinaturas totais fornecidas pelo ClamAV, elas podem não ser suficientes para o phpMussel detectar o EICAR. A capacidade de detectá-lo também pode depender de sua configuração exata.
+
+#### <a name="ARCHIVE_SAFEGUARDS"></a>Como o phpMussel se protege ao verificar arquivos de armazenamento e arquivos compactados?
+
+Arquivos de armazenamento e arquivos compactados podem ser usados para esconder conteúdo malicioso, e também podem ser usados para atacar o próprio scanner (por exemplo, por um arquivo muito pequeno que se expande para uma enorme quantidade de dados, por arquivos de armazenamento aninhados dentro de outros até uma profundidade absurda, ou por um arquivo de armazenamento que contém uma cópia de si mesmo). O phpMussel aplica várias proteções contra isso:
+
+- **Profundidade de recursão:** Arquivos de armazenamento dentro de outros arquivos de armazenamento são verificados apenas até a profundidade especificada por `max_recursion` (o padrão é 3). Qualquer coisa aninhada mais profundamente é detectada como "Recursion depth limit exceeded".
+- **Quines:** No contexto de arquivos de armazenamento, um "quine" é um arquivo de armazenamento ou arquivo compactado que contém uma cópia exata de si mesmo (ou de qualquer arquivo de armazenamento que o contenha), o que faria um scanner que descompacta arquivos de armazenamento recursivamente continuar executando até ficar sem recursos. Eles são detectados como "Quine" e não são descompactados mais adiante.
+- **Limites de tamanho:** As diretivas `max_decompressed_entry_size` e `max_decompressed_total_size` limitam o tamanho que o conteúdo descompactado pode atingir. O conteúdo além dos limites é cortado (o que está dentro dos limites ainda é verificado), e a verificação é marcada como parcial (veja [a API do scanner](#user-content-SECTION3)). Os limites são reduzidos automaticamente quando o PHP tem pouca memória disponível.
+- **Número de arquivos:** A diretiva `max_files_in_archives` limita o número de arquivos que serão verificados dentro de um único arquivo de armazenamento (o padrão é sem limite).
+- **Camadas e tempo:** Dados compactados dentro de dados compactados (por exemplo, um arquivo GZ que contém um arquivo BZ que contém...) são descompactados até no máximo 16 camadas, e a descompactação de arquivos compactados está sujeita a um limite de tempo (um terço do `max_execution_time` do PHP quando o PHP limita o tempo de execução, caso contrário, 30 segundos).
+- **Criptografia:** Como o conteúdo de arquivos de armazenamento criptografados (e de outros contêineres criptografados, como documentos PDF e documentos do Microsoft Office protegidos por senha) não pode ser verificado, a diretiva `block_encrypted_archives` pode ser usada para bloqueá-los.
+
+A maioria dos formatos é descompactada pelo próprio código do phpMussel, mas alguns dependem de extensões do PHP (ZIP em `zip`, RAR em `rar`, LZF em `lzf` e BZ em `bz2`; alguns formatos usam `zlib` para conteúdo compactado com deflate). Quando uma extensão está ausente, tudo o que depende dela não pode ser descompactado.
+
+#### <a name="PDF_OLE_SCANNING"></a>O que o phpMussel verifica dentro de documentos PDF e documentos do Microsoft Office?
+
+Cada arquivo é verificado primeiro como um todo. Isso é suficiente para conteúdo armazenado como está, mas não para conteúdo armazenado de forma transformada (compactado, por exemplo), que as assinaturas não conseguem ver sem que seja decodificado primeiro. Para documentos PDF e arquivos compostos OLE (o formato binário usado por documentos legados do Microsoft Office como DOC, XLS e PPT, e pelas partes de macro `vbaProject.bin` dentro de documentos modernos do Office), o phpMussel, portanto, decodifica esse conteúdo e o verifica também, tratando-o quase da mesma forma que trata o conteúdo de um arquivo de armazenamento:
+
+- **Documentos PDF:**
+  - Arquivos incorporados (verificados sob seus nomes reais e, se forem eles mesmos arquivos de armazenamento ou documentos, verificados por sua vez).
+  - JavaScript.
+  - O conteúdo decodificado dos fluxos de objetos, porque a compressão, de outra forma, esconde das assinaturas coisas como ações de início e abertura.
+  - Não se confia nos dados de referência cruzada do documento (eles são frequentemente danificados ou falsificados em arquivos maliciosos). Em vez disso, cada objeto encontrado no arquivo é examinado, incluindo revisões substituídas deixadas por atualizações incrementais.
+- **Arquivos compostos OLE:**
+  - Código-fonte de macros VBA (que é armazenado compactado e é descompactado para verificação).
+  - Objetos incorporados no documento (por exemplo, arquivos incorporados em documentos do Word ou Excel, e os objetos incorporados de apresentações do PowerPoint), que são, por sua vez, verificados, incluindo quaisquer macros dentro deles.
+  - Documentos modernos do Office (DOCX, XLSX, PPTX e assim por diante) e arquivos OpenDocument são arquivos de armazenamento ZIP e são verificados como tal, incluindo quaisquer partes de macro dentro deles.
+
+Os mesmos limites se aplicam como para arquivos de armazenamento: as diretivas `max_decompressed_entry_size` e `max_decompressed_total_size` limitam quanto conteúdo é decodificado (o conteúdo além dos limites é cortado e a verificação é marcada como parcial), o número de entradas expostas de um único documento PDF é limitado, e documentos PDF e documentos do Office criptografados são bloqueados quando `block_encrypted_archives` está ativado (caso contrário, a verificação é marcada como parcial, porque o conteúdo criptografado não pode ser verificado). Veja [a API do scanner](#user-content-SECTION3) para saber como as verificações parciais são relatadas.
 
 ---
 
