@@ -423,6 +423,16 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 "
 ```
 
+##### 部分掃描
+
+有時，phpMussel 無法掃描目標中包含的全部內容。 這可能發生在以下情況：目標大於 `scannable_threshold`；壓縮檔案或壓縮檔的內容在解壓縮時因達到某項限制而被截斷（例如 `max_decompressed_entry_size` 和 `max_decompressed_total_size`）；或者壓縮檔已加密，而 `block_encrypted_archives` 被停用。 在這類情況下，目標不會被阻止，能夠掃描的內容會被回報為沒有問題。 為了區分「未發現問題」和「未發現問題，但無法檢查全部內容」，掃描程序會追蹤這些目標：
+
+- 當最近一次掃描中有目標只能被部分掃描時，`$Scanner->wasPartial()` 返回 `true`。
+- `$Loader->ScanResultsPartial` 是一個由僅被部分掃描的目標組成的陣列。 其鍵是目標的名稱（與掃描結果中使用的名稱相同），其值是原因陣列：`scannable_threshold`（可掃描資料的大小限制）、`decompression_limit`（解壓縮被截斷）、`archive_limit`（壓縮檔的內容被截斷）或 `encrypted`（內容已被加密）。
+- 對於沒有問題的目標，返回的格式化文本（例如，使用CLI時看到的輸出）會顯示「未發現問題，但僅進行了部分掃描。」，而不是「未發現問題。」
+
+其他返回格式（整數、布爾值和不帶格式的文本）不受影響。
+
 *另請參閱： [掃描時如何存取檔案的具體細節？](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 2FA（雙因素驗證）

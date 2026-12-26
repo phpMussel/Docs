@@ -151,8 +151,6 @@ Need to translate that sub-section into the other READMEs at the appropriate loc
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
-- readme.zh-Hans.md
-- readme.zh-Hant.md
 
 ## 7. Sync translations of the revised directive descriptions
 
