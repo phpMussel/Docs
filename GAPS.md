@@ -100,30 +100,18 @@ To avoid this, phpMussel automatically rewrites such repeats when loading regula
 Needs to be translated into the other READMEs at the appropriate locations (the same relative locations at the corresponding source in the English README).
 
 *Progress (line removed when done):*
-- readme.ar.md
-- readme.ja.md
-- readme.ko.md
-- readme.ur.md
 
 ## 5. Sync the new FAQ entries `PDF_OLE_SCANNING` and `ARCHIVE_SAFEGUARDS` to the other READMEs.
 
 Need to translate those FAQ entries into the other READMEs at the appropriate locations (the same relative locations at the corresponding source in the English README; both the entries in the FAQ list and the FAQ entries themselves).
 
 *Progress (line removed when done):*
-- readme.ar.md
-- readme.ja.md
-- readme.ko.md
-- readme.ur.md
 
 ## 6. Sync section 3.5's new sub-section "Partial scans" to the other READMEs.
 
 Need to translate that sub-section into the other READMEs at the appropriate locations (the same relative location at the corresponding source in the English README).
 
 *Progress (line removed when done):*
-- readme.ar.md
-- readme.ja.md
-- readme.ko.md
-- readme.ur.md
 
 ## 7. Sync translations of the revised directive descriptions
 
