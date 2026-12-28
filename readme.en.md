@@ -775,7 +775,7 @@ See also:
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### "delete_on_sight" `[bool]`
-- Enabling this directive will instruct the script to attempt to immediately delete any scanned attempted file upload matching any detection criteria, whether via signatures or otherwise. Files determined to be "clean" won't be touched. In the case of archives, the entire archive will be deleted, regardless of whether or not the offending file is only one of several files contained within the archive. For the case of file upload scanning, usually, it isn't necessary to enable this directive, because usually, PHP will automatically purge the contents of its cache when execution has finished, meaning it'll usually delete any files uploaded through it to the server unless they've been moved, copied or deleted already. This directive is added here as an extra measure of security for those whose copies of PHP mightn't always behave in the manner expected. False = After scanning, leave the file alone [Default]; True = After scanning, if not clean, delete immediately.
+- Enabling this directive will instruct the script to attempt to immediately delete any scanned attempted file upload matching any detection criteria, whether via signatures or otherwise. Files determined to be "clean" won't be touched. In the case of archives, the entire archive will be deleted, regardless of whether or not the offending file is only one of several files contained within the archive. For file upload scanning, it usually isn't necessary to enable this directive, because PHP usually purges the contents of its cache automatically when execution has finished, deleting any files uploaded through it to the server unless they've been moved, copied or deleted already. This directive is added here as an extra measure of security for those whose copies of PHP may not always behave as expected. False = After scanning, leave the file alone [Default]; True = After scanning, if not clean, delete immediately.
 
 ##### "lang" `[string]`
 - Specify the default language for phpMussel.
@@ -837,7 +837,7 @@ lang
 - For how long should phpMussel cache the results of scanning? Value is the number of seconds to cache the results of scanning for. Default is 21600 seconds (6 hours); A value of 0 will disable caching the results of scanning.
 
 ##### "maintenance_mode" `[bool]`
-- Enable maintenance mode? True = Yes; False = No [Default]. Disables everything other than the front-end. Sometimes useful for when updating your CMS, frameworks, etc.
+- Enable maintenance mode? True = Yes; False = No [Default]. Disables everything other than the front-end. Sometimes useful when updating your CMS, frameworks, etc.
 
 ##### "statistics" `[bool]`
 - Track phpMussel usage statistics? True = Yes; False = No [Default].
@@ -869,13 +869,13 @@ disabled_channels
 Configuration for signatures, signature files, etc.
 
 ##### "active" `[string]`
-- A list of the active signature files, delimited by commas. Note: Signature files must firstly be installed, before you can activate them. For the test files to work correctly, the signature files must be installed and activated.
+- A list of the active signature files, delimited by commas. Note: Signature files must be installed before you can activate them. For the test files to work correctly, the signature files must be installed and activated.
 
 ##### "fail_silently" `[bool]`
-- Should phpMussel report when signatures files are missing or corrupted? If `fail_silently` is disabled, missing and corrupted files will be reported on scanning, and if `fail_silently` is enabled, missing and corrupted files will be ignored, with scanning reporting for those files that there aren't any problems. This should generally be left alone unless you're experiencing crashes or similar problems. False = Disabled; True = Enabled [Default].
+- Should phpMussel report when signatures files are missing or corrupted? If `fail_silently` is disabled, missing and corrupted files will be reported on scanning, and if `fail_silently` is enabled, missing and corrupted files will be ignored, with scanning reporting no problems for those files. This should generally be left alone unless you're experiencing crashes or similar problems. False = Disabled; True = Enabled [Default].
 
 ##### "fail_extensions_silently" `[bool]`
-- Should phpMussel report when extensions are missing? If `fail_extensions_silently` is disabled, missing extensions will be reported on scanning, and if `fail_extensions_silently` is enabled, missing extensions will be ignored, with scanning reporting for those files that there aren't any problems. Disabling this directive may potentially increase your security, but may also lead to an increase of false positives. False = Disabled; True = Enabled [Default].
+- Should phpMussel report when extensions are missing? If `fail_extensions_silently` is disabled, missing extensions will be reported on scanning, and if `fail_extensions_silently` is enabled, missing extensions will be ignored, with scanning reporting no problems for those files. Disabling this directive may potentially increase your security, but may also lead to an increase of false positives. False = Disabled; True = Enabled [Default].
 
 ##### "detect_adware" `[bool]`
 - Should phpMussel parse signatures for detecting adware? False = No; True = Yes [Default].
@@ -977,19 +977,19 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - Search for PDF files whose headers are incorrect. False = Off; True = On.
 
 ##### "archive_file_extensions" `[string]`
-- Recognised archive file extensions (format is CSV; should only add or remove when problems occur; unnecessarily removing may cause false positives to appear for archive files, whereas unnecessarily adding will essentially whitelist what you're adding from attack specific detection; modify with caution; also note that this has no effect on what archives can and can't be analysed at content-level). The list, as is at default, lists those formats used most commonly across the majority of systems and CMS, but intentionally isn't necessarily comprehensive.
+- Recognised archive file extensions (format is CSV; should only add or remove when problems occur; unnecessarily removing may cause false positives to appear for archive files, whereas unnecessarily adding will essentially whitelist what you're adding from attack specific detection; modify with caution; also note that this has no effect on what archives can and can't be analysed at content-level). By default, the list contains the formats used most commonly across the majority of systems and CMS, but it isn't intended to be comprehensive.
 
 ##### "block_control_characters" `[bool]`
 - Block any files containing any control characters (other than newlines)? If you're __*ONLY*__ uploading plain-text, then you can turn this option on to provide some additional protection to your system. However, if you upload anything other than plain-text, turning this on may result in false positives. False = Don't block [Default]; True = Block.
 
 ##### "corrupted_exe" `[bool]`
-- Corrupted files and parse errors. False = Ignore; True = Block [Default]. Detect and block potentially corrupted PE (Portable Executable) files? Often (but not always), when certain aspects of a PE file are corrupted or can't be parsed correctly, it can be indicative of a viral infection. The processes used by most anti-virus programs to detect viruses in PE files require parsing those files in certain ways, which, if the programmer of a virus is aware of, will specifically try to prevent, in order to allow their virus to remain undetected.
+- Corrupted files and parse errors. False = Ignore; True = Block [Default]. Detect and block potentially corrupted PE (Portable Executable) files? Often (but not always), when certain aspects of a PE file are corrupted or can't be parsed correctly, it can be indicative of a viral infection. The processes used by most anti-virus programs to detect viruses in PE files require parsing those files in certain ways, which the programmer of a virus may be aware of, and may specifically try to prevent, in order to allow their virus to remain undetected.
 
 ##### "decode_threshold" `[string]`
 - Threshold for the length of raw data within which decode commands should be detected (in case there are any noticeable performance issues while scanning). Default = 512KB. Zero or null disables the threshold (removing any such limitation based on filesize).
 
 ##### "scannable_threshold" `[string]`
-- Threshold to the length of raw data that phpMussel is permitted to read and scan (in case there are any noticeable performance issues while scanning). Default = 32MB. Zero or null value disables the threshold. Generally, this value shouldn't be less than the average filesize of file uploads that you want and expect to receive to your server or website, shouldn't be more than the filesize_limit directive, and shouldn't be more than roughly one fifth of the total allowable memory allocation granted to PHP via the "php.ini" configuration file. This directive exists to try to prevent phpMussel from using up too much memory (that'd prevent it from being able to successfully scan files above a certain filesize).
+- Threshold to the length of raw data that phpMussel is permitted to read and scan (in case there are any noticeable performance issues while scanning). Default = 32MB. Zero or null value disables the threshold. Generally, this value shouldn't be less than the average filesize of file uploads that you want and expect to receive on your server or website, shouldn't be more than the filesize_limit directive, and shouldn't be more than roughly one fifth of the total allowable memory allocation granted to PHP via the "php.ini" configuration file. This directive exists to try to prevent phpMussel from using up too much memory (which would prevent it from successfully scanning files above a certain filesize).
 
 ##### "allow_leading_trailing_dots" `[bool]`
 - Allow leading and trailing dots in filenames? This can sometimes be used to hide files, or to trick some systems into allowing directory traversal. False = Don't allow [Default]. True = Allow.
@@ -1001,7 +1001,7 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - When set to true, any files encountered by the scanner which aren't images will be flagged immediately, without being scanned. This may help reduce the time needed to complete a scan in some cases. Set to false by default.
 
 ##### "entropy_limit" `[float]`
-- The entropy limit for signatures that use normalised data (default is 7.7). In this context, entropy is defined as the shannon entropy of the content of the file being scanned. When both the entropy limit and the entropy filesize limit are exceeded, in order to reduce the risk of false positives, some signatures which use normalised data will be ignored.
+- The entropy limit for signatures that use normalised data (default is 7.7). In this context, entropy is defined as the Shannon entropy of the content of the file being scanned. When both the entropy limit and the entropy filesize limit are exceeded, in order to reduce the risk of false positives, some signatures which use normalised data will be ignored.
 
 ##### "entropy_filesize_limit" `[string]`
 - The entropy filesize limit for signatures that use normalised data (default is 256KB). When both the entropy limit and the entropy filesize limit are exceeded, in order to reduce the risk of false positives, some signatures which use normalised data will be ignored.
@@ -1010,7 +1010,7 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 Configuration for the quarantine.
 
 ##### "quarantine_key" `[string]`
-- phpMussel is able to quarantine blocked file uploads, if this is something you want it to do. Casual users of phpMussel that simply wish to protect their websites or hosting environment without having any interest in deeply analysing any flagged attempted file uploads should leave this functionality disabled, but any users interested in further analysis of flagged attempted file uploads for malware research or for similar such things should enable this functionality. Quarantining of flagged attempted file uploads can sometimes also assist in debugging false positives, if this is something that frequently occurs for you. To disable quarantine functionality, simply leave the `quarantine_key` directive empty, or erase the contents of that directive if it isn't already empty. To enable quarantine functionality, enter some value into the directive. The `quarantine_key` is an important security feature of the quarantine functionality required as a means of preventing the quarantine functionality from being exploited by potential attackers and as a means of preventing any potential execution of data stored within the quarantine. The `quarantine_key` should be treated in the same manner as your passwords: The longer the better, and guard it tightly. For best effect, use in conjunction with `delete_on_sight`.
+- phpMussel is able to quarantine blocked file uploads, if this is something you want it to do. Casual users of phpMussel that simply wish to protect their websites or hosting environment without having any interest in deeply analysing any flagged attempted file uploads should leave this functionality disabled, but any users interested in further analysis of flagged attempted file uploads for malware research or similar purposes should enable this functionality. Quarantining of flagged attempted file uploads can sometimes also assist in debugging false positives, if this is something that frequently occurs for you. To disable quarantine functionality, simply leave the `quarantine_key` directive empty, or erase the contents of that directive if it isn't already empty. To enable quarantine functionality, enter some value into the directive. The `quarantine_key` is an important security feature of the quarantine functionality required as a means of preventing the quarantine functionality from being exploited by potential attackers and as a means of preventing any potential execution of data stored within the quarantine. The `quarantine_key` should be treated in the same manner as your passwords: The longer the better, and guard it tightly. For best effect, use in conjunction with `delete_on_sight`.
 
 ##### "quarantine_max_filesize" `[string]`
 - The maximum filesize allowed for files to be quarantined. Files larger than the value specified will NOT be quarantined. This directive is important as a means of making it more difficult for any potential attackers to flood your quarantine with unwanted data potentially causing run-away data usage on your hosting service. Default = 2MB.
@@ -1025,7 +1025,7 @@ Configuration for the quarantine.
 Configuration for Virus Total integration.
 
 ##### "vt_public_api_key" `[string]`
-- Optionally, phpMussel is able to scan files using the Virus Total API as a way to provide a greatly enhanced level of protection against viruses, trojans, malware and other threats. By default, scanning files using the Virus Total API is disabled. To enable it, an API key from Virus Total is required. Due to the significant benefit that this could provide to you, it's something that I highly recommend enabling. Please be aware, however, that to use the Virus Total API, you __*MUST*__ agree to their Terms of Service and you __*MUST*__ adhere to all guidelines as per described by the Virus Total documentation! You are NOT permitted to use this integration feature UNLESS: You have read and agree to the Terms of Service of Virus Total and its API. You have read and you understand, at a minimum, the preamble of the Virus Total Public API documentation (everything after "VirusTotal Public API v2.0" but before "Contents").
+- Optionally, phpMussel is able to scan files using the Virus Total API as a way to provide a greatly enhanced level of protection against viruses, trojans, malware and other threats. By default, scanning files using the Virus Total API is disabled. To enable it, an API key from Virus Total is required. Due to the significant benefit that this could provide to you, it's something that I highly recommend enabling. Please be aware, however, that to use the Virus Total API, you __*MUST*__ agree to their Terms of Service and you __*MUST*__ adhere to all guidelines as described by the Virus Total documentation! You are NOT permitted to use this integration feature UNLESS: You have read and agree to the Terms of Service of Virus Total and its API. You have read and you understand, at a minimum, the preamble of the Virus Total Public API documentation (everything after "VirusTotal Public API v2.0" but before "Contents").
 
 See also:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
@@ -1052,7 +1052,7 @@ vt_suspicion_level
 - Should phpMussel apply the results of scanning using the Virus Total API as detections or as detection weighting? This directive exists, because, although scanning a file using multiple engines (as Virus Total does) should result in an increased detection rate (and therefore in a higher number of malicious files being caught), it can also result in a higher number of false positives, and therefore, in some circumstances, it may be better to use the results of the scan as a confidence score rather than as a definitive conclusion. If a value of 0 is used, the results of scanning using the Virus Total API will be applied as detections, and therefore, if any engine used by Virus Total flags the file being scanned as being malicious, phpMussel will consider the file to be malicious. If any other value is used, the results of scanning using the Virus Total API will be applied as detection weighting, and therefore, the number of engines used by Virus Total that flag the file being scanned as being malicious will serve as a confidence score (or detection weighting) for whether or not the file being scanned should be considered malicious by phpMussel (the value used will represent the minimum confidence score or weight required in order to be considered malicious). A value of 0 is used by default.
 
 ##### "vt_quota_rate" `[int]`
-- According to the Virus Total API documentation, "it is limited to at most 4 requests of any nature in any given 1 minute time frame. If you run a honeyclient, honeypot or any other automation that is going to provide resources to VirusTotal and not only retrieve reports you are entitled to a higher request rate quota". By default, phpMussel will strictly adhere to these limitations, but due to the possibility of these rate quotas being increased, these two directives are provided as a means for you to instruct phpMussel as to what limit it should adhere to. Unless you've been instructed to do so, it's not recommended for you to increase these values, but, if you've encountered problems relating to reaching your rate quota, decreasing these values __*MAY*__ sometimes help you in dealing with these problems. Your rate limit is determined as `vt_quota_rate` requests of any nature in any given `vt_quota_time` minute time frame.
+- According to the Virus Total API documentation, "it is limited to at most 4 requests of any nature in any given 1 minute time frame. If you run a honeyclient, honeypot or any other automation that is going to provide resources to VirusTotal and not only retrieve reports you are entitled to a higher request rate quota". By default, phpMussel will strictly adhere to these limitations, but due to the possibility of these rate quotas being increased, these two directives are provided as a means for you to instruct phpMussel as to what limit it should adhere to. Unless you've been instructed to do so, increasing these values isn't recommended, but, if you've encountered problems relating to reaching your rate quota, decreasing these values __*MAY*__ sometimes help you in dealing with these problems. Your rate limit is determined as `vt_quota_rate` requests of any nature in any given `vt_quota_time` minute time frame.
 
 ##### "vt_quota_time" `[int]`
 - (See description above).
@@ -1067,7 +1067,7 @@ See also:
 - [Google API Console](https://console.developers.google.com/)
 
 ##### "maximum_api_lookups" `[int]`
-- Maximum allowable number of API lookups to perform per individual scan iteration. Because each additional API lookup will add to the total time required to complete each scan iteration, you may wish to stipulate a limitation in order to expedite the overall scan process. When set to 0, no such maximum allowable number will be applied. Set to 10 by default.
+- Maximum allowable number of API lookups to perform per individual scan iteration. Because each additional API lookup will add to the total time required to complete each scan iteration, you may wish to set a limit in order to speed up the overall scan process. When set to 0, no such maximum allowable number will be applied. Set to 10 by default.
 
 ##### "maximum_api_lookups_response" `[bool]`
 - What to do if the maximum allowable number of API lookups is exceeded? False = Do nothing (continue processing) [Default]; True = Flag/block the file.
@@ -1088,7 +1088,7 @@ Configuration for legal requirements.
 Supplementary cache options. Note: Changing these values may potentially log you out.
 
 ##### "prefix" `[string]`
-- The value specified here will be prepended to all cache entry keys. Default = "phpMussel_". When multiple installations exist at the same server, this can be useful for keeping their caches separate from each other.
+- The value specified here will be prepended to all cache entry keys. Default = "phpMussel_". When multiple installations exist on the same server, this can be useful for keeping their caches separate from each other.
 
 ##### "enable_apcu" `[bool]`
 - Specifies whether to try using APCu for caching. Default = True.
@@ -1233,10 +1233,10 @@ theme_mode
 - Font magnification. Default = 1.
 
 ##### "custom_header" `[string]`
-- Inserted as HTML at the very beginning of all front-end pages. This could be useful in case you want to include a website logo, personalised header, scripts, or similar at all such pages.
+- Inserted as HTML at the very beginning of all front-end pages. This could be useful if you want to include a website logo, personalised header, scripts, or similar at all such pages.
 
 ##### "custom_footer" `[string]`
-- Inserted as HTML at the very bottom of all front-end pages. This could be useful in case you want to include a legal notice, contact link, business information, or similar at all such pages.
+- Inserted as HTML at the very bottom of all front-end pages. This could be useful if you want to include a legal notice, contact link, business information, or similar at all such pages.
 
 #### "web" (Category)
 Configuration for the upload handler.
@@ -1247,13 +1247,13 @@ Configuration for the upload handler.
 Useful tip: You can attach date/time information to the names of log files by using time format placeholders. Available time format placeholders are displayed at <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "forbid_on_block" `[bool]`
-- Should phpMussel send 403 headers with the file upload blocked message, or stick with the usual 200 OK? False = No (200); True = Yes (403) [Default].
+- Should phpMussel send 403 headers with the file upload blocked message, or use the usual 200 OK? False = No (200); True = Yes (403) [Default].
 
 ##### "unsupported_media_type_header" `[bool]`
 - Should phpMussel send 415 headers when uploads are blocked due to blacklisted filetypes? When true, this setting supersedes `forbid_on_block`. False = No [Default]; True = Yes.
 
 ##### "max_uploads" `[int]`
-- Maximum number of files that phpMussel is allowed to scan when scanning uploads before aborting the scan and informing the user they are uploading too much at once! Provides protection against a theoretical attack whereby an attacker attempts to DDoS your system or CMS by overloading phpMussel to slow down the PHP process to a grinding halt. Recommended: 10. You may wish to raise or lower this number depending on the speed of your hardware. Note that this number doesn't account for nor include the contents of archives.
+- Maximum number of files that phpMussel is allowed to scan when scanning uploads before aborting the scan and informing the user they are uploading too much at once. Provides protection against a theoretical attack whereby an attacker attempts to DDoS your system or CMS by overloading phpMussel so that the PHP process slows to a halt. Recommended: 10. You may wish to raise or lower this number depending on the speed of your hardware. Note that this number doesn't account for nor include the contents of archives.
 
 ##### "ignore_upload_errors" `[bool]`
 - This directive should generally be disabled unless it's required for correct functionality of phpMussel on your specific system. Normally, when disabled, when phpMussel detects the presence of elements in the `$_FILES` array(), it'll attempt to initiate a scan of the files that those elements represent, and, if those elements are blank or empty, phpMussel will return an error message. This is proper behaviour for phpMussel. However, for some CMS, empty elements in `$_FILES` can occur as a result of the natural behaviour of those CMS, or errors may be reported when there aren't any, in which case, the normal behaviour for phpMussel will be interfering with the normal behaviour of those CMS. If such a situation occurs for you, enabling this option will instruct phpMussel to not attempt to initiate scans for such empty elements, ignore them when found and to not return any related error messages, thus allowing continuation of the page request. False = OFF; True = ON.
@@ -1287,16 +1287,16 @@ theme_mode
 - Font magnification. Default = 1.
 
 ##### "custom_header" `[string]`
-- Inserted as HTML at the very beginning of all "upload denied" pages. This could be useful in case you want to include a website logo, personalised header, scripts, or similar at all such pages.
+- Inserted as HTML at the very beginning of all "upload denied" pages. This could be useful if you want to include a website logo, personalised header, scripts, or similar at all such pages.
 
 ##### "custom_footer" `[string]`
-- Inserted as HTML at the very bottom of all "upload denied" pages. This could be useful in case you want to include a legal notice, contact link, business information, or similar at all such pages.
+- Inserted as HTML at the very bottom of all "upload denied" pages. This could be useful if you want to include a legal notice, contact link, business information, or similar at all such pages.
 
 #### "phpmailer" (Category)
 Configuration for PHPMailer (used for two-factor authentication and for email notifications).
 
 ##### "event_log" `[string]`
-- A file for logging all events in relation to PHPMailer. Specify a filename, or leave blank to disable.
+- A file for logging all events relating to PHPMailer. Specify a filename, or leave blank to disable.
 
 Useful tip: You can attach date/time information to the names of log files by using time format placeholders. Available time format placeholders are displayed at <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
@@ -1307,7 +1307,7 @@ Useful tip: You can attach date/time information to the names of log files by us
 - If you want to be notified by email when an upload is blocked, specify the recipient email address here.
 
 ##### "skip_auth_process" `[bool]`
-- Setting this directive to `true` instructs PHPMailer to skip the normal authentication process that normally occurs when sending email via SMTP. This should be avoided, because skipping this process may expose outbound email to MITM attacks, but may be necessary in cases where this process prevents PHPMailer from connecting to an SMTP server.
+- Setting this directive to `true` instructs PHPMailer to skip the authentication process that normally occurs when sending email via SMTP. This should be avoided, because skipping this process may expose outbound email to MITM attacks, but may be necessary in cases where this process prevents PHPMailer from connecting to an SMTP server.
 
 ##### "host" `[string]`
 - The SMTP host to use for outbound email.
