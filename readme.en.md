@@ -1413,7 +1413,7 @@ All other signatures follow the format:
 
 `NAME:HEX:FROM:TO`
 
-Where NAME is the name to cite for that signature and HEX is a hexadecimal-encoded segment of the file intended to be matched by the given signature. FROM and TO are optional parameters, indicating from which and to which positions in the source data to check against. When omitted (or when `*`), no restriction applies, and the signature is checked against all of the source data. For signatures which don't contain regular expressions, HEX can optionally be split into multiple parts by using `>` as a separator, in which case each part must be found, one after the other and in the same order.
+Where `NAME` is the name to cite for that signature and `HEX` is a hexadecimal-encoded segment of the file intended to be matched by the given signature. `FROM` and `TO` are optional parameters, indicating from which and to which positions in the source data to check against. When omitted (or when `*`), no restriction applies, and the signature is checked against all of the source data. For signatures which don't contain regular expressions, `HEX` can optionally be split into multiple parts by using `>` as a separator, in which case each part must be found, one after the other and in the same order.
 
 Offsets are counted in bytes of the data that the signature file works with (as per the types listed above, whether that's the file content, the ANSI-normalised file content, or the HTML-normalised file content). The following values are accepted for FROM and TO:
 
@@ -1995,4 +1995,4 @@ Alternatively, there's a brief (non-authoritative) overview of GDPR/DSGVO availa
 ---
 
 
-Last Updated: 26 December 2026 (2026.12.26).
+Last Updated: 28 December 2026 (2026.12.28).

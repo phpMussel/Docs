@@ -13,7 +13,7 @@ Because the documentation has been written slowly over numerous years, the taste
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.de.md
-- readme.en.md
+- readme.en.md <- Because it's the authoritative source, when doing this task, English should be done first, before any of the other languages (because changes here could affect what is "correct" everywhere else).
 - readme.es.md
 - readme.fr.md
 - readme.id.md
@@ -32,12 +32,17 @@ Because the documentation has been written slowly over numerous years, the taste
 
 The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contain numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
 
-*Note for zh-Hans/zh-Hant: the section 6 offsets text added during task 4 uses 节 for PE "section", while the existing PE sectional signature headings use 部分. Reconcile this terminology when performing this task.*
+*Note for zh-Hans/zh-Hant: the section 6 offsets text added during task 4 uses 节 for PE "section", while the existing PE sectional signature headings use 部分. Reconcile this terminology when performing this task. Be careful to ensure correct spacing around words (e.g., where English loanwords or I.T. terms are inserted within Chinese text) when correcting (many previous machine translations implemented wrong spacing).*
+*Note for ar/ur: Beware of "RTL traps". Beware of lexical interference: It's not unsual for words, particles, or characters exclusive to one of these languages to accidentally end up in translations for the other (this can happen both with machine translation and human translation alike). E.g., Arabic-only in Urdu, Urdu-only in Arabic, Persian-only in Urdu or Arabic, Urdi-only or Arabic-only in Persian, etc. We might be able to grep for this if a sufficiently-reliable list can be formulated. Some unclosed hyperlinks were found in the Urdu translation a few days ago, which the owner has since fixed. There may be others which weren't found before; Worth briefly checking before beginning anything else.*
+*Note for ru: Although English is meant to be the authoritative source, the owner notes some evidence which suggests a previous human translator might've used German as the authoritative source for some parts of the Russian translation (e.g., German-style capitalisation of some pronouns like "Если Вы хотите" instead of "Если вы хотите"). The owner has attempted to manually correct those capitalisations, but some things might've been missed, and it might also explain some other quirks encountered during subsequent spellchecking and grammar checking rounds.*
+*Note for ko: Although English is meant to be the authoritative source, the owner notes some evidence which suggests a previous human translator might've used Japanese as the authoritative source for some parts of the Korean translation (e.g., lingering traces of kana/katakana/hiragana where only hangul is expected to appear). The owner has attempted to manually correct where those traces appear, but some might've been missed, and it might also explain some other quirks encountered during subsequent spellchecking and grammar checking rounds.*
+
+*When correcting any specific, well-defined I.T. terminology (this applies to all languages): Check to ensure the same corrections are applied thoroughout the file (other than where there's a strong grammatical reason to do otherwise), so that the intended meaning throughout the file where the term occurs is clear to readers. If different terms are used in a translation where the authoritative source would use the same term, when possible, attempt to normalise, accepting what would be most correct and natural to a native reader and rejecting what would not be most correct or natural. If anomalies are detected in a file, attempt to resolve them and report the result. Try to avoid awkward and/or unnatural phrasing.*
 
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.de.md
-- readme.en.md
+- readme.en.md <- Because it's the authoritative source, when doing this task, English should be done first, before any of the other languages (because changes here could affect what is "correct" everywhere else).
 - readme.es.md
 - readme.fr.md
 - readme.id.md
@@ -55,7 +60,3 @@ The English version of the documentation is the original, authoritative source. 
 ## 3. Check UI label references against the l10n data (GATED)
 
 In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`phpMussel/FrontEnd/l10n/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (task 2) and tone audits (task 1) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
-
-## 4. Sync translations of the revised directive descriptions
-
-The English descriptions of the `max_decompressed_entry_size` and `max_decompressed_total_size` directives (`phpMussel/FrontEnd/l10n/en.yml` and `readme.en.md`) were revised to cover all the archive and compressed formats that these limits now apply to, and to note that the limits are reduced automatically when PHP has little memory available. The translations (in the FrontEnd l10n files and in the other readmes) still contain the earlier wording, and should be updated to match.

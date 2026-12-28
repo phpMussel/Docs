@@ -950,10 +950,10 @@ __Orden lógico de procesamiento.__ Si el tipo de archivo está en la whitelist,
 - Número máximo de archivos para escanear desde archivos comprimidos antes de abortar el escaneo. Predefinido = 0 (sin máximo).
 
 ##### "max_decompressed_entry_size" `[string]`
-- Tamaño máximo que puede alcanzar cualquier elemento de contenido tras su descompresión o decodificación cuando phpMussel escanea archivos comprimidos (GZ, BZ, LZF), así como el contenido de documentos PDF y archivos compuestos OLE (como los documentos de versiones anteriores de Microsoft Office). El contenido que supere este tamaño se recorta al alcanzar dicho tamaño. Predefinido = 32MB. Un valor de cero o inferior restablece el valor predeterminado (deliberadamente no existe una opción de "sin límite", ya que esto dejaría a phpMussel expuesto a "bombas de descompresión"). El proceso de escaneo requiere varias veces más memoria que los datos que se están escaneando, por tanto, al igual que ocurre con la directiva scannable_threshold, este valor no debería superar aproximadamente una quinta parte de la memoria asignada a PHP (phpMussel reduce el límite automáticamente cuando PHP dispone de poca memoria). Este valor no debería ser superior al límite de tamaño total.
+- Tamaño máximo que puede alcanzar cualquier elemento de contenido tras su descompresión o decodificación cuando phpMussel escanea archivos comprimidos (como GZ, BZ, XZ, Zstandard, LZMA, Z y LZF), los archivos contenidos en archivos comprimidos (como ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR y AR), así como el contenido de documentos PDF y archivos compuestos OLE (como los documentos de versiones anteriores de Microsoft Office). Los archivos TAR no se ven afectados, ya que su contenido no está comprimido. El contenido que supere este tamaño se recorta al alcanzar dicho tamaño. Predefinido = 32MB. Un valor de cero o inferior restablece el valor predeterminado (deliberadamente no existe una opción de "sin límite", ya que esto dejaría a phpMussel expuesto a "bombas de descompresión"). El proceso de escaneo requiere varias veces más memoria que los datos que se están escaneando, por tanto, al igual que ocurre con la directiva scannable_threshold, este valor no debería superar aproximadamente una quinta parte de la memoria asignada a PHP (phpMussel reduce el límite automáticamente cuando PHP dispone de poca memoria). Este valor no debería ser superior al límite de tamaño total.
 
 ##### "max_decompressed_total_size" `[string]`
-- Tamaño máximo combinado que puede alcanzar el contenido extraído de un único documento PDF o archivo compuesto OLE (como un documento antiguo de Microsoft Office) una vez descomprimido o decodificado, cuando phpMussel escanea el contenido de dicho archivo. Una vez alcanzado este tamaño, no se extrae más contenido. Predefinido = 128MB. Un valor de cero o inferior restablece el valor predeterminado. Esta directiva existe para evitar que un archivo pequeño consuma una cantidad excesiva de memoria al ser decodificado. Los documentos PDF están, además, limitados en función de la memoria de la que dispone PHP.
+- Tamaño máximo combinado que puede alcanzar el contenido extraído de un único archivo (como ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR o AR), documento PDF o archivo compuesto OLE (como un documento antiguo de Microsoft Office) una vez descomprimido o decodificado, cuando phpMussel escanea el contenido de dicho archivo. Una vez alcanzado este tamaño, no se extrae más contenido. Predefinido = 128MB. Un valor de cero o inferior restablece el valor predeterminado. Esta directiva existe para evitar que un archivo pequeño consuma una cantidad excesiva de memoria al ser decodificado. Los documentos PDF están, además, limitados en función de la memoria de la que dispone PHP.
 
 ##### "chameleon_from_php" `[bool]`
 - Buscar para PHP código en archivos que no están PHP archivos ni reconocidos compactados archivos. False = Desactivado; True = Activado.
@@ -1413,7 +1413,7 @@ Todas las demás firmas seguir el formato:
 
 `NOMBRE:HEX:DESDE:PARA`
 
-Donde NOMBRE es el nombre a citar para esa firma y HEX es un hexadecimal codificado segmento del archivo propuesto para ser comprobado por la firma dado. DESDE y PARA son opcionales parámetros, indicando desde cual y para cual posiciones en los datos de origen a cotejar contra.
+Donde `NOMBRE` es el nombre a citar para esa firma y `HEX` es un hexadecimal codificado segmento del archivo propuesto para ser comprobado por la firma dado. `DESDE` y `PARA` son opcionales parámetros, indicando desde cual y para cual posiciones en los datos de origen a cotejar contra. Cuando se omite (o cuando es `*`), no se aplica ninguna restricción y la firma se verifica con respecto a todos los datos de origen. Para las firmas que no contienen expresiones regulares, `HEX` puede dividirse opcionalmente en varias partes utilizando `>` como separador. En tal caso, cada parte debe encontrarse, una tras otra y en el mismo orden.
 
 Los desplazamientos se cuentan en bytes de los datos con los que trabaja el archivo de firmas (según los tipos enumerados anteriormente, ya sean el contenido del archivo, el contenido del archivo normalizado a ANSI o el contenido del archivo normalizado a HTML). Se aceptan los siguientes valores para FROM y TO:
 
@@ -1992,4 +1992,4 @@ Alternativamente, hay una breve descripción (no oficial) de GDPR/DSGVO disponib
 ---
 
 
-Última Actualización: 26 de Diciembre de 2026 (2026.12.26).
+Última Actualización: 28 de Diciembre de 2026 (2026.12.28).

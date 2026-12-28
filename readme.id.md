@@ -950,10 +950,10 @@ __Urutan pemrosesan logis.__ Jika jenis file bertanda putih, jangan memindai dan
 - Jumlah maksimum file yang akan dipindai dari dalam arsip sebelum membatalkan pemindaian. Default = 0 (tidak ada maksimal).
 
 ##### "max_decompressed_entry_size" `[string]`
-- Ukuran maksimum yang diperbolehkan bagi suatu bagian konten setelah didekompresi atau didekode saat phpMussel memindai file terkompresi (GZ, BZ, LZF), serta konten dalam dokumen PDF dan file majemuk OLE (seperti dokumen Microsoft Office versi lama). Konten yang melebihi ukuran ini akan dipotong hingga mencapai ukuran tersebut. Default = 32MB. Nilai nol atau kurang dari itu akan mengembalikan pengaturan ke default (sengaja tidak disediakan pengaturan untuk "tanpa batas", karena hal tersebut akan membuat phpMussel rentan terhadap "bom dekompresi"). Proses pemindaian membutuhkan memori beberapa kali lebih besar daripada ukuran data yang dipindai, oleh karena itu, seperti halnya direktif scannable_threshold, nilai ini sebaiknya tidak melebihi kira-kira seperlima dari memori yang dialokasikan untuk PHP (phpMussel akan mengurangi batas tersebut secara otomatis jika memori yang tersedia untuk PHP terbatas). Nilai ini tidak boleh melebihi batas ukuran total.
+- Ukuran maksimum yang diperbolehkan bagi suatu bagian konten setelah didekompresi atau didekode saat phpMussel memindai file terkompresi (seperti GZ, BZ, XZ, Zstandard, LZMA, Z, dan LZF), file di dalam arsip (seperti ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, dan AR), serta konten dalam dokumen PDF dan file majemuk OLE (seperti dokumen Microsoft Office versi lama). Arsip TAR tidak terdampak, karena isinya tidak dikompresi. Konten yang melebihi ukuran ini akan dipotong hingga mencapai ukuran tersebut. Default = 32MB. Nilai nol atau kurang dari itu akan mengembalikan pengaturan ke default (sengaja tidak disediakan pengaturan untuk "tanpa batas", karena hal tersebut akan membuat phpMussel rentan terhadap "bom dekompresi"). Proses pemindaian membutuhkan memori beberapa kali lebih besar daripada ukuran data yang dipindai, oleh karena itu, seperti halnya direktif scannable_threshold, nilai ini sebaiknya tidak melebihi kira-kira seperlima dari memori yang dialokasikan untuk PHP (phpMussel akan mengurangi batas tersebut secara otomatis jika memori yang tersedia untuk PHP terbatas). Nilai ini tidak boleh melebihi batas ukuran total.
 
 ##### "max_decompressed_total_size" `[string]`
-- Ukuran gabungan maksimum yang dapat dicapai oleh seluruh, konten setelah didekompresi atau didekode, yang diekstrak dari satu dokumen PDF atau file majemuk OLE (seperti dokumen Microsoft Office versi lama) saat phpMussel memindai isi file tersebut. Setelah ukuran ini tercapai, konten selanjutnya tidak lagi diekstraksi. Default = 128MB. Nilai nol atau kurang dari itu akan mengembalikan pengaturan ke default. Direktif ini ada untuk mencegah sebuah berkas kecil menghabiskan memori secara berlebihan saat didekode. Dokumen PDF juga dibatasi berdasarkan memori yang tersedia bagi PHP.
+- Ukuran gabungan maksimum yang dapat dicapai oleh seluruh, konten setelah didekompresi atau didekode, yang diekstrak dari satu arsip (seperti ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, atau AR), dokumen PDF atau file majemuk OLE (seperti dokumen Microsoft Office versi lama) saat phpMussel memindai isi file tersebut. Setelah ukuran ini tercapai, konten selanjutnya tidak lagi diekstraksi. Default = 128MB. Nilai nol atau kurang dari itu akan mengembalikan pengaturan ke default. Direktif ini ada untuk mencegah sebuah berkas kecil menghabiskan memori secara berlebihan saat didekode. Dokumen PDF juga dibatasi berdasarkan memori yang tersedia bagi PHP.
 
 ##### "chameleon_from_php" `[bool]`
 - Cari header PHP tidak di dalam file-file PHP atau file terkompress. False = Dinonaktifkan; True = Diaktifkan.
@@ -1413,7 +1413,7 @@ Semua tanda tangan yang lain mengikuti format ini:
 
 `NAMA:HEX:FROM:TO`
 
-Di mana NAMA adalah nama yang mengutip tanda tangan ini dan HEX adalah sebuah segmen heksadesimal-dikodekan dari data yang dimaksudkan untuk dicocokkan oleh tanda tangan yang diberikan. FROM dan TO adalah parameter opsional, mengindikasikan dari mana dan kemana posisi dari sumber file untuk cek.
+Di mana `NAMA` adalah nama yang mengutip tanda tangan ini dan `HEX` adalah sebuah segmen heksadesimal-dikodekan dari data yang dimaksudkan untuk dicocokkan oleh tanda tangan yang diberikan. `FROM` dan `TO` adalah parameter opsional, mengindikasikan dari mana dan kemana posisi dari sumber file untuk cek. Jika dihilangkan (atau jika berupa `*`), tidak ada batasan yang berlaku, dan tanda tangan diperiksa terhadap seluruh data sumber. Untuk tanda tangan yang tidak memuat ekspresi reguler, `HEX` dapat dipisah menjadi beberapa bagian dengan menggunakan `>` sebagai pemisah. Dalam hal ini, setiap bagian harus ditemukan secara berurutan sesuai dengan urutan kemunculannya.
 
 Offset dihitung dalam byte data yang digunakan oleh file tanda tangan (sesuai jenis yang tercantum di atas, apakah itu konten file, konten file yang dinormalisasi ANSI, atau konten file yang dinormalisasi HTML). Nilai berikut diterima untuk FROM dan TO:
 
@@ -1985,4 +1985,4 @@ Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih l
 ---
 
 
-Terakhir Diperbarui: 26 Desember 2026 (2026.12.26).
+Terakhir Diperbarui: 28 Desember 2026 (2026.12.28).

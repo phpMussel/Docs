@@ -944,16 +944,16 @@ __L'ordre logique de l'application.__ Si le type de fichier est listé blanche, 
 - Maximum récursivité profondeur limite pour archives. Défaut = 3.
 
 ##### « block_encrypted_archives » `[bool]`
-- Détecter et bloquer les archives chiffrées ainsi que d’autres conteneurs chiffrés (tels que les documents PDF et les documents Microsoft Office protégés par mot de passe) ? Parce phpMussel est pas capable d'analyse du contenu des archives et conteneurs chiffrées, il est possible que le chiffrement peut être utilisé par un attaquant un moyen a tenter de contourner phpMussel, analyseurs anti-virus et d'autres protections. Les bloquer pourrait contribuer à réduire de tels risques. Lorsqu’ils ne sont pas bloqués, l’analyse est signalée comme étant seulement partielle. False = Non ; True = Oui [Défaut].
+- Détecter et bloquer les archives chiffrées ainsi que d'autres conteneurs chiffrés (tels que les documents PDF et les documents Microsoft Office protégés par mot de passe) ? Parce phpMussel est pas capable d'analyse du contenu des archives et conteneurs chiffrées, il est possible que le chiffrement peut être utilisé par un attaquant un moyen a tenter de contourner phpMussel, analyseurs anti-virus et d'autres protections. Les bloquer pourrait contribuer à réduire de tels risques. Lorsqu'ils ne sont pas bloqués, l'analyse est signalée comme étant seulement partielle. False = Non ; True = Oui [Défaut].
 
 ##### « max_files_in_archives » `[int]`
 - Nombre maximal de fichiers à analyser à partir d'archives avant l'abandon de l'analyse. Défaut = 0 (n'est pas un maximum).
 
 ##### « max_decompressed_entry_size » `[string]`
-- Taille maximale qu'un élément de contenu peut atteindre après décompression ou décodage lorsque phpMussel analyse des fichiers compressés (GZ, BZ, LZF), ainsi que le contenu de documents PDF et de fichiers composés OLE (tels que les anciens documents Microsoft Office). Le contenu qui dépasserait cette taille est tronqué à cette limite. Défaut = 32Mo. Une valeur égale ou inférieure à zéro rétablit le paramètre par défaut (il n'existe volontairement aucune option « sans limite », car cela exposerait phpMussel à des « bombes de décompression »). L'analyse nécessite une quantité de mémoire nettement supérieure à celle des données analysées ; par conséquent, tout comme pour la directive scannable_threshold, cette valeur ne devrait pas dépasser environ un cinquième de la mémoire allouée à PHP (phpMussel réduit automatiquement cette limite lorsque la mémoire disponible pour PHP est restreinte). Cette valeur ne doit pas dépasser la limite de taille totale.
+- Taille maximale qu'un élément de contenu peut atteindre après décompression ou décodage lorsque phpMussel analyse des fichiers compressés (tels que GZ, BZ, XZ, Zstandard, LZMA, Z et LZF), les fichiers contenus dans des archives (tels que ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR et AR), ainsi que le contenu de documents PDF et de fichiers composés OLE (tels que les anciens documents Microsoft Office). Les archives TAR ne sont pas affectées, car leur contenu n'est pas compressé. Le contenu qui dépasserait cette taille est tronqué à cette limite. Défaut = 32Mo. Une valeur égale ou inférieure à zéro rétablit le paramètre par défaut (il n'existe volontairement aucune option « sans limite », car cela exposerait phpMussel à des « bombes de décompression »). L'analyse nécessite une quantité de mémoire nettement supérieure à celle des données analysées ; par conséquent, tout comme pour la directive scannable_threshold, cette valeur ne devrait pas dépasser environ un cinquième de la mémoire allouée à PHP (phpMussel réduit automatiquement cette limite lorsque la mémoire disponible pour PHP est restreinte). Cette valeur ne doit pas dépasser la limite de taille totale.
 
 ##### « max_decompressed_total_size » `[string]`
-- Taille combinée maximale à laquelle tout le contenu extrait d'un seul document PDF ou d'un fichier composé OLE (tel qu'un ancien document Microsoft Office) peut être décompressé ou décodé lorsque phpMussel analyse le contenu de ce fichier. Une fois cette taille atteinte, aucun contenu supplémentaire n'est extrait. Défaut = 128Mo. Une valeur égale ou inférieure à zéro rétablit la valeur par défaut. Cette directive a pour but d'empêcher un petit fichier de consommer une quantité excessive de mémoire lors de son décodage. Les documents PDF sont, par ailleurs, limités en fonction de la mémoire dont dispose PHP.
+- Taille combinée maximale à laquelle tout le contenu extrait d'un seul archive (tel que ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR ou AR), document PDF ou d'un fichier composé OLE (tel qu'un ancien document Microsoft Office) peut être décompressé ou décodé lorsque phpMussel analyse le contenu de ce fichier. Une fois cette taille atteinte, aucun contenu supplémentaire n'est extrait. Défaut = 128Mo. Une valeur égale ou inférieure à zéro rétablit la valeur par défaut. Cette directive a pour but d'empêcher un petit fichier de consommer une quantité excessive de mémoire lors de son décodage. Les documents PDF sont, par ailleurs, limités en fonction de la mémoire dont dispose PHP.
 
 ##### « chameleon_from_php » `[bool]`
 - Vérifier pour les en-têtes PHP dans les fichiers qui ne sont pas de PHP ni reconnue comme archives. False = Désactivé ; True = Activé.
@@ -1407,14 +1407,14 @@ Signatures complexes étendues sont assez différentes pour les autres types de 
 
 `$variable1:CERTAINSDONNÉES;$variable2:CERTAINSDONNÉES;SignatureNom`
 
-Les « types » disponibles reposent sur les variables exposées à l’analyseur au moment où ces signatures sont traitées.
+Les « types » disponibles reposent sur les variables exposées à l'analyseur au moment où ces signatures sont traitées.
 
 #### *TOUT LE RESTE*
 Toutes les autres signatures suivez le format :
 
 `NOM:HEX:FROM:TO`
 
-Où NOM est le nom à citer pour la signature et HEX est un hexadécimal codé segment du fichier destiné à être identifié par la signature donnée. FROM et TO sont optionnel paramètres, indication de laquelle et à laquelle les positions dans les source données pour vérifier contre.
+Où `NOM` est le nom à citer pour la signature et `HEX` est un hexadécimal codé segment du fichier destiné à être identifié par la signature donnée. `FROM` et `TO` sont optionnel paramètres, indication de laquelle et à laquelle les positions dans les source données pour vérifier contre. En cas d'omission (ou si la valeur est `*`), aucune restriction ne s'applique et la signature est vérifiée par rapport à l'ensemble des données sources. Pour les signatures qui ne contiennent pas d'expressions régulières, `HEX` peut, au choix, être divisé en plusieurs parties en utilisant `>` comme séparateur. Dans ce cas, chaque partie doit être présente, les unes après les autres et dans le même ordre.
 
 Les décalages sont comptés en octets des données avec lesquelles le fichier de signature travaille (selon les types indiqués ci-dessus, qu'il s'agisse du contenu du fichier, du contenu du fichier normalisé en ANSI ou du contenu du fichier normalisé en HTML). Les valeurs suivantes sont acceptées pour FROM et TO :
 
@@ -1999,4 +1999,4 @@ Sinon, il existe un bref aperçu (non officiel) de GDPR/DSGVO disponible sur Wik
 ---
 
 
-Dernière mise à jour : 26 Décembre 2026 (2026.12.26).
+Dernière mise à jour : 28 Décembre 2026 (2026.12.28).
