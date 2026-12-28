@@ -13,7 +13,6 @@ Because the documentation has been written slowly over numerous years, the taste
 *Progress (line removed when done):*
 - readme.ar.md
 - readme.de.md
-- readme.en.md <- Because it's the authoritative source, when doing this task, English should be done first, before any of the other languages (because changes here could affect what is "correct" everywhere else).
 - readme.es.md
 - readme.fr.md
 - readme.id.md
