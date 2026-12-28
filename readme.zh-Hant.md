@@ -947,7 +947,7 @@ __運作方式。__ 如果您的系統只允許上傳特定類型的檔案，或
 - 當 phpMussel 掃描壓縮檔案（例如 GZ、BZ、XZ、Zstandard、LZMA、Z 和 LZF）、壓縮檔（例如 ZIP、RAR、7Z、CAB、ISO、LHA、PHAR 和 AR）內的檔案以及 PDF 文件或 OLE 複合檔案（例如舊版 Microsoft Office 文件）時，單一內容項目經解壓縮或解碼後所能達到的最大大小。 TAR 封存檔不受影響，因為其中的內容並未經過壓縮。 超過此大小的內容將在此處被截斷。 預設值 = 32MB。 設定為 0 或更小的值將恢復為預設值（刻意不提供「無限制」選項，是因為這會讓 phpMussel 暴露於「解壓縮炸彈」攻擊之中）。 由於掃描過程所需的記憶體量約為待掃描資料量的數倍，因此——如同 scannable_threshold 設定——此數值不應超過分配給 PHP 記憶體總量的五分之一左右（若 PHP 可用的記憶體不足，phpMussel 會自動調降此限制）。 此數值不應超過總大小上限。
 
 ##### 「max_decompressed_total_size」 `[string]`
-- 當 phpMussel 掃描單一壓縮檔（例如 ZIP、RAR、7Z、CAB、ISO、LHA、PHAR 或 AR）、PDF 文件或 OLE 複合檔案（例如舊版 Microsoft Office 文件）時，從該檔案中提取出的所有內容，在解壓縮或解碼後，其合計大小的上限。 一旦達到此大小，後續內容將不再被擷取。 預設值 = 128MB。 數值為零或更小，將會還原為預設值。 此指令旨在防止小型檔案在解碼時耗用過多記憶體。 此外，PDF 文件還會受到 PHP 可用記憶體量的限制。
+- 當 phpMussel 掃描單一壓縮檔（例如 ZIP、RAR、7Z、CAB、ISO、LHA、PHAR 或 AR）、PDF 文件或 OLE 複合檔案（例如舊版 Microsoft Office 文件）時，從該檔案中提取出的所有內容，在解壓縮或解碼後，其合計大小的上限。 一旦達到此大小，後續內容將不再被擷取。 預設值 = 128MB。 數值為零或更小，將會還原為預設值。 此指令旨在防止小型檔案在解碼時耗用過多記憶體。 就像項目大小限制一樣，當 PHP 可用記憶體不足時，它會自動縮減。
 
 ##### 「chameleon_from_php」 `[bool]`
 - 在既不是 PHP 檔案也不是可識別壓縮檔的檔案中搜尋 PHP 標頭。 False（假） = 關閉； True（真） = 開啟。
