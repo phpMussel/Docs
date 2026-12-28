@@ -18,7 +18,7 @@
 
 ### 1. <a name="SECTION1"></a>PREAMBLE
 
-Thank you for using phpMussel, a PHP script designed to detect trojans, viruses, malware, and other threats within files uploaded to your system wherever the script is hooked, based on the signatures of ClamAV and others.
+Thank you for using phpMussel, a PHP script designed to detect trojans, viruses, malware, and other threats within files uploaded to your system wherever the script is integrated, based on the signatures of ClamAV and others.
 
 [PHPMUSSEL](https://phpmussel.github.io/) COPYRIGHT 2013 and beyond GNU/GPLv2 by [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
@@ -26,9 +26,9 @@ This script is free software; you can redistribute it and/or modify it under the
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
-Special thanks to [ClamAV](https://www.clamav.net/) both for project inspiration and for the signatures that this script utilises, without which, the script would likely not exist, or at best, would have very limited value.
+Special thanks to [ClamAV](https://www.clamav.net/) both for project inspiration and for the signatures that this script uses, without which, the script would likely not exist, or at best, would have very limited value.
 
-Special thanks to GitHub and Bitbucket for hosting the project files, and to the additional sources of a number of the signatures utilised by phpMussel: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/), [Malware.Expert](https://malware.expert/) and others, and special thanks to all those supporting the project, to anyone else that I may have otherwise forgotten to mention, and to you, for using the script.
+Special thanks to GitHub and Bitbucket for hosting the project files, and to the additional sources of a number of the signatures used by phpMussel: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/), [Malware.Expert](https://malware.expert/) and others, and special thanks to all those supporting the project, to anyone else that I may have otherwise forgotten to mention, and to you, for using the script.
 
 ---
 
@@ -43,7 +43,7 @@ For convenience, you can install the most commonly needed phpMussel dependencies
 
 `composer require phpmussel/phpmussel`
 
-Alternatively, you're able to choose individually which dependencies you'll need at your implementation. It's quite possible you'll only want specific dependencies and won't need everything.
+Alternatively, you can choose which dependencies you need for your implementation. You may only want specific dependencies, and not need everything.
 
 In order to do anything with phpMussel, you'll need the phpMussel core codebase:
 
@@ -57,11 +57,11 @@ Provides automatic file upload scanning for your website:
 
 `composer require phpmussel/web`
 
-Provides the ability to utilise phpMussel as an interactive CLI-mode application:
+Provides the ability to use phpMussel as an interactive CLI-mode application:
 
 `composer require phpmussel/cli`
 
-Provides a bridge between phpMussel and PHPMailer, enabling phpMussel to utilise PHPMailer for two-factor authentication, email notification about blocked file uploads, etc:
+Provides a bridge between phpMussel and PHPMailer, enabling phpMussel to use PHPMailer for two-factor authentication, email notification about blocked file uploads, etc:
 
 `composer require phpmussel/phpmailer`
 
@@ -71,7 +71,7 @@ Alternatively, if you don't want to use Composer, you can download prepackaged Z
 
 https://github.com/phpMussel/Examples
 
-The prepackaged ZIPs include all the aforementioned dependencies, as well as all standard phpMussel signature files, along with some examples provided for how to use phpMussel at your implementation.
+The prepackaged ZIPs include all the aforementioned dependencies, as well as all standard phpMussel signature files, along with examples of how to use phpMussel in your implementation.
 
 #### <a name="INSTALLING_SIGNATURES"></a>2.1 INSTALLING SIGNATURES
 
@@ -101,9 +101,9 @@ Alternatively, download the most recent ZIP from [phpMussel/Examples](https://gi
 
 After installing phpMussel, you'll need a configuration file so that you can configure it. phpMussel configuration files can be formatted as either INI or YML files. If you're working from one of the example ZIPs, you'll already have two example configuration files available, `phpmussel.ini` and `phpmussel.yml`; you can choose one of those to work from, if you'd like. If you're not working from one of the example ZIPs, you'll need to create a new file.
 
-If you're satisfied with the default configuration for phpMussel and don't want to change anything, you can use an empty file as your configuration file. Anything not configured by your configuration file will utilise its default, so you only need to explicitly configure something if you want it to be different from its default (meaning, an empty configuration file will cause phpMussel to utilise all its default configuration).
+If you're satisfied with the default configuration for phpMussel and don't want to change anything, you can use an empty file as your configuration file. Anything not configured by your configuration file will use its default, so you only need to explicitly configure something if you want it to be different from its default (an empty configuration file causes phpMussel to use all of its default configuration).
 
-If you want to use the phpMussel front-end, you can configure everything from the front-end configuration page. But, since v3 onward, front-end login information is stored in your configuration file, so to log into the front-end, you'll need to at least configure an account to use to log in, and then, from there, you'll be able to log in and use the front-end configuration page to configure everything else.
+If you want to use the phpMussel front-end, you can configure everything from the front-end configuration page. However, since v3, front-end login information is stored in your configuration file, so to log into the front-end, you'll need to at least configure an account to use to log in, and then, from there, you'll be able to log in and use the front-end configuration page to configure everything else.
 
 The below excerpts will add a new account to the front-end with the username "admin", and the password "password".
 
@@ -123,9 +123,9 @@ user.admin:
  permissions: 1
 ```
 
-You can name your configuration whatever you want (as long as you retain its extension, so that phpMussel knows which format it uses), and you can store it wherever you want. You can tell phpMussel where to find your configuration file by supplying its path when instantiating the loader. If no path is supplied, phpMussel will try to locate it within the parent of the vendor directory.
+You can give your configuration file any name (as long as you keep its extension, so that phpMussel knows which format it uses), and you can store it wherever you like. You can tell phpMussel where to find your configuration file by supplying its path when instantiating the loader. If no path is supplied, phpMussel will try to locate it within the parent of the vendor directory.
 
-In some environments, such as Apache, it's even possible to place a dot at the front of your configuration to hide it and prevent public access.
+In some environments, such as Apache, you can also hide your configuration file and prevent public access to it by placing a dot at the start of its name.
 
 Refer to the configuration section of this document for more information about the various configuration directives available to phpMussel.
 
@@ -153,15 +153,15 @@ public function __construct(
 )
 ```
 
-The first parameter is the complete path to your configuration file. When omitted, phpMussel will look for a configuration file named as either `phpmussel.ini` or `phpmussel.yml`, in the parent of the vendor directory.
+The first parameter is the complete path to your configuration file. When omitted, phpMussel will look for a configuration file named either `phpmussel.ini` or `phpmussel.yml`, in the parent of the vendor directory.
 
-The second parameter is the path to a directory which you permit phpMussel to use for caching and temporary file storage. When omitted, phpMussel will attempt to create a new directory to use, named as `phpmussel-cache`, in the parent of the vendor directory. If you want to specify this path yourself, it would be best to choose an empty directory, as to avoid the unwanted loss of other data in the specified directory.
+The second parameter is the path to a directory which you permit phpMussel to use for caching and temporary file storage. When omitted, phpMussel will attempt to create a new directory to use, named `phpmussel-cache`, in the parent of the vendor directory. If you want to specify this path yourself, it would be best to choose an empty directory, so as to avoid the loss of other data in the specified directory.
 
-The third parameter is the path to a directory which you permit phpMussel to use for its quarantine. When omitted, phpMussel will attempt to create a new directory to use, named as `phpmussel-quarantine`, in the parent of the vendor directory. If you want to specify this path yourself, it would be best to choose an empty directory, as to avoid the unwanted loss of other data in the specified directory. It is strongly recommended that you prevent public access to the directory used for quarantine.
+The third parameter is the path to a directory which you permit phpMussel to use for its quarantine. When omitted, phpMussel will attempt to create a new directory to use, named `phpmussel-quarantine`, in the parent of the vendor directory. If you want to specify this path yourself, it would be best to choose an empty directory, so as to avoid the loss of other data in the specified directory. It is strongly recommended that you prevent public access to the directory used for quarantine.
 
-The fourth parameter is the path to the directory containing the signature files for phpMussel. When omitted, phpMussel will try looking for the signature files in a directory named as `phpmussel-signatures`, in the parent of the vendor directory.
+The fourth parameter is the path to the directory containing the signature files for phpMussel. When omitted, phpMussel will look for the signature files in a directory named `phpmussel-signatures`, in the parent of the vendor directory.
 
-The fifth parameter is the path to your vendor directory. It should never point to anything else. When omitted, phpMussel will try to locate this directory for itself. This parameter is provided in order to facilitate easier integration with implementations that mightn't necessarily have the same structure as a typical Composer project.
+The fifth parameter is the path to your vendor directory. It should never point to anything else. When omitted, phpMussel will try to locate this directory for itself. This parameter is provided in order to facilitate easier integration with implementations which may not have the same structure as a typical Composer project.
 
 The constructor for the scanner accepts only one parameter, and it is mandatory: The instantiated loader object. As it is passed by reference, the loader must be instantiated to a variable (instantiating the loader directly into the scanner in order to pass by value is not the correct way to use phpMussel).
 
@@ -183,7 +183,7 @@ To scan file uploads:
 $Web->scan();
 ```
 
-Optionally, phpMussel can attempt to repair the names of uploads in case there's something wrong, if you'd like:
+Optionally, phpMussel can attempt to repair the names of uploads if there's something wrong with them:
 
 ```PHP
 $Web->demojibakefier();
@@ -299,7 +299,7 @@ unset($Web, $FrontEnd, $Scanner, $Loader);
 
 #### 3.5 SCANNER API
 
-You can also implement the phpMussel scanner API within other programs and scripts, if you'd like.
+You can also implement the phpMussel scanner API within other programs and scripts.
 
 As a complete example:
 
@@ -332,13 +332,13 @@ The important part to note from that example is the `scan()` method. The `scan()
 public function scan(mixed $Files, int $Format = 0): mixed
 ```
 
-The first parameter can be a string or an array, and tells the scanner what it should scan. It can be string indicating a specific file or directory, or an array of such strings to specify multiple files/directories.
+The first parameter can be a string or an array, and tells the scanner what it should scan. It can be a string indicating a specific file or directory, or an array of such strings to specify multiple files/directories.
 
-When as a string, it should point to where the data can be found. When as an array, the array keys should indicate the original names of the items to be scanned, and the values should point to where the data can be found.
+When it's a string, it should point to where the data can be found. When it's an array, the array keys should indicate the original names of the items to be scanned, and the values should point to where the data can be found.
 
 The second parameter is an integer, and tells the scanner how it should return its scan results.
 
-Specify 1 to return the scan results as an array for each item scanned as integers.
+Specify 1 to return the scan results as an array containing an integer for each item scanned.
 
 These integers have the following meanings:
 
@@ -357,10 +357,10 @@ Specify 2 to return the scan results as a boolean.
 
 Results | Description
 :-:|:--
-`true` | Problems were detected (scan target is bad/dangerous).
-`false` | Problems were not detected (scan target is probably okay).
+`true` | Problems were detected (the scan target is bad or dangerous).
+`false` | Problems were not detected (the scan target is probably safe).
 
-Specify 3 to return the scan results as an array for each item scanned as human-readable text.
+Specify 3 to return the scan results as an array containing human-readable text for each item scanned.
 
 *Example output:*
 
@@ -375,7 +375,7 @@ array(3) {
 }
 ```
 
-Specify 4 to return the scan results as a string of human-readable text (like 3, but imploded).
+Specify 4 to return the scan results as a string of human-readable text (like 3, but joined into a single string).
 
 *Example output:*
 
@@ -437,7 +437,7 @@ The other return formats (integers, booleans, and text without formatting) are u
 
 #### 3.6 TWO-FACTOR AUTHENTICATION
 
-It's possible to make the front-end more secure by enabling two-factor authentication ("2FA"). When logging into a 2FA-enabled account, an email is sent to the email address associated with that account. This email contains a "2FA code", which the user must then enter, in addition to the username and password, in order to be able to log in using that account. This means that obtaining an account password would not be enough for any hacker or potential attacker to be able to log into that account, as they would also need to already have access to the email address associated with that account in order to be able to receive and utilise the 2FA code associated with the session, thus making the front-end more secure.
+It's possible to make the front-end more secure by enabling two-factor authentication ("2FA"). When logging into a 2FA-enabled account, an email is sent to the email address associated with that account. This email contains a "2FA code", which the user must then enter, in addition to the username and password, in order to be able to log in using that account. This means that obtaining an account password would not be enough for an attacker to log into that account, because they would also need access to the email address associated with that account in order to receive and use the 2FA code associated with the session.
 
 After you've installed PHPMailer, you'll need to populate the configuration directives for PHPMailer via the phpMussel configuration page or configuration file. More information about these configuration directives is included in the configuration section of this document. After you've populated the PHPMailer configuration directives, set `enable_two_factor` to `true`. Two-factor authentication should now be enabled.
 
@@ -448,7 +448,7 @@ Next, you'll need to associate an email address with an account, so that phpMuss
 
 ### 4. <a name="SECTION4"></a>EXTENDING PHPMUSSEL
 
-phpMussel is designed with extensibility in mind. Pull requests to any of the repositories at the phpMussel organisation, and [contributions](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) in general, are always welcome. However, if you need to modify or extend phpMussel in ways which aren't suitable for contributing back those particular repositories, that is definitely possible to do (e.g., for modifications or extensions which are specific to your particular implementation, which can't be publicised due to confidentiality or privacy needs at your organisation, or which might be preferably publicised at their own repository, such as for plugins and new Composer packages which require phpMussel).
+phpMussel is designed with extensibility in mind. Pull requests to any of the repositories at the phpMussel organisation, and [contributions](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) in general, are always welcome. However, if you need to modify or extend phpMussel in ways which aren't suitable for contributing back to those particular repositories, that is possible (e.g., for modifications or extensions which are specific to your particular implementation, which can't be publicised due to confidentiality or privacy needs at your organisation, or which might be preferably publicised at their own repository, such as for plugins and new Composer packages which require phpMussel).
 
 Since v3, all phpMussel functionality exists as classes, which means that in some cases, the [object inheritance](https://www.php.net/manual/en/language.oop5.inheritance.php) mechanisms provided by PHP could be an easy and appropriate way to extend phpMussel.
 
@@ -456,7 +456,7 @@ phpMussel also provides its own mechanisms for extensibility. Prior to v3, the p
 
 Boilerplate code for extending phpMussel and for writing new plugins is publicly available at the [boilerplates repository](https://github.com/phpMussel/plugin-boilerplates). Included also is a list of all [currently supported events](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) and more detailed instructions regarding how to use the boilerplate code.
 
-You'll notice that the structure of the v3 boilerplate code is identical to the structure of the various phpMussel v3 repositories at the phpMussel organisation. That is not a coincidence. Whenever possible, I would recommend utilising the v3 boilerplate code for extensibility purposes, and utilising similar design principles to that of phpMussel v3 itself. If you choose to publicise your new extension or plugin, you can integrate Composer support for it, and it should then be theoretically possible for others to utilise your extension or plugin in the exact same way as phpMussel v3 itself, simply requiring it in along with their other Composer dependencies, and applying any necessary event handlers at their implementation. (Of course, don't forget to include instructions with your publications, so that others will know about any necessary event handlers that may exist, and any other information which may be necessary for correct installation and utilisation of your publication).
+You'll notice that the structure of the v3 boilerplate code is identical to the structure of the various phpMussel v3 repositories at the phpMussel organisation. That is not a coincidence. Whenever possible, I would recommend using the v3 boilerplate code for extensibility purposes, and using similar design principles to that of phpMussel v3 itself. If you choose to publicise your new extension or plugin, you can integrate Composer support for it, and it should then be theoretically possible for others to use your extension or plugin in exactly the same way as phpMussel v3 itself, simply requiring it in along with their other Composer dependencies, and applying any necessary event handlers at their implementation. (Of course, don't forget to include instructions with your publications, so that others will know about any necessary event handlers that may exist, and any other information which may be necessary for correct installation and use of your publication).
 
 ---
 
@@ -1402,7 +1402,7 @@ All PE extended signatures follow the format:
 Where $VAR is the name of the PE variable to match against, HASH is the MD5 hash of that variable, SIZE is the total size of that variable and NAME is the name to cite for that signature.
 
 #### *COMPLEX EXTENDED SIGNATURES*
-Complex extended signatures are rather different to the other types of signatures possible with phpMussel, in that what they are matching against is specified by the signatures themselves and they can match against multiple criteria. The match criteria are delimited by ";" and the match type and match data of each match criteria is delimited by ":" as so that format for these signatures tends to look a bit like:
+Complex extended signatures are rather different from the other types of signatures possible with phpMussel, in that what they match against is specified by the signatures themselves, and they can match against multiple criteria. The match criteria are delimited by ";", and the match type and match data of each criterion are delimited by ":", so the format of these signatures tends to look like:
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
@@ -1439,9 +1439,9 @@ Notes:
 - For signatures which contain regular expressions, `A` and `Z` are applied as start-of-data (`\A`) and end-of-data (`$`) anchors.
 
 #### *REGEX (REGULAR EXPRESSIONS)*
-Any form of regex understood and correctly processed by PHP should also be correctly understood and processed by phpMussel and its signatures. However, I'd suggest taking extreme caution when writing new regex-based signatures, because if you're not entirely sure what you're doing, there could be highly irregular and/or unexpected results. Take a look at the phpMussel source-code if you're not entirely sure about the context in which regular expressions are parsed. Also, remember that all patterns (with exception to filename, archive metadata, and MD5 patterns) must be hexadecimally encoded (foregoing pattern syntax, of course)!
+Any form of regex understood and correctly processed by PHP should also be correctly understood and processed by phpMussel and its signatures. However, I suggest taking great care when writing new regex-based signatures, because if you're not entirely sure what you're doing, the results could be unexpected. Refer to the phpMussel source code if you're not sure about the context in which regular expressions are parsed. Also, remember that all patterns (with the exception of filename, archive metadata, and MD5 patterns) must be hexadecimally encoded (excluding the pattern syntax itself, of course)!
 
-Because patterns are hexadecimally encoded, long runs of "any byte" are written as pairs of any characters, e.g., `(?:..){11060,}` for "at least 11060 bytes". PCRE (the regular expression engine used by PHP) compiles every repetition of a group separately and limits the compiled size of a pattern, so a pattern which repeats a group thousands of times can fail to compile ("regular expression is too large"). A signature which can't be compiled can never match anything, and PHP won't tell you.
+Because patterns are hexadecimally encoded, long runs of "any byte" are written as pairs of any characters, e.g., `(?:..){11060,}` for "at least 11060 bytes". PCRE (the regular expression engine used by PHP) compiles every repetition of a group separately and limits the compiled size of a pattern, so a pattern which repeats a group thousands of times can fail to compile ("regular expression is too large"). A signature which can't be compiled can never match anything, and this happens silently.
 
 To avoid this, phpMussel automatically rewrites such repeats when loading regular expression signatures for file content, normalised data and HTML-normalised data. Repeats written exactly as `(?:..){N}`, `(?:..){N,}` or `(?:..){N,M}` are rewritten into equivalent forms which compile to a much smaller size (e.g., `(?:..){11060,}` becomes `.{22120}(?:..)*`, and `(?:..){400,500}` becomes `.{800}(?:..){0,100}`), whenever N is 256 or more. Some limits apply:
 
@@ -1458,11 +1458,11 @@ To avoid this, phpMussel automatically rewrites such repeats when loading regula
 
 #### ANTI-VIRUS SOFTWARE COMPATIBILITY
 
-Compatibility problems between phpMussel and some anti-virus vendors have been known to occur sometimes in the past. When I'm able to, I'll check the latest available version of the phpMussel codebase against Virus Total, and if any problems are reported there, I note them here.
+Compatibility problems between phpMussel and some anti-virus vendors have occurred in the past. When I'm able to, I'll check the latest available version of the phpMussel codebase against Virus Total, and I note here any problems that are reported.
 
 When I most recently checked (2026.12.26), no problems were reported.
 
-I don't check the signature files, documentation, or other peripheral content. The signature files always cause some false positives when other anti-virus solutions detect them. I would therefore strongly recommend, that if you plan to install phpMussel at a machine where another anti-virus solution already exists, to whitelist the phpMussel signature files.
+I don't check the signature files, documentation, or other peripheral content. The signature files always cause some false positives when other anti-virus solutions detect them. I therefore strongly recommend that, if you plan to install phpMussel on a machine where another anti-virus solution already exists, you whitelist the phpMussel signature files.
 
 *See also: [Compatibility Charts](https://maikuolan.github.io/Compatibility-Charts/).*
 
@@ -1475,7 +1475,7 @@ I don't check the signature files, documentation, or other peripheral content. T
 - [I've encountered a problem while using phpMussel and I don't know what to do about it! Please help!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
 - [I want to use phpMussel v3 with a PHP version older than 7.2.0; Can you help?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Can I use a single phpMussel installation to protect multiple domains?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [I don't want to mess around with installing this and getting it to work with my website; Can I just pay you to do it all for me?](#user-content-PAY_YOU_TO_DO_IT)
+- [I don't want to install this and get it working with my website myself; Can I just pay you to do it for me?](#user-content-PAY_YOU_TO_DO_IT)
 - [Can I hire you or any of the developers of this project for private work?](#user-content-HIRE_FOR_PRIVATE_WORK)
 - [I need specialist modifications, customisations, etc; Can you help?](#user-content-SPECIALIST_MODIFICATIONS)
 - [I'm a developer, website designer, or programmer. Can I accept or offer work relating to this project?](#user-content-ACCEPT_OR_OFFER_WORK)
@@ -1490,13 +1490,13 @@ I don't check the signature files, documentation, or other peripheral content. T
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>How frequently are signatures updated?
 
-Update frequency varies depending on the signature files in question. All maintainers for phpMussel signature files generally try to keep their signatures as up-to-date as is possible, but as all of us have various other commitments, our lives outside the project, and as none of us are financially compensated (i.e., paid) for our efforts on the project, a precise update schedule can't be guaranteed. Generally, signatures are updated whenever there's enough time to update them. Assistance is always appreciated if you're willing to offer any.
+Update frequency varies depending on the signature files in question. All maintainers for phpMussel signature files generally try to keep their signatures as up to date as possible, but because all of us have other commitments and lives outside the project, and because none of us are financially compensated (i.e., paid) for our efforts on the project, a precise update schedule can't be guaranteed. Generally, signatures are updated whenever there's enough time to update them. Assistance is always appreciated if you're willing to offer any.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>I've encountered a problem while using phpMussel and I don't know what to do about it! Please help!
 
 - Are you using the latest version of the software? Are you using the latest versions of your signature files? If the answer to either of these two questions is no, try to update everything first, and check whether the problem persists. If it persists, continue reading.
 - Have you checked through all the documentation? If not, please do so. If the problem can't be solved using the documentation, continue reading.
-- Have you checked the **[issues page](https://github.com/phpMussel/phpMussel/issues)**, to see whether the problem has been mentioned before? If it's been mentioned before, check whether any suggestions, ideas, and/or solutions were provided, and follow as per necessary to try to resolve the problem.
+- Have you checked the **[issues page](https://github.com/phpMussel/phpMussel/issues)**, to see whether the problem has been mentioned before? If it's been mentioned before, check whether any suggestions, ideas, and/or solutions were provided, and follow them as necessary to try to resolve the problem.
 - If the problem still persists, please seek help about it by creating a new issue on the issues page.
 
 #### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use phpMussel v3 with a PHP version older than 7.2.0; Can you help?
@@ -1509,7 +1509,7 @@ No. PHP≥7.2 is a minimum requirement for phpMussel v3.
 
 Yes.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>I don't want to mess around with installing this and getting it to work with my website; Can I just pay you to do it all for me?
+#### <a name="PAY_YOU_TO_DO_IT"></a>I don't want to install this and get it working with my website myself; Can I just pay you to do it for me?
 
 Maybe. This is considered on a case-by-case basis. Let us know what you need, what you're offering, and we'll let you know whether we can help.
 
@@ -1533,7 +1533,7 @@ Yes. Contributions to the project are very welcome. Please see "CONTRIBUTING.md"
 
 You can access specific details about files when they are scanned by assigning an array to use for this purpose prior to instructing phpMussel to scan them.
 
-In the example below, `$Foo` is assigned for this purpose. After scanning `/file/path/...`, detailed information about the files contained by `/file/path/...` will be contained by `$Foo`.
+In the example below, `$Foo` is assigned for this purpose. After scanning `/file/path/...`, detailed information about the files contained in `/file/path/...` will be stored in `$Foo`.
 
 ```PHP
 <?php
@@ -1597,31 +1597,31 @@ $Scanner->destroyScanDebugArray($Foo);
 
 The terms convey different meanings in different contexts. In phpMussel, there are three contexts where these terms are used: Filesize response, filetype response, and the signature greylist.
 
-In order to achieve a desired outcome at minimal cost to processing, there are some simple things that phpMussel can check prior to actually scanning files, such as a file's size, name, and extension. For example; If a file is too large, or if its extension indicates a type of file that we don't want to allow onto our websites anyway, we can flag the file immediately, and don't need to scan it.
+In order to achieve a desired outcome at minimal processing cost, there are some simple things that phpMussel can check prior to actually scanning files, such as a file's size, name, and extension. For example, if a file is too large, or if its extension indicates a type of file that we don't want to allow onto our websites anyway, we can flag the file immediately without scanning it.
 
 Filesize response is the way that phpMussel responds when a file exceeds a specified limit. Though no actual lists are involved, a file may be considered effectively blacklisted, whitelisted, or greylisted, based on its size. Two separate, optional configuration directives exist to specify a limit and desired response respectively.
 
-Filetype response is the way that phpMussel responds to file's extension. Three separate, optional configuration directives exist to explicitly specify which extensions should be blacklisted, whitelisted, or greylisted. A file may be considered effectively blacklisted, whitelisted, or greylisted if its extension matches any of the specified extensions respectively.
+Filetype response is the way that phpMussel responds to a file's extension. Three separate, optional configuration directives exist to explicitly specify which extensions should be blacklisted, whitelisted, or greylisted. A file may be considered effectively blacklisted, whitelisted, or greylisted if its extension matches any of the specified extensions respectively.
 
-In these two contexts, being whitelisted means that it shouldn't be scanned or flagged; being blacklisted means that it should be flagged (and therefore don't need to scan it); and being greylisted means further analysis is required to determine whether we should flag it (i.e., it should be scanned).
+In these two contexts, being whitelisted means that it shouldn't be scanned or flagged; being blacklisted means that it should be flagged (and therefore doesn't need to be scanned); and being greylisted means further analysis is required to determine whether we should flag it (i.e., it should be scanned).
 
-The signature greylist is a list of signatures that should essentially be ignored (this is briefly mentioned earlier in the documentation). When a signature on the signature greylist is triggered, phpMussel continues working through its signatures and takes no particular action in regards to the greylisted signature. There's no signature blacklist, because the implied behaviour is normal behaviour for triggered signatures anyway, and there's no signature whitelist, because the implied behaviour wouldn't really make sense in consideration of how phpMussel normal works and the capabilities it already has.
+The signature greylist is a list of signatures that should essentially be ignored (this is briefly mentioned earlier in the documentation). When a signature on the signature greylist is triggered, phpMussel continues working through its signatures and takes no particular action regarding the greylisted signature. There's no signature blacklist, because the implied behaviour is normal behaviour for triggered signatures anyway, and there's no signature whitelist, because the implied behaviour wouldn't make sense given how phpMussel normally works and the capabilities it already has.
 
 The signature greylist is useful if you need to resolve problems caused by a particular signature without disabling or uninstalling the entire signature file.
 
 #### <a name="HOW_TO_USE_PDO"></a>What is a "PDO DSN"? How can I use PDO with phpMussel?
 
-"PDO" is an acronym for "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". It provides an interface for PHP to be able to connect to some database systems commonly utilised by various PHP applications.
+"PDO" is an acronym for "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". It provides an interface for PHP to be able to connect to some database systems commonly used by various PHP applications.
 
 "DSN" is an acronym for "[data source name](https://en.wikipedia.org/wiki/Data_source_name)". The "PDO DSN" describes to PDO how it should connect to a database.
 
-phpMussel provides the option to utilise PDO for caching purposes. In order for this to work properly, you'll need to configure phpMussel accordingly, enabling PDO, create a new database for phpMussel to use (if you don't already have in mind a database for phpMussel to use), and create a new table in your database in accordance with the structure described below.
+phpMussel provides the option to use PDO for caching purposes. In order for this to work properly, you'll need to configure phpMussel accordingly (enabling PDO), create a new database for phpMussel to use (if you don't already have one in mind), and create a new table in your database in accordance with the structure described below.
 
-When a database connection is successful, but the necessary table doesn't exist, it will attempt to create it automatically. However, this behaviour hasn't been extensively tested and success can't be guaranteed.
+When a database connection is successful, but the necessary table doesn't exist, phpMussel will attempt to create it automatically. However, this behaviour hasn't been extensively tested and success can't be guaranteed.
 
-This, of course, only applies if you actually want phpMussel to use PDO. If you're happy enough for phpMussel to use flatfile caching (per its default configuration), or any of the various other caching options provided, you won't need to bother troubling yourself with setting up databases, tables and so on.
+This, of course, only applies if you actually want phpMussel to use PDO. If you're satisfied with phpMussel using flatfile caching (its default), or any of the other caching options provided, you won't need to set up databases, tables and so on.
 
-The structure described below uses "phpmussel" as its database name, but you can use whichever name you want for your database, so long as that same name is replicated at your DSN configuration.
+The structure described below uses "phpmussel" as its database name, but you can use any name for your database, so long as that same name is replicated at your DSN configuration.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1750,7 +1750,7 @@ Depending on which database driver is used...
                    └The host to connect with to find the database.
 ```
 
-If you're not sure about what to use for some particular part of your DSN, try seeing firstly whether it works as is, without changing anything.
+If you're not sure what to use for a particular part of your DSN, first try it as is, without changing anything, and check whether it works.
 
 Note that `pdo_username` and `pdo_password` should be the same as the username and password you've chosen for your database.
 
@@ -1764,7 +1764,7 @@ This is normal. phpMussel's standard "Upload Denied" page is served as HTML, whi
 
 #### <a name="DETECT_EICAR"></a>Can phpMussel detect EICAR?
 
-Yes. A signature for detecting EICAR is included in the "phpMussel standard regular expressions signature file" (`phpmussel_regex.db`). As long as that signature file is installed and activated, phpMussel should be able to detect EICAR. Since the ClamAV database also includes numerous signatures specifically for detecting EICAR, ClamAV can easily detect EICAR, but since phpMussel utilises only a reduced subset of the total signatures provided by ClamAV, they mightn't by themselves be sufficient for phpMussel to detect EICAR. The ability to detect it may also depend on your exact configuration.
+Yes. A signature for detecting EICAR is included in the "phpMussel standard regular expressions signature file" (`phpmussel_regex.db`). As long as that signature file is installed and activated, phpMussel should be able to detect EICAR. Since the ClamAV database also includes numerous signatures specifically for detecting EICAR, ClamAV can easily detect EICAR, but since phpMussel uses only a reduced subset of the total signatures provided by ClamAV, they may not by themselves be sufficient for phpMussel to detect EICAR. The ability to detect it may also depend on your exact configuration.
 
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>How does phpMussel protect itself when scanning archives and compressed files?
@@ -1840,11 +1840,11 @@ Information (including files and related file metadata) shared with Virus Total,
 
 #### 9.3 LOGGING
 
-Logging is an important part of phpMussel for a number of reasons. Without logging, it may be difficult to diagnose false positives, to ascertain exactly how performant phpMussel is in any particular context, and to determine where its shortfalls may be, and what changes may be required to its configuration or signatures accordingly, in order for it to continue functioning as intended. Regardless, logging mightn't be desirable for all users, and remains entirely optional. In phpMussel, logging is disabled by default. To enable it, phpMussel must be configured accordingly.
+Logging is an important part of phpMussel for a number of reasons. Without logging, it may be difficult to diagnose false positives, to ascertain exactly how performant phpMussel is in any particular context, and to determine where its shortfalls may be, and what changes may be required to its configuration or signatures accordingly, in order for it to continue functioning as intended. Regardless, logging may not be desirable for all users, and remains entirely optional. In phpMussel, logging is disabled by default. To enable it, phpMussel must be configured accordingly.
 
 Additionally, whether logging is legally permissible, and to the extent that it is legally permissible (e.g., the types of information that may be logged, for how long, and under what circumstances), may vary, depending on jurisdiction and on the context where phpMussel is implemented (e.g., whether you're operating as an individual, as a corporate entity, and whether on a commercial or non-commercial basis). It may therefore be useful for you to read through this section carefully.
 
-There are multiple types of logging that phpMussel can perform. Different types of logging involves different types of information, for different reasons.
+There are multiple types of logging that phpMussel can perform. Different types of logging involve different types of information, for different reasons.
 
 ##### 9.3.0 SCAN LOGS
 
@@ -1983,7 +1983,7 @@ Data may not be processed unless there's a lawful basis for doing so, as defined
 
 Because aspects of the regulation may evolve in time, in order to avoid the propagation of outdated information, it may be better to learn about the regulation from an authoritative source, as opposed to simply including the relevant information here in the package documentation (which may eventually become outdated as the regulation evolves).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (a part of the official website of the European Union that provides information about EU law) provides extensive information about GDPR/DSGVO, available in 24 different languages (at the time of writing this), and available for download in PDF format. I would definitely recommend reading the information that they provide, in order to learn more about GDPR/DSGVO:
+[EUR-Lex](https://eur-lex.europa.eu/) (a part of the official website of the European Union that provides information about EU law) provides extensive information about GDPR/DSGVO, available in 24 different languages (at the time of writing this), and available for download in PDF format. I recommend reading the information that they provide, in order to learn more about GDPR/DSGVO:
 - [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
 
 [Intersoft Consulting](https://www.intersoft-consulting.de/) also provides extensive information about GDPR/DSGVO, available in German and English, which could be useful to learn more about GDPR/DSGVO:
@@ -1995,4 +1995,4 @@ Alternatively, there's a brief (non-authoritative) overview of GDPR/DSGVO availa
 ---
 
 
-Last Updated: 28 December 2026 (2026.12.28).
+Last Updated: 29 December 2026 (2026.12.29).
