@@ -80,13 +80,13 @@ Las firmas son requeridas por phpMussel para detectar amenazas específicas. Exi
 1. Genere firmas usando "SigTool" e instale manualmente.
 2. Descargue las firmas de "phpMussel/Signatures" o "phpMussel/Examples" e instálelas manualmente.
 
-##### 2.1.0 Genere firmas usando "SigTool" e instale manualmente.
+##### 2.1.0 Genere firmas usando "SigTool" e instale manualmente
 
 *Ver: [SigTool documentación](https://github.com/phpMussel/SigTool#documentation).*
 
 *También tenga en cuenta que SigTool solo procesa las firmas de ClamAV. Para obtener firmas de otras fuentes, como las escritas específicamente para phpMussel, que incluye las firmas necesarias para detectar las muestras de prueba de phpMussel, este método deberá complementarse con uno de los otros métodos mencionados aquí.*
 
-##### 2.1.1 Descargue las firmas de "phpMussel/Signatures" o "phpMussel/Examples" e instálelas manualmente.
+##### 2.1.1 Descargue las firmas de "phpMussel/Signatures" o "phpMussel/Examples" e instálelas manualmente
 
 Primeramente, ve a [phpMussel/Signatures](https://github.com/phpMussel/Signatures). El repositorio contiene varios archivos de firma que son comprimidos GZ. Descargue los archivos que necesita, descomprímalos, y cópielos en el directorio de firmas de su instalación.
 
@@ -1992,4 +1992,4 @@ Alternativamente, hay una breve descripción (no oficial) de GDPR/DSGVO disponib
 ---
 
 
-Última Actualización: 28 de Diciembre de 2026 (2026.12.28).
+Última Actualización: 29 de Diciembre de 2026 (2026.12.29).

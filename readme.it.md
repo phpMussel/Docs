@@ -80,13 +80,13 @@ Le firme sono richieste da phpMussel per rilevare minacce specifiche. Esistono 2
 1. Genera firme usando "SigTool" e installa manualmente.
 2. Scaricare le firme da "phpMussel/Signatures" o "phpMussel/Examples" e installare manualmente.
 
-##### 2.1.0 Genera firme usando "SigTool" e installa manualmente.
+##### 2.1.0 Genera firme usando "SigTool" e installa manualmente
 
 *Vedere: [Documentazione SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
 *Nota anche: SigTool elabora le firme da ClamAV solo. Per ottenere firme da altre fonti, come quelle scritte appositamente per phpMussel, che include le firme necessarie per rilevare i campioni di test di phpMussel, questo metodo dovrà essere integrato da uno degli altri metodi qui menzionati.*
 
-##### 2.1.1 Scaricare le firme da "phpMussel/Signatures" o "phpMussel/Examples" e installare manualmente.
+##### 2.1.1 Scaricare le firme da "phpMussel/Signatures" o "phpMussel/Examples" e installare manualmente
 
 In primo luogo, vai a [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Il repository contiene vari file di firma compressi GZ. Scarica i file necessari, decomprimere, e copiarli nella directory delle firme dell'installazione.
 
@@ -1988,4 +1988,4 @@ In alternativa, su Wikipedia è disponibile una breve panoramica (non ufficiale)
 ---
 
 
-Ultimo Aggiornamento: 28 Dicembre 2026 (2026.12.28).
+Ultimo Aggiornamento: 29 Dicembre 2026 (2026.12.29).

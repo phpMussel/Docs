@@ -85,13 +85,13 @@ https://github.com/phpMussel/Examples
  <li>۲. <code dir="ltr">"phpMussel/Signatures"</code> یا <code dir="ltr">"phpMussel/Examples"</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں.</li>
 </ul></div>
 
-##### <div dir="rtl">۲.۱.۰ "SigTool" کا استعمال کرتے ہوئے دستخط پیدا کریں اور دستی طور پر انسٹال کریں.</div>
+##### <div dir="rtl">۲.۱.۰ "SigTool" کا استعمال کرتے ہوئے دستخط پیدا کریں اور دستی طور پر انسٹال کریں</div>
 
 <div dir="rtl">دیکھیں: <a href="https://github.com/phpMussel/SigTool#documentation">SigTool دستاویزات</a>.<br /><br /></div>
 
 <div dir="rtl">یہ بھی نوٹ کریں: SigTool صرف ClamAV کے دستخطوں پر کارروائی کرتا ہے. تاکہ دوسرے ذرائع سے دستخط حاصل کریں (مثال کے طور پر، جو خاص طور پر phpMussel کے لیے لکھے گئے ہیں، یا اس کی جانچ فائلوں کا پتہ لگانے کے لیے درکار ہیں)، اس طریقہ کو یہاں ذکر کردہ دیگر طریقوں میں سے کسی ایک کے ذریعہ تکمیل کرنے کی ضرورت ہوگی.<br /><br /></div>
 
-##### <div dir="rtl">۲.۱.۱ <code dir="ltr">"phpMussel/Signatures"</code> یا <code dir="ltr">"phpMussel/Examples"</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں.</div>
+##### <div dir="rtl">۲.۱.۱ <code dir="ltr">"phpMussel/Signatures"</code> یا <code dir="ltr">"phpMussel/Examples"</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں</div>
 
 <div dir="rtl">سب سے پہلے، <a dir="ltr" href="https://github.com/phpMussel/Signatures">phpMussel/Signatures</a> پر جائیں. ذخیرہ پر مشتمل مختلف GZ کمپریسڈ دستخط فائلیں. آپ کی ضرورت فائلوں کو ڈاؤن لوڈ کریں، ان کو ڈسپوز کریں، اور ان کو اپنی تنصیب کی دستخطوں کی ڈائریکٹری میں کاپی کریں.<br /><br /></div>
 
@@ -2037,4 +2037,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۲۸ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۲۸).</div>
+<div dir="rtl">آخری تازہ کاری: ۲۹ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۲۹).</div>

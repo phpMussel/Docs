@@ -80,13 +80,13 @@ As assinaturas são requeridas pela phpMussel para detectar ameaças específica
 1. Gerar assinaturas usando "SigTool" e instale-se manualmente.
 2. Baixe as assinaturas de "phpMussel/Signatures" ou "phpMussel/Examples" e instale-se manualmente.
 
-##### 2.1.0 Gerar assinaturas usando "SigTool" e instale-se manualmente.
+##### 2.1.0 Gerar assinaturas usando "SigTool" e instale-se manualmente
 
 *Vejo: [Documentação SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
 *Observe também: O SigTool processa apenas as assinaturas do ClamAV. Para obter assinaturas de outras fontes, como as escritas especificamente para o phpMussel, que incluem as assinaturas necessárias para detectar as amostras de teste do phpMussel, esse método precisará ser complementado por um dos outros métodos mencionados aqui.*
 
-##### 2.1.1 Baixe as assinaturas de "phpMussel/Signatures" ou "phpMussel/Examples" e instale-se manualmente.
+##### 2.1.1 Baixe as assinaturas de "phpMussel/Signatures" ou "phpMussel/Examples" e instale-se manualmente
 
 Primeiramente, vá para [phpMussel/Signatures](https://github.com/phpMussel/Signatures). O repositório contém vários arquivos de assinatura compactados em GZ. Baixe os arquivos que você precisa, descomprime-os, e copie-os para o diretório de assinaturas da sua instalação.
 
@@ -1988,4 +1988,4 @@ Como alternativa, há uma breve visão geral (não oficial) do GDPR/DSGVO dispon
 ---
 
 
-Última Atualização: 28 de Dezembro de 2026 (2026.12.28).
+Última Atualização: 29 de Dezembro de 2026 (2026.12.29).

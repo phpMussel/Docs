@@ -80,13 +80,13 @@ Tanda tangan dibutuhkan oleh phpMussel untuk mendeteksi ancaman tertentu. Ada 2 
 1. Buat tanda tangan menggunakan "SigTool" dan instal secara manual.
 2. Download tanda tangan dari "phpMussel/Signatures" atau "phpMussel/Examples" dan instal secara manual.
 
-##### 2.1.0 Buat tanda tangan menggunakan "SigTool" dan instal secara manual.
+##### 2.1.0 Buat tanda tangan menggunakan "SigTool" dan instal secara manual
 
 *Lihat: [Dokumentasi SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
 *Catat juga: SigTool hanya memproses tanda tangan dari ClamAV. Untuk mendapatkan tanda tangan dari sumber lain, seperti yang ditulis khusus untuk phpMussel, yang mencakup tanda tangan yang diperlukan untuk mendeteksi sampel uji phpMussel, metode ini perlu ditambah dengan salah satu metode lain yang disebutkan di sini.*
 
-##### 2.1.1 Download tanda tangan dari "phpMussel/Signatures" atau "phpMussel/Examples" dan instal secara manual.
+##### 2.1.1 Download tanda tangan dari "phpMussel/Signatures" atau "phpMussel/Examples" dan instal secara manual
 
 Pertama, pergi ke [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Repositori berisi berbagai file tanda tangan yang GZ-dikompres. Download file yang Anda perlukan, dekompresi mereka, dan salin ke direktori tanda tangan instalasi Anda.
 
@@ -1985,4 +1985,4 @@ Beberapa sumber bacaan yang direkomendasikan untuk mempelajari informasi lebih l
 ---
 
 
-Terakhir Diperbarui: 28 Desember 2026 (2026.12.28).
+Terakhir Diperbarui: 29 Desember 2026 (2026.12.29).

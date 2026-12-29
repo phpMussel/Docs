@@ -80,7 +80,7 @@ phpMussel은 특정 위협을 감지하기 위해 서명을 요구합니다. 서
 1. "SigTool"을 이용하여 서명 생성 및 수동 설치.
 2. "phpMussel/Signatures"나 "phpMussel/Examples"에서 서명 다운로드 후 수동 설치.
 
-##### 2.1.0 "SigTool"을 이용하여 서명 생성 및 수동 설치.
+##### 2.1.0 "SigTool"을 이용하여 서명 생성 및 수동 설치
 
 *참조: [SigTool 설명서](https://github.com/phpMussel/SigTool#documentation).*
 

@@ -85,13 +85,13 @@ https://github.com/phpMussel/Examples
  <li>٢. تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا.</li>
 </ul></div>
 
-##### <div dir="rtl">٢.١.٠ توليد التوقيعات باستخدام "SigTool" وتثبيت يدويًا.</div>
+##### <div dir="rtl">٢.١.٠ توليد التوقيعات باستخدام "SigTool" وتثبيت يدويًا</div>
 
 <div dir="rtl">نرى: <a href="https://github.com/phpMussel/SigTool#documentation">وثائق SigTool</a>.<br /><br /></div>
 
 <div dir="rtl">لاحظ أيضًا: يعالج SigTool التوقيعات من ClamAV فقط. من أجل الحصول على التوقيع من مصادر أخرى، مثل تلك المكتوبة خصيصًا لـ phpMussel، والتي تتضمن التوقيعات اللازمة للكشف عن عينات اختبار phpMussel، يجب استكمال هذه الطريقة بإحدى الطرق الأخرى المذكورة هنا.<br /><br /></div>
 
-##### <div dir="rtl">٢.١.١ تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا.</div>
+##### <div dir="rtl">٢.١.١ تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا</div>
 
 <div dir="rtl">أولا، اذهب إلى <a dir="ltr" href="https://github.com/phpMussel/Signatures">phpMussel/Signatures</a>. يحتوي المستودع على ملفات توقيع GZ مضغوط مختلفة. تحميل الملفات التي تحتاج إليها، فك ضغطها، ونسخها إلى دليل التوقيعات من التثبيت الخاص بك.<br /><br /></div>
 
@@ -2041,4 +2041,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 ---
 
 
-<div dir="rtl">آخر تحديث: ٢٨ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٢٨).</div>
+<div dir="rtl">آخر تحديث: ٢٩ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٢٩).</div>

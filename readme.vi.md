@@ -80,13 +80,13 @@ Chữ ký được yêu cầu bởi phpMussel để phát hiện các mối đe 
 1. Tạo chữ ký bằng cách sử dụng "SigTool" và cài đặt thủ công.
 2. Tải xuống chữ ký từ "phpMussel/Signatures" hoặc "phpMussel/Examples" và cài đặt thủ công.
 
-##### 2.1.0 Tạo chữ ký bằng cách sử dụng "SigTool" và cài đặt thủ công.
+##### 2.1.0 Tạo chữ ký bằng cách sử dụng "SigTool" và cài đặt thủ công
 
 *Xem: [Tài liệu SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
 *Cũng lưu ý: SigTool chỉ xử lý chữ ký từ ClamAV. Để có được chữ ký từ các nguồn khác, chẳng hạn như các chữ ký được viết riêng cho phpMussel, bao gồm các chữ ký cần thiết để phát hiện các mẫu thử nghiệm của phpMussel, phương pháp này sẽ cần được bổ sung bằng một trong các phương pháp khác được đề cập ở đây.*
 
-##### 2.1.1 Tải xuống chữ ký từ "phpMussel/Signatures" hoặc "phpMussel/Examples" và cài đặt thủ công.
+##### 2.1.1 Tải xuống chữ ký từ "phpMussel/Signatures" hoặc "phpMussel/Examples" và cài đặt thủ công
 
 Thứ nhất, đi đến [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Kho chứa các tập tin chữ ký nén GZ khác nhau. tải về các tập tin mà bạn cần, giải nén chúng, và sao chép chúng vào thư mục chữ ký của bản cài đặt của bạn.
 
@@ -1983,4 +1983,4 @@ Một số tài nguyên được khuyến khích để tìm hiểu thêm thông 
 ---
 
 
-Lần cuối cập nhật: 2026.12.28.
+Lần cuối cập nhật: 2026.12.29.

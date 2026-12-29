@@ -80,13 +80,13 @@ Signaturen werden von phpMussel benötigt, um bestimmte Bedrohungen zu erkennen.
 1. Signaturen mit „SigTool“ generieren und manuell installieren.
 2. Signaturen aus "phpMussel/Signatures" oder "phpMussel/Examples" herunterladen und manuell installieren.
 
-##### 2.1.0 Signaturen mit „SigTool“ generieren und manuell installieren.
+##### 2.1.0 Signaturen mit „SigTool“ generieren und manuell installieren
 
 *Sehen: [SigTool Dokumentation](https://github.com/phpMussel/SigTool#documentation).*
 
 *Beachten Sie auch: SigTool verarbeitet nur die Signaturen von ClamAV. Um Signaturen aus anderen Quellen zu erhalten, z.B. diejenigen die speziell für phpMussel geschriebenen, die einschließlich der zum Nachweis der Testproben von phpMussel erforderlichen Signaturen, muss diese Methode durch eine der anderen hier genannten Methoden ergänzt werden.*
 
-##### 2.1.1 Signaturen aus "phpMussel/Signatures" oder "phpMussel/Examples" herunterladen und manuell installieren.
+##### 2.1.1 Signaturen aus "phpMussel/Signatures" oder "phpMussel/Examples" herunterladen und manuell installieren
 
 Zuerst, nach [phpMussel/Signatures](https://github.com/phpMussel/Signatures) gehen. Das Repository enthält verschiedene GZ-komprimierte Signaturdateien. Laden Sie die Dateien herunter, die du brauchst, dekomprimieren und kopieren Sie die dekomprimierten Dateien in das Signatur-Verzeichnis Ihrer Installation.
 
@@ -1999,4 +1999,4 @@ Alternativ gibt es bei Wikipedia einen kurzen (nicht maßgeblichen) Überblick �
 ---
 
 
-Zuletzt aktualisiert: 28. Dezember 2026 (2026.12.28).
+Zuletzt aktualisiert: 29. Dezember 2026 (2026.12.29).

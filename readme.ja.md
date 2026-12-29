@@ -80,13 +80,13 @@ https://github.com/phpMussel/Examples
 1. 「SigTool」を使用してシグネチャを生成し、手動でインストールします。
 2. 「phpMussel/Signatures」または「phpMussel/Examples」からシグネチャをダウンロードし、手動でインストールします。
 
-##### 2.1.0 「SigTool」を使用してシグネチャを生成し、手動でインストールします。
+##### 2.1.0 「SigTool」を使用してシグネチャを生成し、手動でインストールします
 
 *参照：[SigToolドキュメンテーション](https://github.com/phpMussel/SigTool#documentation)。*
 
 *また注意してください：SigToolは、ClamAVからのシグネチャのみを処理します。 phpMusselのテストサンプルの検出に必要なシグネチャ、phpMussel用に特別に記述された、などを含む他のソースからシグネチャを取得するには、このメソッドに、ここで説明する他のメソッドのいずれかを追加する必要があります。*
 
-##### 2.1.1 「phpMussel/Signatures」または「phpMussel/Examples」からシグネチャをダウンロードし、手動でインストールします。
+##### 2.1.1 「phpMussel/Signatures」または「phpMussel/Examples」からシグネチャをダウンロードし、手動でインストールします
 
 まず、[phpMussel/Signatures](https://github.com/phpMussel/Signatures)に行く。 リポジトリには、​さまざまなＧＺ圧縮シグネチャ・ファイルが含まれています。 それらをインストールするには、​必要なファイルをダウンロードして解凍し、​それらをインストールのシグネチャ・ディレクトリにコピーします。
 
@@ -1979,4 +1979,4 @@ phpMusselは、マーケティングやアドバタイジング目的で情報�
 ---
 
 
-最終更新日：２０２６年１２月２８日。
+最終更新日：２０２６年１２月２９日。

@@ -80,13 +80,13 @@ phpMussel需要特征码来检测特定的威胁。 安装特征码有二种主�
 1. 使用“SigTool”生成特征码并手动安装。
 2. 从“phpMussel/Signatures”或“phpMussel/Examples”下载特征码并手动安装。
 
-##### 2.1.0 使用“SigTool”生成特征码并手动安装。
+##### 2.1.0 使用“SigTool”生成特征码并手动安装
 
 *看到：[SigTool 文档](https://github.com/phpMussel/SigTool#documentation).*
 
 *另请注意：SigTool 仅处理来自 ClamAV 的特征码。为了获得其他来源的特征码（例如，专门为 phpMussel 编写的特征码，其中包括检测 phpMussel 的测试样本所必需的特征码），此方法将需要通过此处提到的其他方法之一进行补充。*
 
-##### 2.1.1 从“phpMussel/Signatures”或“phpMussel/Examples”下载特征码并手动安装。
+##### 2.1.1 从“phpMussel/Signatures”或“phpMussel/Examples”下载特征码并手动安装
 
 首先，去 [phpMussel/Signatures](https://github.com/phpMussel/Signatures)。 存储库包含各种 GZ 压缩的特征码文件。 下载所需的文件，解压缩文件，并将它们复制到安装的特征码目录。
 
@@ -1975,4 +1975,4 @@ phpMussel 不收集或处理任何信息用于营销或广告目的，既不销�
 ---
 
 
-最后更新：2026 年 12 月 28 日。
+最后更新：2026 年 12 月 29 日。

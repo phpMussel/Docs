@@ -80,13 +80,13 @@ Signatures zijn vereist door phpMussel voor het opsporen van specifieke bedreigi
 1. Genereer signatures met behulp van "SigTool" en installeer handmatig.
 2. Download signatures van "phpMussel/Signatures" of "phpMussel/Examples" en installeer handmatig.
 
-##### 2.1.0 Genereer signatures met behulp van "SigTool" en installeer handmatig.
+##### 2.1.0 Genereer signatures met behulp van "SigTool" en installeer handmatig
 
 *Zien: [SigTool documentatie](https://github.com/phpMussel/SigTool#documentation).*
 
 *Let ook op: SigTool verwerkt alleen de signatures van ClamAV. Om signatures van andere bronnen te verkrijgen, zoals die speciaal geschreven voor phpMussel, die de signatures bevat die nodig zijn voor het detecteren van phpMussel's testvoorbeelden, zal deze methode moeten worden aangevuld met een van de andere hier genoemde methoden.*
 
-##### 2.1.1 Download signatures van "phpMussel/Signatures" of "phpMussel/Examples" en installeer handmatig.
+##### 2.1.1 Download signatures van "phpMussel/Signatures" of "phpMussel/Examples" en installeer handmatig
 
 Allereerst, ga naar [phpMussel/Signatures](https://github.com/phpMussel/Signatures). De repository bevat verschillende GZ-gecomprimeerde signatuurbestanden. Download de bestanden die u nodig hebt, decomprimeer ze, en kopieer ze naar de signatuurbestandsmap van uw installatie.
 
@@ -2013,4 +2013,4 @@ Als alternatief is er op Wikipedia een kort (niet-gezaghebbend) overzicht van GD
 ---
 
 
-Laatst Bijgewerkt: 28 December 2026 (2026.12.28).
+Laatst Bijgewerkt: 29 December 2026 (2026.12.29).

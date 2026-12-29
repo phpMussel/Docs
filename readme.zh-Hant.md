@@ -80,13 +80,13 @@ phpMussel需要特徵碼來檢測特定的威脅。 安裝特徵碼有二種主�
 1. 使用「SigTool」生成特徵碼並手動安裝。
 2. 從「phpMussel/Signatures」或「phpMussel/Examples」下載特徵碼並手動安裝。
 
-##### 2.1.0 使用「SigTool」生成特徵碼並手動安裝。
+##### 2.1.0 使用「SigTool」生成特徵碼並手動安裝
 
 *看到：[SigTool 文檔](https://github.com/phpMussel/SigTool#documentation).*
 
 *另請注意：SigTool 僅處理來自 ClamAV 的特徵碼。為了獲得其他來源的特徵碼（例如，專門為 phpMussel 編寫的特徵碼，其中包括檢測 phpMussel 的測試樣本所必需的特徵碼），此方法將需要透過此處提到的其他方法之一進行補充。*
 
-##### 2.1.1 從「phpMussel/Signatures」或「phpMussel/Examples」下載特徵碼並手動安裝。
+##### 2.1.1 從「phpMussel/Signatures」或「phpMussel/Examples」下載特徵碼並手動安裝
 
 首先，去 [phpMussel/Signatures](https://github.com/phpMussel/Signatures)。 儲存庫包含各種 GZ 壓縮的特徵碼檔案。 下載所需的檔案，解壓縮檔案，並將它們複製到安裝的特徵碼目錄。
 
@@ -1973,4 +1973,4 @@ phpMussel 不收集或處理任何資訊用於營銷或廣告目的，既不銷�
 ---
 
 
-最後更新：2026 年 12 月 28 日。
+最後更新：2026 年 12 月 29 日。
