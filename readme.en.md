@@ -22,7 +22,7 @@ Thank you for using phpMussel, a PHP script designed to detect trojans, viruses,
 
 [PHPMUSSEL](https://phpmussel.github.io/) COPYRIGHT 2013 and beyond GNU/GPLv2 by [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-This script is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. This script is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details, located in the `LICENSE.txt` file and available also from:
+This script is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. This script is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details, located in the `LICENSE.txt` file and also available from:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
@@ -61,7 +61,7 @@ Provides the ability to use phpMussel as an interactive CLI-mode application:
 
 `composer require phpmussel/cli`
 
-Provides a bridge between phpMussel and PHPMailer, enabling phpMussel to use PHPMailer for two-factor authentication, email notification about blocked file uploads, etc:
+Provides a bridge between phpMussel and PHPMailer, enabling phpMussel to use PHPMailer for two-factor authentication, email notifications about blocked file uploads, etc:
 
 `composer require phpmussel/phpmailer`
 
@@ -80,13 +80,13 @@ Signatures are required by phpMussel for detecting specific threats. There are 2
 1. Generate signatures using "SigTool" and install manually.
 2. Download signatures from "phpMussel/Signatures" or "phpMussel/Examples" and install manually.
 
-##### 2.1.0 Generate signatures using "SigTool" and install manually.
+##### 2.1.0 Generate signatures using "SigTool" and install manually
 
 *See: [SigTool documentation](https://github.com/phpMussel/SigTool#documentation).*
 
 *Also note: SigTool only processes the signatures from ClamAV. In order to obtain signatures from other sources, such as those written specifically for phpMussel, which includes the signatures necessary for detecting phpMussel's test samples, this method will need to be supplemented by one of the other methods mentioned here.*
 
-##### 2.1.1 Download signatures from "phpMussel/Signatures" or "phpMussel/Examples" and install manually.
+##### 2.1.1 Download signatures from "phpMussel/Signatures" or "phpMussel/Examples" and install manually
 
 Firstly, go to [phpMussel/Signatures](https://github.com/phpMussel/Signatures). The repository contains various GZ-compressed signature files. Download the files that you need, decompress them, and copy them to the signatures directory of your installation.
 
@@ -163,7 +163,7 @@ The fourth parameter is the path to the directory containing the signature files
 
 The fifth parameter is the path to your vendor directory. It should never point to anything else. When omitted, phpMussel will try to locate this directory for itself. This parameter is provided in order to facilitate easier integration with implementations which may not have the same structure as a typical Composer project.
 
-The constructor for the scanner accepts only one parameter, and it is mandatory: The instantiated loader object. As it is passed by reference, the loader must be instantiated to a variable (instantiating the loader directly into the scanner in order to pass by value is not the correct way to use phpMussel).
+The constructor for the scanner accepts only one parameter, and it is mandatory: the instantiated loader object. As it is passed by reference, the loader must be instantiated to a variable (instantiating the loader directly into the scanner in order to pass by value is not the correct way to use phpMussel).
 
 ```PHP
 public function __construct(\phpMussel\Core\Loader &$Loader)
@@ -346,9 +346,9 @@ Results | Description
 --:|:--
 -5 | Indicates that the scan failed to complete for other reasons.
 -4 | Indicates that data couldn't be scanned due to encryption.
--3 | Indicates that problems were encountered with the phpMussel signatures files.
+-3 | Indicates that problems were encountered with the phpMussel signature files.
 -2 | Indicates that corrupt data was detected during the scan and thus the scan failed to complete.
--1 | Indicates that extensions or addons required by PHP to execute the scan were missing and thus the scan failed to complete.
+-1 | Indicates that extensions required by PHP to execute the scan were missing and thus the scan failed to complete.
 0 | Indicates that the scan target doesn't exist and thus there was nothing to scan.
 1 | Indicates that the target was successfully scanned and no problems were detected.
 2 | Indicates that the target was successfully scanned and problems were detected.
@@ -428,12 +428,12 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 Sometimes, phpMussel can't scan everything that a target contains. This can happen when the target is larger than `scannable_threshold`, when the contents of a compressed file or archive are cut off at one of the limits applied while unpacking it (such as `max_decompressed_entry_size` and `max_decompressed_total_size`), or when an archive or document is encrypted and `block_encrypted_archives` is disabled. In such cases, the target isn't blocked, and what could be scanned is reported as having no problems. To tell the difference between "no problems found" and "no problems found, but not everything could be checked", the scanner keeps track of such targets:
 
 - `$Scanner->wasPartial()` returns `true` when any target in the most recent scan could only be scanned partially.
-- `$Loader->ScanResultsPartial` is an array of the targets which were only partially scanned. Its keys are the names of the targets (as used in the scan results), and its values are arrays of the reasons why: `scannable_threshold` (the size limit for scannable data), `decompression_limit` (decompressing was cut off), `archive_limit` (the contents of an archive were cut off) or `encrypted` (the content was encrypted).
+- `$Loader->ScanResultsPartial` is an array of the targets which were only partially scanned. Its keys are the names of the targets (as used in the scan results), and its values are arrays of the reasons why: `scannable_threshold` (the size limit for scannable data), `decompression_limit` (decompression was cut off), `archive_limit` (the contents of an archive were cut off) or `encrypted` (the content was encrypted).
 - The formatted text returned for targets with no problems (e.g., the output when using CLI-mode) says "No problems found, but the scan was only partial." instead of "No problems found."
 
 The other return formats (integers, booleans, and text without formatting) are unaffected.
 
-*See also: [How to access specific details about files when they are scanned?](#user-content-SCAN_DEBUGGING)*
+*See also: [How can I access specific details about files when they are scanned?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 TWO-FACTOR AUTHENTICATION
 
@@ -448,7 +448,7 @@ Next, you'll need to associate an email address with an account, so that phpMuss
 
 ### 4. <a name="SECTION4"></a>EXTENDING PHPMUSSEL
 
-phpMussel is designed with extensibility in mind. Pull requests to any of the repositories at the phpMussel organisation, and [contributions](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) in general, are always welcome. However, if you need to modify or extend phpMussel in ways which aren't suitable for contributing back to those particular repositories, that is possible (e.g., for modifications or extensions which are specific to your particular implementation, which can't be publicised due to confidentiality or privacy needs at your organisation, or which might be preferably publicised at their own repository, such as for plugins and new Composer packages which require phpMussel).
+phpMussel is designed with extensibility in mind. Pull requests to any of the repositories at the phpMussel organisation, and [contributions](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) in general, are always welcome. However, if you need to modify or extend phpMussel in ways which aren't suitable for contributing back to those particular repositories, that is possible (e.g., for modifications or extensions which are specific to your particular implementation, which can't be publicised due to confidentiality or privacy needs at your organisation, or which might preferably be publicised in their own repository, such as for plugins and new Composer packages which require phpMussel).
 
 Since v3, all phpMussel functionality exists as classes, which means that in some cases, the [object inheritance](https://www.php.net/manual/en/language.oop5.inheritance.php) mechanisms provided by PHP could be an easy and appropriate way to extend phpMussel.
 
@@ -456,7 +456,7 @@ phpMussel also provides its own mechanisms for extensibility. Prior to v3, the p
 
 Boilerplate code for extending phpMussel and for writing new plugins is publicly available at the [boilerplates repository](https://github.com/phpMussel/plugin-boilerplates). Included also is a list of all [currently supported events](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) and more detailed instructions regarding how to use the boilerplate code.
 
-You'll notice that the structure of the v3 boilerplate code is identical to the structure of the various phpMussel v3 repositories at the phpMussel organisation. That is not a coincidence. Whenever possible, I would recommend using the v3 boilerplate code for extensibility purposes, and using similar design principles to that of phpMussel v3 itself. If you choose to publicise your new extension or plugin, you can integrate Composer support for it, and it should then be theoretically possible for others to use your extension or plugin in exactly the same way as phpMussel v3 itself, simply requiring it in along with their other Composer dependencies, and applying any necessary event handlers at their implementation. (Of course, don't forget to include instructions with your publications, so that others will know about any necessary event handlers that may exist, and any other information which may be necessary for correct installation and use of your publication).
+You'll notice that the structure of the v3 boilerplate code is identical to the structure of the various phpMussel v3 repositories at the phpMussel organisation. That is not a coincidence. Whenever possible, I would recommend using the v3 boilerplate code for extensibility purposes, and using design principles similar to those of phpMussel v3 itself. If you choose to publicise your new extension or plugin, you can integrate Composer support for it, and it should then be theoretically possible for others to use your extension or plugin in exactly the same way as phpMussel v3 itself, simply requiring it in along with their other Composer dependencies, and applying any necessary event handlers in their implementation. (Of course, don't forget to include instructions with your publications, so that others will know about any necessary event handlers that may exist, and any other information which may be necessary for correct installation and use of your publication.)
 
 ---
 
@@ -645,7 +645,7 @@ log_rotation_action
 ```
 
 ##### "timezone" `[string]`
-- This is used to specify the timezone to use (e.g., Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc). Specify "SYSTEM" to let PHP handle this for you automatically.
+- This is used to specify the timezone to use (e.g., Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Specify "SYSTEM" to let PHP handle this for you automatically.
 
 ```
 timezone
@@ -834,7 +834,7 @@ lang
 - Localise according to HTTP_ACCEPT_LANGUAGE whenever possible? True = Yes [Default]; False = No.
 
 ##### "scan_cache_expiry" `[int]`
-- For how long should phpMussel cache the results of scanning? Value is the number of seconds to cache the results of scanning for. Default is 21600 seconds (6 hours); A value of 0 will disable caching the results of scanning.
+- For how long should phpMussel cache the results of scanning? Value is the number of seconds to cache the results of scanning for. Default is 21600 seconds (6 hours); a value of 0 will disable caching the results of scanning.
 
 ##### "maintenance_mode" `[bool]`
 - Enable maintenance mode? True = Yes; False = No [Default]. Disables everything other than the front-end. Sometimes useful when updating your CMS, frameworks, etc.
@@ -872,7 +872,7 @@ Configuration for signatures, signature files, etc.
 - A list of the active signature files, delimited by commas. Note: Signature files must be installed before you can activate them. For the test files to work correctly, the signature files must be installed and activated.
 
 ##### "fail_silently" `[bool]`
-- Should phpMussel report when signatures files are missing or corrupted? If `fail_silently` is disabled, missing and corrupted files will be reported on scanning, and if `fail_silently` is enabled, missing and corrupted files will be ignored, with scanning reporting no problems for those files. This should generally be left alone unless you're experiencing crashes or similar problems. False = Disabled; True = Enabled [Default].
+- Should phpMussel report when signature files are missing or corrupted? If `fail_silently` is disabled, missing and corrupted files will be reported on scanning, and if `fail_silently` is enabled, missing and corrupted files will be ignored, with scanning reporting no problems for those files. This should generally be left alone unless you're experiencing crashes or similar problems. False = Disabled; True = Enabled [Default].
 
 ##### "fail_extensions_silently" `[bool]`
 - Should phpMussel report when extensions are missing? If `fail_extensions_silently` is disabled, missing extensions will be reported on scanning, and if `fail_extensions_silently` is enabled, missing extensions will be ignored, with scanning reporting no problems for those files. Disabling this directive may potentially increase your security, but may also lead to an increase of false positives. False = Disabled; True = Enabled [Default].
@@ -905,7 +905,7 @@ Configuration for signatures, signature files, etc.
 The specifics of how to handle files when scanning.
 
 ##### "filesize_limit" `[string]`
-- Filesize limit in KB. 65536 = 64MB [Default]; 0 = No limit (always greylisted). Any (positive) numeric value accepted. This can be useful when your PHP configuration limits the amount of memory a process can hold or if your PHP configuration limits filesize of uploads.
+- Filesize limit in KB. 65536 = 64MB [Default]; 0 = No limit (always greylisted). Any (positive) numeric value accepted. This can be useful when your PHP configuration limits the amount of memory a process can hold or if your PHP configuration limits the filesize of uploads.
 
 ##### "filesize_response" `[bool]`
 - What to do with files that exceed the filesize limit (if one exists). False = Whitelist; True = Blacklist [Default].
@@ -989,7 +989,7 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 - Threshold for the length of raw data within which decode commands should be detected (in case there are any noticeable performance issues while scanning). Default = 512KB. Zero or null disables the threshold (removing any such limitation based on filesize).
 
 ##### "scannable_threshold" `[string]`
-- Threshold to the length of raw data that phpMussel is permitted to read and scan (in case there are any noticeable performance issues while scanning). Default = 32MB. Zero or null value disables the threshold. Generally, this value shouldn't be less than the average filesize of file uploads that you want and expect to receive on your server or website, shouldn't be more than the filesize_limit directive, and shouldn't be more than roughly one fifth of the total allowable memory allocation granted to PHP via the "php.ini" configuration file. This directive exists to try to prevent phpMussel from using up too much memory (which would prevent it from successfully scanning files above a certain filesize).
+- Threshold for the length of raw data that phpMussel is permitted to read and scan (in case there are any noticeable performance issues while scanning). Default = 32MB. Zero or null value disables the threshold. Generally, this value shouldn't be less than the average filesize of file uploads that you want and expect to receive on your server or website, shouldn't be more than the filesize_limit directive, and shouldn't be more than roughly one fifth of the total allowable memory allocation granted to PHP via the "php.ini" configuration file. This directive exists to try to prevent phpMussel from using up too much memory (which would prevent it from successfully scanning files above a certain filesize).
 
 ##### "allow_leading_trailing_dots" `[bool]`
 - Allow leading and trailing dots in filenames? This can sometimes be used to hide files, or to trick some systems into allowing directory traversal. False = Don't allow [Default]. True = Allow.
@@ -1010,13 +1010,13 @@ __Logical order of processing.__ If the filetype is whitelisted, don't scan and 
 Configuration for the quarantine.
 
 ##### "quarantine_key" `[string]`
-- phpMussel is able to quarantine blocked file uploads, if this is something you want it to do. Casual users of phpMussel that simply wish to protect their websites or hosting environment without having any interest in deeply analysing any flagged attempted file uploads should leave this functionality disabled, but any users interested in further analysis of flagged attempted file uploads for malware research or similar purposes should enable this functionality. Quarantining of flagged attempted file uploads can sometimes also assist in debugging false positives, if this is something that frequently occurs for you. To disable quarantine functionality, simply leave the `quarantine_key` directive empty, or erase the contents of that directive if it isn't already empty. To enable quarantine functionality, enter some value into the directive. The `quarantine_key` is an important security feature of the quarantine functionality required as a means of preventing the quarantine functionality from being exploited by potential attackers and as a means of preventing any potential execution of data stored within the quarantine. The `quarantine_key` should be treated in the same manner as your passwords: The longer the better, and guard it tightly. For best effect, use in conjunction with `delete_on_sight`.
+- phpMussel is able to quarantine blocked file uploads, if this is something you want it to do. Casual users of phpMussel who simply wish to protect their websites or hosting environment without having any interest in deeply analysing any flagged attempted file uploads should leave this functionality disabled, but any users interested in further analysis of flagged attempted file uploads for malware research or similar purposes should enable this functionality. Quarantining of flagged attempted file uploads can sometimes also assist in debugging false positives, if this is something that frequently occurs for you. To disable quarantine functionality, simply leave the `quarantine_key` directive empty, or erase the contents of that directive if it isn't already empty. To enable quarantine functionality, enter some value into the directive. The `quarantine_key` is an important security feature of the quarantine functionality required as a means of preventing the quarantine functionality from being exploited by potential attackers and as a means of preventing any potential execution of data stored within the quarantine. The `quarantine_key` should be treated in the same manner as your passwords: The longer the better, and guard it tightly. For best effect, use in conjunction with `delete_on_sight`.
 
 ##### "quarantine_max_filesize" `[string]`
-- The maximum filesize allowed for files to be quarantined. Files larger than the value specified will NOT be quarantined. This directive is important as a means of making it more difficult for any potential attackers to flood your quarantine with unwanted data potentially causing run-away data usage on your hosting service. Default = 2MB.
+- The maximum filesize allowed for files to be quarantined. Files larger than the value specified will NOT be quarantined. This directive is important as a means of making it more difficult for any potential attackers to flood your quarantine with unwanted data, potentially causing runaway data usage on your hosting service. Default = 2MB.
 
 ##### "quarantine_max_usage" `[string]`
-- The maximum memory usage allowed for the quarantine. If the total memory used by the quarantine reaches this value, the oldest quarantined files will be deleted until the total memory used no longer reaches this value. This directive is important as a means of making it more difficult for any potential attackers to flood your quarantine with unwanted data potentially causing run-away data usage on your hosting service. Default = 64MB.
+- The maximum memory usage allowed for the quarantine. If the total memory used by the quarantine reaches this value, the oldest quarantined files will be deleted until the total memory used no longer reaches this value. This directive is important as a means of making it more difficult for any potential attackers to flood your quarantine with unwanted data, potentially causing runaway data usage on your hosting service. Default = 64MB.
 
 ##### "quarantine_max_files" `[int]`
 - The maximum number of files that can exist in the quarantine. When new files are added to the quarantine, if this number is exceeded, old files will be deleted until the remainder no longer exceeds this number. Default = 100.
@@ -1049,7 +1049,7 @@ vt_suspicion_level
 ```
 
 ##### "vt_weighting" `[int]`
-- Should phpMussel apply the results of scanning using the Virus Total API as detections or as detection weighting? This directive exists, because, although scanning a file using multiple engines (as Virus Total does) should result in an increased detection rate (and therefore in a higher number of malicious files being caught), it can also result in a higher number of false positives, and therefore, in some circumstances, it may be better to use the results of the scan as a confidence score rather than as a definitive conclusion. If a value of 0 is used, the results of scanning using the Virus Total API will be applied as detections, and therefore, if any engine used by Virus Total flags the file being scanned as being malicious, phpMussel will consider the file to be malicious. If any other value is used, the results of scanning using the Virus Total API will be applied as detection weighting, and therefore, the number of engines used by Virus Total that flag the file being scanned as being malicious will serve as a confidence score (or detection weighting) for whether or not the file being scanned should be considered malicious by phpMussel (the value used will represent the minimum confidence score or weight required in order to be considered malicious). A value of 0 is used by default.
+- Should phpMussel apply the results of scanning using the Virus Total API as detections or as detection weighting? This directive exists because, although scanning a file using multiple engines (as Virus Total does) should result in an increased detection rate (and therefore in a higher number of malicious files being caught), it can also result in a higher number of false positives, and therefore, in some circumstances, it may be better to use the results of the scan as a confidence score rather than as a definitive conclusion. If a value of 0 is used, the results of scanning using the Virus Total API will be applied as detections, and therefore, if any engine used by Virus Total flags the file being scanned as being malicious, phpMussel will consider the file to be malicious. If any other value is used, the results of scanning using the Virus Total API will be applied as detection weighting, and therefore, the number of engines used by Virus Total that flag the file being scanned as being malicious will serve as a confidence score (or detection weighting) for whether or not the file being scanned should be considered malicious by phpMussel (the value used will represent the minimum confidence score or weight required in order to be considered malicious). A value of 0 is used by default.
 
 ##### "vt_quota_rate" `[int]`
 - According to the Virus Total API documentation, "it is limited to at most 4 requests of any nature in any given 1 minute time frame. If you run a honeyclient, honeypot or any other automation that is going to provide resources to VirusTotal and not only retrieve reports you are entitled to a higher request rate quota". By default, phpMussel will strictly adhere to these limitations, but due to the possibility of these rate quotas being increased, these two directives are provided as a means for you to instruct phpMussel as to what limit it should adhere to. Unless you've been instructed to do so, increasing these values isn't recommended, but, if you've encountered problems relating to reaching your rate quota, decreasing these values __*MAY*__ sometimes help you in dealing with these problems. Your rate limit is determined as `vt_quota_rate` requests of any nature in any given `vt_quota_time` minute time frame.
@@ -1233,10 +1233,10 @@ theme_mode
 - Font magnification. Default = 1.
 
 ##### "custom_header" `[string]`
-- Inserted as HTML at the very beginning of all front-end pages. This could be useful if you want to include a website logo, personalised header, scripts, or similar at all such pages.
+- Inserted as HTML at the very beginning of all front-end pages. This could be useful if you want to include a website logo, personalised header, scripts, or similar on all such pages.
 
 ##### "custom_footer" `[string]`
-- Inserted as HTML at the very bottom of all front-end pages. This could be useful if you want to include a legal notice, contact link, business information, or similar at all such pages.
+- Inserted as HTML at the very bottom of all front-end pages. This could be useful if you want to include a legal notice, contact link, business information, or similar on all such pages.
 
 #### "web" (Category)
 Configuration for the upload handler.
@@ -1287,10 +1287,10 @@ theme_mode
 - Font magnification. Default = 1.
 
 ##### "custom_header" `[string]`
-- Inserted as HTML at the very beginning of all "upload denied" pages. This could be useful if you want to include a website logo, personalised header, scripts, or similar at all such pages.
+- Inserted as HTML at the very beginning of all "upload denied" pages. This could be useful if you want to include a website logo, personalised header, scripts, or similar on all such pages.
 
 ##### "custom_footer" `[string]`
-- Inserted as HTML at the very bottom of all "upload denied" pages. This could be useful if you want to include a legal notice, contact link, business information, or similar at all such pages.
+- Inserted as HTML at the very bottom of all "upload denied" pages. This could be useful if you want to include a legal notice, contact link, business information, or similar on all such pages.
 
 #### "phpmailer" (Category)
 Configuration for PHPMailer (used for two-factor authentication and for email notifications).
@@ -1439,9 +1439,9 @@ Notes:
 - For signatures which contain regular expressions, `A` and `Z` are applied as start-of-data (`\A`) and end-of-data (`$`) anchors.
 
 #### *REGEX (REGULAR EXPRESSIONS)*
-Any form of regex understood and correctly processed by PHP should also be correctly understood and processed by phpMussel and its signatures. However, I suggest taking great care when writing new regex-based signatures, because if you're not entirely sure what you're doing, the results could be unexpected. Refer to the phpMussel source code if you're not sure about the context in which regular expressions are parsed. Also, remember that all patterns (with the exception of filename, archive metadata, and MD5 patterns) must be hexadecimally encoded (excluding the pattern syntax itself, of course)!
+Any form of regex understood and correctly processed by PHP should also be correctly understood and processed by phpMussel and its signatures. However, I suggest taking great care when writing new regex-based signatures, because if you're not entirely sure what you're doing, the results could be unexpected. Refer to the phpMussel source code if you're not sure about the context in which regular expressions are parsed. Also, remember that all patterns (with the exception of filename, archive metadata, and MD5 patterns) must be encoded in hexadecimal (excluding the pattern syntax itself, of course)!
 
-Because patterns are hexadecimally encoded, long runs of "any byte" are written as pairs of any characters, e.g., `(?:..){11060,}` for "at least 11060 bytes". PCRE (the regular expression engine used by PHP) compiles every repetition of a group separately and limits the compiled size of a pattern, so a pattern which repeats a group thousands of times can fail to compile ("regular expression is too large"). A signature which can't be compiled can never match anything, and this happens silently.
+Because patterns are encoded in hexadecimal, long runs of "any byte" are written as pairs of any characters, e.g., `(?:..){11060,}` for "at least 11060 bytes". PCRE (the regular expression engine used by PHP) compiles every repetition of a group separately and limits the compiled size of a pattern, so a pattern which repeats a group thousands of times can fail to compile ("regular expression is too large"). A signature which can't be compiled can never match anything, and this happens silently.
 
 To avoid this, phpMussel automatically rewrites such repeats when loading regular expression signatures for file content, normalised data and HTML-normalised data. Repeats written exactly as `(?:..){N}`, `(?:..){N,}` or `(?:..){N,M}` are rewritten into equivalent forms which compile to a much smaller size (e.g., `(?:..){11060,}` becomes `.{22120}(?:..)*`, and `(?:..){400,500}` becomes `.{800}(?:..){0,100}`), whenever N is 256 or more. Some limits apply:
 
@@ -1458,7 +1458,7 @@ To avoid this, phpMussel automatically rewrites such repeats when loading regula
 
 #### ANTI-VIRUS SOFTWARE COMPATIBILITY
 
-Compatibility problems between phpMussel and some anti-virus vendors have occurred in the past. When I'm able to, I'll check the latest available version of the phpMussel codebase against Virus Total, and I note here any problems that are reported.
+Compatibility problems between phpMussel and some anti-virus vendors have occurred in the past. When I'm able to, I'll check the latest available version of the phpMussel codebase against Virus Total and note here any problems that are reported.
 
 When I most recently checked (2026.12.26), no problems were reported.
 
@@ -1473,14 +1473,14 @@ I don't check the signature files, documentation, or other peripheral content. T
 
 - [How frequently are signatures updated?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [I've encountered a problem while using phpMussel and I don't know what to do about it! Please help!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [I want to use phpMussel v3 with a PHP version older than 7.2.0; Can you help?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [I want to use phpMussel v3 with a PHP version older than 7.2.0. Can you help?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Can I use a single phpMussel installation to protect multiple domains?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [I don't want to install this and get it working with my website myself; Can I just pay you to do it for me?](#user-content-PAY_YOU_TO_DO_IT)
+- [I don't want to install this and get it working with my website myself. Can I just pay you to do it for me?](#user-content-PAY_YOU_TO_DO_IT)
 - [Can I hire you or any of the developers of this project for private work?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [I need specialist modifications, customisations, etc; Can you help?](#user-content-SPECIALIST_MODIFICATIONS)
+- [I need specialist modifications, customisations, etc. Can you help?](#user-content-SPECIALIST_MODIFICATIONS)
 - [I'm a developer, website designer, or programmer. Can I accept or offer work relating to this project?](#user-content-ACCEPT_OR_OFFER_WORK)
-- [I want to contribute to the project; Can I do this?](#user-content-WANT_TO_CONTRIBUTE)
-- [How to access specific details about files when they are scanned?](#user-content-SCAN_DEBUGGING)
+- [I want to contribute to the project. Can I do this?](#user-content-WANT_TO_CONTRIBUTE)
+- [How can I access specific details about files when they are scanned?](#user-content-SCAN_DEBUGGING)
 - [Blacklists – Whitelists – Greylists – What are they, and how do I use them?](#user-content-BLACK_WHITE_GREY)
 - [What is a "PDO DSN"? How can I use PDO with phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [My upload facility is asynchronous (e.g., uses ajax, ajaj, json, etc). I don't see any special message or warning when an upload is blocked. What's going on?](#user-content-AJAX_AJAJ_JSON)
@@ -1497,9 +1497,9 @@ Update frequency varies depending on the signature files in question. All mainta
 - Are you using the latest version of the software? Are you using the latest versions of your signature files? If the answer to either of these two questions is no, try to update everything first, and check whether the problem persists. If it persists, continue reading.
 - Have you checked through all the documentation? If not, please do so. If the problem can't be solved using the documentation, continue reading.
 - Have you checked the **[issues page](https://github.com/phpMussel/phpMussel/issues)**, to see whether the problem has been mentioned before? If it's been mentioned before, check whether any suggestions, ideas, and/or solutions were provided, and follow them as necessary to try to resolve the problem.
-- If the problem still persists, please seek help about it by creating a new issue on the issues page.
+- If the problem still persists, please seek help with it by creating a new issue on the issues page.
 
-#### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use phpMussel v3 with a PHP version older than 7.2.0; Can you help?
+#### <a name="MINIMUM_PHP_VERSION_V3"></a>I want to use phpMussel v3 with a PHP version older than 7.2.0. Can you help?
 
 No. PHP≥7.2 is a minimum requirement for phpMussel v3.
 
@@ -1509,7 +1509,7 @@ No. PHP≥7.2 is a minimum requirement for phpMussel v3.
 
 Yes.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>I don't want to install this and get it working with my website myself; Can I just pay you to do it for me?
+#### <a name="PAY_YOU_TO_DO_IT"></a>I don't want to install this and get it working with my website myself. Can I just pay you to do it for me?
 
 Maybe. This is considered on a case-by-case basis. Let us know what you need, what you're offering, and we'll let you know whether we can help.
 
@@ -1517,7 +1517,7 @@ Maybe. This is considered on a case-by-case basis. Let us know what you need, wh
 
 *See above.*
 
-#### <a name="SPECIALIST_MODIFICATIONS"></a>I need specialist modifications, customisations, etc; Can you help?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>I need specialist modifications, customisations, etc. Can you help?
 
 *See above.*
 
@@ -1525,11 +1525,11 @@ Maybe. This is considered on a case-by-case basis. Let us know what you need, wh
 
 Yes. Our license does not prohibit this.
 
-#### <a name="WANT_TO_CONTRIBUTE"></a>I want to contribute to the project; Can I do this?
+#### <a name="WANT_TO_CONTRIBUTE"></a>I want to contribute to the project. Can I do this?
 
 Yes. Contributions to the project are very welcome. Please see "CONTRIBUTING.md" for more information.
 
-#### <a name="SCAN_DEBUGGING"></a>How to access specific details about files when they are scanned?
+#### <a name="SCAN_DEBUGGING"></a>How can I access specific details about files when they are scanned?
 
 You can access specific details about files when they are scanned by assigning an array to use for this purpose prior to instructing phpMussel to scan them.
 
@@ -1595,7 +1595,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <a name="BLACK_WHITE_GREY"></a>Blacklists – Whitelists – Greylists – What are they, and how do I use them?
 
-The terms convey different meanings in different contexts. In phpMussel, there are three contexts where these terms are used: Filesize response, filetype response, and the signature greylist.
+The terms convey different meanings in different contexts. In phpMussel, there are three contexts where these terms are used: filesize response, filetype response, and the signature greylist.
 
 In order to achieve a desired outcome at minimal processing cost, there are some simple things that phpMussel can check prior to actually scanning files, such as a file's size, name, and extension. For example, if a file is too large, or if its extension indicates a type of file that we don't want to allow onto our websites anyway, we can flag the file immediately without scanning it.
 
@@ -1621,7 +1621,7 @@ When a database connection is successful, but the necessary table doesn't exist,
 
 This, of course, only applies if you actually want phpMussel to use PDO. If you're satisfied with phpMussel using flatfile caching (its default), or any of the other caching options provided, you won't need to set up databases, tables and so on.
 
-The structure described below uses "phpmussel" as its database name, but you can use any name for your database, so long as that same name is replicated at your DSN configuration.
+The structure described below uses "phpmussel" as its database name, but you can use any name for your database, so long as that same name is replicated in your DSN configuration.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1759,7 +1759,7 @@ Note that `pdo_username` and `pdo_password` should be the same as the username a
 This is normal. phpMussel's standard "Upload Denied" page is served as HTML, which should be sufficient for typical synchronous requests, but which probably won't be sufficient if your upload facility is expecting something else. If your upload facility is asynchronous, or expects an upload status to be served asynchronously, there are some things you could try doing in order for phpMussel to serve the needs of your upload facility.
 
 1. Creating a custom output template to serve something other than HTML.
-2. Creating a custom plugin to bypass the standard "Upload Denied" page entirely and have the upload handler do something else when an upload is blocked (there are some plugin hooks provided by the uploader handler which could be helpful for this).
+2. Creating a custom plugin to bypass the standard "Upload Denied" page entirely and have the upload handler do something else when an upload is blocked (there are some plugin hooks provided by the upload handler which could be helpful for this).
 3. Disabling the upload handler entirely and instead just calling the phpMussel API from within your upload facility.
 
 #### <a name="DETECT_EICAR"></a>Can phpMussel detect EICAR?
@@ -1769,7 +1769,7 @@ Yes. A signature for detecting EICAR is included in the "phpMussel standard regu
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>How does phpMussel protect itself when scanning archives and compressed files?
 
-Archives and compressed files can be used to hide malicious content, and can also be used to attack the scanner itself (e.g., by a very small file which expands into an enormous amount of data, by archives nested inside archives to a ridiculous depth, or by an archive which contains a copy of itself). phpMussel applies several safeguards against these:
+Archives and compressed files can be used to hide malicious content, and can also be used to attack the scanner itself (e.g., by a very small file which expands into an enormous amount of data, by archives nested inside archives to an excessive depth, or by an archive which contains a copy of itself). phpMussel applies several safeguards against these:
 
 - **Recursion depth:** Archives within archives are scanned only to the depth specified by `max_recursion` (default is 3). Anything nested more deeply is detected as "Recursion depth limit exceeded".
 - **Quines:** In the context of archives, a "quine" is an archive or compressed file which contains an exact copy of itself (or of any archive that contains it), which would make a scanner that unpacks archives recursively run until it ran out of resources. These are detected as "Quine", and aren't unpacked further.
@@ -1792,8 +1792,8 @@ Every file is first scanned as a whole. That's enough for content which is store
   - The document's cross-reference data isn't relied upon (it's frequently damaged or forged in malicious files). Every object found in the file is looked at instead, including superseded revisions left behind by incremental updates.
 - **OLE compound files:**
   - VBA macro source code (which is stored compressed, and is decompressed for scanning).
-  - Objects embedded in the document (e.g., files embedded in Word or Excel documents, and the embedded objects of PowerPoint presentations), which are in turn scanned, including any macros inside of them.
-  - Modern Office documents (DOCX, XLSX, PPTX and so on) and OpenDocument files are ZIP archives, and are scanned as such, including any macro parts inside of them.
+  - Objects embedded in the document (e.g., files embedded in Word or Excel documents, and the embedded objects of PowerPoint presentations), which are in turn scanned, including any macros inside them.
+  - Modern Office documents (DOCX, XLSX, PPTX and so on) and OpenDocument files are ZIP archives, and are scanned as such, including any macro parts inside them.
 
 The same limits apply as for archives: the `max_decompressed_entry_size` and `max_decompressed_total_size` directives limit how much content is decoded (content beyond the limits is cut off, and the scan is marked as partial), the number of entries exposed from a single PDF document is limited, and encrypted PDF documents and Office documents are blocked when `block_encrypted_archives` is enabled (otherwise, the scan is marked as partial, because the encrypted content can't be scanned). See [the scanner API](#user-content-SECTION3) for how partial scans are reported.
 
@@ -1806,17 +1806,17 @@ The same limits apply as for archives: the `max_decompressed_entry_size` and `ma
 
 This section of the documentation is intended to describe possible legal considerations regarding the use and implementation of the package, and to provide some basic related information. This may be important for some users as a means to ensure compliance with any legal requirements that may exist in the countries that they operate in, and some users may need to adjust their website policies in accordance with this information.
 
-Please note that I (the package author) am not a lawyer, nor a qualified legal professional of any kind. Therefore, I am not legally qualified to provide legal advice. Also, in some cases, exact legal requirements may vary between different countries and jurisdictions, and these varying legal requirements may sometimes conflict (such as, for example, in the case of countries that favour [privacy rights](https://en.wikipedia.org/wiki/Right_to_privacy) and the [right to be forgotten](https://en.wikipedia.org/wiki/Right_to_be_forgotten), versus countries that favour extended [data retention](https://en.wikipedia.org/wiki/Data_retention)). Consider also that access to the package is not restricted to specific countries or jurisdictions, and therefore, the package userbase is likely to be geographically diverse. These points considered, I'm not in a position to state what it means to be "legally compliant" for all users, in all regards. However, I hope that the information herein will help you to come to a decision yourself regarding what you must do in order to remain legally compliant in the context of the package. If you have any doubts or concerns regarding the information herein, or if you need additional help and advice from a legal perspective, I would recommend consulting a qualified legal professional.
+Please note that I (the package author) am not a lawyer, nor a qualified legal professional of any kind. Therefore, I am not legally qualified to provide legal advice. Also, in some cases, exact legal requirements may vary between different countries and jurisdictions, and these varying legal requirements may sometimes conflict (such as, for example, in the case of countries that favour [privacy rights](https://en.wikipedia.org/wiki/Right_to_privacy) and the [right to be forgotten](https://en.wikipedia.org/wiki/Right_to_be_forgotten), versus countries that favour extended [data retention](https://en.wikipedia.org/wiki/Data_retention)). Consider also that access to the package is not restricted to specific countries or jurisdictions, and therefore, the package userbase is likely to be geographically diverse. These points considered, I'm not in a position to state what it means to be "legally compliant" for all users, in all respects. However, I hope that the information herein will help you to come to a decision yourself regarding what you must do in order to remain legally compliant in the context of the package. If you have any doubts or concerns regarding the information herein, or if you need additional help and advice from a legal perspective, I would recommend consulting a qualified legal professional.
 
 #### 9.1 LIABILITY AND RESPONSIBILITY
 
-As already stated by the package licence, the package is provided without any warranty. This includes (but is not limited to) all scope of liability. The package is provided to you for your convenience, in the hope that it will be useful, and that it will provide some benefit for you. However, whether you use or implement the package is your own choice. You are not forced to use or implement the package, but when you do so, you are responsible for that decision. Neither I, nor any other contributors to the package, are legally responsible for the consequences of the decisions that you make, regardless of whether direct, indirect, implied, or otherwise.
+As already stated by the package licence, the package is provided without any warranty. This includes (but is not limited to) all scope of liability. The package is provided to you for your convenience, in the hope that it will be useful, and that it will provide some benefit for you. However, whether you use or implement the package is your own choice. You aren't required to use or implement the package, but when you do so, you are responsible for that decision. Neither I, nor any other contributors to the package, are legally responsible for the consequences of the decisions that you make, regardless of whether they are direct, indirect, implied, or otherwise.
 
 #### 9.2 THIRD PARTIES
 
 Depending on its exact configuration and implementation, the package may communicate and share information with third parties in some cases. This information may be defined as "[personally identifiable information](https://en.wikipedia.org/wiki/Personal_data)" (PII) in some contexts, by some jurisdictions.
 
-How this information may be used by these third parties is subject to the various policies set forth by these third parties, and is outside the scope of this documentation. However, in all such cases, sharing of information with these third parties can be disabled. In all such cases, if you choose to enable it, it is your responsibility to research any concerns that you may have regarding the privacy, security, and usage of PII by these third parties. If any doubts exist, or if you're unsatisfied with the conduct of these third parties in regards to PII, it may be best to disable all sharing of information with these third parties.
+How this information may be used by these third parties is subject to the various policies set forth by these third parties, and is outside the scope of this documentation. However, in all such cases, sharing of information with these third parties can be disabled. In all such cases, if you choose to enable it, it is your responsibility to research any concerns that you may have regarding the privacy, security, and usage of PII by these third parties. If any doubts exist, or if you're dissatisfied with the conduct of these third parties regarding PII, it may be best to disable all sharing of information with these third parties.
 
 For the purpose of transparency, the type of information shared, and with whom, is described below.
 
@@ -1831,7 +1831,7 @@ URLs found within file uploads may be shared with the Google Safe Browsing API, 
 
 When phpMussel scans a file upload, the hashes of those files may be shared with the Virus Total API, depending on how the package is configured. There are plans to be able to share entire files at some point in the future too, but this feature isn't supported by the package at this time. The Virus Total API requires an API key in order to work correctly, and is therefore disabled by default.
 
-Information (including files and related file metadata) shared with Virus Total, may also be shared with their partners, affiliates, and various others for research purposes. This is described in more detail by their privacy policy.
+Information (including files and related file metadata) shared with Virus Total may also be shared with their partners, affiliates, and various others for research purposes. This is described in more detail by their privacy policy.
 
 *See: [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
 
@@ -1840,19 +1840,19 @@ Information (including files and related file metadata) shared with Virus Total,
 
 #### 9.3 LOGGING
 
-Logging is an important part of phpMussel for a number of reasons. Without logging, it may be difficult to diagnose false positives, to ascertain exactly how performant phpMussel is in any particular context, and to determine where its shortfalls may be, and what changes may be required to its configuration or signatures accordingly, in order for it to continue functioning as intended. Regardless, logging may not be desirable for all users, and remains entirely optional. In phpMussel, logging is disabled by default. To enable it, phpMussel must be configured accordingly.
+Logging is an important part of phpMussel for a number of reasons. Without logging, it may be difficult to diagnose false positives, to ascertain exactly how effective phpMussel is in any particular context, and to determine where its shortfalls may be, and what changes may be required to its configuration or signatures accordingly, in order for it to continue functioning as intended. However, logging may not be desirable for all users, and remains entirely optional. In phpMussel, logging is disabled by default. To enable it, phpMussel must be configured accordingly.
 
-Additionally, whether logging is legally permissible, and to the extent that it is legally permissible (e.g., the types of information that may be logged, for how long, and under what circumstances), may vary, depending on jurisdiction and on the context where phpMussel is implemented (e.g., whether you're operating as an individual, as a corporate entity, and whether on a commercial or non-commercial basis). It may therefore be useful for you to read through this section carefully.
+Additionally, whether logging is legally permissible, and the extent to which it is (e.g., the types of information that may be logged, for how long, and under what circumstances), may vary depending on jurisdiction and on the context in which phpMussel is implemented (e.g., whether you're operating as an individual, as a corporate entity, and whether on a commercial or non-commercial basis). It may therefore be useful for you to read through this section carefully.
 
 There are multiple types of logging that phpMussel can perform. Different types of logging involve different types of information, for different reasons.
 
 ##### 9.3.0 SCAN LOGS
 
 When enabled in the package configuration, phpMussel keeps logs of the files it scans. This type of logging is available in two different formats:
-- Human readable logfiles.
-- Serialised logfiles.
+- Human-readable log files.
+- Serialised log files.
 
-Entries to a human readable logfile typically look something like this (as an example):
+Entries to a human-readable log file typically look something like this (as an example):
 
 ```
 Sun, 19 Jul 2020 13:33:31 +0800 Started.
@@ -1888,9 +1888,9 @@ dcacac499064454218823fbabff7e09b5b011c0c877ee6f215f35bffb195b6e9:654:ascii_stand
 Quarantined as "1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu".
 ```
 
-These log entries typically includes the following information:
+These log entries typically include the following information:
 - The date and time that the upload was blocked.
-- The IP address where the upload originated from.
+- The IP address from which the upload originated.
 - The reason why the file was blocked (what was detected).
 - The name of the file blocked.
 - The checksum and the size of the file blocked.
@@ -1914,11 +1914,11 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Logged in.
 
 ##### 9.3.3 LOG ROTATION
 
-You may want to purge logs after a period of time, or may be required to do so by law (i.e., the amount of time that it's legally permissible for you to retain logs may be limited by law). You can achieve this by including date/time markers in the names of your logfiles as specified by your package configuration (e.g., `{yyyy}-{mm}-{dd}.log`), and then enabling log rotation (log rotation allows you to perform some action on logfiles when specified limits are exceeded).
+You may want to purge logs after a period of time, or may be required to do so by law (i.e., the amount of time that it's legally permissible for you to retain logs may be limited by law). You can achieve this by including date/time markers in the names of your log files as specified by your package configuration (e.g., `{yyyy}-{mm}-{dd}.log`), and then enabling log rotation (log rotation allows you to perform some action on log files when specified limits are exceeded).
 
-For example: If I was legally required to delete logs after 30 days, I could specify `{dd}.log` in the names of my logfiles (`{dd}` represents days), set the value of `log_rotation_limit` to 30, and set the value of `log_rotation_action` to `Delete`.
+For example, if I were legally required to delete logs after 30 days, I could specify `{dd}.log` in the names of my log files (`{dd}` represents days), set the value of `log_rotation_limit` to 30, and set the value of `log_rotation_action` to `Delete`.
 
-Conversely, if you're required to retain logs for an extended period of time, you could either not use log rotation at all, or you could set the value of `log_rotation_action` to `Archive`, to compress logfiles, thereby reducing the total amount of disk space that they occupy.
+Conversely, if you're required to retain logs for an extended period of time, you could either not use log rotation at all, or you could set the value of `log_rotation_action` to `Archive`, to compress log files, thereby reducing the total amount of disk space that they occupy.
 
 *Relevant configuration directives:*
 - `general` -> `log_rotation_limit`
@@ -1926,14 +1926,14 @@ Conversely, if you're required to retain logs for an extended period of time, yo
 
 ##### 9.3.4 LOG TRUNCATION
 
-It's also possible to truncate individual logfiles when they exceed a certain size, if this is something you might need or want to do.
+It's also possible to truncate individual log files when they exceed a certain size, if this is something you might need or want to do.
 
 *Relevant configuration directives:*
 - `general` -> `truncate`
 
 ##### 9.3.5 IP ADDRESS PSEUDONYMISATION
 
-Firstly, if you're not familiar with the term, "pseudonymisation" refers to the processing of personal data such that it can't be identified to any specific data subject anymore without supplementary information, and provided that such supplementary information is maintained separately and subject to technical and organisational measures to ensure that personal data can't be identified to any natural person.
+Firstly, if you're not familiar with the term, "pseudonymisation" refers to the processing of personal data such that it can no longer be attributed to any specific data subject without supplementary information, and provided that such supplementary information is maintained separately and subject to technical and organisational measures to ensure that personal data can't be attributed to any natural person.
 
 The following resources can help to explain it in more detail:
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
@@ -1942,7 +1942,7 @@ The following resources can help to explain it in more detail:
 
 In some circumstances, you may be legally required to anonymise or pseudonymise any PII collected, processed, or stored. Although this concept has existed for quite some time now, GDPR/DSGVO notably mentions, and specifically encourages "pseudonymisation".
 
-phpMussel is able to pseudonymise IP addresses when logging them, if this is something you might need or want to do. When phpMussel pseudonymises IP addresses, when logged, the final octet of IPv4 addresses, and everything after the second part of IPv6 addresses is represented by an "x" (effectively rounding IPv4 addresses to the initial address of the 24th subnet they factor into, and IPv6 addresses to the initial address of the 32nd subnet they factor into).
+phpMussel is able to pseudonymise IP addresses when logging them, if this is something you might need or want to do. When phpMussel pseudonymises IP addresses, when logged, the final octet of IPv4 addresses, and everything after the second part of IPv6 addresses are represented by an "x" (effectively rounding IPv4 addresses to the initial address of the 24th subnet they factor into, and IPv6 addresses to the initial address of the 32nd subnet they factor into).
 
 *Relevant configuration directives:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1956,7 +1956,7 @@ phpMussel is optionally able to track statistics such as the total number of fil
 
 ##### 9.3.7 ENCRYPTION
 
-phpMussel doesn't encrypt its cache or any log information. Cache and log [encryption](https://en.wikipedia.org/wiki/Encryption) may be introduced in the future, but there aren't any specific plans for it currently. If you're concerned about unauthorised third parties gaining access to parts of phpMussel that may contain PII or sensitive information such as its cache or logs, I would recommend that phpMussel not be installed at a publicly accessible location (e.g., install phpMussel outside the standard `public_html` directory or equivalent thereof available to most standard webservers) and that appropriately restrictive permissions be enforced for the directory where it resides. If that isn't sufficient to address your concerns, then configure phpMussel as such that the types of information causing your concerns won't be collected or logged in the first place (such as, by disabling logging).
+phpMussel doesn't encrypt its cache or any log information. Cache and log [encryption](https://en.wikipedia.org/wiki/Encryption) may be introduced in the future, but there aren't any specific plans for it currently. If you're concerned about unauthorised third parties gaining access to parts of phpMussel that may contain PII or sensitive information such as its cache or logs, I would recommend that phpMussel not be installed in a publicly accessible location (e.g., install phpMussel outside the standard `public_html` directory or the equivalent available on most standard web servers) and that appropriately restrictive permissions be enforced for the directory where it resides. If that isn't sufficient to address your concerns, then configure phpMussel such that the types of information causing your concerns won't be collected or logged in the first place (such as by disabling logging).
 
 #### 9.4 COOKIES
 
@@ -1964,7 +1964,7 @@ When a user successfully logs into the front-end, phpMussel sets a [cookie](http
 
 #### 9.5 MARKETING AND ADVERTISING
 
-phpMussel doesn't collect or process any information for marketing or advertising purposes, and neither sells nor profits from any collected or logged information. phpMussel is not a commercial enterprise, nor is related to any commercial interests, so doing these things wouldn't make any sense. This has been the case since the beginning of the project, and continues to be the case today. Additionally, doing these things would be counter-productive to the spirit and intended purpose of the project as a whole, and for as long as I continue to maintain the project, will never happen.
+phpMussel doesn't collect or process any information for marketing or advertising purposes, and neither sells nor profits from any collected or logged information. phpMussel is not a commercial enterprise, nor is it related to any commercial interests, so doing these things wouldn't make any sense. This has been the case since the beginning of the project, and continues to be the case today. Additionally, doing these things would be counterproductive to the spirit and intended purpose of the project as a whole, and, for as long as I continue to maintain the project, it will never happen.
 
 #### 9.6 PRIVACY POLICY
 
@@ -1975,15 +1975,15 @@ In some circumstances, you may be legally required to clearly display a link to 
 
 #### 9.7 GDPR/DSGVO
 
-The General Data Protection Regulation (GDPR) is a regulation of the European Union, which came into effect on May 25, 2018. The primary goal of the regulation is to give control to EU citizens and residents regarding their own personal data, and to unify regulation within the EU concerning privacy and personal data.
+The General Data Protection Regulation (GDPR) is a regulation of the European Union, which came into effect on 25 May 2018. The primary goal of the regulation is to give control to EU citizens and residents regarding their own personal data, and to unify regulation within the EU concerning privacy and personal data.
 
 The regulation contains specific provisions pertaining to the processing of "[personally identifiable information](https://en.wikipedia.org/wiki/Personal_data)" (PII) of any "data subjects" (any identified or identifiable natural person) either from or within the EU. To be compliant with the regulation, "enterprises" (as defined by the regulation), and any relevant systems and processes, must implement "[privacy by design](https://en.wikipedia.org/wiki/Privacy_by_design)" by default, must use the highest possible privacy settings, must implement necessary safeguards for any stored or processed information (including, but not limited to, the implementation of pseudonymisation or full anonymisation of data), must clearly and unambiguously declare the types of data they collect, how they process it, for what reasons, for how long they retain it, and whether they share this data with any third parties, the types of data shared with third parties, how, why, and so on.
 
 Data may not be processed unless there's a lawful basis for doing so, as defined by the regulation. Generally, this means that in order to process a data subject's data on a lawful basis, it must be done in compliance with legal obligations, or done only after explicit, well-informed, unambiguous consent has been obtained from the data subject.
 
-Because aspects of the regulation may evolve in time, in order to avoid the propagation of outdated information, it may be better to learn about the regulation from an authoritative source, as opposed to simply including the relevant information here in the package documentation (which may eventually become outdated as the regulation evolves).
+Because aspects of the regulation may evolve over time, in order to avoid the propagation of outdated information, it may be better to learn about the regulation from an authoritative source, as opposed to simply including the relevant information here in the package documentation (which may eventually become outdated as the regulation evolves).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (a part of the official website of the European Union that provides information about EU law) provides extensive information about GDPR/DSGVO, available in 24 different languages (at the time of writing this), and available for download in PDF format. I recommend reading the information that they provide, in order to learn more about GDPR/DSGVO:
+[EUR-Lex](https://eur-lex.europa.eu/) (a part of the official website of the European Union that provides information about EU law) provides extensive information about GDPR/DSGVO, available in 24 different languages (at the time of writing), and available for download in PDF format. I recommend reading the information that they provide, in order to learn more about GDPR/DSGVO:
 - [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
 
 [Intersoft Consulting](https://www.intersoft-consulting.de/) also provides extensive information about GDPR/DSGVO, available in German and English, which could be useful to learn more about GDPR/DSGVO:
