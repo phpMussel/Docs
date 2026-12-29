@@ -1,4 +1,4 @@
-category: "\#\#\#\# “%s” （类别）\n%s"
+category: "\#\#\#\# “%s”（类别）\n%s"
 directive: "\#\#\#\#\# “%s” `[%s]`\n- %s"
 menu_close: ""
 menu_item: "- [%s](%s)"

@@ -24,15 +24,12 @@ Because the documentation has been written slowly over numerous years, the taste
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
-- readme.zh-Hans.md
-- readme.zh-Hant.md
 
 ## 2. Basic spellchecking and grammar checking
 
 The English version of the documentation is the original, authoritative source. The other language versions are translations. Many parts of those translations were machine translated and are anticipated to contain numerous spelling and grammar errors, so checking for and correcting those errors remains an ongoing task. The documentation is lengthy and there are multiple supported languages, so this task would be performed in small, well-targeted stages.
 
-*Note for zh-Hans/zh-Hant: the section 6 offsets text added during task 4 uses 节 for PE "section", while the existing PE sectional signature headings use 部分. Reconcile this terminology when performing this task. Be careful to ensure correct spacing around words (e.g., where English loanwords or I.T. terms are inserted within Chinese text) when correcting (many previous machine translations implemented wrong spacing).*
-*Note for ar/ur: Beware of "RTL traps". Beware of lexical interference: It's not unsual for words, particles, or characters exclusive to one of these languages to accidentally end up in translations for the other (this can happen both with machine translation and human translation alike). E.g., Arabic-only in Urdu, Urdu-only in Arabic, Persian-only in Urdu or Arabic, Urdi-only or Arabic-only in Persian, etc. We might be able to grep for this if a sufficiently-reliable list can be formulated. Some unclosed hyperlinks were found in the Urdu translation a few days ago, which the owner has since fixed. There may be others which weren't found before; Worth briefly checking before beginning anything else.*
+*Note for ar/ur: Beware of "RTL traps". Beware of lexical interference: It's not unsual for words, particles, or characters exclusive to one of these languages to accidentally end up in translations for the other (this can happen both with machine translation and human translation alike). E.g., Arabic-only in Urdu, Urdu-only in Arabic, Persian-only in Urdu or Arabic, Urdu-only or Arabic-only in Persian, etc. We might be able to grep for this if a sufficiently-reliable list can be formulated. Some unclosed hyperlinks were found in the Urdu translation a few days ago, which the owner has since fixed. There may be others which weren't found before; Worth briefly checking before beginning anything else.*
 *Note for ru: Although English is meant to be the authoritative source, the owner notes some evidence which suggests a previous human translator might've used German as the authoritative source for some parts of the Russian translation (e.g., German-style capitalisation of some pronouns like "Если Вы хотите" instead of "Если вы хотите"). The owner has attempted to manually correct those capitalisations, but some things might've been missed, and it might also explain some other quirks encountered during subsequent spellchecking and grammar checking rounds.*
 *Note for ko: Although English is meant to be the authoritative source, the owner notes some evidence which suggests a previous human translator might've used Japanese as the authoritative source for some parts of the Korean translation (e.g., lingering traces of kana/katakana/hiragana where only hangul is expected to appear). The owner has attempted to manually correct where those traces appear, but some might've been missed, and it might also explain some other quirks encountered during subsequent spellchecking and grammar checking rounds.*
 
@@ -53,8 +50,6 @@ The English version of the documentation is the original, authoritative source. 
 - readme.ru.md
 - readme.ur.md
 - readme.vi.md
-- readme.zh-Hans.md
-- readme.zh-Hant.md
 
 ## 3. Check UI label references against the l10n data (GATED)
 
