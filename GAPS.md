@@ -42,10 +42,8 @@ The English version of the documentation is the original, authoritative source. 
 - readme.id.md
 - readme.it.md
 - readme.ja.md
-- readme.ko.md
 - readme.nl.md
 - readme.pt.md
-- readme.ru.md
 - readme.ur.md
 - readme.vi.md
 
