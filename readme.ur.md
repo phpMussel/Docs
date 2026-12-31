@@ -762,7 +762,7 @@ time_format
 <strong><code dir="ltr">{t:z}</code></strong> – ٹائم زون (رابطہ کے ساتھ) – جیسے، <span dir="ltr">+08:00</span>.
 
 ##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>درخواستوں سے منسلک کرنے کے لیے IP پتہ کہاں تلاش کریں؟ Cloudflare جیسی خدمات کے لیے مفید ہے. پہلے سے طے شدہ = REMOTE_ADDR. انتباہ: جب تک کہ آپ کو معلوم ہو کہ آپ کیا کر رہے ہیں اسے تبدیل نہ کریں!</li></ul></div>
+<div dir="rtl"><ul><li>درخواستوں سے منسلک کرنے کے لیے IP پتہ کہاں تلاش کریں؟ Cloudflare جیسی خدمات کے لیے مفید ہے. پہلے سے طے شدہ = REMOTE_ADDR. انتباہ: جب تک کہ آپ نتائج کو نہ سمجھیں اسے تبدیل نہ کریں.</li></ul></div>
 
 ```
 ipaddr
@@ -2037,4 +2037,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان.
 ---
 
 
-<div dir="rtl">آخری تازہ کاری: ۲۹ دسمبر ۲۰۲۶ (۲۰۲۶.۱۲.۲۹).</div>
+<div dir="rtl">آخری تازہ کاری: ۱ جنوری ۲۰۲۷ (۲۰۲۷.۰۱.۰۱).</div>

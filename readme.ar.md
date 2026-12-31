@@ -762,7 +762,7 @@ time_format
 <strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع النقطتين) – على سبيل المثال، <span dir="ltr">+08:00</span>.
 
 ##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تعرف ما تفعله!</li></ul></div>
+<div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP لربط الطلبات؟ مفيدة للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغير هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
 
 ```
 ipaddr
@@ -2041,4 +2041,4 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - حاليا على.
 ---
 
 
-<div dir="rtl">آخر تحديث: ٢٩ ديسمبر ٢٠٢٦ (٢٠٢٦.١٢.٢٩).</div>
+<div dir="rtl">آخر تحديث: ١ يناير ٢٠٢٧ (٢٠٢٧.٠١.٠١).</div>
