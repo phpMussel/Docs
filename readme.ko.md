@@ -1123,7 +1123,7 @@ URL 스캐너 설정.
 ##### "pdo_dsn" `[string]`
 - PDO DSN 값. Default (기본값) = "mysql:dbname=phpmussel;host=localhost;port=3306".
 
-__자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게해야 합니까?</a>*
+__자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?</a>*
 
 ##### "pdo_username" `[string]`
 - PDO 사용자 이름.
@@ -1983,4 +1983,4 @@ phpMussel은 마케팅이나 광고 목적으로 어떤 정보도 수집하거�
 ---
 
 
-최종 업데이트 : 2026년 12월 29일.
+최종 업데이트 : 2027년 1월 1일.
