@@ -755,7 +755,7 @@ __*Marcador de posición – Explicación – Ejemplo basado en 2024-04-30T18:27
 `{t:z}` – La zona horaria (con dos puntos) – P.ej. +08:00.
 
 ##### "ipaddr" `[string]`
-- ¿Dónde encontrar la dirección IP de las solicitudes entrantes? Útil para servicios como Cloudflare. Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
+- ¿Dónde puedo encontrar la dirección IP de las solicitudes entrantes? Útil para servicios como Cloudflare. Predefinido = REMOTE_ADDR. ¡AVISO: No cambie esto a menos que comprenda las consecuencias!
 
 ```
 ipaddr
@@ -1123,7 +1123,7 @@ Opciones de caché suplementarias. Nota: Cambiar estos valores puede cerrar su s
 ##### "pdo_dsn" `[string]`
 - Valor del DSN de PDO. Predefinido = "mysql:dbname=phpmussel;host=localhost;port=3306".
 
-__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.es.md\#user-content-HOW_TO_USE_PDO" hreflang="es-ES">¿Qué es un «PDO DSN»? ¿Cómo puedo usar PDO con phpMussel?</a>*
+__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.es.md#user-content-HOW_TO_USE_PDO" hreflang="es-ES">¿Qué es un «PDO DSN»? ¿Cómo puedo usar PDO con phpMussel?</a>*
 
 ##### "pdo_username" `[string]`
 - Nombre de usuario de PDO.
