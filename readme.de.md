@@ -630,7 +630,7 @@ Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinfo
 Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> angezeigt.
 
 ##### „truncate“ `[string]`
-- Trunkate Protokolldateien, wenn sie eine bestimmte Größe erreichen? Wert ist die maximale Größe in B/KB/MB/GB/TB, die eine Protokolldatei wachsen kann, bevor sie trunkiert wird. Der Standardwert von 0KB deaktiviert die Trunkierung (Protokolldateien können unbegrenzt wachsen). Hinweis: Gilt für einzelne Protokolldateien! Die Größe der Protokolldateien gilt nicht als kollektiv.
+- Protokolldateien kürzen, wenn diese eine bestimmte Größe erreichen? Der Wert ist die maximale Größe in B/KB/MB/GB/TB, die eine Protokolldatei erreichen kann, bevor sie gekürzt wird. Der Standardwert von 0KB deaktiviert die Kürzung (Protokolldateien können unbegrenzt wachsen). Hinweis: Gilt für einzelne Protokolldateien! Die Gesamtgröße aller Protokolldateien wird nicht berücksichtigt.
 
 ##### „log_rotation_limit“ `[int]`
 - Die Protokollrotation begrenzt die Anzahl der Protokolldateien, die gleichzeitig vorhanden sein dürfen. Wenn neue Protokolldateien erstellt werden, und wenn die Gesamtzahl der Protokolldateien das angegebene Limit überschreitet, wird die angegebene Aktion ausgeführt. Sie können hier das gewünschte Limit angeben. Ein Wert von 0 deaktiviert die Protokollrotation.
@@ -645,7 +645,7 @@ log_rotation_action
 ```
 
 ##### „timezone“ `[string]`
-- Gibt an, welche Zeitzone verwendet werden soll (z. B. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam usw.). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
+- Gibt an, welche Zeitzone verwendet werden soll (z. B. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Damit PHP dies automatisch für Sie erledigt, geben Sie „SYSTEM“ an.
 
 ```
 timezone
@@ -775,7 +775,7 @@ Siehe auch:
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### „delete_on_sight“ `[bool]`
-- Diese Option weist das Script an, Dateien während eines Scans sofort zu löschen, wenn ein Erkennungsmerkmal, ob durch Signaturen oder andere Methoden, zutrifft. Dateien, die als nicht infiziert eingestuft werden, werden nicht berührt. Im Falle von Archiven wird das gesamte Archiv gelöscht, auch wenn nur eine einzige Datei im Archiv infiziert sein sollte. Normalerweise ist es bei einem Dateiupload nicht notwendig, diese Option zu aktivieren, da PHP nach der Ausführung von Scripten den Inhalt vom Cache löscht, d.h. PHP löscht jede Datei, die über den Server hochgeladen wird, sofern Sie nicht verschoben, kopiert oder bereits gelöscht wurde. Diese Option wurde als zusätzliches Maß an Sicherheit hinzugefügt, außerdem für Systeme, deren PHP-Installation nicht dem üblichen Verhalten entspricht. False = Nach der Überprüfung wird die Datei so belassen [Standardeinstellung]; True = Nach der Überprüfung wird die Datei sofort gelöscht, sofern Sie infiziert ist.
+- Diese Option weist das Skript an, Dateien während eines Scans sofort zu löschen, wenn ein Erkennungsmerkmal, ob durch Signaturen oder andere Methoden, zutrifft. Dateien, die als nicht infiziert eingestuft werden, werden nicht berührt. Im Falle von Archiven wird das gesamte Archiv gelöscht, auch wenn nur eine einzige Datei im Archiv infiziert sein sollte. Normalerweise ist es bei einem Dateiupload nicht notwendig, diese Option zu aktivieren, da PHP nach der Ausführung von Skripten den Inhalt vom Cache löscht, d.h. PHP löscht jede Datei, die über den Server hochgeladen wird, sofern Sie nicht verschoben, kopiert oder bereits gelöscht wurde. Diese Option wurde als zusätzliches Maß an Sicherheit hinzugefügt, außerdem für Systeme, deren PHP-Installation nicht dem üblichen Verhalten entspricht. False = Nach der Überprüfung wird die Datei so belassen [Standardeinstellung]; True = Nach der Überprüfung wird die Datei sofort gelöscht, sofern Sie infiziert ist.
 
 ##### „lang“ `[string]`
 - Gibt die Standardsprache für phpMussel an.
@@ -834,10 +834,10 @@ lang
 - Wenn möglich, nach HTTP_ACCEPT_LANGUAGE lokalisieren? True = Ja [Standardeinstellung]; False = Nein.
 
 ##### „scan_cache_expiry“ `[int]`
-- Für wie lange soll phpMussel die Scan-Ergebnisse zwischenspeichern? Wert entspricht der Anzahl Sekunden, wie lange die Scan-Ergebnisse zwischengespeichert werden. Standard ist 21600 Sekunden (6 Stunden); Ein Wert von 0 wird das Zwischenspeichern von Scan-Ergebnissen deaktivieren.
+- Für wie lange soll phpMussel die Scan-Ergebnisse zwischenspeichern? Wert entspricht der Anzahl Sekunden, wie lange die Scan-Ergebnisse zwischengespeichert werden. Standard ist 21600 Sekunden (6 Stunden); ein Wert von 0 wird das Zwischenspeichern von Scan-Ergebnissen deaktivieren.
 
 ##### „maintenance_mode“ `[bool]`
-- Deaktiviert alles andere als das Frontend. Manchmal nützlich für die Aktualisierung Ihrer CMS, Frameworks, usw. Wartungsmodus aktivieren? True = Ja; False = Nein [Standardeinstellung].
+- Deaktiviert alles andere als das Frontend. Manchmal nützlich für die Aktualisierung Ihres CMS, Frameworks usw. Wartungsmodus aktivieren? True = Ja; False = Nein [Standardeinstellung].
 
 ##### „statistics“ `[bool]`
 - phpMussel-Nutzungsstatistiken verfolgen? True = Ja; False = Nein [Standardeinstellung].
@@ -875,7 +875,7 @@ Konfiguration für Signaturen, Signaturdateien, usw.
 - Reaktion von phpMussel auf fehlende oder defekte Signaturen. Ist `fail_silently` deaktiviert, werden fehlende oder defekte Signaturen während des Scanvorgangs gemeldet, ist `fail_silently` aktiviert, werden fehlende oder defekte Signaturen ignoriert, ohne dass entsprechende Probleme gemeldet werden. Diese Option sollte so belassen werden, es sei denn, Sie erwarten Abstürze oder ähnliches. False = Deaktiviert; True = Aktiviert [Standardeinstellung].
 
 ##### „fail_extensions_silently“ `[bool]`
-- Soll phpMussel melden, wenn Dateierweiterungen fehlen? Wenn `fail_extensions_silently` deaktiviert ist, werden fehlende Dateierweiterungen beim Scannen gemeldet und wenn `fail_extensions_silently` aktiviert ist, werden fehlende Dateierweiterungen ignoriert und beim Scan gemeldet, dass es mit diesen Dateien keine Probleme gibt. Das Deaktivieren dieser Anweisung kann möglicherweise deine Sicherheit erhöhen, kann aber auch zu mehr Falschmeldungen führen. False = Deaktiviert; True = Aktiviert [Standardeinstellung].
+- Soll phpMussel melden, wenn Dateierweiterungen fehlen? Wenn `fail_extensions_silently` deaktiviert ist, werden fehlende Dateierweiterungen beim Scannen gemeldet und wenn `fail_extensions_silently` aktiviert ist, werden fehlende Dateierweiterungen ignoriert und beim Scan gemeldet, dass es mit diesen Dateien keine Probleme gibt. Das Deaktivieren dieser Anweisung kann möglicherweise Ihre Sicherheit erhöhen, kann aber auch zu mehr Fehlalarmen führen. False = Deaktiviert; True = Aktiviert [Standardeinstellung].
 
 ##### „detect_adware“ `[bool]`
 - Soll phpMussel Signaturen für die Erkennung von Adware parsen? False = Nein; True = Ja [Standardeinstellung].
@@ -890,7 +890,7 @@ Konfiguration für Signaturen, Signaturdateien, usw.
 - Soll phpMussel Signaturen für die Erkennung von Packern und komprimierten Daten parsen? False = Nein; True = Ja [Standardeinstellung].
 
 ##### „detect_shell“ `[bool]`
-- Soll phpMussel Signaturen für die Erkennung von Shell-Scripten parsen? False = Nein; True = Ja [Standardeinstellung].
+- Soll phpMussel Signaturen für die Erkennung von Shell-Skripten parsen? False = Nein; True = Ja [Standardeinstellung].
 
 ##### „detect_deface“ `[bool]`
 - Soll phpMussel Signaturen für die Erkennung von Defacements und Defacer parsen? False = Nein; True = Ja [Standardeinstellung].
@@ -899,7 +899,7 @@ Konfiguration für Signaturen, Signaturdateien, usw.
 - Soll phpMussel verschlüsselte Dateien erkennen und blockieren? False = Nein; True = Ja [Standardeinstellung].
 
 ##### „heuristic_threshold“ `[int]`
-- Es gibt bestimmte Signaturen in phpMussel, die dazu dienen, verdächtige und potenziell bösartige Eigenschaften von hochgeladenen Dateien zu identifizieren, ohne diese Dateien an sich zu überprüfen und als bösartig zu identifizieren. Diese Direktive teilt phpMussel mit, welche Gewichtung von verdächtigen und potenziell bösartigen Eigenschaften zulässig ist, bevor diese Dateien als bösartig gekennzeichnet werden. Die Definition des Gewichts ist in diesem Zusammenhang die Gesamtzahl der verdächtigen und potenziell bösartigen Eigenschaften. Standardwert ist 3. Ein niedriger Wert in der Regel führt zu einem vermehrten Auftreten von Fehlalarmen und eine größere Anzahl von schädlichen Dateien werden erkannt, während ein höherer Wert weniger Fehlalarme auslöst und eine geringere Anzahl von schädlichen Dateien markiert werden. Dieser Wert sollte so belassen werden, es sei denn, Sie erkennen Probleme, die durch diese Einstellung hervorgerufen werden.
+- Es gibt bestimmte Signaturen in phpMussel, die dazu dienen, verdächtige und potenziell bösartige Eigenschaften von hochgeladenen Dateien zu identifizieren, ohne diese Dateien an sich zu überprüfen und als bösartig zu identifizieren. Diese Direktive teilt phpMussel mit, welche Gewichtung von verdächtigen und potenziell bösartigen Eigenschaften zulässig ist, bevor diese Dateien als bösartig gekennzeichnet werden. Die Definition des Gewichts ist in diesem Zusammenhang die Gesamtzahl der identifizierten verdächtigen und potenziell bösartigen Eigenschaften. Standardwert ist 3. Ein niedriger Wert führt in der Regel zu mehr Fehlalarmen, aber auch zu einer größeren Anzahl erkannter schädlicher Dateien, während ein höherer Wert weniger Fehlalarme auslöst, aber auch zu einer geringeren Anzahl markierter schädlicher Dateien führt. Dieser Wert sollte so belassen werden, es sei denn, Sie erkennen Probleme, die durch diese Einstellung hervorgerufen werden.
 
 #### „files“ (Kategorie)
 Einzelheiten zum Umgang mit Dateien beim Scannen.
@@ -913,23 +913,23 @@ Einzelheiten zum Umgang mit Dateien beim Scannen.
 ##### „filetype_whitelist“ `[string]`
 - Whitelist:
 
-__Wie das funktioniert.__ Sofern Ihr System spezielle Dateitypen im Upload erlaubt oder komplett verweigert, so unterteilen Sie diese Dateitypen in Whitelists, Blacklists oder Greylists, um den Scanvorgang zu beschleunigen, indem diese Dateitypen übersprungen werden. Format ist CSV (Komma-getrennte Werte).
+__Wie das funktioniert.__ Wenn Ihr System spezielle Dateitypen beim Upload erlaubt oder komplett verweigert, unterteilen Sie diese Dateitypen in Whitelists, Blacklists oder Greylists, um den Scanvorgang zu beschleunigen, indem diese Dateitypen übersprungen werden. Das Format ist CSV (kommagetrennte Werte).
 
-__Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scanne und blockieren nicht die Datei, und überprüfe nicht wenn die Datei in der Whitelist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scanne nicht die Datei aber blockieren sie trotzdem, und überprüfe nicht wenn die Datei in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scanne die Datei wie standardmäßig eingestellt ist und stelle fest, ob diese blockiert werden soll, basierend auf dem Scan, aber wenn die Greylist nicht leer ist und der Dateityp nicht in der Greylist ist, behandel die Datei als ob sie in der Blacklist ist, scanne sie nicht aber blockiere sie trotzdem.
+__Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scannen und blockieren Sie die Datei nicht und prüfen Sie nicht, ob sie in der Blacklist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scannen Sie die Datei nicht, blockieren Sie sie aber trotzdem, und prüfen Sie nicht, ob sie in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scannen Sie die Datei normal und entscheiden Sie anhand des Scans, ob sie blockiert werden soll; wenn die Greylist jedoch nicht leer ist und der Dateityp nicht in der Greylist ist, behandeln Sie die Datei wie eine Datei in der Blacklist: Sie scannen sie nicht, blockieren sie aber trotzdem.
 
 ##### „filetype_blacklist“ `[string]`
 - Blacklist:
 
-__Wie das funktioniert.__ Sofern Ihr System spezielle Dateitypen im Upload erlaubt oder komplett verweigert, so unterteilen Sie diese Dateitypen in Whitelists, Blacklists oder Greylists, um den Scanvorgang zu beschleunigen, indem diese Dateitypen übersprungen werden. Format ist CSV (Komma-getrennte Werte).
+__Wie das funktioniert.__ Wenn Ihr System spezielle Dateitypen beim Upload erlaubt oder komplett verweigert, unterteilen Sie diese Dateitypen in Whitelists, Blacklists oder Greylists, um den Scanvorgang zu beschleunigen, indem diese Dateitypen übersprungen werden. Das Format ist CSV (kommagetrennte Werte).
 
-__Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scanne und blockieren nicht die Datei, und überprüfe nicht wenn die Datei in der Whitelist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scanne nicht die Datei aber blockieren sie trotzdem, und überprüfe nicht wenn die Datei in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scanne die Datei wie standardmäßig eingestellt ist und stelle fest, ob diese blockiert werden soll, basierend auf dem Scan, aber wenn die Greylist nicht leer ist und der Dateityp nicht in der Greylist ist, behandel die Datei als ob sie in der Blacklist ist, scanne sie nicht aber blockiere sie trotzdem.
+__Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scannen und blockieren Sie die Datei nicht und prüfen Sie nicht, ob sie in der Blacklist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scannen Sie die Datei nicht, blockieren Sie sie aber trotzdem, und prüfen Sie nicht, ob sie in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scannen Sie die Datei normal und entscheiden Sie anhand des Scans, ob sie blockiert werden soll; wenn die Greylist jedoch nicht leer ist und der Dateityp nicht in der Greylist ist, behandeln Sie die Datei wie eine Datei in der Blacklist: Sie scannen sie nicht, blockieren sie aber trotzdem.
 
 ##### „filetype_greylist“ `[string]`
 - Greylist:
 
-__Wie das funktioniert.__ Sofern Ihr System spezielle Dateitypen im Upload erlaubt oder komplett verweigert, so unterteilen Sie diese Dateitypen in Whitelists, Blacklists oder Greylists, um den Scanvorgang zu beschleunigen, indem diese Dateitypen übersprungen werden. Format ist CSV (Komma-getrennte Werte).
+__Wie das funktioniert.__ Wenn Ihr System spezielle Dateitypen beim Upload erlaubt oder komplett verweigert, unterteilen Sie diese Dateitypen in Whitelists, Blacklists oder Greylists, um den Scanvorgang zu beschleunigen, indem diese Dateitypen übersprungen werden. Das Format ist CSV (kommagetrennte Werte).
 
-__Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scanne und blockieren nicht die Datei, und überprüfe nicht wenn die Datei in der Whitelist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scanne nicht die Datei aber blockieren sie trotzdem, und überprüfe nicht wenn die Datei in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scanne die Datei wie standardmäßig eingestellt ist und stelle fest, ob diese blockiert werden soll, basierend auf dem Scan, aber wenn die Greylist nicht leer ist und der Dateityp nicht in der Greylist ist, behandel die Datei als ob sie in der Blacklist ist, scanne sie nicht aber blockiere sie trotzdem.
+__Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist ist, scannen und blockieren Sie die Datei nicht und prüfen Sie nicht, ob sie in der Blacklist oder in der Greylist ist. Wenn der Dateityp in der Blacklist ist, scannen Sie die Datei nicht, blockieren Sie sie aber trotzdem, und prüfen Sie nicht, ob sie in der Greylist ist. Wenn die Greylist leer ist oder wenn die Greylist nicht leer ist und der Dateityp in der Greylist ist, scannen Sie die Datei normal und entscheiden Sie anhand des Scans, ob sie blockiert werden soll; wenn die Greylist jedoch nicht leer ist und der Dateityp nicht in der Greylist ist, behandeln Sie die Datei wie eine Datei in der Blacklist: Sie scannen sie nicht, blockieren sie aber trotzdem.
 
 ##### „check_archives“ `[bool]`
 - Soll der Inhalt von Archiven überprüft werden? False = Nein (keine Überprüfung); True = Ja (wird überprüft) [Standardeinstellung]. Unterstützt: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
@@ -944,16 +944,16 @@ __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist is
 - Maximale Grenze der Rekursionstiefe von Archiven. Standardwert = 3.
 
 ##### „block_encrypted_archives“ `[bool]`
-- Verschlüsselte Archive und andere verschlüsselte Container (wie etwa passwortgeschützte PDF-Dokumente und Microsoft Office-Dokumente) erkennen und blockieren? Denn phpMussel ist nicht in der Lage, die Inhalte von verschlüsselten Archiven und Containern zu scannen. Es ist möglich, dass Verschlüsselung von Angreifern zum Umgehen von phpMussel, Antiviren-Scanner und weiterer solcher Schutzlösungen verwendet wird. Diese zu blockieren könnte dazu beitragen derartige Risiken zu verringern. Wenn sie nicht blockiert sind, wird der Scan als lediglich unvollständig gemeldet. False = Nein; True = Ja [Standardeinstellung].
+- Verschlüsselte Archive und andere verschlüsselte Container (wie etwa passwortgeschützte PDF-Dokumente und Microsoft Office-Dokumente) erkennen und blockieren? phpMussel kann die Inhalte von verschlüsselten Archiven und Containern nicht scannen. Es ist möglich, dass Verschlüsselung von Angreifern eingesetzt wird, um phpMussel, Antivirenscanner und andere solche Schutzlösungen zu umgehen. Diese zu blockieren könnte dazu beitragen, derartige Risiken zu verringern. Wenn sie nicht blockiert werden, wird der Scan als nur teilweise durchgeführt gemeldet. False = Nein; True = Ja [Standardeinstellung].
 
 ##### „max_files_in_archives“ `[int]`
 - Maximale Anzahl Dateien, die aus Archiven gescannt werden sollen, bevor der Scan abgebrochen wird. Standardwert = 0 (kein Maximum).
 
 ##### „max_decompressed_entry_size“ `[string]`
-- Maximale Größe auf die ein einzelnes Inhaltselement entpackt oder decodiert werden darf, wenn phpMussel komprimierte Dateien (wie etwa GZ, BZ, XZ, Zstandard, LZMA, Z und LZF), die Dateien innerhalb von Archiven (wie etwa ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR und AR), sowie die Inhalte von PDF-Dokumenten und OLE-Verbunddateien (wie etwa ältere Microsoft Office-Dokumente) untersucht. TAR-Archive sind nicht betroffen, da ihr Inhalt nicht komprimiert ist. Inhalte die diese Größe überschreiten würden werden bei dieser Größe abgeschnitten. Standardeinstellung = 32MB. Ein Wert von null oder weniger stellt den Standardwert wieder her (es gibt bewusst keine Einstellung für „kein Limit“, da phpMussel dadurch anfällig für sogenannte Dekompressionsbomben wäre). Der Scanvorgang benötigt ein Vielfaches des Arbeitsspeichers der für die zu scannenden Daten selbst erforderlich ist, daher sollte dieser Wert, ähnlich wie bei der Direktive scannable_threshold, nicht mehr als etwa ein Fünftel des PHP zugewiesenen Arbeitsspeichers betragen (phpMussel reduziert das Limit bei Bedarf automatisch, falls PHP nur über wenig Arbeitsspeicher verfügt). Dieser Wert sollte nicht größer als das Gesamtgrößenlimit sein.
+- Maximale Größe, auf die ein einzelnes Inhaltselement entpackt oder decodiert werden darf, wenn phpMussel komprimierte Dateien (wie etwa GZ, BZ, XZ, Zstandard, LZMA, Z und LZF), die Dateien innerhalb von Archiven (wie etwa ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR und AR) sowie die Inhalte von PDF-Dokumenten und OLE-Verbunddateien (wie etwa ältere Microsoft Office-Dokumente) untersucht. TAR-Archive sind nicht betroffen, da ihr Inhalt nicht komprimiert ist. Inhalte, die diese Größe überschreiten würden, werden bei dieser Größe abgeschnitten. Standardeinstellung = 32MB. Ein Wert von null oder weniger stellt den Standardwert wieder her (es gibt bewusst keine Einstellung für „kein Limit“, da phpMussel dadurch anfällig für sogenannte Dekompressionsbomben wäre). Der Scanvorgang benötigt ein Vielfaches des Arbeitsspeichers, der für die zu scannenden Daten selbst erforderlich ist; daher sollte dieser Wert, ähnlich wie bei der Direktive scannable_threshold, nicht mehr als etwa ein Fünftel des PHP zugewiesenen Arbeitsspeichers betragen (phpMussel reduziert das Limit bei Bedarf automatisch, falls PHP nur über wenig Arbeitsspeicher verfügt). Dieser Wert sollte nicht größer als das Gesamtgrößenlimit sein.
 
 ##### „max_decompressed_total_size“ `[string]`
-- Maximale Gesamtgröße die sämtliche aus einem einzelnen Archiv (wie etwa ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR oder AR), PDF-Dokument oder einer OLE-Verbunddatei (etwa einem älteren Microsoft Office-Dokument) extrahierten Inhalte nach der Dekomprimierung oder Dekodierung erreichen dürfen, wenn phpMussel den Inhalt dieser Datei untersucht. Sobald diese Größe erreicht ist, werden keine weiteren Inhalte mehr extrahiert. Standardeinstellung = 128MB. Ein Wert von null oder weniger stellt den Standardwert wieder her. Diese Richtlinie dient dazu zu verhindern, dass eine kleine Datei bei der Dekodierung übermäßig viel Arbeitsspeicher beansprucht. Ähnlich wie das Limit für die Größe von Einträgen wird es automatisch verringert wenn PHP nur noch wenig Arbeitsspeicher zur Verfügung hat.
+- Maximale Gesamtgröße, die sämtliche aus einem einzelnen Archiv (wie etwa ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR oder AR), PDF-Dokument oder einer OLE-Verbunddatei (etwa einem älteren Microsoft Office-Dokument) extrahierten Inhalte nach der Dekomprimierung oder Dekodierung erreichen dürfen, wenn phpMussel den Inhalt dieser Datei untersucht. Sobald diese Größe erreicht ist, werden keine weiteren Inhalte mehr extrahiert. Standardeinstellung = 128MB. Ein Wert von null oder weniger stellt den Standardwert wieder her. Diese Direktive dient dazu zu verhindern, dass eine kleine Datei bei der Dekodierung übermäßig viel Arbeitsspeicher beansprucht. Ähnlich wie das Limit für die Größe von Einträgen wird es automatisch verringert, wenn PHP nur noch wenig Arbeitsspeicher zur Verfügung hat.
 
 ##### „chameleon_from_php“ `[bool]`
 - Suche nach PHP-Headern in Dateien, die weder PHP-Dateien noch erkannte Archive sind. False = Deaktiviert; True = Aktiviert.
@@ -962,7 +962,7 @@ __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist is
 - Eine Liste von Dateierweiterungen, die PHP-Code enthalten dürfen, getrennt durch Kommas. Wenn die PHP-Chameleon-Angriffserkennung aktiviert ist, werden Dateien mit PHP-Code, die Erweiterungen aufweisen, die nicht in dieser Liste enthalten sind, als PHP-Chameleon-Angriffe erkannt.
 
 ##### „chameleon_from_exe“ `[bool]`
-- Suche nach ausführbaren Headern in Dateien, die weder ausführbar noch erkannte Archive sind und nach ausführbaren Dateien, deren Header nicht korrekt sind. False = Deaktiviert; True = Aktiviert.
+- Suche nach ausführbaren Headern in Dateien, die weder ausführbare Dateien noch erkannte Archive sind und nach ausführbaren Dateien, deren Header nicht korrekt sind. False = Deaktiviert; True = Aktiviert.
 
 ##### „chameleon_to_archive“ `[bool]`
 - Identifizieren Sie falsche Header in Archiven und komprimierten Dateien. Unterstützt: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Deaktiviert; True = Aktiviert.
@@ -977,81 +977,81 @@ __Logische Reihenfolge der Verarbeitung.__ Wenn der Dateityp in der Whitelist is
 - Suche nach PDF-Dateien, deren Header nicht korrekt sind. False = Deaktiviert; True = Aktiviert.
 
 ##### „archive_file_extensions“ `[string]`
-- Erkannte Archiv-Dateierweiterungen (Format ist CSV; nur bei Problemen hinzufügen oder entfernen; unnötiges Entfernen könnte Fehlalarme für Archive auslösen, unnötiges Hinzufügen fügt das zur Whitelist hinzu, was vorher als möglicher Angriff definiert wurde; Ändern Sie diese Liste äußerst vorsichtig; Beachten Sie, dass dies keinen Einfluss darauf hat, wozu Archive fähig sind und nicht auf Inhaltsebene analysiert werden können). Diese Liste enthält die Archivformate, die am häufigsten von der Mehrzahl der Systeme und CMS verwendet werden, ist aber absichtlich nicht vollständig.
+- Erkannte Archiv-Dateierweiterungen (Format ist CSV; nur bei Problemen hinzufügen oder entfernen; unnötiges Entfernen könnte Fehlalarme für Archivdateien auslösen, unnötiges Hinzufügen setzt im Wesentlichen das, was zuvor als möglicher Angriff definiert wurde, auf die Whitelist; ändern Sie diese Liste mit Vorsicht; beachten Sie außerdem, dass dies keinen Einfluss darauf hat, welche Archive auf Inhaltsebene analysiert werden können und welche nicht). Diese Liste enthält die Archivformate, die von der Mehrzahl der Systeme und CMS am häufigsten verwendet werden, ist aber absichtlich nicht vollständig.
 
 ##### „block_control_characters“ `[bool]`
-- Sollen Dateien, welche Steuerzeichen (andere als Newline/Zeilenumbruch) enthalten, blockiert werden?Sofern Sie __*NUR*__ reinen Text hochladen, können Sie diese Option aktivieren, um Ihrem System zusätzlichen Schutz zu bieten. Sollten Sie anderes als reinen Text hochladen, werden bei aktivierter Option Fehlalarme ausgelöst. False = Nicht blockieren [Standardeinstellung]; True = Blockieren.
+- Sollen Dateien, welche Steuerzeichen (andere als Newline/Zeilenumbruch) enthalten, blockiert werden? Sofern Sie __*NUR*__ reinen Text hochladen, können Sie diese Option aktivieren, um Ihrem System zusätzlichen Schutz zu bieten. Wenn Sie andere Dateien als reinen Text hochladen, werden bei aktivierter Option Fehlalarme ausgelöst. False = Nicht blockieren [Standardeinstellung]; True = Blockieren.
 
 ##### „corrupted_exe“ `[bool]`
-- Defekte Dateien und Parse-Errors. False = Ignorieren; True = Blockieren [Standardeinstellung]. Soll auf potentiell defekte ausführbare Dateien geprüft und diese blockiert werden? Oftmals (aber nicht immer), wenn bestimmte Aspekte einer PE-Datei beschädigt sind oder nicht korrekt verarbeitet werden können, ist dies ein Hinweis auf eine infizierte Datei. Viele Antiviren-Programme nutzen verschiedene Methoden, um Viren in solchen Dateien zu erkennen, sofern sich der Programmierer eines Virus dieser Tatsache bewußt ist, wird er versuchen, diese Maßnahmen zu verhindern, damit der Virus unentdeckt bleibt.
+- Defekte Dateien und Parse-Fehler. False = Ignorieren; True = Blockieren [Standardeinstellung]. Soll auf potenziell defekte ausführbare Dateien geprüft und sollen diese blockiert werden? Oftmals (aber nicht immer) ist es ein Hinweis auf eine Infektion, wenn bestimmte Aspekte einer PE-Datei beschädigt sind oder nicht korrekt verarbeitet werden können. Viele Antiviren-Programme nutzen verschiedene Methoden, um Viren in solchen Dateien zu erkennen; sofern der Programmierer eines Virus sich dessen bewusst ist, wird er versuchen, diese Maßnahmen zu umgehen, damit der Virus unentdeckt bleibt.
 
 ##### „decode_threshold“ `[string]`
-- Schwelle der Menge der Rohdaten, die durch den Decode-Befehl erkannt werden sollen (sofern während des Scanvorgangs spürbare Performance-Probleme auftreten). Standardeinstellung ist 512KB. Null oder ein Null-Wert deaktiviert die Beschränkung (Entfernen aller solcher Einschränkungen basierend auf die Dateigröße).
+- Schwelle für die Länge der Rohdaten, innerhalb derer Dekodierbefehle erkannt werden sollen (falls beim Scannen spürbare Leistungsprobleme auftreten). Standardeinstellung ist 512KB. Null oder ein Nullwert deaktiviert die Schwelle (entfernt alle solche Einschränkungen auf Grundlage der Dateigröße).
 
 ##### „scannable_threshold“ `[string]`
-- Schwelle der Menge der Rohdaten, die phpMussel lesen und scannen darf (sofern während des Scanvorgangs spürbare Performance-Probleme auftreten). Standardeinstellung ist 32MB. Null oder ein Null-Wert deaktiviert die Beschränkung. Generell sollte dieser Wert nicht kleiner sein als die durchschnittliche Dateigröße von Datei-Uploads, die Sie auf Ihrem Server oder Ihrer Website erwarten, sollte nicht größer sein als die Richtlinie filesize_limit und sollte nicht mehr als ein Fünftel der Gesamtspeicherzuweisung für PHP in der Konfigurationsdatei „php.ini“ sein. Diese Richtlinie verhindert, dass phpMussel zu viel Speicher benutzt (was phpMussel daran hindern würde, einen Scan ab einer bestimmten Dateigröße erfolgreich durchzuführen).
+- Schwelle der Menge der Rohdaten, die phpMussel lesen und scannen darf (sofern während des Scanvorgangs spürbare Performance-Probleme auftreten). Standardeinstellung ist 32MB. Null oder ein Null-Wert deaktiviert die Beschränkung. Generell sollte dieser Wert nicht kleiner sein als die durchschnittliche Dateigröße von Datei-Uploads, die Sie auf Ihrem Server oder Ihrer Website erwarten, sollte nicht größer sein als die Direktive filesize_limit und sollte nicht mehr als ein Fünftel der Gesamtspeicherzuweisung für PHP in der Konfigurationsdatei „php.ini“ sein. Diese Direktive verhindert, dass phpMussel zu viel Speicher benutzt (was phpMussel daran hindern würde, einen Scan ab einer bestimmten Dateigröße erfolgreich durchzuführen).
 
 ##### „allow_leading_trailing_dots“ `[bool]`
-- Erlaube führende und nachfolgende Punkte in Dateinamen? Dies kann manchmal verwendet werden, um Dateien auszublenden oder um einige Systeme dazu zu bringen, Directory Traversal zuzulassen. False = Nicht erlauben [Standardeinstellung]. True = Erlauben.
+- Führende und nachfolgende Punkte in Dateinamen erlauben? Dies kann manchmal verwendet werden, um Dateien auszublenden oder um einige Systeme dazu zu bringen, Directory Traversal zuzulassen. False = Nicht erlauben [Standardeinstellung]. True = Erlauben.
 
 ##### „block_macros“ `[bool]`
-- Versuchen Sie, alle Dateien die Makros enthalten zu blockieren? Einige Arten von Dokumenten und Tabellen können ausführbare Makros enthalten und somit einen gefährlichen potenziellen Malware-Vektor darstellen. False = Nicht blockieren [Standardeinstellung]; True = Blockieren.
+- Versuchen Sie, alle Dateien, die Makros enthalten, zu blockieren? Einige Arten von Dokumenten und Tabellen können ausführbare Makros enthalten und somit einen gefährlichen potenziellen Malware-Vektor darstellen. False = Nicht blockieren [Standardeinstellung]; True = Blockieren.
 
 ##### „only_allow_images“ `[bool]`
-- Wenn auf true gesetzt, alle vom Scanner gefundenen Dateien die keine Bilder sind, werden sofort markiert, ohne gescannt zu werden. Dies kann in einigen Fällen hilfreich sein für die Durchführung eines Scans erforderliche Zeit zu verkürzen. Standardmäßig auf false gesetzt.
+- Wenn auf true gesetzt, werden alle vom Scanner gefundenen Dateien, die keine Bilder sind, sofort markiert, ohne gescannt zu werden. Dies kann in einigen Fällen nützlich sein, um die für die Durchführung eines Scans erforderliche Zeit zu verkürzen. Standardmäßig auf false gesetzt.
 
 ##### „entropy_limit“ `[float]`
-- Die Entropielimit für Signaturen die normalisierte Daten verwenden (der standardwert ist 7.7). In diesem Kontext wird Entropie als die Shannon-Entropie des Inhalts der gescannten Datei definiert. Wenn sowohl das Entropielimit als auch das Entropiedateigrößenlimit überschritten werden, um das Risiko Falsch-Positiver zu verringern werden einige Signaturen die normalisierte Daten verwenden ignoriert.
+- Das Entropielimit für Signaturen, die normalisierte Daten verwenden (der Standardwert ist 7.7). In diesem Kontext wird Entropie als die Shannon-Entropie des Inhalts der gescannten Datei definiert. Wenn sowohl das Entropielimit als auch das Entropiedateigrößenlimit überschritten werden, werden einige Signaturen, die normalisierte Daten verwenden, ignoriert, um das Risiko von Fehlalarmen zu verringern.
 
 ##### „entropy_filesize_limit“ `[string]`
-- Die Entropiedateigrößenlimit für Signaturen die normalisierte Daten verwenden (der standardwert ist 256KB). Wenn sowohl das Entropielimit als auch das Entropiedateigrößenlimit überschritten werden, um das Risiko Falsch-Positiver zu verringern werden einige Signaturen die normalisierte Daten verwenden ignoriert.
+- Das Entropiedateigrößenlimit für Signaturen, die normalisierte Daten verwenden (der Standardwert ist 256KB). Wenn sowohl das Entropielimit als auch das Entropiedateigrößenlimit überschritten werden, werden einige Signaturen, die normalisierte Daten verwenden, ignoriert, um das Risiko von Fehlalarmen zu verringern.
 
 #### „quarantine“ (Kategorie)
 Konfiguration für die Quarantäne.
 
 ##### „quarantine_key“ `[string]`
-- phpMussel kann blockierte Datei-Uploads unter Quarantäne isolieren, sofern Sie dies tun wollen. Nutzer, die nur daran interessiert sind, ihre Webauftritte oder ihre Hosting-Umgebung zu schützen ohne das Interesse, die markierten Dateien weitergehend zu untersuchen, sollten diese Funktionalität deaktivieren, Nutzer, die diese Dateien zur Ananlyse auf Malware o.ä. benötigen, sollten diese Funktion aktivieren. Die Isolation von markierten Dateien kann manchmal auch bei der Fehlersuche von Fehlalarmen helfen, wenn dies häufiger bei Ihnen auftritt. Um die Quarantänefunktion zu deaktivieren, lassen Sie die Richtlinie `quarantine_key` leer oder löschen Sie den Inhalt dieser Richtlinie, wenn sie nicht bereits leer ist. Um die Quarantänefunktion zu aktivieren, geben Sie einen Wert ein. Der `quarantine_key` ist ein wichtiges Sicherheitsmerkmal der Quarantänfunktionen, um zu verhindern, dass die Quarantänefunktionen einem Exploit ausgesetzt wird und gespeicherte Daten in der Quarantäneumgebung ausgeführt werden können. Der Wert des `quarantine_key` sollte so behandelt werden, wie Ihre Passwörter: Je länger, desto besser, und halten Sie sie geheim. Optimal in Verbindung mit `delete_on_sight`.
+- phpMussel kann blockierte Datei-Uploads unter Quarantäne isolieren, sofern Sie dies tun wollen. Benutzer, die nur daran interessiert sind, ihre Webauftritte oder ihre Hosting-Umgebung ohne das Interesse an einer weitergehenden Untersuchung der markierten Dateien zu schützen, sollten diese Funktionalität deaktivieren; Benutzer, die diese Dateien zur Analyse von Malware o.ä. benötigen, sollten diese Funktion aktivieren. Die Isolation von markierten Dateien kann manchmal auch bei der Fehlersuche von Fehlalarmen helfen, wenn dies bei Ihnen häufiger auftritt. Um die Quarantänefunktion zu deaktivieren, lassen Sie die Direktive `quarantine_key` leer oder löschen Sie den Inhalt dieser Direktive, wenn er nicht bereits leer ist. Um die Quarantänefunktion zu aktivieren, geben Sie einen Wert ein. Der `quarantine_key` ist ein wichtiges Sicherheitsmerkmal der Quarantänefunktionen, um zu verhindern, dass die Quarantänefunktionen einem Exploit ausgesetzt werden und gespeicherte Daten in der Quarantäneumgebung ausgeführt werden können. Der Wert des `quarantine_key` sollte so behandelt werden wie Ihre Passwörter: Je länger, desto besser, und halten Sie ihn geheim. Optimal in Verbindung mit `delete_on_sight`.
 
 ##### „quarantine_max_filesize“ `[string]`
-- Die maximal zulässige Dateigröße von Dateien, die in der Quarantäne isoliert werden sollen. Dateien, die größer sind als der angegebene Wert, werden NICHT im Quarantäneverzeichnis gespeichert. Diese Richtlinie ist wichtig, um es einem potentiellen Angreifer zu erschweren, die Quarantäne -und somit Ihren zugesicherten Speicher auf Ihrem Hostservice- mit unerwünschten Daten zu überfluten. Standardeinstellung = 2MB.
+- Die maximal zulässige Dateigröße von Dateien, die in der Quarantäne isoliert werden sollen. Dateien, die größer sind als der angegebene Wert, werden NICHT im Quarantäneverzeichnis gespeichert. Diese Direktive ist wichtig, um es einem potenziellen Angreifer zu erschweren, die Quarantäne – und somit den Ihnen zugesicherten Speicher auf Ihrem Hosting-Service – mit unerwünschten Daten zu überfluten. Standardeinstellung = 2MB.
 
 ##### „quarantine_max_usage“ `[string]`
-- Die maximal zulässige Speichernutzung der Quarantäne. Erreicht die Geamtgröße der Dateien in der Quarantäne diesen Wert, werden die ältesten Dateien in der Quarantäne gelöscht, bis der Wert unterschritten wird. Diese Richtlinie ist wichtig, um es einem potentiellen Angreifer zu erschweren, die Quarantäne -und somit Ihren zugesicherten Speicher auf Ihrem Hostservice- mit unerwünschten Daten zu überfluten. Standardwert = 64MB.
+- Die maximal zulässige Speichernutzung der Quarantäne. Erreicht die Gesamtgröße der Dateien in der Quarantäne diesen Wert, werden die ältesten Dateien in der Quarantäne gelöscht, bis der Wert unterschritten wird. Diese Direktive ist wichtig, um es einem potenziellen Angreifer zu erschweren, die Quarantäne – und somit den Ihnen zugesicherten Speicher auf Ihrem Hosting-Service – mit unerwünschten Daten zu überfluten. Standardwert = 64MB.
 
 ##### „quarantine_max_files“ `[int]`
 - Die maximale Anzahl von Dateien, die in der Quarantäne vorhanden sein können. Wenn neue Dateien zur Quarantäne hinzugefügt werden, werden alte Dateien gelöscht, wenn diese Anzahl überschritten wird, bis der Rest diese Nummer nicht mehr überschreitet. Standardwert = 100.
 
 #### „virustotal“ (Kategorie)
-Konfiguration für die Integration von Virus Total.
+Konfiguration für die Integration von VirusTotal.
 
 ##### „vt_public_api_key“ `[string]`
-- Optional, phpMussel kann Dateien mit der Virus Total API scannen, um einen noch besseren Schutz gegen Viren, Trojaner, Malware und andere Bedrohungen zu bieten. Standardmäßig ist das Scannen von Dateien mit der Virus Total API deaktiviert. Um es zu aktivieren, wird ein API Schlüssel von Virus Total benötigt. Wegen dem großen Vorteil den dir das bietet, empfehle ich die Aktivierung. Bitte sei dir bewusst, um die Virus Total API zu nutzen, dass du deren Nutzungsbedingungen zustimmen und dich an alle Richtlinien halten musst, wie es in der Virus Total Dokumentation beschrieben ist! Du darfst diese Integrations-Funktion nicht verwenden AUSSER: Du hast die Nutzungsbedingungen von Virus Total und der API gelesen und stimmst diesen zu. Du hast, zu einem Minimum, das Vorwort von der Virus Total Public API Dokumentation gelesen und verstanden (alles nach „Virus Total Public API v2.0“ aber vor „Contents“).
+- Optional, phpMussel kann Dateien mit der VirusTotal-API scannen, um einen noch besseren Schutz gegen Viren, Trojaner, Malware und andere Bedrohungen zu bieten. Standardmäßig ist das Scannen von Dateien mit der VirusTotal-API deaktiviert. Um es zu aktivieren, wird ein API-Schlüssel von VirusTotal benötigt. Wegen des großen Vorteils, den Ihnen das bietet, empfehle ich die Aktivierung. Bitte beachten Sie jedoch, dass Sie die VirusTotal-API nur nutzen dürfen, wenn Sie deren Nutzungsbedingungen __*akzeptieren*__ und alle Richtlinien __*einhalten*__, die in der VirusTotal-Dokumentation beschrieben sind! Sie dürfen diese Integrationsfunktion nur verwenden, wenn Sie die Nutzungsbedingungen von VirusTotal und der API gelesen haben und ihnen zustimmen und wenn Sie mindestens das Vorwort der VirusTotal Public API-Dokumentation (alles nach „VirusTotal Public API v2.0“ aber vor „Contents“) gelesen haben und verstehen.
 
 Siehe auch:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
 ##### „vt_suspicion_level“ `[int]`
-- phpMussel wird standardmäßig die mit der Virus Total API zu scannenden Dateien auf Dateien eisnchränken, die es als „verdächtig“ betrachtet. Du kannst optional diese Einschränkung durch Änderung des Wertes der `vt_suspicion_level` Direktive anpassen.
+- phpMussel wird standardmäßig die mit der VirusTotal-API zu scannenden Dateien auf Dateien einschränken, die es als „verdächtig“ betrachtet. Sie können diese Einschränkung optional anpassen, indem Sie den Wert der `vt_suspicion_level`-Direktive ändern.
 
 ```
 vt_suspicion_level
-├─0 ("Scannen nur Dateien mit heuristischem Gewicht."): Dateien werden nur gescannt wenn sie ein heuristisches Gewicht haben.
-│ Heuristisches Gewicht kann aus Signaturen entstehen die gemeinsame
-│ Fingerabdrücke erfassen, die eine Infektion nahelegen aber keine Infektion
-│ garantieren. Für Ergebnissen die einen Verdacht rechtfertigen aber keine
-│ Gewissheit geben, kann die Lookup dazu dienen eine zweite Meinung dienen.
-├─1 ("Scannen Dateien mit heuristischem Gewicht, ausführbare Dateien, und Dateien die möglicherweise ausführbare Daten enthalten."): Beispiele für ausführbare Dateien, und Dateien die möglicherweise
-│ ausführbare Daten enthalten, umfassen Windows PE-Dateien, Linux
-│ ELF-Dateien, Mach-O-Dateien, DOCX-Dateien, ZIP-Dateien, usw.
-└─2 (Scannen alle Dateien.)
+├─0 ("Nur Dateien mit heuristischem Gewicht scannen."): Dateien werden nur gescannt, wenn sie ein heuristisches Gewicht haben.
+│ Heuristisches Gewicht kann aus Signaturen entstehen, die gemeinsame
+│ Fingerabdrücke erfassen, die eine Infektion nahelegen, aber keine Infektion
+│ garantieren. Bei Ergebnissen, die einen Verdacht rechtfertigen, aber keine
+│ Gewissheit geben, kann die Abfrage als zweite Meinung dienen.
+├─1 ("Dateien mit heuristischem Gewicht, ausführbare Dateien und Dateien, die möglicherweise ausführbare Daten enthalten, scannen."): Beispiele für ausführbare Dateien und Dateien, die möglicherweise
+│ ausführbare Daten enthalten, sind Windows PE-Dateien, Linux ELF-Dateien,
+│ Mach-O-Dateien, DOCX-Dateien, ZIP-Dateien usw.
+└─2 (Alle Dateien scannen.)
 ```
 
 ##### „vt_weighting“ `[int]`
-- Soll phpMussel die Ergebnisse des Scans mit der Virus Total API als Erkennungen oder Erkennungs-Gewichtung anwenden? Diese Direktive existiert, weil das Scannen einer Datei mit mehreren Engines (wie es Virus Total macht) in einer höheren Erkennungsrate resultieren sollte (und somit eine größere Anzahl schädlicher Dateien erwischt werden), dies kann aber zu in einer höheren Anzahl von Falschmeldungen führen. Unter manchen Umständen würden die Ergebnisse des Scans besser als Vertrauens-Wert als ein eindeutiges Ergebnis verwendet werden. Wenn der Wert 0 verwendet wird, werden die Ergebnisse des Scans als Erkennungen angewendet und somit wird phpMussel, falls irgendeine von Virus Total verwendete Engine die gescannte Datei als schädlich markiert, die Datei als schädlich betrachten. Wird ein anderer Wert verwendet, werden die Ergebnisse des Scans mit der Virus Total API als Erkennungs-Gewichtung angewendet. Die Anzahl der von Virus Total verwendeten Engines, welche die Datei als schädlich markieren, wird als Vertrauens-Wert (oder Erkennungs-Gewichtung) dienen, ob die gescannte Datei von phpMussel als schädlich angesehen werden soll (der verwendete Wert wird den Mindest-Vertrauens-Wert oder erforderliche Gewichtung repräsentieren, um als schädlich angesehen zu werden. Standardmäßig der Wert 0 verwendet.
+- Soll phpMussel die Ergebnisse des Scans mit der VirusTotal-API als Erkennungen oder als Erkennungs-Gewichtung anwenden? Diese Direktive existiert, weil das Scannen einer Datei mit mehreren Engines (wie es VirusTotal macht) zu einer höheren Erkennungsrate führen sollte (und somit eine größere Anzahl schädlicher Dateien erwischt werden), aber auch zu einer höheren Anzahl von Fehlalarmen führen kann. Unter manchen Umständen ist es besser, die Ergebnisse des Scans als Vertrauenswert statt als eindeutiges Ergebnis zu verwenden. Wenn der Wert 0 verwendet wird, werden die Ergebnisse des Scans als Erkennungen angewendet; falls irgendeine von VirusTotal verwendete Engine die gescannte Datei als schädlich markiert, betrachtet phpMussel die Datei als schädlich. Wird ein anderer Wert verwendet, werden die Ergebnisse des Scans mit der VirusTotal-API als Erkennungs-Gewichtung angewendet. Die Anzahl der von VirusTotal verwendeten Engines, welche die Datei als schädlich markieren, dient dann als Vertrauenswert (oder Erkennungs-Gewichtung) dafür, ob die gescannte Datei von phpMussel als schädlich angesehen werden soll (der verwendete Wert repräsentiert den Mindest-Vertrauenswert oder die erforderliche Gewichtung, um als schädlich angesehen zu werden). Standardmäßig wird der Wert 0 verwendet.
 
 ##### „vt_quota_rate“ `[int]`
-- Laut der Virus Total API Dokumentation, „ist diese auf 4 Anfragen irgendeiner Art in einer 1 Minuten Zeitspanne limitiert. Falls du einen Honeyclient, Honeypot oder einen andere Automatisierung verwendest, was etwas zu VirusTotal beiträgt und nicht nur Berichte abruft, bist du für ein höheres Limit berechtigt“. Standardmäßig wird sich phpMussel strikt daran halten, da aber diese Limits erhöht werden können, stehen dir diese zwei Direktiven zur Verfügung um phpMussel anzuweisen, an welches Limit es sich halten soll. Außer du bist dazu aufgefordert, ist es nicht empfohlen diese Werte zu erhöhen. Solltest du aber Probleme bezogen auf das Erreichen des Limits haben, __*SOLLTE*__ das Verringern dieser Werte manchmal helfen. Dein Limit wird festgelegt als `vt_quota_rate` Anfragen jeder Art in jeder `vt_quota_time` Minuten Zeitspanne.
+- Laut der VirusTotal-API-Dokumentation „ist diese auf höchstens 4 Anfragen jeglicher Art in einem Zeitraum von 1 Minute limitiert. Falls Sie einen Honeyclient, Honeypot oder eine andere Automatisierung betreiben, die VirusTotal Ressourcen bereitstellt und nicht nur Berichte abruft, haben Sie Anspruch auf ein höheres Anfragelimit“. Standardmäßig hält sich phpMussel strikt an diese Grenzwerte; da diese Limits jedoch erhöht werden können, stehen Ihnen diese zwei Direktiven zur Verfügung, um phpMussel anzuweisen, an welches Limit es sich halten soll. Sofern Sie nicht dazu aufgefordert wurden, ist es nicht empfohlen, diese Werte zu erhöhen. Sollten Sie jedoch Probleme beim Erreichen des Limits haben, __*KANN*__ das Verringern dieser Werte manchmal helfen. Ihr Limit wird festgelegt als `vt_quota_rate` Anfragen jeglicher Art in jedem `vt_quota_time`-Minuten-Zeitraum.
 
 ##### „vt_quota_time“ `[int]`
 - (Siehe Beschreibung oben).
@@ -1066,10 +1066,10 @@ Siehe auch:
 - [Google API Console](https://console.developers.google.com/)
 
 ##### „maximum_api_lookups“ `[int]`
-- Die maximal erlaubte Anzahl von API-Abfragen die bei jedem Scan-Durchgang durchgeführt werden. Weil jede zusätzliche API-Abfrage die Zeit für einen Scan-Durchgang erhöht, wollen Sie unter Umständen ein Limit festlegen, um den gedamten Scan-Prozess zu beschleunigen. Wenn 0 eingestellt wird, wird kein Limit angewendet. Standardmäßig ist der Wert auf 10 gesetzt.
+- Die maximal erlaubte Anzahl von API-Abfragen die bei jedem Scan-Durchgang durchgeführt werden. Weil jede zusätzliche API-Abfrage die Zeit für einen Scan-Durchgang erhöht, wollen Sie unter Umständen ein Limit festlegen, um den gesamten Scan-Prozess zu beschleunigen. Wenn 0 eingestellt wird, wird kein Limit angewendet. Standardmäßig ist der Wert auf 10 gesetzt.
 
 ##### „maximum_api_lookups_response“ `[bool]`
-- Was soll passieren, wenn die maximale Anzahl der erlaubten API-Abfragen erreicht wird? False = Nichts (Verarbeitung fortführen) [Standardeinstellung]; True = Markiere/blockiere die Datei.
+- Was soll passieren, wenn die maximale Anzahl der erlaubten API-Abfragen erreicht wird? False = Nichts (Verarbeitung fortführen) [Standardeinstellung]; True = Datei markieren/blockieren.
 
 ##### „cache_time“ `[int]`
 - Wie lange (in Sekunden) sollen die Ergebnisse von API-Abfragen zwischengespeichert werden? Standardeinstellung ist 3600 Sekunden (1 Stunde).
@@ -1084,7 +1084,7 @@ Konfiguration für gesetzliche Anforderungen.
 - Die Adresse der relevanten Datenschutzbestimmungen, die in der Fußzeile aller generierten Seiten angezeigt werden soll. Geben Sie eine URL ein, oder lassen Sie sie leer, um sie zu deaktivieren.
 
 #### „supplementary_cache_options“ (Kategorie)
-Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann dazu führen, dass Sie ausgeloggt werden.
+Zusätzliche Cache-Optionen. Hinweis: Das Ändern dieser Werte kann dazu führen, dass Sie abgemeldet werden.
 
 ##### „prefix“ `[string]`
 - Dieser Wert hier wird zu allen Cache-Eintragsschlüsseln vorangestellt. Standardeinstellung = „phpMussel_“. Wenn mehrere Installationen auf demselben Server vorhanden sind, kann dies nützlich sein, um ihre Caches getrennt zu halten.
@@ -1232,16 +1232,16 @@ theme_mode
 - Schriftvergrößerung. Standardeinstellung = 1.
 
 ##### „custom_header“ `[string]`
-- Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte oder Ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen oder Ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 #### „web“ (Kategorie)
 Konfiguration für den Upload-Handler.
 
 ##### „uploads_log“ `[string]`
-- Wo sollen alle blockierten Uploads protokolliert werden. Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
+- Wo sollen alle blockierten Uploads protokolliert werden? Geben Sie einen Dateinamen an oder lassen Sie die Option zum Deaktivieren leer.
 
 Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinformationen hinzufügen, indem Sie Platzhalter für das Zeitformat verwenden. Verfügbare Platzhalter für Zeitformate werden bei <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> angezeigt.
 
@@ -1249,16 +1249,16 @@ Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinfo
 - Zurückgegebener 403-HTTP-Header bei einem blockierten Dateiupload. False = Nein (200); True = Ja (403) [Standardeinstellung].
 
 ##### „unsupported_media_type_header“ `[bool]`
-- Sollte phpMussel 415 Header senden, wenn Uploads aufgrund von Dateitypen auf der schwarzen Liste blockiert werden? Wenn true, ersetzt diese Einstellung `forbid_on_block`. False = Nein [Standardeinstellung]; True = Ja.
+- Sollte phpMussel 415 Header senden, wenn Uploads aufgrund von Dateitypen auf der Blacklist blockiert werden? Wenn true, überschreibt diese Einstellung `forbid_on_block`. False = Nein [Standardeinstellung]; True = Ja.
 
 ##### „max_uploads“ `[int]`
-- Maximale erlaubte Anzahl zu überprüfender Dateien während eines Dateiuploads bevor der Scan abgebrochen und der Nutzer darüber informiert wird, dass er zu viele Dateien auf einmal hochgeladen hat. Bietet einen Schutz gegen den theoretischen Angriff eines DDoS auf Ihr System oder CMS, indem der Angreifer phpMussel überlastet und den PHP-Prozess zum Stillstand bringt. Empfohlen: 10. Sie können den Wert abhängig von Ihrer Hardware erhöhen oder senken. Beachten Sie, dass dieser Wert nicht den Inhalt von Archiven berücksichtigt.
+- Maximale erlaubte Anzahl zu überprüfender Dateien während eines Dateiuploads, bevor der Scan abgebrochen und der Benutzer darüber informiert wird, dass zu viele Dateien auf einmal hochgeladen wurden. Bietet einen Schutz gegen einen theoretischen DDoS-Angriff auf Ihr System oder CMS, indem der Angreifer phpMussel überlastet und den PHP-Prozess zum Stillstand bringt. Empfohlen: 10. Sie können den Wert abhängig von Ihrer Hardware erhöhen oder senken. Beachten Sie, dass dieser Wert nicht den Inhalt von Archiven berücksichtigt.
 
 ##### „ignore_upload_errors“ `[bool]`
-- Diese Direktive sollte generell AUS geschaltet bleiben sofern es nicht für die korrekte Funktion von phpMussel auf Ihrem System benötigt wird. Normalerweise, sobald phpMussel bei AUS geschalteter Direktive ein Element in `$_FILES` array() erkennt, wird es beginnen, die Dateien, die diese Elemente repräsentieren, zu überprüfen, sollten diese Elemente leer sein, gibt phpMussel eine Fehlermeldung zurück. Dies ist das normale Verhalten von phpMussel. Bei einigen CMS werden allerdings als normales Verhalten leere Elemente in `$_FILES` zurückgegeben oder Fehlermeldungen ausgelöst, sobald sich dort keine leeren Elemente befinden, in diesem Fall tritt ein Konflikt zwischen dem normalen Verhalten von phpMussel und dem CMS auf. Sollte eine solche Konstellation bei Ihrem CMS zutreffen, so stellen Sie diese Option AN, phpMussel wird somit nicht nach leeren Elementen suchen, Sie bei einem Fund ignorieren und keine zugehörigen Fehlermeldungen ausgeben, der Request zum Seitenaufruf kann somit fortgesetzt werden. False = AUS/OFF; True = AN/ON.
+- Diese Direktive sollte generell AUS geschaltet bleiben, sofern sie nicht für die korrekte Funktion von phpMussel auf Ihrem System benötigt wird. Normalerweise beginnt phpMussel, sobald es bei AUS geschalteter Direktive ein Element im `$_FILES`-Array erkennt, die Dateien zu überprüfen, die diese Elemente repräsentieren; sind diese Elemente leer, gibt phpMussel eine Fehlermeldung zurück. Dies ist das normale Verhalten von phpMussel. Bei einigen CMS werden jedoch als normales Verhalten leere Elemente in `$_FILES` zurückgegeben oder Fehlermeldungen ausgelöst, sobald sich dort keine leeren Elemente befinden; in diesem Fall tritt ein Konflikt zwischen dem normalen Verhalten von phpMussel und dem CMS auf. Trifft eine solche Konstellation auf Ihr CMS zu, stellen Sie diese Option AN: phpMussel sucht dann nicht nach leeren Elementen, ignoriert diese bei einem Fund und gibt keine zugehörigen Fehlermeldungen aus; die Anfrage kann somit fortgesetzt werden. False = AUS/OFF; True = AN/ON.
 
 ##### „theme“ `[string]`
-- Thema für Blockereignisse zu verwenden.
+- Für Blockereignisse zu verwendendes Thema.
 
 ```
 theme
@@ -1274,7 +1274,7 @@ theme
 ```
 
 ##### „theme_mode“ `[string]`
-- Der Modus für das Thema für Blockereignisse zu verwenden.
+- Der Modus, der für das Thema für Blockereignisse verwendet werden soll.
 
 ```
 theme_mode
@@ -1286,10 +1286,10 @@ theme_mode
 - Schriftvergrößerung. Standardeinstellung = 1.
 
 ##### „custom_header“ `[string]`
-- Als HTML ganz am Anfang aller "Upload verweigert"-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller „Upload verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Als HTML ganz am Unten aller "Upload verweigert"-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller „Upload verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 #### „phpmailer“ (Kategorie)
 Konfiguration für PHPMailer (wird für die Zwei-Faktor-Authentifizierung und für E-Mail-Benachrichtigungen verwendet).
@@ -1309,10 +1309,10 @@ Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinfo
 - Wenn Sie diese Direktive auf `true` setzen, wird PHPMailer angewiesen, den normalen Authentifizierungsprozess zu überspringen, der normalerweise beim Senden von E-Mails über SMTP auftritt. Dies sollte vermieden werden, da das Überspringen dieses Prozesses ausgehende E-Mails MITM-Angriffen aussetzen kann. Dies kann jedoch in Fällen erforderlich sein, in denen dieser Prozess die Verbindung von PHPMailer zu einem SMTP-Server verhindert.
 
 ##### „host“ `[string]`
-- Der SMTP-Host zum Senden von ausgehende E-Mails.
+- Der SMTP-Host zum Senden ausgehender E-Mails.
 
 ##### „port“ `[int]`
-- Die Portnummer zum Senden von ausgehende E-Mails. Standardeinstellung = 587.
+- Die Portnummer zum Senden ausgehender E-Mails. Standardeinstellung = 587.
 
 ##### „smtp_secure“ `[string]`
 - Das Protokoll zum Senden von E-Mails über SMTP (TLS oder SSL).
@@ -1325,7 +1325,7 @@ smtp_secure
 ```
 
 ##### „smtp_auth“ `[bool]`
-- Diese Direktive bestimmt, ob SMTP-Sitzungen authentifiziert werden sollen (sollte normalerweise in Ruhe gelassen werden).
+- Diese Direktive bestimmt, ob SMTP-Sitzungen authentifiziert werden sollen (sollte normalerweise unverändert bleiben).
 
 ##### „username“ `[string]`
 - Der Benutzername zum Senden von E-Mails über SMTP.
@@ -1343,7 +1343,7 @@ smtp_secure
 - Die Antwortadresse, die beim Senden von E-Mails über SMTP verwendet werden soll.
 
 ##### „add_reply_to_name“ `[string]`
-- Der Name für der Antwort, die beim Senden von E-Mails über SMTP verwendet werden soll.
+- Der Antwortname, der beim Senden von E-Mails über SMTP verwendet werden soll.
 
 ---
 
@@ -1999,4 +1999,4 @@ Alternativ gibt es bei Wikipedia einen kurzen (nicht maßgeblichen) Überblick �
 ---
 
 
-Zuletzt aktualisiert: 29. Dezember 2026 (2026.12.29).
+Zuletzt aktualisiert: 1. Januar 2027 (2027.01.01).
