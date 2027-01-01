@@ -610,33 +610,33 @@ Configurazione (v3)
 Configurazione generale (eventuali direttive di configurazione di base non appartenenti ad altre categorie).
 
 ##### "scan_log" `[string]`
-- Il nome del file per registrare tutti i risultati di la scansione. Specificare un nome del file, o lasciare vuoto per disattivarlo.
+- Il nome del file in cui registrare tutti i risultati della scansione. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "scan_log_serialized" `[string]`
-- Il nome del file per registrare tutti i risultati di la scansione (utilizzando un formato serializzato). Specificare un nome del file, o lasciare vuoto per disattivarlo.
+- Il nome del file in cui registrare tutti i risultati della scansione (utilizzando un formato serializzato). Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "error_log" `[string]`
-- Un file per la registrazione di eventuali errori non fatali rilevati. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per la registrazione di eventuali errori non fatali rilevati. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "outbound_request_log" `[string]`
-- Un file per la registrazione dei risultati di eventuali richieste in uscita. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per la registrazione dei risultati di eventuali richieste in uscita. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "truncate" `[string]`
-- Troncare i file di log quando raggiungono una determinata dimensione? Il valore è la dimensione massima in B/KB/MB/GB/TB che un file di log può crescere prima di essere troncato. Il valore predefinito di 0KB disattiva il troncamento (i file di log possono crescere indefinitamente). Nota: Si applica ai singoli file di log! La dimensione dei file di log non viene considerata collettivamente.
+- Troncare i file di log quando raggiungono una determinata dimensione? Il valore è la dimensione massima in B/KB/MB/GB/TB che un file di log può raggiungere prima di essere troncato. Il valore predefinito di 0KB disabilita il troncamento (i file di log possono crescere indefinitamente). Nota: si applica ai singoli file di log! La dimensione dei file di log non viene considerata collettivamente.
 
 ##### "log_rotation_limit" `[int]`
-- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare il limite desiderato. Un valore di 0 disabiliterà la rotazione dei log.
+- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui è possibile specificare il limite desiderato. Un valore pari a 0 disabilita la rotazione dei log.
 
 ##### "log_rotation_action" `[string]`
-- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui puoi specificare l'azione desiderata.
+- La rotazione dei log limita il numero di file di log che dovrebbero esistere in qualsiasi momento. Quando vengono creati nuovi file di log, se il numero totale di file di log supera il limite specificato, verrà eseguita l'azione specificata. Qui è possibile specificare l'azione desiderata.
 
 ```
 log_rotation_action
@@ -645,7 +645,7 @@ log_rotation_action
 ```
 
 ##### "timezone" `[string]`
-- Serve a specificare il fuso orario da utilizzare (per esempio, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, ecc.). Specifica "SYSTEM" per consentire a PHP di gestirlo automaticamente.
+- Serve a specificare il fuso orario da utilizzare (per esempio, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Specificare "SYSTEM" per consentire a PHP di gestirlo automaticamente.
 
 ```
 timezone
@@ -658,7 +658,7 @@ timezone
 - Scostamento del fuso orario in minuti.
 
 ##### "time_format" `[string]`
-- Il formato della data/ora di notazione usata da phpMussel. Ulteriori opzioni possono essere aggiunti su richiesta.
+- Il formato di notazione di data/ora usato da phpMussel. Ulteriori opzioni possono essere aggiunte su richiesta.
 
 ```
 time_format
@@ -749,13 +749,13 @@ __*Segnaposto – Spiegazione – Esempio basato sul 2024-04-30T18:27:49+08:00.*
 `{h}` – L'ora (utilizza il formato 24 ore) – Per esempio, 18.<br />
 `{ii}` – I minuti con gli zeri iniziali – Per esempio, 27.<br />
 `{i}` – I minuti – Per esempio, 27.<br />
-`{ss}` – Il secondo con zeri iniziali – Per esempio, 49.<br />
+`{ss}` – Il secondo con gli zeri iniziali – Per esempio, 49.<br />
 `{s}` – Il secondo – Per esempio, 49.<br />
 `{tz}` – Il fuso orario (senza i due punti) – Per esempio, +0800.<br />
 `{t:z}` – Il fuso orario (con i due punti) – Per esempio, +08:00.
 
 ##### "ipaddr" `[string]`
-- Dove trovare l'indirizzo IP da cui proviene la richiesta? Utile per servizi come Cloudflare. Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non ne comprendi le conseguenze.
+- Dove trovare l'indirizzo IP delle richieste in arrivo? Utile per servizi come Cloudflare. Predefinito = REMOTE_ADDR. AVVISO: non modificare questa direttiva se non se ne comprendono le conseguenze.
 
 ```
 ipaddr
@@ -769,13 +769,13 @@ ipaddr
 └─…Altro
 ```
 
-Guarda anche:
+Vedere anche:
 - [NGINX Reverse Proxy](https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/)
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### "delete_on_sight" `[bool]`
-- Abilitando questa opzione sarà istruirà lo script per tentare immediatamente eliminare qualsiasi file trovato durante scansioni che corrisponde a qualsiasi i criteri di rilevazione, attraverso le firme o altrimenti. I file determinati ad essere "pulito" non verranno toccati. Nel caso degli archivi, l'intero archivio verrà eliminato (indipendentemente se il file all'origine è soltanto uno dei vari file contenuti all'interno dell'archivio o non). Nel caso di file caricamente scansione, solitamente, non è necessario attivare questa opzione, perché solitamente, PHP sarà automaticamente eliminerà il contenuto della cache quando l'esecuzione è terminata, il che significa che lo farà solitamente eliminare tutti i file caricati tramite al server tranne ciò che già è spostato, copiato o cancellato. L'opzione viene aggiunto qui come ulteriore misura di sicurezza per coloro le cui copie di PHP non sempre comportarsi nel previsto modo. False = Dopo la scansione, lasciare il file solo [Predefinito]; True = Dopo la scansione, se non pulite, immediatamente eliminarlo.
+- Abilitando questa direttiva, lo script tenterà di eliminare immediatamente qualsiasi file caricato e analizzato che corrisponda a qualsiasi criterio di rilevazione, tramite firme o altro. I file determinati come "puliti" non verranno toccati. Nel caso degli archivi, verrà eliminato l'intero archivio, indipendentemente dal fatto che il file non pulito sia solo uno dei vari file contenuti nell'archivio. Per la scansione dei caricamenti di file di solito non è necessario abilitare questa direttiva, perché PHP di solito elimina automaticamente il contenuto della propria cache al termine dell'esecuzione, eliminando dal server tutti i file caricati tramite PHP, a meno che non siano già stati spostati, copiati o eliminati. Questa direttiva è aggiunta qui come misura di sicurezza aggiuntiva per chi ha copie di PHP che non si comportano sempre come previsto. False = Dopo la scansione, lasciare il file in pace [Predefinito]; True = Dopo la scansione, se non pulito, eliminarlo immediatamente.
 
 ##### "lang" `[string]`
 - Specifica la lingua predefinita per phpMussel.
@@ -834,19 +834,19 @@ lang
 - Localizzare secondo HTTP_ACCEPT_LANGUAGE quando possibile? True = Sì [Predefinito]; False = No.
 
 ##### "scan_cache_expiry" `[int]`
-- Per quanto tempo deve phpMussel cache i risultati della scansione? Il valore è il numero di secondi per memorizzare nella cache i risultati della scansione per. Predefinito valore è 21600 secondi (6 ore); Un valore pari a 0 disabilita il caching dei risultati di scansione.
+- Per quanto tempo phpMussel deve memorizzare nella cache i risultati della scansione? Il valore è il numero di secondi per cui memorizzare nella cache i risultati della scansione. Il valore predefinito è 21600 secondi (6 ore); un valore pari a 0 disabilita la memorizzazione nella cache dei risultati della scansione.
 
 ##### "maintenance_mode" `[bool]`
-- Abilita la modalità di manutenzione? True = Sì; False = No [Predefinito]. Disattiva tutto tranne il front-end. A volte utile per l'aggiornamento del CMS, dei framework, ecc.
+- Abilitare la modalità di manutenzione? True = Sì; False = No [Predefinito]. Disattiva tutto tranne il front-end. A volte utile per l'aggiornamento di CMS, framework, ecc.
 
 ##### "statistics" `[bool]`
 - Monitorare le statistiche di utilizzo di phpMussel? True = Sì; False = No [Predefinito].
 
 ##### "hide_version" `[bool]`
-- Nascondi informazioni sulla versione dai registri e l'output della pagina? True = Sì; False = No [Predefinito].
+- Nascondere le informazioni sulla versione dai log e dall'output delle pagine? True = Sì; False = No [Predefinito].
 
 ##### "disabled_channels" `[string]`
-- Questo può essere usato per impedire a phpMussel di usare canali particolari quando si inviano richieste.
+- Questo può essere usato per impedire a phpMussel di usare canali particolari quando invia richieste.
 
 ```
 disabled_channels
@@ -857,250 +857,250 @@ disabled_channels
 ```
 
 ##### "request_proxy" `[string]`
-- Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificalo qui. In caso contrario, lascia vuoto questo campo.
+- Se si desidera che le richieste in uscita vengano inviate tramite un proxy, specificarlo qui. In caso contrario, lasciare vuoto questo campo.
 
 ##### "request_proxyauth" `[string]`
-- Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lascia vuoto questo campo.
+- Se si inviano richieste in uscita tramite un proxy e se tale proxy richiede un nome utente e una password, specificare qui il nome utente e la password (per esempio, `user:pass`). In caso contrario, lasciare vuoto questo campo.
 
 ##### "default_timeout" `[int]`
-- Il timeout predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
+- Timeout predefinito da utilizzare per le richieste esterne? Predefinito = 12 secondi.
 
 #### "signatures" (Categoria)
 Configurazione per firme, file di firma, ecc.
 
 ##### "active" `[string]`
-- Un elenco dei file di firme attivi, delimitati da virgole. Nota: Prima di poter essere attivati, è necessario installare i file delle firme. Affinché i file di test funzionino correttamente, i file delle firme devono essere installati e attivati.
+- Un elenco dei file di firma attivi, separati da virgole. Nota: prima di poterli attivare, è necessario installare i file di firma. Per il corretto funzionamento dei file di test, i file di firma devono essere installati e attivati.
 
 ##### "fail_silently" `[bool]`
-- Dovrebbe phpMussel rapporto quando le file di firme sono mancanti o danneggiati? Se `fail_silently` è disattivato, mancanti e danneggiati file saranno contrassegnato sulla scansione, e se `fail_silently` è abilitato, mancanti e danneggiati file saranno ignorato, con scansione contrassegnando per quei file che non ha sono problemi. Questo dovrebbe essere generalmente lasciata sola a meno che sperimentando inaspettate terminazioni o simili problemi. False = Disattivato; True = Attivato [Predefinito].
+- phpMussel deve segnalare quando i file di firma mancano o sono danneggiati? Se `fail_silently` è disattivato, i file mancanti e danneggiati verranno segnalati durante la scansione; se `fail_silently` è abilitato, i file mancanti e danneggiati verranno ignorati e la scansione non segnalerà problemi per quei file. In genere questa direttiva dovrebbe essere lasciata così com'è, a meno che non si verifichino arresti anomali o problemi simili. False = Disattivato; True = Attivato [Predefinito].
 
 ##### "fail_extensions_silently" `[bool]`
-- Dovrebbe phpMussel rapporto quando le estensioni sono mancanti? Se `fail_extensions_silently` è disattivato, mancanti estensioni saranno contrassegnato sulla scansione, e se `fail_extensions_silently` è abilitato, mancanti estensioni saranno ignorato, con scansione contrassegnando per quei file che non ha sono problemi. La disattivazione di questa direttiva potrebbe potenzialmente aumentare la sicurezza, ma può anche portare ad un aumento di falsi positivi. False = Disattivato; True = Attivato [Predefinito].
+- phpMussel deve segnalare quando mancano estensioni? Se `fail_extensions_silently` è disattivato, le estensioni mancanti verranno segnalate durante la scansione; se `fail_extensions_silently` è abilitato, le estensioni mancanti verranno ignorate e la scansione non segnalerà problemi per quei file. Disattivare questa direttiva potrebbe aumentare la sicurezza, ma potrebbe anche portare a un aumento dei falsi positivi. False = Disattivato; True = Attivato [Predefinito].
 
 ##### "detect_adware" `[bool]`
-- Dovrebbe phpMussel utilizzare le firme per il rilevamento di adware? False = No; True = Sì [Predefinito].
+- phpMussel deve analizzare le firme per rilevare adware? False = No; True = Sì [Predefinito].
 
 ##### "detect_joke_hoax" `[bool]`
-- Dovrebbe phpMussel utilizzare le firme per il rilevamento di scherzo/inganno malware/virus? False = No; True = Sì [Predefinito].
+- phpMussel deve analizzare le firme per rilevare malware/virus di scherzo o inganno? False = No; True = Sì [Predefinito].
 
 ##### "detect_pua_pup" `[bool]`
-- Dovrebbe phpMussel utilizzare le firme per il rilevamento di PUAs/PUPs? False = No; True = Sì [Predefinito].
+- phpMussel deve analizzare le firme per rilevare PUA/PUP? False = No; True = Sì [Predefinito].
 
 ##### "detect_packer_packed" `[bool]`
-- Dovrebbe phpMussel utilizzare le firme per il rilevamento di confezionatori e dati confezionati? False = No; True = Sì [Predefinito].
+- phpMussel deve analizzare le firme per rilevare packer e dati impacchettati? False = No; True = Sì [Predefinito].
 
 ##### "detect_shell" `[bool]`
-- Dovrebbe phpMussel utilizzare le firme per il rilevamento di shell script? False = No; True = Sì [Predefinito].
+- phpMussel deve analizzare le firme per rilevare shell script? False = No; True = Sì [Predefinito].
 
 ##### "detect_deface" `[bool]`
-- Dovrebbe phpMussel utilizzare le firme per il rilevamento di sfiguramenti e sfiguratori? False = No; True = Sì [Predefinito].
+- phpMussel deve analizzare le firme per rilevare sfiguramenti e sfiguratori? False = No; True = Sì [Predefinito].
 
 ##### "detect_encryption" `[bool]`
-- Dovrebbe phpMussel rilevare e bloccare i file crittografati? False = No; True = Sì [Predefinito].
+- phpMussel deve rilevare e bloccare i file crittografati? False = No; True = Sì [Predefinito].
 
 ##### "heuristic_threshold" `[int]`
-- Ci sono particolare firme di phpMussel che sono destinato a identificare sospetti e potenzialmente maligno qualità dei file che vengono essere caricati senza in sé identificando i file che vengono essere caricati in particolare ad essere maligno. Questo "threshold" (soglia) valore dice phpMussel cosa che il totale massimo peso di sospetti e potenzialmente maligno qualità dei file che vengono essere caricati che è ammissibile è prima che quei file devono essere contrassegnati come maligno. La definizione di peso in questo contesto è il totale numero di sospetti e potenzialmente maligno qualità identificato. Per predefinito, questo valore viene impostato su 3. Un inferiore valore generalmente sarà risultare di una maggiore presenza di falsi positivi ma una maggior numero di file essere contrassegnato come maligno, mentre una maggiore valore generalmente sarà risultare di un inferiore presenza di falsi positivi ma un inferiore numero di file essere contrassegnato come maligno. È generalmente meglio di lasciare questo valore a suo predefinito a meno che si incontrare problemi ad esso correlati.
+- Alcune firme di phpMussel sono destinate a identificare indicatori sospetti e potenzialmente dannosi nei file, senza identificare direttamente quei file come dannosi. Questo valore di "soglia" (threshold) indica a phpMussel il peso massimo consentito prima di contrassegnare quei file come dannosi. In questo contesto, il peso è il numero totale di indicatori sospetti e potenzialmente dannosi identificati. Per predefinito, questo valore è impostato su 3. Un valore inferiore comporterà in genere un numero maggiore di falsi positivi ma un numero maggiore di file dannosi contrassegnati, mentre un valore superiore comporterà in genere un numero inferiore di falsi positivi ma un numero inferiore di file dannosi contrassegnati. In genere è meglio lasciare questo valore al suo predefinito, a meno che non si verifichino problemi correlati.
 
 #### "files" (Categoria)
 I dettagli su come gestire i file durante la scansione.
 
 ##### "filesize_limit" `[string]`
-- File dimensione limite in KB. 65536 = 64MB [Predefinito]; 0 = Nessun limite (sempre sul greylist), qualsiasi (positivo) numerico valore accettato. Questo può essere utile quando la configurazione di PHP limita la quantità di memoria che un processo può contenere o se i configurazione ha limitato la dimensione dei file caricamenti.
+- Limite di dimensione del file in KB. 65536 = 64MB [Predefinito]; 0 = Nessun limite (sempre in lista grigia). È accettato qualsiasi valore numerico (positivo). Questo può essere utile quando la configurazione di PHP limita la quantità di memoria che un processo può usare o se la configurazione di PHP limita la dimensione dei caricamenti di file.
 
 ##### "filesize_response" `[bool]`
-- Cosa fare con i file che superano il file dimensione limite (se esistente). False = Whitelist; True = Blacklist [Predefinito].
+- Cosa fare con i file che superano il limite di dimensione del file (se esiste). False = Lista bianca; True = Lista nera [Predefinito].
 
 ##### "filetype_whitelist" `[string]`
-- Whitelist:
+- Lista bianca:
 
-__Come funziona.__ Se il vostro sistema permette solo determinati tipi di file per caricamenti, o se il vostra sistema esplicitamente negare determinati tipi di file, specificando i tipi di file nel whitelist, blacklist e/o greylist può aumentare la velocità a cui la scansione viene eseguita da permettendo lo script da ignora alcuni tipi di file. Il formato è CSV (valori separati da virgola).
+__Come funziona.__ Se il sistema consente solo determinati tipi di file per i caricamenti, o se il sistema nega esplicitamente determinati tipi di file, specificare quei tipi di file nelle liste bianca, nera e/o grigia può aumentare la velocità di esecuzione della scansione, consentendo allo script di ignorare alcuni tipi di file. Il formato è CSV (valori separati da virgola).
 
-__Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scansiona e non blocca il file, e non verificare il file contra la blacklist o la greylist. Se il tipo di file è nel blacklist, non scansiona il file ma bloccarlo comunque, e non verificar il file contra la greylist. Se il greylist è vuoto o se il greylist non è vuota e il tipo di file è nel greylist, scansiona il file come per normale e determinare se bloccarlo sulla base dei risultati della scansione, ma se il greylist non è vuoto e il tipo di file non è nel greylist, trattare il file come se è nel blacklist, quindi non scansionarlo ma bloccarlo comunque.
+__Logico ordine del trattamento.__ Se il tipo di file è nella lista bianca, non scansionare e non bloccare il file e non controllarlo rispetto alla lista nera o alla lista grigia. Se il tipo di file è nella lista nera, non scansionare il file ma bloccarlo comunque e non controllarlo rispetto alla lista grigia. Se la lista grigia è vuota oppure se la lista grigia non è vuota e il tipo di file è nella lista grigia, scansionare il file come di normale e stabilire se bloccarlo in base ai risultati della scansione; ma se la lista grigia non è vuota e il tipo di file non è nella lista grigia, trattare il file come se fosse nella lista nera, quindi non scansionarlo ma bloccarlo comunque.
 
 ##### "filetype_blacklist" `[string]`
-- Blacklist:
+- Lista nera:
 
-__Come funziona.__ Se il vostro sistema permette solo determinati tipi di file per caricamenti, o se il vostra sistema esplicitamente negare determinati tipi di file, specificando i tipi di file nel whitelist, blacklist e/o greylist può aumentare la velocità a cui la scansione viene eseguita da permettendo lo script da ignora alcuni tipi di file. Il formato è CSV (valori separati da virgola).
+__Come funziona.__ Se il sistema consente solo determinati tipi di file per i caricamenti, o se il sistema nega esplicitamente determinati tipi di file, specificare quei tipi di file nelle liste bianca, nera e/o grigia può aumentare la velocità di esecuzione della scansione, consentendo allo script di ignorare alcuni tipi di file. Il formato è CSV (valori separati da virgola).
 
-__Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scansiona e non blocca il file, e non verificare il file contra la blacklist o la greylist. Se il tipo di file è nel blacklist, non scansiona il file ma bloccarlo comunque, e non verificar il file contra la greylist. Se il greylist è vuoto o se il greylist non è vuota e il tipo di file è nel greylist, scansiona il file come per normale e determinare se bloccarlo sulla base dei risultati della scansione, ma se il greylist non è vuoto e il tipo di file non è nel greylist, trattare il file come se è nel blacklist, quindi non scansionarlo ma bloccarlo comunque.
+__Logico ordine del trattamento.__ Se il tipo di file è nella lista bianca, non scansionare e non bloccare il file e non controllarlo rispetto alla lista nera o alla lista grigia. Se il tipo di file è nella lista nera, non scansionare il file ma bloccarlo comunque e non controllarlo rispetto alla lista grigia. Se la lista grigia è vuota oppure se la lista grigia non è vuota e il tipo di file è nella lista grigia, scansionare il file come di normale e stabilire se bloccarlo in base ai risultati della scansione; ma se la lista grigia non è vuota e il tipo di file non è nella lista grigia, trattare il file come se fosse nella lista nera, quindi non scansionarlo ma bloccarlo comunque.
 
 ##### "filetype_greylist" `[string]`
-- Greylist:
+- Lista grigia:
 
-__Come funziona.__ Se il vostro sistema permette solo determinati tipi di file per caricamenti, o se il vostra sistema esplicitamente negare determinati tipi di file, specificando i tipi di file nel whitelist, blacklist e/o greylist può aumentare la velocità a cui la scansione viene eseguita da permettendo lo script da ignora alcuni tipi di file. Il formato è CSV (valori separati da virgola).
+__Come funziona.__ Se il sistema consente solo determinati tipi di file per i caricamenti, o se il sistema nega esplicitamente determinati tipi di file, specificare quei tipi di file nelle liste bianca, nera e/o grigia può aumentare la velocità di esecuzione della scansione, consentendo allo script di ignorare alcuni tipi di file. Il formato è CSV (valori separati da virgola).
 
-__Logico ordine del trattamento.__ Se il tipo di file è nel whitelist, non scansiona e non blocca il file, e non verificare il file contra la blacklist o la greylist. Se il tipo di file è nel blacklist, non scansiona il file ma bloccarlo comunque, e non verificar il file contra la greylist. Se il greylist è vuoto o se il greylist non è vuota e il tipo di file è nel greylist, scansiona il file come per normale e determinare se bloccarlo sulla base dei risultati della scansione, ma se il greylist non è vuoto e il tipo di file non è nel greylist, trattare il file come se è nel blacklist, quindi non scansionarlo ma bloccarlo comunque.
+__Logico ordine del trattamento.__ Se il tipo di file è nella lista bianca, non scansionare e non bloccare il file e non controllarlo rispetto alla lista nera o alla lista grigia. Se il tipo di file è nella lista nera, non scansionare il file ma bloccarlo comunque e non controllarlo rispetto alla lista grigia. Se la lista grigia è vuota oppure se la lista grigia non è vuota e il tipo di file è nella lista grigia, scansionare il file come di normale e stabilire se bloccarlo in base ai risultati della scansione; ma se la lista grigia non è vuota e il tipo di file non è nella lista grigia, trattare il file come se fosse nella lista nera, quindi non scansionarlo ma bloccarlo comunque.
 
 ##### "check_archives" `[bool]`
-- Tenta per verifica il contenuti degli archivi? False = No (no verifica); True = Sì (fare verifica) [Predefinito]. Supportato: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
+- Tentare di verificare il contenuto degli archivi? False = No; True = Sì [Predefinito]. Supportati: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
-- Eredita file dimensione limite blacklist/whitelist al contenuti degli archivi? False = No (appena greylist tutto); True = Sì [Predefinito].
+- Trasferire la lista nera/lista bianca della dimensione dei file al contenuto degli archivi? False = No (tutto in lista grigia); True = Sì [Predefinito].
 
 ##### "filetype_archives" `[bool]`
-- Eredita file tipi blacklist/whitelist al contenuti degli archivi? False = No (appena greylist tutto) [Predefinito]; True = Sì.
+- Trasferire la lista nera/lista bianca dei tipi di file al contenuto degli archivi? False = No (tutto in lista grigia) [Predefinito]; True = Sì.
 
 ##### "max_recursion" `[int]`
-- Massimo ricorsione profondità limite per gli archivi. Predefinito = 3.
+- Limite massimo di profondità di ricorsione per gli archivi. Predefinito = 3.
 
 ##### "block_encrypted_archives" `[bool]`
-- Rilevi e blocchi archivi crittografati e altri contenitori crittografati (come documenti PDF e documenti Microsoft Office protetti da password)? Perché phpMussel non è in grado di verifica del contenuto degli archivi e contenitori crittografati, è possibile che la crittografia può essere usato da un attaccante verifieracome mezzo di tenta di bypassare phpMussel, verificatore anti-virus e altri tali protezioni. Bloccarli potrebbe contribuire a ridurre tali rischi. Quando non sono bloccati, la scansione viene segnalata come solo parziale. False = No; True = Sì [Predefinito].
+- Rilevare e bloccare archivi crittografati e altri contenitori crittografati (come documenti PDF e documenti Microsoft Office protetti da password)? Poiché phpMussel non è in grado di scansionare il contenuto di archivi e contenitori crittografati, è possibile che la crittografia venga usata da un attaccante come mezzo per tentare di aggirare phpMussel, gli scanner antivirus e altre protezioni simili. Bloccarli potrebbe contribuire a ridurre tali rischi. Quando non vengono bloccati, la scansione viene segnalata come solo parziale. False = No; True = Sì [Predefinito].
 
 ##### "max_files_in_archives" `[int]`
 - Numero massimo di file da scansionare dagli archivi prima di interrompere la scansione. Predefinito = 0 (nessun massimo).
 
 ##### "max_decompressed_entry_size" `[string]`
-- Dimensione massima che un singolo elemento di contenuto può raggiungere una volta decompresso o decodificato nel momento in cui phpMussel esegua la scansione di file compressi (come GZ, BZ, XZ, Zstandard, LZMA, Z e LZF), i file contenuti negli archivi (come ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR e AR), di contenuti all'interno di documenti PDF o, di file composti OLE (come i documenti di versioni precedenti di Microsoft Office). Gli archivi TAR non ne risentono, poiché il loro contenuto non è compresso. I contenuti che superano queste dimensioni vengono troncati a tale dimensione. Predefinito = 32MB. Un valore pari o inferiore a zero ripristina l'impostazione predefinita (non è stata prevista intenzionalmente un'opzione per indicare "nessun limite" poiché ciò esporrebbe phpMussel al rischio di "bombe di decompressione"). L'esecuzione di una scansione richiede una quantità di memoria svariate volte superiore a quella dei dati analizzati, pertanto, analogamente alla direttiva scannable_threshold, questo valore non dovrebbe superare circa un quinto della memoria allocata a PHP (phpMussel riduce automaticamente il limite qualora la memoria a disposizione di PHP sia scarsa). Questo valore non dovrebbe essere superiore al limite di dimensione totale.
+- Dimensione massima che un singolo elemento di contenuto può raggiungere una volta decompresso o decodificato nel momento in cui phpMussel esegue la scansione di file compressi (come GZ, BZ, XZ, Zstandard, LZMA, Z e LZF), dei file contenuti negli archivi (come ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR e AR) e del contenuto di documenti PDF e di file composti OLE (come i documenti delle versioni precedenti di Microsoft Office). Gli archivi TAR non ne risentono, poiché il loro contenuto non è compresso. Il contenuto che supera questa dimensione viene troncato a tale dimensione. Predefinito = 32MB. Un valore pari o inferiore a zero ripristina l'impostazione predefinita (non è stata prevista intenzionalmente un'opzione per indicare "nessun limite", poiché ciò esporrebbe phpMussel al rischio di "bombe di decompressione"). L'esecuzione di una scansione richiede una quantità di memoria svariate volte superiore a quella dei dati analizzati, pertanto, analogamente alla direttiva scannable_threshold, questo valore non dovrebbe superare circa un quinto della memoria allocata a PHP (phpMussel riduce automaticamente il limite quando la memoria a disposizione di PHP è scarsa). Questo valore non dovrebbe essere superiore al limite di dimensione totale.
 
 ##### "max_decompressed_total_size" `[string]`
-- Dimensione massima complessiva che può raggiungere il contenuto estratto da un singolo archivio (come ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR o AR), documento PDF o file composto OLE (come un documento di versioni precedenti di Microsoft Office) una volta decompresso o decodificato nel momento in cui phpMussel ne analizza il contenuto. Una volta raggiunte queste dimensioni, non viene estratto alcun ulteriore contenuto. Predefinito = 128MB. Un valore pari o inferiore a zero ripristina l'impostazione predefinita. Questa direttiva serve a impedire che un file di piccole dimensioni occupi una quantità eccessiva di memoria una volta decodificato. Analogamente al limite di dimensione delle voci, questo valore viene ridotto automaticamente quando PHP dispone di poca memoria.
+- Dimensione massima complessiva che può raggiungere il contenuto estratto da un singolo archivio (come ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR o AR), documento PDF o file composto OLE (come un documento delle versioni precedenti di Microsoft Office) una volta decompresso o decodificato nel momento in cui phpMussel ne analizza il contenuto. Una volta raggiunta questa dimensione, non viene estratto alcun ulteriore contenuto. Predefinito = 128MB. Un valore pari o inferiore a zero ripristina l'impostazione predefinita. Questa direttiva serve a impedire che un file di piccole dimensioni occupi una quantità eccessiva di memoria una volta decodificato. Analogamente al limite di dimensione delle voci, questo valore viene ridotto automaticamente quando PHP dispone di poca memoria.
 
 ##### "chameleon_from_php" `[bool]`
-- Cercare per PHP magici numeri che non sono riconosciuti PHP file né archivi. False = Disattivato; True = Attivato.
+- Cercare intestazioni di PHP in file che non sono né file PHP né archivi riconosciuti. False = Disattivato; True = Attivato.
 
 ##### "can_contain_php_file_extensions" `[string]`
-- Un elenco di estensioni di file consentito contenere codice PHP, separato da virgole. Se PHP chameleon attacco rilevamento è abilitato, i file che contengono codice PHP, che hanno estensioni non presenti in questo elenco, saranno rilevati come attacchi chameleon di PHP.
+- Un elenco di estensioni di file autorizzate a contenere codice PHP, separato da virgole. Se il rilevamento degli attacchi camaleonte di PHP è abilitato, i file che contengono codice PHP e che hanno estensioni non presenti in questo elenco verranno rilevati come attacchi camaleonte di PHP.
 
 ##### "chameleon_from_exe" `[bool]`
-- Cercare per eseguibili magici numeri che non sono riconosciuti eseguibili né archivi e per eseguibili cui non sono corrette. False = Disattivato; True = Attivato.
+- Cercare intestazioni di eseguibili in file che non sono né eseguibili né archivi riconosciuti e in eseguibili con intestazioni errate. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_archive" `[bool]`
-- Rileva le header errate negli archivi e nei file compressi. Supportato: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Disattivato; True = Attivato.
+- Rilevare intestazioni errate in archivi e file compressi. Supportati: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_doc" `[bool]`
-- Cercare per office documenti di cui non sono corrette. Supportato: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Disattivato; True = Attivato.
+- Cercare documenti Office con intestazioni errate. Supportati: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_img" `[bool]`
-- Cercare per immagini file di cui non sono corrette. Supportato: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Disattivato; True = Attivato.
+- Cercare immagini con intestazioni errate. Supportati: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Disattivato; True = Attivato.
 
 ##### "chameleon_to_pdf" `[bool]`
-- Cercare per PDF file di cui non sono corrette. False = Disattivato; True = Attivato.
+- Cercare file PDF con intestazioni errate. False = Disattivato; True = Attivato.
 
 ##### "archive_file_extensions" `[string]`
-- Riconosciute archivio file estensioni (formato è CSV; deve solo aggiungere o rimuovere quando problemi apparire; rimozione inutilmente può causare falsi positivi per archivio file, mentre aggiungendo inutilmente saranno essenzialmente whitelist quello che si sta aggiungendo dall'attacco specifico rilevamento; modificare con cautela; anche notare che questo non ha qualsiasi effetto su cui gli archivi possono e non possono essere analizzati dal contenuti livello). La lista, come da predefinito, è i formati utilizzati più comunemente attraverso la maggior parte dei sistemi e CMS, ma apposta non è necessariamente completo.
+- Estensioni di file di archivio riconosciute (il formato è CSV; aggiungere o rimuovere voci solo quando si verificano problemi; rimuovere voci senza necessità può causare falsi positivi per i file di archivio, mentre aggiungere voci senza necessità mette essenzialmente nella lista bianca ciò che si aggiunge dal rilevamento di attacchi specifici; modificare con cautela; notare anche che questo non ha alcun effetto su quali archivi possono essere analizzati a livello di contenuto e quali no). Per predefinito, l'elenco contiene i formati più comunemente usati nella maggior parte dei sistemi e dei CMS, ma non è inteso come completo.
 
 ##### "block_control_characters" `[bool]`
-- Bloccare tutti i file contenenti i controlli caratteri (eccetto per nuove linee)? Se si sta caricando solo normale testo, quindi si puó attivare questa opzione a fornire additionale protezione al vostro sistema. Ma, se si carica qualcosa di diverso da normale testo, abilitando questo opzione può causare falsi positivi. False = Non bloccare [Predefinito]; True = Bloccare.
+- Bloccare tutti i file contenenti caratteri di controllo (ad eccezione delle nuove righe)? Se si carica __*SOLO*__ testo normale, è possibile attivare questa opzione per fornire una protezione aggiuntiva al sistema. Tuttavia, se si carica qualcosa di diverso da testo normale, attivare questa opzione può causare falsi positivi. False = Non bloccare [Predefinito]; True = Bloccare.
 
 ##### "corrupted_exe" `[bool]`
-- Corrotto file e parsare errori. False = Ignorarli; True = Bloccarli [Predefinito]. Rilevare e bloccare i potenzialmente corrotti PE (portatile eseguibili) file? Spesso (ma non sempre), quando alcuni aspetti di un PE file sono corrotto o non può essere parsato correttamente, tale può essere indicativo di una virale infezione. I processi utilizzati dalla maggior parte dei antivirus programmi per rilevare i virus all'intero PE file richiedono parsare quei file in certi modi, di cui, se il programmatore di un virus è consapevole di, sarà specificamente provare di prevenire, al fine di abilita loro virus di rimanere inosservato.
+- File corrotti ed errori di analisi sintattica. False = Ignorarli; True = Bloccarli [Predefinito]. Rilevare e bloccare i file PE (Portable Executable) potenzialmente corrotti? Spesso (ma non sempre), quando alcuni aspetti di un file PE sono corrotti o non possono essere analizzati correttamente, questo può indicare un'infezione virale. I processi usati dalla maggior parte dei programmi antivirus per rilevare i virus nei file PE richiedono di analizzare quei file in determinati modi; il programmatore di un virus può essere consapevole di ciò e può cercare specificamente di impedirlo, per consentire al proprio virus di rimanere inosservato.
 
 ##### "decode_threshold" `[string]`
-- Soglia per la lunghezza dei grezzi dati dove decodificare comandi dovrebbe essere rilevati (nel caso in cui vi siano notevoli problemi di prestazioni durante la scansione). Predefinito = 512KB. Un zero o un nullo valore disabilita la soglia (rimuovere tale limitazione basata sulla dimensione dei file).
+- Soglia per la lunghezza dei dati grezzi entro cui rilevare i comandi di decodifica (nel caso di problemi evidenti di prestazioni durante la scansione). Predefinito = 512KB. Un valore pari a zero o nullo disabilita la soglia (rimuovendo tale limitazione basata sulla dimensione del file).
 
 ##### "scannable_threshold" `[string]`
-- Soglia per la lunghezza dei dati grezzi dove phpMussel è permesso di leggere e scansione (nel caso in cui vi siano notevoli problemi di prestazioni durante la scansione). Predefinito = 32MB. Un zero o un nullo valore disabilita la soglia. In generale, questo valore non dovrebbe essere meno quella media dimensione dei file che si desidera e si aspettano di ricevere al vostro server o al vostro web sito, non dovrebbe essere più di la filesize_limit direttiva, e non dovrebbe essere più di circa un quinto del totale ammissibile allocazione della memoria concesso al PHP tramite il file di configurazione "php.ini". Questa direttiva esiste per tenta di evitare avendo phpMussel utilizzare troppa memoria (di cui sarebbe impedirebbe di essere capace di completare la file scansione correttamente per i file piú d'una certa dimensione).
+- Soglia per la lunghezza dei dati grezzi che phpMussel è autorizzato a leggere e scansionare (nel caso di problemi evidenti di prestazioni durante la scansione). Predefinito = 32MB. Un valore pari a zero o nullo disabilita la soglia. In generale, questo valore non dovrebbe essere inferiore alla dimensione media dei caricamenti di file che si desidera e si prevede di ricevere sul server o sul sito web, non dovrebbe essere superiore alla direttiva filesize_limit e non dovrebbe essere superiore a circa un quinto della memoria totale consentita a PHP tramite il file di configurazione "php.ini". Questa direttiva esiste per cercare di evitare che phpMussel usi troppa memoria (il che le impedirebbe di completare correttamente la scansione di file oltre una certa dimensione).
 
 ##### "allow_leading_trailing_dots" `[bool]`
-- Consenti punti iniziali e finali nei nomi dei file? Questo a volte può essere usato per nascondere file, o per ingannare alcuni sistemi per consentire l'attraversamento di directory. False = Non permettere [Predefinito]. True = Permettere.
+- Consentire punti iniziali e finali nei nomi dei file? A volte questo può essere usato per nascondere file o per ingannare alcuni sistemi e consentire l'attraversamento di directory. False = Non consentire [Predefinito]; True = Consentire.
 
 ##### "block_macros" `[bool]`
-- Prova a bloccare qualsiasi file contenente macro? Alcuni tipi di documenti e fogli di calcolo possono contenere macro eseguibili, fornendo così un pericoloso vettore potenziale di malware. False = Ignorarli; True = Bloccarli [Predefinito].
+- Tentare di bloccare qualsiasi file contenente macro? Alcuni tipi di documenti e fogli di calcolo possono contenere macro eseguibili, fornendo così un potenziale vettore pericoloso di malware. False = Non bloccare [Predefinito]; True = Bloccare.
 
 ##### "only_allow_images" `[bool]`
-- Se impostato su true, tutti i file rilevati dallo scanner, che non sono immagini, verranno contrassegnati immediatamente, senza essere scansionati. Ciò può aiutare a ridurre il tempo necessario per completare una scansione in alcuni casi. Impostato su false per predefinita.
+- Se impostato su true, qualsiasi file rilevato dallo scanner che non sia un'immagine verrà contrassegnato immediatamente, senza essere scansionato. Ciò può aiutare a ridurre il tempo necessario per completare una scansione in alcuni casi. Impostato su false per predefinito.
 
 ##### "entropy_limit" `[float]`
-- Il limite di entropia per le firme che utilizzano dati normalizzati (il valore predefinito è 7.7). In questo contesto, l'entropia è definita come l'entropia di Shannon del contenuto del file sottoposto a scansione. Quando vengono superati sia il limite dell'entropia sia il limite della dimensione del file di entropia, per ridurre il rischio di falsi positivi, alcune firme che utilizzano dati normalizzati verranno ignorate.
+- Il limite di entropia per le firme che usano dati normalizzati (il valore predefinito è 7.7). In questo contesto, l'entropia è definita come l'entropia di Shannon del contenuto del file sottoposto a scansione. Quando vengono superati sia il limite di entropia sia il limite di dimensione del file di entropia, per ridurre il rischio di falsi positivi, alcune firme che usano dati normalizzati verranno ignorate.
 
 ##### "entropy_filesize_limit" `[string]`
-- Il limite della dimensione del file di entropia per le firme che utilizzano dati normalizzati (il valore predefinito è 256KB). Quando vengono superati sia il limite dell'entropia sia il limite della dimensione del file di entropia, per ridurre il rischio di falsi positivi, alcune firme che utilizzano dati normalizzati verranno ignorate.
+- Il limite di dimensione del file di entropia per le firme che usano dati normalizzati (il valore predefinito è 256KB). Quando vengono superati sia il limite di entropia sia il limite di dimensione del file di entropia, per ridurre il rischio di falsi positivi, alcune firme che usano dati normalizzati verranno ignorate.
 
 #### "quarantine" (Categoria)
 Configurazione per la quarantena.
 
 ##### "quarantine_key" `[string]`
-- phpMussel è capace di mettere in quarantena i caricamenti di file bloccati, se questo è qualcosa che si vuole fare. L'ordinario utenti di phpMussel che semplicemente desiderano proteggere i loro website o hosting environment senza avendo profondo interesse ad analizzare qualsiasi contrassegnati tentati file caricamenti dovrebbe lasciare questa funzionalità disattivata, ma tutti gli utenti interessati ad ulteriori analisi di contrassegnati tentati file caricamenti per la ricerca di malware o per simili cose dovrebbe attivare questa funzionalità. Quarantena di contrassegnati tentati file caricamenti a volte può aiutare anche in debug falsi positivi, se questo è qualcosa che si accade di frequente per voi. Per disattivare la funzionalità di quarantena, lasciare vuota la direttiva `quarantine_key`, o cancellare i contenuti di tale direttiva, se non già è vuoto. Per abilita la funzionalità di quarantena, immettere alcun valore nella direttiva. Il `quarantine_key` è un importante aspetto di sicurezza della funzionalità di quarantena richiesto come un mezzo per prevenire la funzionalità di quarantena di essere sfruttati da potenziali aggressori e come mezzo per prevenire potenziale esecuzione di dati memorizzati all'interno della quarantena. Il `quarantine_key` dovrebbe essere trattato nello stesso modo come le password: Più lunga è la migliore, e proteggila ermeticamente. Per la migliore effetto, utilizzare in combinazione con `delete_on_sight`.
+- phpMussel è in grado di mettere in quarantena i caricamenti di file bloccati, se si desidera questa funzione. Gli utenti occasionali di phpMussel che desiderano semplicemente proteggere i propri siti web o ambienti di hosting, senza interesse ad analizzare in profondità i caricamenti di file sospetti contrassegnati, dovrebbero lasciare questa funzionalità disattivata, ma ogni utente interessato a un'analisi più approfondita dei caricamenti di file sospetti contrassegnati per la ricerca di malware o scopi simili dovrebbe attivare questa funzionalità. La messa in quarantena dei caricamenti di file sospetti contrassegnati può a volte aiutare anche il debug dei falsi positivi, se questo è un problema che si verifica di frequente. Per disattivare la funzionalità di quarantena, lasciare vuota la direttiva `quarantine_key` o cancellare il contenuto di tale direttiva, se non è già vuoto. Per abilitare la funzionalità di quarantena, inserire un valore nella direttiva. La `quarantine_key` è un importante elemento di sicurezza della funzionalità di quarantena, necessario per impedire che la funzionalità di quarantena venga sfruttata da potenziali attaccanti e per impedire qualsiasi potenziale esecuzione dei dati memorizzati nella quarantena. La `quarantine_key` deve essere trattata come le password: più lunga è, meglio è, e va custodita con cura. Per il miglior effetto, usarla insieme a `delete_on_sight`.
 
 ##### "quarantine_max_filesize" `[string]`
-- La massima permesso dimensione del file dei file essere quarantena. File di dimensioni superiori a questo valore NON verranno quarantena. Questa direttiva è importante per rendere più difficile per qualsiasi potenziali aggressori di inondare la vostra quarantena con indesiderati dati potenzialmente causare un eccessivo utilizzo dei dati sul vostro servizio di hosting. Predefinito = 2MB.
+- La dimensione massima consentita per i file da mettere in quarantena. I file di dimensioni superiori a questo valore NON verranno messi in quarantena. Questa direttiva è importante per rendere più difficile per eventuali attaccanti inondare la quarantena con dati indesiderati, causando potenzialmente un consumo eccessivo di dati sul servizio di hosting. Predefinito = 2MB.
 
 ##### "quarantine_max_usage" `[string]`
-- La massima permesso utilizzo della memoria per la quarantena. Se la totale memoria utilizzata dalla quarantena raggiunge questo valore, i più vecchi file in quarantena vengono eliminati fino a quando la totale memoria utilizzata non raggiunge questo valore. Questa direttiva è importante per rendere più difficile per qualsiasi potenziali aggressori di inondare la tua quarantena con indesiderati dati potenzialmente causare un eccessivo utilizzo dei dati sul vostro servizio di hosting. Predefinito = 64MB.
+- Il consumo massimo di memoria consentito per la quarantena. Se la memoria totale usata dalla quarantena raggiunge questo valore, i file in quarantena più vecchi verranno eliminati finché la memoria totale usata non scende più a questo valore. Questa direttiva è importante per rendere più difficile per eventuali attaccanti inondare la quarantena con dati indesiderati, causando potenzialmente un consumo eccessivo di dati sul servizio di hosting. Predefinito = 64MB.
 
 ##### "quarantine_max_files" `[int]`
-- Il numero massimo di file che possono esistere nella quarantena. Quando vengono aggiunti nuovi file alla quarantena, se questo numero viene superato, i file precedenti verranno eliminati fino a quando il resto non supererà più questo numero. Predefinito = 100.
+- Il numero massimo di file che possono esistere nella quarantena. Quando vengono aggiunti nuovi file alla quarantena, se questo numero viene superato, i file più vecchi verranno eliminati finché il numero residuo non supera più questo valore. Predefinito = 100.
 
 #### "virustotal" (Categoria)
-Configurazione per l'integrazione di Virus Total.
+Configurazione per l'integrazione di VirusTotal.
 
 ##### "vt_public_api_key" `[string]`
-- Facoltativamente, phpMussel è in grado di scansionare dei file utilizzando il Virus Total API come un modo per fornire un notevolmente migliorato livello di protezione contro virus, trojan, malware e altre minacce. Per predefinita, la scansionare dei file utilizzando il Virus Total API è disattivato. Per abilitarlo, una API chiave da Virus Total è richiesta. A causa del significativo vantaggio che questo potrebbe fornire a voi, è qualcosa che consiglio vivamente di attivare. Tuttavia, si prega di notare che per utilizzare il Virus Total API, è necessario d'accettare i Termini di Servizio (Terms of Service) e rispettare tutte le orientamenti descritto nella documentazione di Virus Total! Tu NON sei autorizzato a utilizzare questa funzionalità TRANNE SE: Hai letto e accettato i Termini di Servizio (Terms of Service) di Virus Total e le sue API. Hai letto e si capisce, come minimo, il preambolo del Virus Total Pubblica API documentazione (tutto dopo "VirusTotal Public API v2.0" ma prima "Contents").
+- Facoltativamente, phpMussel è in grado di scansionare file usando l'API di VirusTotal come modo per fornire un livello di protezione notevolmente migliorato contro virus, trojan, malware e altre minacce. Per predefinito, la scansione di file con l'API di VirusTotal è disattivata. Per abilitarla, è necessaria una chiave API di VirusTotal. Dato il vantaggio significativo che questo potrebbe offrire, se ne consiglia vivamente l'attivazione. Tuttavia, si ricorda che per usare l'API di VirusTotal è __*NECESSARIO*__ accettare i Termini di servizio (Terms of Service) e __*È NECESSARIO*__ rispettare tutte le linee guida descritte nella documentazione di VirusTotal! NON È CONSENTITO usare questa funzionalità di integrazione A MENO CHE: si siano letti e accettati i Termini di servizio di VirusTotal e della sua API; si siano letti e compresi, come minimo, il preambolo della documentazione dell'API pubblica di VirusTotal (tutto dopo "VirusTotal Public API v2.0" ma prima di "Contents").
 
-Guarda anche:
+Vedere anche:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
 ##### "vt_suspicion_level" `[int]`
-- Per predefinita, phpMussel limiterà quali file ciò scansiona utilizzando il Virus Total API ai quei file che considera "sospettose". Facoltativamente, è possibile modificare questa restrizione per mezzo di modificando il valore del `vt_suspicion_level` direttiva.
+- Per predefinito, phpMussel limita i file che scansiona usando l'API di VirusTotal a quelli che considera "sospetti". Facoltativamente, è possibile modificare questa restrizione cambiando il valore della direttiva `vt_suspicion_level`.
 
 ```
 vt_suspicion_level
 ├─0 ("Analizza solo i file con peso euristico."): I file verranno scansionati solo se hanno un peso euristico. Il peso
 │ euristico può derivare da firme destinate a rilevare impronte digitali
 │ comuni associate a potenziali infezioni che non garantiscono necessariamente
-│ l'infezione. L'uso dell'API, in questi casi, può servire a fornire una
+│ l'infezione. La richiesta, in questi casi, può servire a fornire una
 │ seconda opinione per risultati che giustificano il sospetto ma non
 │ forniscono alcuna certezza.
-├─1 ("Scansiona file con peso euristico, file eseguibili, e file potenzialmente contenenti dati eseguibili."): Esempi di file eseguibili e file potenzialmente contenenti dati eseguibili
-│ includono file Windows PE, file Linux ELF, file Mach-O, file DOCX, file ZIP,
-│ ecc.
+├─1 ("Scansiona file con peso euristico, file eseguibili e file potenzialmente contenenti dati eseguibili."): Esempi di file eseguibili e di file potenzialmente contenenti dati
+│ eseguibili includono file Windows PE, file Linux ELF, file Mach-O, file
+│ DOCX, file ZIP, ecc.
 └─2 (Scansiona tutti i file.)
 ```
 
 ##### "vt_weighting" `[int]`
-- Dovrebbe phpMussel applica i risultati della scansione utilizzando il Virus Total API come rilevamenti o il ponderazione rilevamenti? Questa direttiva esiste, perché, sebbene scansione di un file utilizzando più motori (come Virus Total fa) dovrebbe risulta in un maggiore tasso di rilevamenti (e quindi in un maggiore numero di maligni file essere catturati), può anche risulta in un maggiore numero di falsi positivi, e quindi, in certe circostanze, i risultati della scansione possono essere meglio utilizzato come un punteggio di confidenza anziché come una conclusione definitiva. Se viene utilizzato un valore di 0, i risultati della scansione utilizzando il Virus Total API saranno applicati come rilevamenti, e quindi, se qualsiasi motori utilizzati da Virus Total che marca il file sottoposto a scansione come maligno, phpMussel considererà il file come maligno. Se qualsiasi altro valore è utilizzato, i risultati della scansione utilizzando il Virus Total API saranno applicati come ponderazione rilevamenti, e quindi, il numero di motori utilizzati da Virus Total marcando il file sottoposto a scansione come maligno servirà come un punteggio di confidenza (o ponderazione rilevamenti) per se il file sottoposto a scansione deve essere considerato maligno per phpMussel (il valore utilizzato rappresenterà il minimo punteggio di confidenza o ponderazione richiesto per essere considerato maligno). Un valore di 0 è utilizzato per predefinita.
+- phpMussel deve applicare i risultati della scansione con l'API di VirusTotal come rilevamenti o come ponderazione dei rilevamenti? Questa direttiva esiste perché, sebbene scansionare un file con più motori (come fa VirusTotal) dovrebbe comportare un tasso di rilevamento maggiore (e quindi un numero maggiore di file dannosi rilevati), può anche comportare un numero maggiore di falsi positivi; quindi, in alcune circostanze, può essere meglio usare i risultati della scansione come punteggio di confidenza anziché come conclusione definitiva. Se viene usato un valore pari a 0, i risultati della scansione con l'API di VirusTotal verranno applicati come rilevamenti e quindi, se un motore usato da VirusTotal contrassegna il file sottoposto a scansione come dannoso, phpMussel considererà il file come dannoso. Se viene usato qualsiasi altro valore, i risultati della scansione con l'API di VirusTotal verranno applicati come ponderazione dei rilevamenti e quindi il numero di motori usati da VirusTotal che contrassegnano il file sottoposto a scansione come dannoso servirà come punteggio di confidenza (o ponderazione dei rilevamenti) per stabilire se il file sottoposto a scansione debba essere considerato dannoso da phpMussel (il valore usato rappresenterà il punteggio di confidenza o peso minimo richiesto per essere considerato dannoso). Per predefinito viene usato un valore pari a 0.
 
 ##### "vt_quota_rate" `[int]`
-- Secondo a la Virus Total API documentazione, è limitato a un massimo di 4 richieste di qualsiasi natura in un dato 1 minuto tempo periodo. Se tu esegue una honeyclient, honeypot o qualsiasi altro automazione che sta fornire risorse a VirusTotal e non solo recuperare rapporti si ha diritto a un più alto tasso di richiesta quota. Per predefinita, phpMussel rigorosamente rispetti questi limiti, ma a causa della possibilità di tali tassi quote essere aumentati, questi due direttivi sono forniti come un mezzo per voi per istruire phpMussel da quale limite si deve rispettare. A meno che sei stato richiesto di farlo, non è raccomandato per voi per aumentare questi valori, ma, se hai incontrati problemi relativi a raggiungere il vostro tasso quota, diminuendo questi valori __*POTREBBE*__ a volte aiutare nel lavoro attraverso questi problemi. Il vostro tasso limite è determinato come `vt_quota_rate` richieste di qualsiasi natura in un dato `vt_quota_time` minuto tempo periodo.
+- Secondo la documentazione dell'API di VirusTotal, è limitata a un massimo di 4 richieste di qualsiasi tipo in qualsiasi intervallo di 1 minuto. Se si esegue un honeyclient, un honeypot o qualsiasi altra automazione che fornisce risorse a VirusTotal e non solo recupera report, si ha diritto a una quota di richieste più alta. Per predefinito, phpMussel rispetta rigorosamente questi limiti, ma poiché tali quote possono essere aumentate, queste due direttive sono fornite come mezzo per indicare a phpMussel quale limite rispettare. A meno che non sia stato richiesto, aumentare questi valori non è raccomandato, ma se si incontrano problemi relativi al raggiungimento della propria quota, diminuire questi valori __*POTREBBE*__ a volte aiutare a gestire questi problemi. Il limite di frequenza è determinato come `vt_quota_rate` richieste di qualsiasi tipo in qualsiasi intervallo di `vt_quota_time` minuti.
 
 ##### "vt_quota_time" `[int]`
-- (Vedi descrizione precedente).
+- (Vedere la descrizione precedente).
 
 #### "urlscanner" (Categoria)
 Configurazione per lo scanner URL.
 
 ##### "google_api_key" `[string]`
-- Abilita API richieste per l'API di Google Safe Browsing quando le API chiave necessarie è definito.
+- Abilita le richieste alle API di Google Safe Browsing quando è definita la chiave API necessaria.
 
-Guarda anche:
+Vedere anche:
 - [Google API Console](https://console.developers.google.com/)
 
 ##### "maximum_api_lookups" `[int]`
-- Numero massimo di richieste per l'API di eseguire per iterazione di scansione individuo. Perché ogni richiesta supplementare per l'API farà aggiungere al tempo totale necessario per completare ogni iterazione di scansione, si potrebbe desiderare di stipulare una limitazione al fine di accelerare il processo di scansione. Quando è impostato su 0, no tale ammissibile numero massimo sarà applicata. Impostato su 10 per impostazione predefinite.
+- Numero massimo di richieste API consentite per ogni singola iterazione di scansione. Poiché ogni richiesta API aggiuntiva aumenta il tempo totale necessario per completare ogni iterazione di scansione, si potrebbe desiderare di impostare un limite per velocizzare il processo di scansione complessivo. Se impostato su 0, non verrà applicato alcun numero massimo. Impostato su 10 per predefinito.
 
 ##### "maximum_api_lookups_response" `[bool]`
-- Cosa fare se il ammissibile numero massimo di richieste per l'API è superato? False = Fare nulla (continuare il processo) [Predefinito]; True = Contrassegnare/bloccare il file.
+- Cosa fare se viene superato il numero massimo di richieste API consentite? False = Non fare nulla (continuare l'elaborazione) [Predefinito]; True = Contrassegnare/bloccare il file.
 
 ##### "cache_time" `[int]`
-- Per quanto tempo (in secondi) dovrebbe i risultati delle API richieste essere memorizzati nella cache per? Predefinito è 3600 secondi (1 ora).
+- Per quanto tempo (in secondi) dovrebbero essere memorizzati nella cache i risultati delle richieste API? Il valore predefinito è 3600 secondi (1 ora).
 
 #### "legal" (Categoria)
-Configurazione per requisiti legali.
+Configurazione per i requisiti legali.
 
 ##### "pseudonymise_ip_addresses" `[bool]`
-- Pseudonimizzare gli indirizzi IP durante la scrittura dei file di registro? True = Sì [Predefinito]; False = No.
+- Pseudonimizzare gli indirizzi IP durante la scrittura dei file di log? True = Sì [Predefinito]; False = No.
 
 ##### "privacy_policy" `[string]`
-- L'indirizzo di una politica sulla privacy pertinente da visualizzare nel piè di pagina delle pagine generate. Specifica un URL, o lascia vuoto per disabilitare.
+- L'indirizzo di una politica sulla privacy pertinente da visualizzare nel piè di pagina delle pagine generate. Specificare un URL o lasciare vuoto per disabilitare.
 
 #### "supplementary_cache_options" (Categoria)
-Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe causare la tua disconnessione.
+Opzioni aggiuntive di memorizzazione nella cache. Nota: la modifica di questi valori potrebbe causare la disconnessione.
 
 ##### "prefix" `[string]`
-- Il valore specificato qui verrà anteposto a tutte le chiavi di ingresso della cache. Predefinito = "phpMussel_". Quando esistono più installazioni sullo stesso server, questo può essere utile per mantenere le loro cache separate l'una dall'altra.
+- Il valore specificato qui verrà anteposto a tutte le chiavi di ingresso della cache. Predefinito = "phpMussel_". Quando esistono più installazioni sullo stesso server, questo può essere utile per mantenere separate le loro cache.
 
 ##### "enable_apcu" `[bool]`
-- Specifica se provare a utilizzare APCu per la memorizzazione nella cache. Predefinito = True.
+- Specifica se tentare di usare APCu per la memorizzazione nella cache. Predefinito = True.
 
 ##### "enable_memcached" `[bool]`
-- Specifica se provare a utilizzare Memcached per la memorizzazione nella cache. Predefinito = False.
+- Specifica se tentare di usare Memcached per la memorizzazione nella cache. Predefinito = False.
 
 ##### "enable_redis" `[bool]`
-- Specifica se provare a utilizzare Redis per la memorizzazione nella cache. Predefinito = False.
+- Specifica se tentare di usare Redis per la memorizzazione nella cache. Predefinito = False.
 
 ##### "enable_pdo" `[bool]`
-- Specifica se provare a utilizzare PDO per la memorizzazione nella cache. Predefinito = False.
+- Specifica se tentare di usare PDO per la memorizzazione nella cache. Predefinito = False.
 
 ##### "memcached_host" `[string]`
 - Il valore dell'host Memcached. Predefinito = localhost.
@@ -1118,12 +1118,12 @@ Opzioni di cache supplementari. Nota: La modifica di questi valori potrebbe caus
 - Il valore del timeout per Redis. Predefinito = "2.5".
 
 ##### "redis_database_number" `[int]`
-- Il numero del database Redis. Predefinito = 0. Nota: Non è possibile utilizzare valori diversi da 0 con Redis Cluster.
+- Il numero del database Redis. Predefinito = 0. Nota: non è possibile usare valori diversi da 0 con Redis Cluster.
 
 ##### "pdo_dsn" `[string]`
-- Il valore della DSN per PDO. Predefinito = "mysql:dbname=phpmussel;host=localhost;port=3306".
+- Il valore del DSN per PDO. Predefinito = "mysql:dbname=phpmussel;host=localhost;port=3306".
 
-__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.it.md#user-content-HOW_TO_USE_PDO" hreflang="it-IT">Che cos'è un "DSN PDO"? Come posso usare PDO con phpMussel?</a>*
+__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.it.md\#user-content-HOW_TO_USE_PDO" hreflang="it-IT">Che cos'è un "DSN PDO"? Come si può usare PDO con phpMussel?</a>*
 
 ##### "pdo_username" `[string]`
 - Il nome utente per PDO.
@@ -1135,15 +1135,15 @@ __FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.it.md#us
 Configurazione per il front-end.
 
 ##### "frontend_log" `[string]`
-- File per la registrazione di tentativi di accesso al front-end. Specifica un nome di file, o lascia vuoto per disabilitare.
+- File per la registrazione dei tentativi di accesso al front-end. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "max_login_attempts" `[int]`
 - Numero massimo di tentativi di accesso al front-end. Predefinito = 5.
 
 ##### "numbers" `[string]`
-- Come preferisci che i numeri siano visualizzati? Seleziona l'esempio che ti sembra più corretto.
+- Come si preferisce che i numeri vengano visualizzati? Selezionare l'esempio che sembra più corretto.
 
 ```
 numbers
@@ -1221,7 +1221,7 @@ theme
 ```
 
 ##### "theme_mode" `[string]`
-- La modalità per il tema da utilizzare per il front-end.
+- La modalità del tema da utilizzare per il front-end.
 
 ```
 theme_mode
@@ -1233,30 +1233,30 @@ theme_mode
 - Ingrandimento del carattere. Predefinito = 1.
 
 ##### "custom_header" `[string]`
-- Inserito come HTML all'inizio di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML all'inizio di tutte le pagine del front-end. Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine del front-end. Questo potrebbe essere utile nel caso in cui desideri includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine del front-end. Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 #### "web" (Categoria)
-Configurazione per il gestore di caricamenti.
+Configurazione per il gestore dei caricamenti.
 
 ##### "uploads_log" `[string]`
-- Dove devono essere registrati tutti i caricamenti bloccati. Specificare un nome del file, o lasciare vuoto per disattivarlo.
+- Dove registrare tutti i caricamenti bloccati. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "forbid_on_block" `[bool]`
-- phpMussel dovrebbe rispondere con 403 header con il file caricamente bloccato messaggio, o rimanere con il solito 200 OK? False = No (200); True = Sì (403) [Predefinito].
+- phpMussel deve inviare un'intestazione 403 con il messaggio di caricamento bloccato, o usare il solito 200 OK? False = No (200); True = Sì (403) [Predefinito].
 
 ##### "unsupported_media_type_header" `[bool]`
-- phpMussel dovrebbe inviare 415 header quando i caricamenti sono bloccati a causa del tipo di file nella lista nera? Se true, questa impostazione sostituisce `forbid_on_block`. False = No [Predefinito]; True = Sì.
+- phpMussel deve inviare un'intestazione 415 quando i caricamenti vengono bloccati a causa di un tipo di file nella lista nera? Se true, questa impostazione sostituisce `forbid_on_block`. False = No [Predefinito]; True = Sì.
 
 ##### "max_uploads" `[int]`
-- Massimo numero di file per analizzare durante il file caricamenti scansione prima le terminazione del scansione e d'informare dell'utente che essi stai caricando troppo in una volta! Fornisce protezione contro un teorico attacco per cui un malintenzionato utente tenta per DDoS vostra sistema o CMS da sovraccaricamento phpMussel rallentare il PHP processo ad un brusco stop. Raccomandato: 10. Si potrebbe desiderare di aumentare o diminuire che numero basato sulla velocità del vostra sistema e hardware. Si noti che questo numero non tiene conto o includere il contenuti degli archivi.
+- Numero massimo di file che phpMussel può scansionare durante la scansione dei caricamenti prima di interrompere la scansione e informare l'utente che sta caricando troppi file in una volta. Fornisce protezione contro un attacco teorico in cui un attaccante tenta di eseguire un DDoS sul sistema o sul CMS sovraccaricando phpMussel fino a bloccare il processo PHP. Raccomandato: 10. Si può desiderare di aumentare o ridurre questo numero in base alla velocità dell'hardware. Nota: questo numero non tiene conto del contenuto degli archivi e non lo include.
 
 ##### "ignore_upload_errors" `[bool]`
-- Questa direttiva dovrebbe generalmente essere SPENTO meno se necessario per la corretta funzionalità del phpMussel sul vostra sistema. Normalmente, quando spento, quando phpMussel rileva la presenza di elementi nella `$_FILES` array(), è tenterà di avviare una scansione dei file che tali elementi rappresentano, e, se tali elementi sono vuoti, phpMussel restituirà un errore messaggio. Questo è un comportamento adeguato per phpMussel. Tuttavia, per alcuni CMS, vuoti elementi nel `$_FILES` può avvenire come conseguenza del naturale comportamento di questi CMS, o errori possono essere contrassegnati quando non ce ne sono, nel qual caso, il normale comportamento per phpMussel sarà interferire con il normale comportamento di questi CMS. Se una tale situazione avvenire per voi, attivazione di questa opzione SU sarà istruirà phpMussel a non tenta avviare scansioni per tali vuoti elementi, ignorarli quando si trova ea non ritorno qualsiasi errore correlato messaggi, così permettendo proseguimento della pagina richiesta. False = SPENTO/OFF; True = SU/ON.
+- Questa direttiva dovrebbe generalmente essere disattivata, a meno che non sia necessaria per il corretto funzionamento di phpMussel sul proprio sistema. Normalmente, quando è disattivata, se phpMussel rileva la presenza di elementi nella matrice `$_FILES` array(), tenta di avviare una scansione dei file rappresentati da tali elementi; se tali elementi sono vuoti, phpMussel restituisce un messaggio di errore. Questo è il comportamento corretto per phpMussel. Tuttavia, per alcuni CMS, elementi vuoti in `$_FILES` possono verificarsi a causa del normale comportamento di quei CMS, oppure possono essere segnalati errori quando non ce ne sono; in tal caso, il normale comportamento di phpMussel interferirebbe con il normale comportamento di quei CMS. Se si verifica una situazione simile, abilitare questa opzione indicherà a phpMussel di non tentare di avviare scansioni per tali elementi vuoti, di ignorarli quando vengono trovati e di non restituire messaggi di errore correlati, consentendo così la prosecuzione della richiesta della pagina. False = OFF; True = ON.
 
 ##### "theme" `[string]`
 - Il tema da utilizzare per gli eventi di blocco.
@@ -1275,7 +1275,7 @@ theme
 ```
 
 ##### "theme_mode" `[string]`
-- La modalità per il tema da utilizzare per gli eventi di blocco.
+- La modalità del tema da utilizzare per gli eventi di blocco.
 
 ```
 theme_mode
@@ -1287,36 +1287,36 @@ theme_mode
 - Ingrandimento del carattere. Predefinito = 1.
 
 ##### "custom_header" `[string]`
-- Inserito come HTML all'inizio di tutte le pagine di "caricamento negato". Questo potrebbe essere utile nel caso in cui desideri includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML all'inizio di tutte le pagine di "caricamento negato". Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine di "caricamento negato". Questo potrebbe essere utile nel caso in cui desideri includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine di "caricamento negato". Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 #### "phpmailer" (Categoria)
-Configurazione per PHPMailer (utilizzato per l'autenticazione a due fattori e per le notifiche via e-mail).
+Configurazione per PHPMailer (usato per l'autenticazione a due fattori e per le notifiche e-mail).
 
 ##### "event_log" `[string]`
-- Un file per registrare tutti gli eventi in relazione a PHPMailer. Specifica un nome di file, o lascia vuoto per disabilitare.
+- Un file per registrare tutti gli eventi relativi a PHPMailer. Specificare un nome di file, o lasciare vuoto per disabilitare.
 
-Consiglio utile: È possibile allegare informazioni su data/ora ai nomi dei file di registro utilizzando i segnaposto del formato ora. I segnaposto del formato ora disponibili vengono visualizzati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Consiglio utile: è possibile allegare informazioni su data/ora ai nomi dei file di log usando i segnaposto del formato ora. I segnaposto del formato ora disponibili sono mostrati in <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "enable_two_factor" `[bool]`
-- Questa direttiva determina se utilizzare 2FA per gli account del front-end.
+- Questa direttiva determina se usare 2FA per gli account del front-end.
 
 ##### "enable_notifications" `[string]`
-- Se desideri ricevere una notifica via e-mail quando un caricamento è bloccato, specifica qui l'indirizzo e-mail del destinatario.
+- Se si desidera ricevere una notifica e-mail quando un caricamento viene bloccato, specificare qui l'indirizzo e-mail del destinatario.
 
 ##### "skip_auth_process" `[bool]`
-- Impostando questa direttiva su `true`, PHPMailer salta il normale processo di autenticazione che normalmente si verifica quando si invia un'e-mail via SMTP. Questo dovrebbe essere evitato, perché saltare questo processo potrebbe esporre la e-mail in uscita agli attacchi MITM, ma potrebbe essere necessario nei casi in cui questo processo impedisce a PHPMailer di connettersi a un server SMTP.
+- Impostando questa direttiva su `true`, PHPMailer salta il processo di autenticazione che normalmente avviene quando si invia un'e-mail tramite SMTP. Questo dovrebbe essere evitato, perché saltare questo processo può esporre le e-mail in uscita ad attacchi MITM, ma può essere necessario nei casi in cui questo processo impedisce a PHPMailer di connettersi a un server SMTP.
 
 ##### "host" `[string]`
-- L'host SMTP per utilizzare per la e-mail in uscita.
+- L'host SMTP da usare per le e-mail in uscita.
 
 ##### "port" `[int]`
-- Il numero di porta per utilizzare per la e-mail in uscita. Predefinito = 587.
+- Il numero di porta da usare per le e-mail in uscita. Predefinito = 587.
 
 ##### "smtp_secure" `[string]`
-- Il protocollo per utilizzare per l'invio di e-mail tramite SMTP (TLS o SSL).
+- Il protocollo da usare per l'invio di e-mail tramite SMTP (TLS o SSL).
 
 ```
 smtp_secure
@@ -1326,25 +1326,25 @@ smtp_secure
 ```
 
 ##### "smtp_auth" `[bool]`
-- Questa direttiva determina se autenticare le sessioni SMTP (di solito dovrebbe essere lasciato solo).
+- Questa direttiva determina se autenticare le sessioni SMTP (di solito va lasciata così com'è).
 
 ##### "username" `[string]`
-- Il nome utente per utilizzare per l'invio di e-mail tramite SMTP.
+- Il nome utente da usare per l'invio di e-mail tramite SMTP.
 
 ##### "password" `[string]`
-- La password per utilizzare per l'invio di e-mail tramite SMTP.
+- La password da usare per l'invio di e-mail tramite SMTP.
 
 ##### "set_from_address" `[string]`
-- L'indirizzo del mittente per citare quando si invia un'e-mail tramite SMTP.
+- L'indirizzo del mittente da indicare quando si invia un'e-mail tramite SMTP.
 
 ##### "set_from_name" `[string]`
-- Il nome del mittente per citare quando si invia un'e-mail tramite SMTP.
+- Il nome del mittente da indicare quando si invia un'e-mail tramite SMTP.
 
 ##### "add_reply_to_address" `[string]`
-- L'indirizzo di risposta per citare quando si invia un'e-mail tramite SMTP.
+- L'indirizzo di risposta da indicare quando si invia un'e-mail tramite SMTP.
 
 ##### "add_reply_to_name" `[string]`
-- Il nome per la risposta per citare quando si invia un'e-mail tramite SMTP.
+- Il nome di risposta da indicare quando si invia un'e-mail tramite SMTP.
 
 ---
 

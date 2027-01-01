@@ -1916,11 +1916,11 @@ Deze logs bevatten doorgaans de volgende informatie:
 *Relevante configuratieopties:*
 - `web` -> `uploads_log`
 
-##### 9.3.2 FRONTEND LOGGEN
+##### 9.3.2 FRONT-END-LOGGING
 
-Dit type loggen is bedoeld voor pogingen om bij de frontend in te loggen, en gebeurt alleen op wanneer een gebruiker zich probeert in te loggen bij de frontend (ervan uitgaande dat de frontend-toegang is ingeschakeld).
+Dit type logging heeft betrekking op inlogpogingen bij de front-end, en vindt alleen plaats wanneer een gebruiker probeert in te loggen bij de front-end (ervan uitgaande dat de toegang tot de front-end is ingeschakeld).
 
-Een frontend logsinvoer bevat het IP-adres van de gebruiker die probeert in te loggen, de datum en tijd waarop de poging heeft plaatsgevonden, en de resultaten van de poging (ingelogd succesvol of niet). Een frontend logsinvoer ziet er meestal als volgt uit (bijvoorbeeld):
+Een front-end-logvermelding bevat het IP-adres van de gebruiker die probeert in te loggen, de datum en tijd van de poging, en het resultaat van de poging (met succes ingelogd, of inloggen mislukt). Een front-end-logvermelding ziet er bijvoorbeeld meestal zo uit:
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Ingelogd.
@@ -2013,4 +2013,4 @@ Als alternatief is er op Wikipedia een kort (niet-gezaghebbend) overzicht van GD
 ---
 
 
-Laatst Bijgewerkt: 29 December 2026 (2026.12.29).
+Laatst Bijgewerkt: 1 Januari 2027 (2027.01.01).
