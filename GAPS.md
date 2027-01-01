@@ -47,4 +47,22 @@ In the translated readmes, instructions that tell users to click a particular bu
 
 ## 4. Check quotation marks against language (GATED)
 
-The translated readmes may use quotation marks which do not match the typographic conventions of their respective languages (e.g., straight quotes instead of «…» in Spanish, „…“ in German, or other language-specific quotation marks), as the original machine translations and later edits may have used mixed styles. Once all other tasks (including task 3) are complete, all documentation files should be checked to ensure that the quotation marks used in prose are the correct ones for the language represented by each file respectively, while leaving code blocks, inline code, HTML attributes, and other non-prose contexts unchanged.
+The translated readmes may use quotation marks which do not match the typographic conventions of their respective languages (e.g., straight quotes instead of «…» in Spanish, „…“ in German, or other language-specific quotation marks), as the original machine translations and later edits may have used mixed styles. Once all other tasks (including task 3) are complete, all documentation files should be checked to ensure that the quotation marks used in prose are the correct ones for the language represented by each file respectively, while leaving code blocks, inline code, HTML attributes, and other non-prose contexts unchanged. Upstream configuration l10n (i.e., the section 5 strings) should also be correctly wherever applicable.
+
+*Progress (line removed when done):*
+- readme.ar.md
+- readme.de.md
+- readme.en.md
+- readme.es.md
+- readme.fr.md
+- readme.id.md
+- readme.it.md
+- readme.ja.md
+- readme.ko.md
+- readme.nl.md
+- readme.pt.md
+- readme.ru.md
+- readme.ur.md
+- readme.vi.md
+- readme.zh-Hans.md
+- readme.zh-Hant.md
