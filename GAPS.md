@@ -44,3 +44,7 @@ The English version of the documentation is the original, authoritative source. 
 ## 3. Check UI label references against the l10n data (GATED)
 
 In the translated readmes, instructions that tell users to click a particular button or select a particular option (e.g., "Click Update to save the configuration") quote the label by name. Those quoted labels should match the labels actually shown by the corresponding l10n data (`phpMussel/FrontEnd/l10n/<language>.yml`), but spelling and grammar corrections, tone changes, and original machine translations might have caused mismatches. Once all the spelling and grammar checks (task 2) and tone audits (task 1) are complete, all the translated readmes (and the English one) should be checked for such mismatches, correcting either the readme or the l10n data, whichever is most correct.
+
+## 4. Check quotation marks against language (GATED)
+
+The translated readmes may use quotation marks which do not match the typographic conventions of their respective languages (e.g., straight quotes instead of «…» in Spanish, „…“ in German, or other language-specific quotation marks), as the original machine translations and later edits may have used mixed styles. Once all other tasks (including task 3) are complete, all documentation files should be checked to ensure that the quotation marks used in prose are the correct ones for the language represented by each file respectively, while leaving code blocks, inline code, HTML attributes, and other non-prose contexts unchanged.
