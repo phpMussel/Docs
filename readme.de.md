@@ -18,17 +18,17 @@
 
 ### 1. <a name="SECTION1"></a>VORWORT
 
-Vielen Dank für die Benutzung von phpMussel, einem PHP-Script, um Trojaner, Viren, Malware und andere Bedrohungen in Dateien zu entdecken, die auf Ihr System hochgeladen werden könnten, welches die Signaturen von ClamAV und weitere nutzt.
+Vielen Dank für die Benutzung von phpMussel, einem PHP-Skript zum Erkennen von Trojanern, Viren, Malware und anderen Bedrohungen in Dateien, die auf Ihr System hochgeladen werden, basierend auf den Signaturen von ClamAV und anderen.
 
 [PHPMUSSEL](https://phpmussel.github.io/) COPYRIGHT 2013 und darüber hinaus GNU/GPLv2 by [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Dieses Skript ist freie Software; Sie können Sie weitergeben und/oder modifizieren unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht; entweder unter Version 2 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version. Dieses Skript wird in der Hoffnung verteilt, dass es nützlich sein wird, allerdings OHNE JEGLICHE GARANTIE; ohne implizite Garantien für VERMARKTUNG/VERKAUF/VERTRIEB oder FÜR EINEN BESTIMMTEN ZWECK. Lesen Sie die GNU General Public License für weitere Details, in der Datei `LICENSE.txt`, ebenfalls verfügbar auf:
+Dieses Skript ist freie Software; Sie können es weitergeben und/oder modifizieren unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht; entweder unter Version 2 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version. Dieses Skript wird in der Hoffnung verteilt, dass es nützlich sein wird, allerdings OHNE JEGLICHE GARANTIE; ohne implizite Garantien für VERMARKTUNG/VERKAUF/VERTRIEB oder FÜR EINEN BESTIMMTEN ZWECK. Lesen Sie die GNU General Public License für weitere Details, in der Datei `LICENSE.txt`, ebenfalls verfügbar auf:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
 Besonderer Dank geht an [ClamAV](https://www.clamav.net/) für die Inspiration und die Signaturen, die dieses Script benutzt, ohne die dieses Script wahrscheinlich nicht existieren würde oder bestenfalls einen sehr begrenzten Wert hätte.
 
-Besonderer Dank geht auch an GitHub und Bitbucket für das Hosten der Projektdateien, und an die weiteren Quellen einiger von phpMussel verwendeten Signaturen: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/) und andere, und Besonderer Dank geht an alle diejenigen die das Projekt unterstützen werden, an andere nicht erwähnte Personen, und an Sie, für die Verwendung des Scripts.
+Besonderer Dank geht auch an GitHub und Bitbucket für das Hosten der Projektdateien und an die weiteren Quellen einiger von phpMussel verwendeter Signaturen: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/) und andere. Besonderer Dank geht an alle, die das Projekt unterstützen, an andere Personen, die ich möglicherweise zu erwähnen vergessen habe, und an Sie für die Verwendung des Skripts.
 
 ---
 
@@ -39,17 +39,17 @@ Besonderer Dank geht auch an GitHub und Bitbucket für das Hosten der Projektdat
 
 Die empfohlene Methode zur Installation von phpMussel v3 ist Composer.
 
-Einfachheitshalber, können Sie die am häufigsten benötigten phpMussel-Abhängigkeiten über das alte phpMussel-Hauptrepository installieren:
+Der Einfachheit halber können Sie die am häufigsten benötigten phpMussel-Abhängigkeiten über das alte phpMussel-Hauptrepository installieren:
 
 `composer require phpmussel/phpmussel`
 
 Alternativ können Sie individuell auswählen, welche Abhängigkeiten Sie bei Ihrer Implementierung benötigen. Es ist durchaus möglich, dass Sie nur bestimmte Abhängigkeiten möchten und nicht alles benötigen.
 
-Um etwas mit phpMussel zu tun, benötigen Sie die phpMussel-Core codebasis:
+Um etwas mit phpMussel zu tun, benötigen Sie die phpMussel-Core-Codebasis:
 
 `composer require phpmussel/core`
 
-Bietet eine Front-End-Verwaltungsfunktion für phpMussel:
+Bietet eine Frontend-Verwaltungsfunktion für phpMussel:
 
 `composer require phpmussel/frontend`
 
@@ -57,11 +57,11 @@ Bietet automatisches Scannen des Datei-Uploads für Ihre Website:
 
 `composer require phpmussel/web`
 
-Bietet die Möglichkeit, phpMussel als interaktive CLI-Modus-Anwendung zu verwenden:
+Bietet die Möglichkeit, phpMussel als interaktive Anwendung im CLI-Modus zu verwenden:
 
 `composer require phpmussel/cli`
 
-Bietet eine Brücke zwischen phpMussel und PHPMailer, sodass phpMussel PHPMailer für die Zwei-Faktor-Authentifizierung, E-Mail-Benachrichtigung über blockierte Datei-Uploads u.s.w. verwenden kann:
+Bietet eine Brücke zwischen phpMussel und PHPMailer, sodass phpMussel PHPMailer für die Zwei-Faktor-Authentifizierung, E-Mail-Benachrichtigung über blockierte Datei-Uploads usw. verwenden kann:
 
 `composer require phpmussel/phpmailer`
 
@@ -78,17 +78,17 @@ Die vorgefertigten ZIPs enthalten alle oben genannten Abhängigkeiten sowie alle
 Signaturen werden von phpMussel benötigt, um bestimmte Bedrohungen zu erkennen. Es gibt 2 Hauptmethoden, um Signaturen zu installieren:
 
 1. Signaturen mit „SigTool“ generieren und manuell installieren.
-2. Signaturen aus "phpMussel/Signatures" oder "phpMussel/Examples" herunterladen und manuell installieren.
+2. Signaturen aus „phpMussel/Signatures“ oder „phpMussel/Examples“ herunterladen und manuell installieren.
 
 ##### 2.1.0 Signaturen mit „SigTool“ generieren und manuell installieren
 
-*Sehen: [SigTool Dokumentation](https://github.com/phpMussel/SigTool#documentation).*
+*Siehe: [SigTool-Dokumentation](https://github.com/phpMussel/SigTool#documentation).*
 
-*Beachten Sie auch: SigTool verarbeitet nur die Signaturen von ClamAV. Um Signaturen aus anderen Quellen zu erhalten, z.B. diejenigen die speziell für phpMussel geschriebenen, die einschließlich der zum Nachweis der Testproben von phpMussel erforderlichen Signaturen, muss diese Methode durch eine der anderen hier genannten Methoden ergänzt werden.*
+*Beachten Sie auch: SigTool verarbeitet nur die Signaturen von ClamAV. Um Signaturen aus anderen Quellen zu erhalten, z.B. die speziell für phpMussel geschriebenen, zu denen auch die Signaturen gehören, die zum Nachweis der Testproben von phpMussel erforderlich sind, muss diese Methode durch eine der anderen hier genannten Methoden ergänzt werden.*
 
-##### 2.1.1 Signaturen aus "phpMussel/Signatures" oder "phpMussel/Examples" herunterladen und manuell installieren
+##### 2.1.1 Signaturen aus „phpMussel/Signatures“ oder „phpMussel/Examples“ herunterladen und manuell installieren
 
-Zuerst, nach [phpMussel/Signatures](https://github.com/phpMussel/Signatures) gehen. Das Repository enthält verschiedene GZ-komprimierte Signaturdateien. Laden Sie die Dateien herunter, die du brauchst, dekomprimieren und kopieren Sie die dekomprimierten Dateien in das Signatur-Verzeichnis Ihrer Installation.
+Gehen Sie zuerst zu [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Das Repository enthält verschiedene GZ-komprimierte Signaturdateien. Laden Sie die Dateien herunter, die Sie brauchen, dekomprimieren Sie sie und kopieren Sie sie in das Signatur-Verzeichnis Ihrer Installation.
 
 Alternativ können Sie die neueste ZIP-Datei von [phpMussel/Examples](https://github.com/phpMussel/Examples) herunterladen. Sie können dann die Signaturen aus diesem Archiv in Ihre Installation kopieren/einfügen.
 
@@ -103,9 +103,9 @@ Nach der Installation von phpMussel benötigen Sie eine Konfigurationsdatei, dam
 
 Wenn Sie mit der Standardkonfiguration für phpMussel zufrieden sind und nichts ändern möchten, können Sie eine leere Datei als Konfigurationsdatei verwenden. Alles, was nicht von Ihrer Konfigurationsdatei konfiguriert wurde, verwendet die Standardeinstellung. Sie müssen also nur explizit etwas konfigurieren, wenn Sie möchten, dass es sich von der Standardeinstellung unterscheidet (das heißt, eine leere Konfigurationsdatei führt dazu, dass phpMussel die gesamte Standardkonfiguration verwendet).
 
-Wenn Sie das phpMussel-Frontend verwenden möchten, können Sie alles auf das Frontend-Konfigurationsseite konfigurieren. Ab v3 werden die Frontend-Anmeldeinformationen jedoch in Ihrer Konfigurationsdatei gespeichert, also um sich das Frontend einzuloggen, müssen Sie mindestens ein Konto konfigurieren, um sich einzuloggen, und von dort aus können Sie sich einloggen und auf das Frontend-Konfigurationsseite alles andere konfigurieren.
+Wenn Sie das phpMussel-Frontend verwenden möchten, können Sie alles auf der Frontend-Konfigurationsseite konfigurieren. Ab v3 werden die Frontend-Anmeldeinformationen jedoch in Ihrer Konfigurationsdatei gespeichert. Um sich am Frontend anzumelden, müssen Sie daher mindestens ein Konto konfigurieren; danach können Sie sich anmelden und auf der Frontend-Konfigurationsseite alles andere konfigurieren.
 
-In den folgenden Auszügen wird ein neues Konto im Front-End mit dem Benutzernamen „admin“ und dem Kennwort „password“ hinzugefügt.
+In den folgenden Auszügen wird ein neues Konto im Frontend mit dem Benutzernamen „admin“ und dem Passwort „password“ hinzugefügt.
 
 Für INI-Dateien:
 
@@ -123,11 +123,11 @@ user.admin:
  permissions: 1
 ```
 
-Sie können Ihre Konfiguration beliebig benennen (solange Sie die Erweiterung beibehalten, damit phpMussel weiß, welches Format es verwendet), und Sie können es speichern, wo immer Sie wollen. Sie können phpMussel mitteilen, wo sich Ihre Konfigurationsdatei befindet, indem Sie beim Instanziieren des Loaders den Pfad angeben. Wenn kein Pfad angegeben wird, versucht phpMussel ihm im das übergeordneten Verzeichnis des vendor zu finden.
+Sie können Ihre Konfiguration beliebig benennen (solange Sie die Erweiterung beibehalten, damit phpMussel weiß, welches Format es verwendet), und Sie können es speichern, wo immer Sie wollen. Sie können phpMussel mitteilen, wo sich Ihre Konfigurationsdatei befindet, indem Sie beim Instanziieren des Loaders den Pfad angeben. Wenn kein Pfad angegeben wird, versucht phpMussel, ihn im übergeordneten Verzeichnis des vendor-Verzeichnisses zu finden.
 
-In einigen Umgebungen wie Apache ist es sogar möglich, einen Punkt vor Ihrer Konfiguration zu platzieren, um ihn auszublenden und den öffentlichen Zugriff zu verhindern.
+In einigen Umgebungen wie Apache ist es sogar möglich, einen Punkt an den Anfang des Dateinamens Ihrer Konfigurationsdatei zu setzen, um sie auszublenden und den öffentlichen Zugriff zu verhindern.
 
-Für weitere Informationen zu finden verweisen Sie den Konfigurationsabschnitt dieses Dokuments.
+Weitere Informationen finden Sie im Konfigurationsabschnitt dieses Dokuments.
 
 #### 3.1 PHPMUSSEL CORE
 
@@ -139,7 +139,7 @@ $Loader = new \phpMussel\Core\Loader();
 $Scanner = new \phpMussel\Core\Scanner($Loader);
 ```
 
-Wie die Namen dieser Klassen andeuten, der Loader ist für die Vorbereitung der Grundbedürfnisse der Verwendung von phpMussel verantwortlich, und der Scanner ist für alle zentralen Scanfunktionen verantwortlich.
+Wie die Namen dieser Klassen andeuten, ist der Loader für die Vorbereitung der grundlegenden Voraussetzungen für die Verwendung von phpMussel verantwortlich, und der Scanner ist für alle zentralen Scanfunktionen verantwortlich.
 
 Der Konstruktor für den Loader akzeptiert fünf Parameter, alle optional.
 
@@ -153,17 +153,17 @@ public function __construct(
 )
 ```
 
-Der erste Parameter ist der vollständige Pfad zu Ihrer Konfigurationsdatei. Wenn dies weggelassen wird, versucht phpMussel im übergeordneten Verzeichnis des vendor nach einer Konfigurationsdatei mit dem Namen `phpmussel.ini` oder `phpmussel.yml`.
+Der erste Parameter ist der vollständige Pfad zu Ihrer Konfigurationsdatei. Wenn er weggelassen wird, versucht phpMussel, im übergeordneten Verzeichnis des vendor-Verzeichnisses nach einer Konfigurationsdatei mit dem Namen `phpmussel.ini` oder `phpmussel.yml` zu suchen.
 
-Der zweite Parameter ist der Pfad zu einem Verzeichnis, das phpMussel zum Zwischenspeichern und zum temporären Speichern von Dateien verwenden darf. Wenn dies weggelassen wird, versucht phpMussel im übergeordneten Verzeichnis des vendor ein neues Verzeichnis mit dem Namen `phpmussel-cache` zu erstellen. Wenn Sie diesen Pfad selbst angeben möchten, wählen Sie am besten ein leeres Verzeichnis, um den unerwünschten Verlust anderer Daten im angegebenen Verzeichnis zu vermeiden.
+Der zweite Parameter ist der Pfad zu einem Verzeichnis, das phpMussel zum Zwischenspeichern und zum temporären Speichern von Dateien verwenden darf. Wenn er weggelassen wird, versucht phpMussel, im übergeordneten Verzeichnis des vendor-Verzeichnisses ein neues Verzeichnis mit dem Namen `phpmussel-cache` zu erstellen. Wenn Sie diesen Pfad selbst angeben möchten, wählen Sie am besten ein leeres Verzeichnis, um den unerwünschten Verlust anderer Daten im angegebenen Verzeichnis zu vermeiden.
 
-Der dritte Parameter ist der Pfad zu einem Verzeichnis, das phpMussel für seine Quarantäne verwenden darf. Wenn dies weggelassen wird, versucht phpMussel im übergeordneten Verzeichnis des vendor ein neues Verzeichnis mit dem Namen `phpmussel-quarantine` zu erstellen. Wenn Sie diesen Pfad selbst angeben möchten, wählen Sie am besten ein leeres Verzeichnis, um den unerwünschten Verlust anderer Daten im angegebenen Verzeichnis zu vermeiden. Es wird dringend empfohlen, den öffentlichen Zugriff auf Verzeichnis das für die Quarantäne verwendete zu verhindern.
+Der dritte Parameter ist der Pfad zu einem Verzeichnis, das phpMussel für seine Quarantäne verwenden darf. Wenn er weggelassen wird, versucht phpMussel, im übergeordneten Verzeichnis des vendor-Verzeichnisses ein neues Verzeichnis mit dem Namen `phpmussel-quarantine` zu erstellen. Wenn Sie diesen Pfad selbst angeben möchten, wählen Sie am besten ein leeres Verzeichnis, um den unerwünschten Verlust anderer Daten im angegebenen Verzeichnis zu vermeiden. Es wird dringend empfohlen, den öffentlichen Zugriff auf das für die Quarantäne verwendete Verzeichnis zu verhindern.
 
-Der vierte Parameter ist der Pfad zu dem Verzeichnis, das die Signaturdateien für phpMussel enthält. Wenn dies weggelassen wird, versucht phpMussel im übergeordneten Verzeichnis des vendor nach den Signaturdateien in einem Verzeichnis mit dem Namen `phpmussel-signatures` zu suchen.
+Der vierte Parameter ist der Pfad zu dem Verzeichnis, das die Signaturdateien für phpMussel enthält. Wenn er weggelassen wird, versucht phpMussel, im übergeordneten Verzeichnis des vendor-Verzeichnisses nach den Signaturdateien in einem Verzeichnis mit dem Namen `phpmussel-signatures` zu suchen.
 
-Der fünfte Parameter ist der Pfad zu Ihrem vendor-Verzeichnis. Es sollte niemals auf etwas anderes hinweisen. Wenn nicht angegeben, versucht phpMussel dieses Verzeichnis für sich selbst zu finden. Dieser Parameter wird bereitgestellt, um die Integration in Implementierungen zu erleichtern, die möglicherweise nicht unbedingt dieselbe Struktur wie ein typisches Composer-Projekt haben.
+Der fünfte Parameter ist der Pfad zu Ihrem vendor-Verzeichnis. Er sollte niemals auf etwas anderes zeigen. Wenn er nicht angegeben wird, versucht phpMussel, dieses Verzeichnis selbst zu finden. Dieser Parameter wird bereitgestellt, um die Integration in Implementierungen zu erleichtern, die möglicherweise nicht unbedingt dieselbe Struktur wie ein typisches Composer-Projekt haben.
 
-Der Konstruktor für den Scanner akzeptiert nur einen Parameter und ist obligatorisch: Das instanziierte Loader-Objekt. Da es als Referenz übergeben wird, muss der Loader zu einer Variablen instanziiert werden (die Instanziierung des Loaders direkt in den Scanner als ein Wert zu übergeben ist nicht die richtige Art um phpMussel zu verwenden).
+Der Konstruktor für den Scanner akzeptiert nur einen Parameter und ist obligatorisch: Das instanziierte Loader-Objekt. Da er als Referenz übergeben wird, muss der Loader zu einer Variablen instanziiert werden (die Instanziierung des Loaders direkt im Scanner, um ihn als Wert zu übergeben, ist nicht die richtige Art, phpMussel zu verwenden).
 
 ```PHP
 public function __construct(\phpMussel\Core\Loader &$Loader)
@@ -223,7 +223,7 @@ unset($Web, $Scanner, $Loader);
 </html>
 ```
 
-*Beim Uploaden von `ascii_standard_testfile.txt`, einem harmlosen Beispiel das ausschließlich zum Testen von phpMussel bereitgestellt wird:
+*Der Versuch, die Datei `ascii_standard_testfile.txt` hochzuladen, ein harmloses Beispiel, das ausschließlich zum Testen von phpMussel bereitgestellt wird:*
 
 ![Screenshot](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/web-v3.0.0-alpha2.png)
 
@@ -332,15 +332,15 @@ Der wichtige Teil dieses Beispiels ist die `scan()`-Methode. Die `scan()`-Method
 public function scan(mixed $Files, int $Format = 0): mixed
 ```
 
-Der erste Parameter kann eine String oder ein Array sein und teilt dem Scanner mit, was gescannt werden soll. Es kann sich um eine String handeln, die eine bestimmte Datei oder ein bestimmtes Verzeichnis angibt, oder um ein Array solcher Zeichenfolgen, um mehrere Dateien/Verzeichnisse anzugeben.
+Der erste Parameter kann eine Zeichenfolge oder ein Array sein und teilt dem Scanner mit, was gescannt werden soll. Er kann eine Zeichenfolge sein, die eine bestimmte Datei oder ein bestimmtes Verzeichnis angibt, oder ein Array solcher Zeichenfolgen, um mehrere Dateien/Verzeichnisse anzugeben.
 
-Als String sollte es zeigen, wo sich die Daten befinden. Als Array sollten die Array-Schlüssel die ursprünglichen Namen der zu scannenden Elemente angeben, und die Werte sollten darauf verweisen, wo sich die Daten befinden.
+Als Zeichenfolge sollte er angeben, wo sich die Daten befinden. Als Array sollten die Array-Schlüssel die ursprünglichen Namen der zu scannenden Elemente angeben, und die Werte sollten darauf verweisen, wo sich die Daten befinden.
 
-Der zweite Parameter ist eine Integer/Ganzzahl und teilt dem Scanner mit, wie er seine Scanergebnisse zurückgeben soll.
+Der zweite Parameter ist eine Ganzzahl und teilt dem Scanner mit, wie er seine Scanergebnisse zurückgeben soll.
 
-Geben Sie 1 an, um die Scanergebnisse als Array für jedes als Integer/Ganzzahl gescannte Element zurückzugeben.
+Geben Sie 1 an, um die Scanergebnisse als Array zurückzugeben, das für jedes gescannte Element eine Ganzzahl enthält.
 
-Diese Integers/Ganzzahlen haben folgende Bedeutung:
+Diese Ganzzahlen haben folgende Bedeutung:
 
 Ergebnisse | Beschreibung
 --:|:--
@@ -353,14 +353,14 @@ Ergebnisse | Beschreibung
 1 | Zeigt an, dass das Ziel erfolgreich geprüft wurde und keine Probleme erkannt wurden.
 2 | Zeigt an, dass das Ziel erfolgreich geprüft wurde, jedoch Probleme gefunden wurden.
 
-Geben Sie 2 um die Scanergebnisse als Booleschen Wert zurückzugeben an.
+Geben Sie 2 an, um die Scanergebnisse als booleschen Wert zurückzugeben.
 
 Ergebnisse | Beschreibung
 :-:|:--
 `true` | Probleme wurden erkannt (Scan-Ziel ist schlecht/gefährlich).
 `false` | Probleme wurden nicht erkannt (Scan-Ziel ist wahrscheinlich in Ordnung).
 
-Geben Sie 3 um die Scanergebnisse als Array für jedes Element als menschlich lesbarer Text gescannte zurückzugeben an.
+Geben Sie 3 an, um die Scanergebnisse als Array zurückzugeben, das für jedes gescannte Element einen menschenlesbaren Text enthält.
 
 *Beispielausgabe:*
 
@@ -375,7 +375,7 @@ array(3) {
 }
 ```
 
-Geben Sie 4 um die Scanergebnisse als Zeichenfolge mit lesbarem Text zurückzugeben an (wie 3, aber implodiert).
+Geben Sie 4 an, um die Scanergebnisse als Zeichenfolge mit lesbarem Text zurückzugeben (wie 3, aber zu einer einzigen Zeichenfolge zusammengefügt).
 
 *Beispielausgabe:*
 
@@ -383,7 +383,7 @@ Geben Sie 4 um die Scanergebnisse als Zeichenfolge mit lesbarem Text zurückzuge
 Detected phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)! Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)! Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!
 ```
 
-Geben Sie *jede anderen Wert* um formatierten Text zurückzugeben an (d.h., die Scanergebnisse dass wenn Verwendung von CLI gesehen werden).
+Geben Sie *jeden anderen Wert* an, um formatierten Text zurückzugeben (d.h. die Scanergebnisse, die bei Verwendung der CLI angezeigt werden).
 
 *Beispielausgabe:*
 
@@ -433,30 +433,30 @@ Manchmal kann phpMussel nicht alles scannen, was ein Ziel enthält. Dies kann pa
 
 Die anderen Rückgabeformate (Ganzzahlen, boolesche Werte und Text ohne Formatierung) sind nicht betroffen.
 
-*Siehe auch: [Wie man spezifische Details über Dateien zugreifen, wenn sie gescannt werden?](#user-content-SCAN_DEBUGGING)*
+*Siehe auch: [Wie kann ich auf spezifische Details über Dateien zugreifen, wenn sie gescannt werden?](#user-content-SCAN_DEBUGGING)*
 
 #### 3.6 ZWEI-FAKTOR-AUTHENTIFIZIERUNG
 
-Es ist möglich, das Frontend sicherer zu machen, indem Sie die Zwei-Faktor-Authentifizierung ("2FA") aktivieren. Wenn Sie sich bei einem 2FA-aktivierten Konto eingeloggt, wird eine E-Mail an die mit diesem Konto verknüpfte E-Mail-Adresse gesendet. Diese E-Mail enthält einen „2FA-Code“, den der Nutzer zusätzlich zum Benutzernamen und Passwort eingeben muss, um sich mit diesem Konto einloggen zu können. Das bedeutet, dass das Erlangen eines Kontopassworts nicht ausreicht, damit sich ein Hacker oder potentieller Angreifer in diesem Konto einloggen kann, da sie auch bereits Zugriff auf die mit diesem Konto verknüpfte E-Mail-Adresse haben müssen, um den mit der Sitzung verbundenen 2FA-Code empfangen und verwenden zu können, dadurch wird das Frontend sicherer.
+Es ist möglich, das Frontend sicherer zu machen, indem Sie die Zwei-Faktor-Authentifizierung („2FA“) aktivieren. Wenn Sie sich bei einem 2FA-fähigen Konto anmelden, wird eine E-Mail an die mit diesem Konto verknüpfte E-Mail-Adresse gesendet. Diese E-Mail enthält einen „2FA-Code“, den der Benutzer zusätzlich zum Benutzernamen und Passwort eingeben muss, um sich mit diesem Konto anmelden zu können. Das bedeutet, dass der Erhalt eines Kontopassworts nicht ausreicht, damit sich ein Angreifer bei diesem Konto anmelden kann, da er auch Zugriff auf die mit diesem Konto verknüpfte E-Mail-Adresse haben müsste, um den mit der Sitzung verbundenen 2FA-Code zu empfangen und zu verwenden.
 
-Nachdem Sie PHPMailer installiert haben, müssen Sie die Konfigurationsdirektiven für PHPMailer über die phpMussel-Konfigurationsseite oder Konfigurationsdatei auffüllen. Weitere Informationen zu diesen Konfigurationsdirektiven finden Sie im Konfigurationsabschnitt dieses Dokuments. Nachdem Sie die PHPMailer-Konfigurationsdirektiven gefüllt haben, setzen Sie `enable_two_factor` auf `true`. Die Zwei-Faktor-Authentifizierung sollte jetzt aktiviert sein.
+Nachdem Sie PHPMailer installiert haben, müssen Sie die Konfigurationsdirektiven für PHPMailer über die phpMussel-Konfigurationsseite oder die Konfigurationsdatei ausfüllen. Weitere Informationen zu diesen Konfigurationsdirektiven finden Sie im Konfigurationsabschnitt dieses Dokuments. Nachdem Sie die PHPMailer-Konfigurationsdirektiven ausgefüllt haben, setzen Sie `enable_two_factor` auf `true`. Die Zwei-Faktor-Authentifizierung sollte jetzt aktiviert sein.
 
-Nächst, müssen Sie eine E-Mail-Adresse mit einem Konto verknüpfen, damit phpMussel bei der Einloggen mit diesem Konto weiß, wohin die 2FA-Codes gesendet werden müssen. Um dies zu tun, verwenden Sie die E-Mail-Adresse als Nutzername für das Konto (wie `foo@bar.tld`), oder fügen Sie die E-Mail-Adresse als Teil des Benutzernamens genauso ein wie beim normalen Senden einer E-Mail (wie `Foo Bar <foo@bar.tld>`).
+Als Nächstes müssen Sie eine E-Mail-Adresse mit einem Konto verknüpfen, damit phpMussel beim Anmelden mit diesem Konto weiß, wohin die 2FA-Codes gesendet werden müssen. Verwenden Sie dazu die E-Mail-Adresse als Benutzernamen für das Konto (wie `foo@bar.tld`) oder fügen Sie die E-Mail-Adresse als Teil des Benutzernamens genauso ein wie beim normalen Senden einer E-Mail (wie `Foo Bar <foo@bar.tld>`).
 
 ---
 
 
 ### 4. <a name="SECTION4"></a>ERWEITERUNG VON PHPMUSSEL
 
-phpMussel wurde unter Berücksichtigung der Erweiterbarkeit entwickelt. Pull-Anfragen an eines der Repositories der phpMussel-Organisation und [Beiträge](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) im Allgemeinen sind immer willkommen. phpMussel kann auch für Ihre eigenen individuellen Bedürfnisse geändert oder erweitert werden wenn Sie wünschen (z.B., für Änderungen oder Erweiterungen, die für Ihre Implementierung spezifisch sind, und die aufgrund von Vertraulichkeits oder Datenschutzanforderungen in Ihrem Unternehmen nicht veröffentlicht werden können, oder für die vorzugsweise in ihrem eigenen Repository veröffentlicht werden könnten, zum Beispiel für Plugins und neue Composer-Pakete für die phpMussel erforderlich ist).
+phpMussel wurde unter Berücksichtigung der Erweiterbarkeit entwickelt. Pull-Anfragen an eines der Repositories der phpMussel-Organisation und [Beiträge](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) im Allgemeinen sind immer willkommen. Wenn Sie phpMussel jedoch auf eine Weise ändern oder erweitern müssen, die sich nicht für einen Beitrag zu diesen Repositories eignet, ist das möglich (z.B. für Änderungen oder Erweiterungen, die spezifisch für Ihre Implementierung sind und aufgrund von Vertraulichkeits- oder Datenschutzanforderungen in Ihrem Unternehmen nicht veröffentlicht werden können, oder die vorzugsweise im eigenen Repository veröffentlicht werden sollten, etwa für Plugins und neue Composer-Pakete, die phpMussel benötigen).
 
-Seit v3 existieren alle phpMussel-Funktionen als Klassen, was in einigen Fällen bedeutet dass die von PHP bereitgestellten [Objekt-Vererbungsmechanismen](https://www.php.net/manual/de/language.oop5.inheritance.php) eine einfache und angemessene Möglichkeit phpMussel zu erweitern sein können.
+Seit v3 existieren alle phpMussel-Funktionen als Klassen, was in einigen Fällen bedeutet, dass die von PHP bereitgestellten [Objekt-Vererbungsmechanismen](https://www.php.net/manual/de/language.oop5.inheritance.php) eine einfache und angemessene Möglichkeit sein können, phpMussel zu erweitern.
 
 phpMussel bietet auch eigene Mechanismen zur Erweiterbarkeit. Vor v3 war der bevorzugte Mechanismus das integrierte Plugin-System für phpMussel. Seit v3 ist der bevorzugte Mechanismus der Ereignis-Orchestrator.
 
-Boilerplate-Code zum Erweiterung von phpMussel und zum Schreiben neuer Plugins ist im [Boilerplates-Repository](https://github.com/phpMussel/plugin-boilerplates) öffentlich verfügbar. Enthalten sind auch eine Liste aller [derzeit unterstützten Ereignisse](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) und detailliertere Anweisungen zur Verwendung des Boilerplate-Codes.
+Boilerplate-Code zur Erweiterung von phpMussel und zum Schreiben neuer Plugins ist im [Boilerplates-Repository](https://github.com/phpMussel/plugin-boilerplates) öffentlich verfügbar. Enthalten ist auch eine Liste aller [derzeit unterstützten Ereignisse](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) und detailliertere Anweisungen zur Verwendung des Boilerplate-Codes.
 
-Die Struktur des v3-Boilerplate-Codes ist identisch mit der Struktur einer Reihe anderer Dinge in der phpMussel-Organisation. Das ist kein Zufall. Wann immer möglich, würde ich empfehlen den v3-Boilerplate-Code für Erweiterungszwecke zu verwenden und ähnliche Entwurfsprinzipien wie bei phpMussel v3 selbst zu verwenden. Wenn Sie Ihre neue Erweiterung oder Ihr neues Plugin veröffentlichen möchten, können Sie die Composer-Unterstützung dafür integrieren. Es sollte dann theoretisch für andere möglich sein, Ihre Erweiterung oder Ihr Plugin genauso zu verwenden wie phpMussel v3 selbst, indem Sie es einfach zusammen mit benötigen ihre anderen Composer-Abhängigkeiten und Anwenden aller erforderlichen Ereignishandler bei ihrer Implementierung. (Natürlich, vergessen Sie nicht Ihren Veröffentlichungen Anweisungen beizufügen, damit andere kann über eventuell erforderliche Event-Handler und andere Informationen die für die korrekte Installation und Verwendung Ihrer Publikation erforderlich sind informiert werden).
+Die Struktur des v3-Boilerplate-Codes ist identisch mit der Struktur der verschiedenen phpMussel-v3-Repositories in der phpMussel-Organisation. Das ist kein Zufall. Wann immer möglich, empfehle ich, den v3-Boilerplate-Code für Erweiterungszwecke zu verwenden und ähnliche Entwurfsprinzipien wie bei phpMussel v3 selbst anzuwenden. Wenn Sie Ihre neue Erweiterung oder Ihr neues Plugin veröffentlichen möchten, können Sie die Composer-Unterstützung dafür integrieren. Es sollte dann theoretisch für andere möglich sein, Ihre Erweiterung oder Ihr Plugin genauso zu verwenden wie phpMussel v3 selbst, indem sie diese einfach zusammen mit ihren anderen Composer-Abhängigkeiten einbinden und alle erforderlichen Ereignishandler in ihrer Implementierung anwenden. (Natürlich dürfen Sie nicht vergessen, Ihren Veröffentlichungen Anweisungen beizufügen, damit andere über alle erforderlichen Ereignishandler und alle anderen Informationen informiert werden, die für die korrekte Installation und Verwendung Ihrer Veröffentlichung erforderlich sind.)
 
 ---
 
@@ -1350,19 +1350,19 @@ smtp_secure
 
 ### 6. <a name="SECTION6"></a>SIGNATURENFORMAT
 
-Die ersten 9 Bytes `[x0-x8]` einer phpMussel Signaturdatei sind `phpMussel`, und handeln als eine „Magische Zahl“ (Magic Number), um sie als Signaturdateien zu identifizieren (dies hilft zu verhindern, dass phpMussel versehentlich versucht, Dateien zu verwenden, die keine Signaturdateien sind). Das nächste Byte `[x9]` identifiziert die Art der Signaturdatei, welche phpMussel wissen muss, um die Signaturdatei korrekt interpretieren zu können. Folgende Arten von Signaturdateien werden erkannt:
+Die ersten 9 Bytes `[x0-x8]` einer phpMussel-Signaturdatei sind `phpMussel` und dienen als „magische Zahl“ (Magic Number), um sie als Signaturdateien zu identifizieren (dies hilft zu verhindern, dass phpMussel versehentlich versucht, Dateien zu verwenden, die keine Signaturdateien sind). Das nächste Byte `[x9]` identifiziert die Art der Signaturdatei, welche phpMussel wissen muss, um die Signaturdatei korrekt interpretieren zu können. Folgende Arten von Signaturdateien werden erkannt:
 
 Art | Byte | Beschreibung
 ---|---|---
-`General_Command_Detections` | `0?` | Für CSV (comma separated values, Komma-getrennte Werte) Signaturdateien. Werte (Signaturen) sind hexadezimal-codierte Zeichenfolgen, um in Dateien zu suchen. Signaturen hier haben keine Namen oder andere Details (nur die Zeichenfolge zu erkennen).
+`General_Command_Detections` | `0?` | Für CSV-Signaturdateien (comma separated values, kommagetrennte Werte). Werte (Signaturen) sind hexadezimal kodierte Zeichenfolgen, um in Dateien zu suchen. Signaturen hier haben keine Namen oder andere Details (nur die Zeichenfolge zu erkennen).
 `Filename` | `1?` | Für Dateinamen-Signaturen.
 `Hash` | `2?` | Für Hash-Signaturen.
 `Standard` | `3?` | Für Signaturdateien, die direkt mit Dateiinhalten arbeiten.
-`Standard_RegEx` | `4?` | Für Signaturdateien, die direkt mit Dateiinhalten arbeiten. Signaturen können Reguläre Ausdrücke enthalten.
+`Standard_RegEx` | `4?` | Für Signaturdateien, die direkt mit Dateiinhalten arbeiten. Signaturen können reguläre Ausdrücke enthalten.
 `Normalised` | `5?` | Für Signaturdateien, die mit ANSI-normalisiertem Dateiinhalt arbeiten.
-`Normalised_RegEx` | `6?` | Für Signaturdateien, die mit ANSI-normalisiertem Dateiinhalt arbeiten. Signaturen können Reguläre Ausdrücke enthalten.
-`HTML` | `7?` | Für Signaturdateien, die mit HTML-normalisierte Dateiinhalte arbeiten.
-`HTML_RegEx` | `8?` | Für Signaturdateien, die mit HTML-normalisierte Dateiinhalte arbeiten. Signaturen können Reguläre Ausdrücke enthalten.
+`Normalised_RegEx` | `6?` | Für Signaturdateien, die mit ANSI-normalisiertem Dateiinhalt arbeiten. Signaturen können reguläre Ausdrücke enthalten.
+`HTML` | `7?` | Für Signaturdateien, die mit HTML-normalisierten Dateiinhalten arbeiten.
+`HTML_RegEx` | `8?` | Für Signaturdateien, die mit HTML-normalisierten Dateiinhalten arbeiten. Signaturen können reguläre Ausdrücke enthalten.
 `PE_Extended` | `9?` | Für Signaturdateien, die mit PE-Metadaten arbeiten (andere als PE-Sektional-Metadaten).
 `PE_Sectional` | `A?` | Für Signaturdateien, die mit PE-Sektional-Metadaten arbeiten.
 `Complex_Extended` | `B?` | Für Signaturdateien, die mit verschiedenen Regeln arbeiten, die auf erweiterten Metadaten basieren, die von phpMussel generiert wurden.
@@ -1386,8 +1386,8 @@ Alle Hash-Signaturen besitzen folgendes Format:
 
 HASH ist der Hash (in der Regel MD5, SHA1, oder SHA256) der ganzen Datei, FILESIZE ist die gesamte Größe der Datei und NAME ist der Name, um die Signatur zu benennen.
 
-#### *PE-SECTIONAL-SIGNATUREN*
-Alle PE-Sectional-Signaturen besitzen folgendes Format:
+#### *PE-SEKTIONAL-SIGNATUREN*
+Alle PE-Sektional-Signaturen besitzen folgendes Format:
 
 `SIZE:HASH:NAME`
 
@@ -1398,10 +1398,10 @@ Alle PE-Erweitert-Signaturen besitzen folgendes Format:
 
 `$VAR:HASH:SIZE:NAME`
 
-Wo $VAR der Name der zu prüfenden PE-Variable ist, HASH ist der MD5-Hash von dieser Variable, SIZE ist die gesamte Größe von dieser Variable und NAME ist der Name für diese Signatur.
+Dabei ist $VAR der Name der PE-Variable, die geprüft werden soll, HASH ist der MD5-Hash dieser Variable, SIZE ist die gesamte Größe dieser Variable und NAME ist der Name für diese Signatur.
 
 #### *KOMPLEX-ERWEITERT-SIGNATUREN*
-Komplex-Erweitert-Signaturen sind ziemlich unterschiedlich zu anderen Arten von möglichen Signaturen für phpMussel. Insofern, dass sie gegen das übereinstimmen was die Signaturen spezifizieren und das können mehrere Kriterien sein. Die Übereinstimmungs-Kriterien werden durch ";" getrennt und der Übereinstimmungs-Typ und die Übereinstimmungs-Daten jedes Übereinstimmungskriteriums ist durch ":" getrennt sodass das Format für diese Signaturen in etwa so aussieht:
+Komplex-Erweitert-Signaturen unterscheiden sich ziemlich von den anderen möglichen Signaturarten für phpMussel, denn was sie abgleichen, geben die Signaturen selbst an, und sie können mehrere Kriterien abgleichen. Die Abgleichkriterien werden durch ";" getrennt, und der Abgleichtyp und die Abgleichdaten jedes Kriteriums werden durch ":" getrennt, sodass das Format dieser Signaturen etwa so aussieht:
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
@@ -1412,7 +1412,7 @@ Alle sonstigen Signaturen besitzen folgendes Format:
 
 `NAME:HEX:FROM:TO`
 
-`NAME` ist der Name, um die Signatur zu benennen und `HEX` ist ein hexidezimal-kodiertes Segment der Datei, welches mit der gegebenen Signatur geprüft werden soll. `FROM` und `TO` sind optionale Parameter, sie geben Start- und Endpunkt in den Quelldaten zur Überprüfung an. Wird dies weggelassen (oder durch `*` angegeben), so gilt keine Einschränkung, und die Signatur wird anhand sämtlicher Quelldaten überprüft. Bei Signaturen die keine regulären Ausdrücke enthalten, kann `HEX` optional mithilfe von `>` als Trennzeichen in mehrere Teile unterteilt werden. In diesem Fall müssen die einzelnen Teile nacheinander und in der vorgegebenen Reihenfolge gefunden werden.
+`NAME` ist der Name, um die Signatur zu benennen und `HEX` ist ein hexadezimal kodiertes Segment der Datei, welches mit der gegebenen Signatur geprüft werden soll. `FROM` und `TO` sind optionale Parameter, sie geben Start- und Endpunkt in den Quelldaten zur Überprüfung an. Wird dies weggelassen (oder durch `*` angegeben), so gilt keine Einschränkung, und die Signatur wird anhand sämtlicher Quelldaten überprüft. Bei Signaturen, die keine regulären Ausdrücke enthalten, kann `HEX` optional mithilfe von `>` als Trennzeichen in mehrere Teile unterteilt werden. In diesem Fall müssen die einzelnen Teile nacheinander und in der vorgegebenen Reihenfolge gefunden werden.
 
 Die Offsets werden in Bytes der Daten gezählt, mit denen die Signaturdatei arbeitet (wie bei den oben aufgeführten Typen, ob das nun der Dateiinhalt, der ANSI-normalisierte Dateiinhalt oder der HTML-normalisierte Dateiinhalt ist). Die folgenden Werte werden für FROM und TO akzeptiert:
 
@@ -1438,11 +1438,11 @@ Hinweise:
 - Bei Signaturen, die reguläre Ausdrücke enthalten, werden `A` und `Z` als Anker für Datenanfang (`\A`) und Datenende (`$`) angewendet.
 
 #### *REGEX (REGULAR EXPRESSIONS)*
-Jede Form von regulären Ausdrücken, die von PHP verstanden und korrekt ausgeführt werden, sollten auch von phpMussel und den Signaturen verstanden und korrekt ausgeführt werden können. Lassen Sie extreme Vorsicht walten, wenn Sie neue Signaturen schreiben, die auf regulären Ausdrücken basieren. Wenn Sie nicht absolut sicher sind, was Sie dort machen, kann dies zu nicht korrekten und/oder unerwarteten Ergebnissen führen. Schauen Sie im Quelltext von phpMussel nach, wenn Sie sich nicht absolut sicher sind, wie die regulären Ausdrücke verarbeitet werden. Beachten Sie bitte, dass alle Suchmuster (außer Dateinamen, Archive-Metadata and MD5-Prüfmuster) hexadezimal kodiert sein müssen (mit Ausnahme von Syntax, natürlich)!
+Jede Form von regulärem Ausdruck, die von PHP verstanden und korrekt verarbeitet wird, sollte auch von phpMussel und seinen Signaturen verstanden und korrekt verarbeitet werden können. Lassen Sie große Vorsicht walten, wenn Sie neue Signaturen schreiben, die auf regulären Ausdrücken basieren, denn wenn Sie nicht genau wissen, was Sie tun, können die Ergebnisse unerwartet sein. Sehen Sie im Quelltext von phpMussel nach, wenn Sie nicht sicher sind, wie reguläre Ausdrücke verarbeitet werden. Beachten Sie bitte, dass alle Suchmuster (außer Dateinamen-, Archiv-Metadaten- und MD5-Mustern) hexadezimal kodiert sein müssen (mit Ausnahme der Syntax selbst, natürlich)!
 
-Da Muster hexadezimal kodiert sind, werden lange Folgen von „beliebiges Byte“ als Paare beliebiger Zeichen geschrieben, z.B. `(?:..){11060,}` für „mindestens 11060 Bytes“. PCRE (die von PHP verwendete Engine für reguläre Ausdrücke) kompiliert jede Wiederholung einer Gruppe separat und begrenzt die kompilierte Größe eines Musters, sodass ein Muster, das eine Gruppe tausende Male wiederholt, nicht kompiliert werden kann („regular expression is too large“). Eine Signatur, die nicht kompiliert werden kann, kann niemals etwas finden, und PHP wird es Ihnen nicht sagen.
+Da Muster hexadezimal kodiert sind, werden lange Folgen von „beliebiges Byte“ als Paare beliebiger Zeichen geschrieben, z.B. `(?:..){11060,}` für „mindestens 11060 Bytes“. PCRE (die von PHP verwendete Engine für reguläre Ausdrücke) kompiliert jede Wiederholung einer Gruppe separat und begrenzt die kompilierte Größe eines Musters, sodass ein Muster, das eine Gruppe tausende Male wiederholt, nicht kompiliert werden kann („regular expression is too large“). Eine Signatur, die nicht kompiliert werden kann, kann niemals etwas finden, und dies geschieht stillschweigend.
 
-Um dies zu vermeiden, schreibt phpMussel solche Wiederholungen beim Laden von regulären Ausdrucks-Signaturen für Dateiinhalt, normalisierte Daten und HTML-normalisierte Daten automatisch um. Wiederholungen, die genau als `(?:..){N}`, `(?:..){N,}` oder `(?:..){N,M}` geschrieben sind, werden in äquivalente Formen umgeschrieben, die zu einer viel kleineren Größe kompilieren (z.B. wird `(?:..){11060,}` zu `.{22120}(?:..)*` und `(?:..){400,500}` wird zu `.{800}(?:..){0,100}`), immer wenn N 256 oder mehr beträgt. Es gelten einige Einschränkungen:
+Um dies zu vermeiden, schreibt phpMussel solche Wiederholungen beim Laden von regulären Ausdrucks-Signaturen für Dateiinhalte, normalisierte Daten und HTML-normalisierte Daten automatisch um. Wiederholungen, die genau als `(?:..){N}`, `(?:..){N,}` oder `(?:..){N,M}` geschrieben sind, werden in äquivalente Formen umgeschrieben, die sich zu einer viel kleineren Größe kompilieren lassen (z.B. wird `(?:..){11060,}` zu `.{22120}(?:..)*` und `(?:..){400,500}` wird zu `.{800}(?:..){0,100}`), sofern N mindestens 256 beträgt. Es gelten einige Einschränkungen:
 
 - Nur Wiederholungen von genau `(?:..)` werden umgeschrieben, und nur wenn 2N 65535 nicht überschreitet (andernfalls bleibt das Muster wie es ist und kann trotzdem nicht kompiliert werden).
 - Nur der erforderliche Teil einer Wiederholung (N) wird verkleinert. Der optionale Teil eines Bereichs (M minus N) wird nicht verkleinert, sodass ein Bereich, der mehrere tausend optionale Bytes zulässt, trotzdem nicht kompiliert werden kann.
@@ -1461,7 +1461,7 @@ Kompatibilitätsprobleme zwischen phpMussel und einigen Antiviren-Anbietern sind
 
 Bei meiner letzten Überprüfung (2026.12.26) wurden keine Probleme gemeldet.
 
-Ich überprüfe keine Signaturdateien, Dokumentationen oder sonstigen peripheren Inhalte. Die Signaturdateien verursachen immer einige Fehlalarme, wenn andere Antiviren-Lösungen sie erkennen. Ich würde daher dringend empfehlen, wenn Sie phpMussel auf einem Computer installieren möchten, auf dem bereits eine andere Antiviren-Lösung vorhanden ist, die phpMussel-Signaturdateien auf eine Whitelist zu setzen.
+Ich überprüfe keine Signaturdateien, Dokumentationen oder sonstigen peripheren Inhalte. Die Signaturdateien verursachen immer einige Fehlalarme, wenn andere Antiviren-Lösungen sie erkennen. Ich würde daher dringend empfehlen, die phpMussel-Signaturdateien auf die Whitelist zu setzen, wenn Sie phpMussel auf einem Computer installieren möchten, auf dem bereits eine andere Antiviren-Lösung vorhanden ist.
 
 *Siehe auch: [Kompatibilitätstabellen](https://maikuolan.github.io/Compatibility-Charts/).*
 
@@ -1472,33 +1472,33 @@ Ich überprüfe keine Signaturdateien, Dokumentationen oder sonstigen peripheren
 
 - [Wie häufig werden Signaturen aktualisiert?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [Ich habe ein Problem bei der Verwendung von phpMussel und ich weiß nicht was ich tun soll! Bitte helfen Sie!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [Ich möchte phpMussel v3 mit einer PHP-Version älter als 7.2.0 verwenden; Können Sie helfen?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [Ich möchte phpMussel v3 mit einer PHP-Version älter als 7.2.0 verwenden. Können Sie helfen?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Kann ich eine einzige phpMussel-Installation verwenden, um mehrere Domains zu schützen?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [Ich möchte keine Zeit damit verbringen (es zu installieren, es richtig zu ordnen, u.s.w.); Kann ich dich einfach bezahlen, um alles für mich zu tun?](#user-content-PAY_YOU_TO_DO_IT)
-- [Kann ich Sie oder einen der Entwickler dieses Projektes für private Arbeit einstellen?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [Ich brauche spezialisierte Modifikationen, Anpassungen, u.s.w.; Können Sie helfen?](#user-content-SPECIALIST_MODIFICATIONS)
+- [Ich möchte keine Zeit damit verbringen (es zu installieren und mit meiner Website zum Laufen zu bringen usw.). Kann ich Sie einfach bezahlen, damit Sie das für mich erledigen?](#user-content-PAY_YOU_TO_DO_IT)
+- [Kann ich Sie oder einen der Entwickler dieses Projekts für private Arbeit einstellen?](#user-content-HIRE_FOR_PRIVATE_WORK)
+- [Ich brauche spezielle Modifikationen, Anpassungen usw. Können Sie helfen?](#user-content-SPECIALIST_MODIFICATIONS)
 - [Ich bin ein Entwickler, Website-Designer oder Programmierer. Kann ich die Arbeit an diesem Projekt annehmen oder anbieten?](#user-content-ACCEPT_OR_OFFER_WORK)
-- [Ich möchte zum Projekt beitragen; Darf ich dies machen?](#user-content-WANT_TO_CONTRIBUTE)
-- [Wie man spezifische Details über Dateien zugreifen, wenn sie gescannt werden?](#user-content-SCAN_DEBUGGING)
+- [Ich möchte zum Projekt beitragen. Darf ich das tun?](#user-content-WANT_TO_CONTRIBUTE)
+- [Wie kann ich auf spezifische Details über Dateien zugreifen, wenn sie gescannt werden?](#user-content-SCAN_DEBUGGING)
 - [Blacklists – Whitelists – Greylists – Was sind sie und wie benutze ich sie?](#user-content-BLACK_WHITE_GREY)
 - [Was ist ein „PDO DSN“? Wie kann ich PDO mit phpMussel verwenden?](#user-content-HOW_TO_USE_PDO)
-- [Meine Upload-Funktionalität ist asynchron (z.B., verwendet ajax, ajaj, json, u.s.w.). Ich sehe keine spezielle Nachricht oder Warnung, wenn ein Upload blockiert ist. Was ist los?](#user-content-AJAX_AJAJ_JSON)
+- [Meine Upload-Funktionalität ist asynchron (z.B. verwendet sie ajax, ajaj, json, usw.). Ich sehe keine spezielle Nachricht oder Warnung, wenn ein Upload blockiert ist. Was ist los?](#user-content-AJAX_AJAJ_JSON)
 - [Kann phpMussel EICAR erkennen?](#user-content-DETECT_EICAR)
 - [Wie schützt sich phpMussel beim Scannen von Archiven und komprimierten Dateien?](#user-content-ARCHIVE_SAFEGUARDS)
 - [Was scannt phpMussel in PDF-Dokumenten und Microsoft Office-Dokumenten?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Wie häufig werden Signaturen aktualisiert?
 
-Die Aktualisierungshäufigkeit hängt von den betreffenden Signaturdateien ab. In der Regel, alle Betreuer für phpMussel Signaturdateien versuchen ihre Signaturen so aktuell wie möglich zu halten, aber da haben wir alle anderen Verpflichtungen, unser Leben außerhalb des Projekts, und da für unsere Bemühungen um das Projekt, keiner von uns wird finanziell entschädigt (d.h., bezahlt), ein genauer Aktualisierungs-Zeitplan kann nicht garantiert werden. In der Regel, Signaturen werden aktualisiert, wann immer es genügend Zeit gibt sie zu aktualisieren. Hilfe wird immer geschätzt, wenn Sie bereit bist, irgendwelche anzubieten.
+Die Aktualisierungshäufigkeit hängt von den betreffenden Signaturdateien ab. Alle Betreuer der phpMussel-Signaturdateien versuchen in der Regel, ihre Signaturen so aktuell wie möglich zu halten, aber weil wir alle andere Verpflichtungen und ein Leben außerhalb des Projekts haben und weil keiner von uns für seine Arbeit am Projekt finanziell entschädigt (d.h. bezahlt) wird, kann ein genauer Aktualisierungszeitplan nicht garantiert werden. In der Regel werden Signaturen aktualisiert, wann immer genügend Zeit dafür ist. Hilfe wird immer geschätzt, wenn Sie bereit sind, welche anzubieten.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Ich habe ein Problem bei der Verwendung von phpMussel und ich weiß nicht was ich tun soll! Bitte helfen Sie!
 
-- Verwenden Sie die neueste Version der Software? Verwenden Sie die neuesten Versionen Ihrer Signaturdateien? Wenn die Antwort auf eine dieser beiden Fragen nein ist, Versuchen alles zuerst zu aktualisieren, und überprüfen Sie ob das Problem weiterhin besteht. Wenn es weiterhin besteht, lesen Sie weiter.
-- Haben Sie alle der Dokumentation überprüft? Wenn nicht, bitte tun Sie dies. Wenn das Problem nicht mit der Dokumentation gelöst werden kann, lesen Sie weiter.
-- Haben Sie die **[Issues-Seite](https://github.com/phpMussel/phpMussel/issues)** überprüft, ob das Problem vorher erwähnt wurde? Wenn es vorher erwähnt wurde, überprüfen Sie ob irgendwelche Vorschläge, Ideen und/oder Lösungen zur Verfügung gestellt wurden, und folge wie nötig um das Problem zu lösen.
-- Wenn das Problem weiterhin besteht, bitte fragen Sie nach Hilfe, indem Sie auf der Issues-Seite ein neues Issue erstellen.
+- Verwenden Sie die neueste Version der Software? Verwenden Sie die neuesten Versionen Ihrer Signaturdateien? Wenn die Antwort auf eine dieser beiden Fragen nein ist, versuchen Sie zuerst, alles zu aktualisieren, und prüfen Sie, ob das Problem weiterhin besteht. Wenn es weiterhin besteht, lesen Sie weiter.
+- Haben Sie die gesamte Dokumentation durchgesehen? Wenn nicht, holen Sie das bitte nach. Wenn das Problem mit der Dokumentation nicht gelöst werden kann, lesen Sie weiter.
+- Haben Sie die **[Issues-Seite](https://github.com/phpMussel/phpMussel/issues)** überprüft, ob das Problem vorher erwähnt wurde? Wenn es vorher erwähnt wurde, prüfen Sie, ob Vorschläge, Ideen und/oder Lösungen bereitgestellt wurden, und befolgen Sie diese bei Bedarf, um das Problem zu lösen.
+- Wenn das Problem weiterhin besteht, fragen Sie bitte um Hilfe, indem Sie auf der Issues-Seite ein neues Issue erstellen.
 
-#### <a name="MINIMUM_PHP_VERSION_V3"></a>Ich möchte phpMussel v3 mit einer PHP-Version älter als 7.2.0 verwenden; Können Sie helfen?
+#### <a name="MINIMUM_PHP_VERSION_V3"></a>Ich möchte phpMussel v3 mit einer PHP-Version älter als 7.2.0 verwenden. Können Sie helfen?
 
 Nein. PHP≥7.2 ist eine Mindestanforderung für phpMussel v3.
 
@@ -1508,15 +1508,15 @@ Nein. PHP≥7.2 ist eine Mindestanforderung für phpMussel v3.
 
 Ja.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>Ich möchte keine Zeit damit verbringen (es zu installieren, es richtig zu ordnen, u.s.w.); Kann ich dich einfach bezahlen, um alles für mich zu tun?
+#### <a name="PAY_YOU_TO_DO_IT"></a>Ich möchte keine Zeit damit verbringen (es zu installieren und mit meiner Website zum Laufen zu bringen usw.). Kann ich Sie einfach bezahlen, damit Sie das für mich erledigen?
 
-Vielleicht. Dies wird von Fall zu Fall bewertet. Sagen Sie uns was sie brauchen und was du anbietest. Danach können wir ihnen sagen, ob wir helfen können.
+Vielleicht. Dies wird von Fall zu Fall bewertet. Teilen Sie uns mit, was Sie brauchen und was Sie anbieten. Danach können wir Ihnen sagen, ob wir helfen können.
 
-#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Kann ich Sie oder einen der Entwickler dieses Projektes für private Arbeit einstellen?
+#### <a name="HIRE_FOR_PRIVATE_WORK"></a>Kann ich Sie oder einen der Entwickler dieses Projekts für private Arbeit einstellen?
 
 *Siehe oben.*
 
-#### <a name="SPECIALIST_MODIFICATIONS"></a>Ich brauche spezialisierte Modifikationen, Anpassungen, u.s.w.; Können Sie helfen?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>Ich brauche spezielle Modifikationen, Anpassungen usw. Können Sie helfen?
 
 *Siehe oben.*
 
@@ -1524,15 +1524,15 @@ Vielleicht. Dies wird von Fall zu Fall bewertet. Sagen Sie uns was sie brauchen 
 
 Ja. Unsere Lizenz verbietet dies nicht.
 
-#### <a name="WANT_TO_CONTRIBUTE"></a>Ich möchte zum Projekt beitragen; Darf ich dies machen?
+#### <a name="WANT_TO_CONTRIBUTE"></a>Ich möchte zum Projekt beitragen. Darf ich das tun?
 
 Ja. Beiträge zum Projekt sind sehr willkommen. Bitte beachten Sie „CONTRIBUTING.md“ für weitere Informationen.
 
-#### <a name="SCAN_DEBUGGING"></a>Wie man spezifische Details über Dateien zugreifen, wenn sie gescannt werden?
+#### <a name="SCAN_DEBUGGING"></a>Wie kann ich auf spezifische Details über Dateien zugreifen, wenn sie gescannt werden?
 
-Sie können auf spezifische Details über Dateien zugreifen, wenn sie gescannt werden, indem Sie ein Array zuweisen, das zu diesem Zweck verwendet werden soll, bevor Sie phpMussel anweisen, sie zu scannen.
+Sie können auf spezifische Details über Dateien zugreifen, wenn sie gescannt werden, indem Sie ein Array für diesen Zweck zuweisen, bevor Sie phpMussel anweisen, sie zu scannen.
 
-Im folgenden Beispiel, `$Foo` ist zu diesem Zweck zugeordnet. Nach dem Scannen `/Dateipfad/...`, detaillierte Informationen über die von `/Dateipfad/...` enthaltenen Dateien werden von `$Foo` enthalten sein.
+Im folgenden Beispiel wird `$Foo` für diesen Zweck zugewiesen. Nach dem Scannen von `/Dateipfad/...` sind die detaillierten Informationen über die in `/Dateipfad/...` enthaltenen Dateien in `$Foo` enthalten.
 
 ```PHP
 <?php
@@ -1582,11 +1582,11 @@ Das Array ist ein multidimensionales Array, das aus Elementen besteht, die jede 
 - Results (`int`)
 - Output (`string`)
 
-*† - Nicht mit Ergebnissen aus dem Cache versehen (nur für neue Ergebnissen versehen).*
+*† - Nicht in zwischengespeicherten Ergebnissen enthalten (nur bei neuen Scanergebnissen enthalten).*
 
 *‡ - Wird nur beim Scannen von PE-Dateien bereitgestellt.*
 
-Optional, kann dieses Array zerstört werden, indem man folgendes verwendet:
+Optional kann dieses Array mit folgendem Aufruf zerstört werden:
 
 ```PHP
 $Scanner->destroyScanDebugArray($Foo);
@@ -1594,31 +1594,31 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <a name="BLACK_WHITE_GREY"></a>Blacklists – Whitelists – Greylists – Was sind sie und wie benutze ich sie?
 
-Die Begriffe vermitteln unterschiedliche Bedeutungen in verschiedenen Kontexten. In phpMussel gibt es drei Kontexte, in denen diese Begriffe verwendet werden: Dateigröße Antwort, Dateityp Antwort, und die Signatur-Greylist.
+Die Begriffe vermitteln unterschiedliche Bedeutungen in verschiedenen Kontexten. In phpMussel gibt es drei Kontexte, in denen diese Begriffe verwendet werden: Dateigröße-Antwort, Dateityp-Antwort und die Signatur-Greylist.
 
-Um ein gewünschtes Ergebnis bei minimalen Kosten für die Verarbeitung zu erzielen, gibt es einige einfache Dinge, die phpMussel vor dem eigentlichen Scannen von Dateien überprüfen kann, wie Dateigröße, Name und Erweiterung. Beispielsweise; Wenn eine Datei zu groß ist, oder ihre Erweiterung einen Dateityp angibt, den wir auf unseren Websites sowieso nicht zulassen möchten, können wir die Datei sofort markieren und müssen sie nicht scannen.
+Um ein gewünschtes Ergebnis bei minimalen Kosten für die Verarbeitung zu erzielen, gibt es einige einfache Dinge, die phpMussel vor dem eigentlichen Scannen von Dateien überprüfen kann, wie Dateigröße, Name und Erweiterung. Wenn eine Datei beispielsweise zu groß ist, oder ihre Erweiterung einen Dateityp angibt, den wir auf unseren Websites sowieso nicht zulassen möchten, können wir die Datei sofort markieren und müssen sie nicht scannen.
 
-Dateigröße Antwort ist die Art, wie phpMussel reagiert, wenn eine Datei ein bestimmtes Limit überschreitet. Obwohl keine tatsächlichen Listen betroffen sind, kann eine Datei basierend auf ihrer Größe als effektiv auf Blacklists, Whitelists oder Greylists betrachtet werden. Es gibt zwei separate, optionale Konfigurationsdirektiven, um jeweils ein Limit und eine gewünschte Antwort anzugeben.
+Dateigröße-Antwort ist die Art, wie phpMussel reagiert, wenn eine Datei ein bestimmtes Limit überschreitet. Obwohl dabei keine tatsächlichen Listen verwendet werden, kann eine Datei aufgrund ihrer Größe effektiv als in der Blacklist, Whitelist oder Greylist betrachtet werden. Es gibt zwei separate, optionale Konfigurationsdirektiven, um jeweils ein Limit und eine gewünschte Antwort anzugeben.
 
-Dateityp Antwort ist die Art, wie phpMussel auf die Dateierweiterung reagiert. Es gibt drei separate, optionale Konfigurationsdirektiven, mit denen explizit angegeben werden kann, welche Erweiterungen auf die Blacklist, Whitelist oder Greylist gesetzt werden sollen. Eine Datei kann in einer dieser Listen effektiv betrachtet werden, wenn ihre Erweiterung mit einer der angegebenen Erweiterungen übereinstimmt.
+Dateityp-Antwort ist die Art, wie phpMussel auf die Dateierweiterung reagiert. Es gibt drei separate, optionale Konfigurationsdirektiven, mit denen explizit angegeben werden kann, welche Erweiterungen auf die Blacklist, Whitelist oder Greylist gesetzt werden sollen. Eine Datei kann in einer dieser Listen effektiv betrachtet werden, wenn ihre Erweiterung mit einer der angegebenen Erweiterungen übereinstimmt.
 
-In diesen beiden Kontexten, Whitelist bedeutet, dass es nicht gescannt oder markiert werden sollte; Blacklist bedeutet, dass es markiert werden sollte (und muss daher nicht gescannt werden); und Greylist bedeutet, dass eine weitere Analyse erforderlich ist, um festzustellen, ob wir sie markieren sollten (d.h., es sollte gescannt werden).
+In diesen beiden Kontexten bedeutet Whitelist, dass eine Datei nicht gescannt oder markiert werden sollte; Blacklist bedeutet, dass sie markiert werden sollte (und daher nicht gescannt werden muss); und Greylist bedeutet, dass eine weitere Analyse erforderlich ist, um festzustellen, ob wir sie markieren sollten (d.h. sie sollte gescannt werden).
 
-Die Signatur-Greylist ist eine Liste von Signaturen, die im Wesentlichen ignoriert werden sollten (Dies wird kurz in der Dokumentation erwähnt). Wenn eine Signatur auf der Signatur-Greylist ausgelöst wird, arbeitet phpMussel weiter durch seine Signaturen und unternimmt keine besondere Aktion in Bezug auf die Signatur auf der Greylist. Es gibt keine Signatur-Blacklist, da das implizierte Verhalten ohnehin normal für ausgelöste Signaturen ist, und es gibt keine Signatur-Whitelist, weil das implizierte Verhalten keinen Sinn ergibt, wenn man bedenkt, wie phpMussel normal funktioniert und welche Fähigkeiten es bereits hat.
+Die Signatur-Greylist ist eine Liste von Signaturen, die im Wesentlichen ignoriert werden sollten (dies wird weiter oben in der Dokumentation kurz erwähnt). Wenn eine Signatur auf der Signatur-Greylist ausgelöst wird, arbeitet phpMussel weiter durch seine Signaturen und unternimmt keine besondere Aktion in Bezug auf die Signatur auf der Greylist. Es gibt keine Signatur-Blacklist, da das implizierte Verhalten ohnehin normal für ausgelöste Signaturen ist, und es gibt keine Signatur-Whitelist, weil das implizierte Verhalten keinen Sinn ergibt, wenn man bedenkt, wie phpMussel normal funktioniert und welche Fähigkeiten es bereits hat.
 
 Die Signatur-Greylist ist nützlich, wenn Sie Probleme beheben müssen, die von einer bestimmten Signatur verursacht werden, ohne die gesamte Signaturdatei zu deaktivieren oder zu deinstallieren.
 
 #### <a name="HOW_TO_USE_PDO"></a>Was ist ein „PDO DSN“? Wie kann ich PDO mit phpMussel verwenden?
 
-„PDO“ ist eine Akronym für "[PHP Data Objects](https://www.php.net/manual/de/intro.pdo.php)". Es bietet eine Schnittstelle zum Verbinden von PHP mit einigen Datenbanksystemen die häufig von verschiedenen PHP-Anwendungen verwendet werden.
+„PDO“ ist ein Akronym für "[PHP Data Objects](https://www.php.net/manual/de/intro.pdo.php)". Es bietet eine Schnittstelle zum Verbinden von PHP mit einigen Datenbanksystemen, die häufig von verschiedenen PHP-Anwendungen verwendet werden.
 
-„DSN“ ist eine Akronym für "[data source name](https://de.wikipedia.org/wiki/Data_Source_Name)". Der „PDO DSN“ beschreibt wie PDO zum einer Datenbank verbindet.
+„DSN“ ist ein Akronym für "[data source name](https://de.wikipedia.org/wiki/Data_Source_Name)". Der „PDO DSN“ beschreibt, wie sich PDO mit einer Datenbank verbindet.
 
-phpMussel bietet die Option, PDO für Caching-Zwecke zu verwenden. Damit dies ordnungsgemäß funktioniert, müssen Sie phpMussel entsprechend konfigurieren, PDO aktivieren, eine neue Datenbank für phpMussel erstellen (falls Sie noch keine Datenbank für phpMussel in Betracht gezogen haben) und eine neue Tabelle erstellen in Ihrer Datenbank entsprechend der unten beschriebenen Struktur.
+phpMussel bietet die Option, PDO für Caching-Zwecke zu verwenden. Damit dies ordnungsgemäß funktioniert, müssen Sie phpMussel entsprechend konfigurieren, PDO aktivieren, eine neue Datenbank für phpMussel erstellen (falls Sie noch keine Datenbank für phpMussel in Betracht gezogen haben) und in Ihrer Datenbank eine neue Tabelle gemäß der unten beschriebenen Struktur zu erstellen.
 
-Wenn eine Datenbankverbindung erfolgreich hergestellt wurde, aber die erforderliche Tabelle jedoch nicht vorhanden ist, wird versucht sie automatisch zu erstellen. Dieses Verhalten wurde jedoch nicht ausführlich getestet und der Erfolg kann nicht garantiert werden.
+Wenn eine Datenbankverbindung erfolgreich hergestellt wurde, die erforderliche Tabelle aber nicht vorhanden ist, versucht phpMussel, sie automatisch zu erstellen. Dieses Verhalten wurde jedoch nicht ausführlich getestet und der Erfolg kann nicht garantiert werden.
 
-Dies gilt natürlich nur, wenn phpMussel tatsächlich PDO verwenden soll. Wenn Sie zufrieden sind, dass phpMussel Flatfile-Caching (gemäß Standardkonfiguration) oder eine der verschiedenen anderen Caching-Optionen verwendet, müssen Sie sich nicht mit dem Einrichten von Datenbanken, Tabellen u.s.w. befassen.
+Dies gilt natürlich nur, wenn phpMussel tatsächlich PDO verwenden soll. Wenn Sie zufrieden sind, dass phpMussel Flatfile-Caching (gemäß Standardkonfiguration) oder eine der verschiedenen anderen Caching-Optionen verwendet, müssen Sie sich nicht mit dem Einrichten von Datenbanken, Tabellen usw. befassen.
 
 In der unten beschriebenen Struktur wird „phpmussel“ als Datenbankname verwendet. Sie können jedoch einen beliebigen Namen für Ihre Datenbank verwenden, sofern dieser Name in Ihrer DSN-Konfiguration repliziert wird.
 
@@ -1634,7 +1634,7 @@ In der unten beschriebenen Struktur wird „phpmussel“ als Datenbankname verwe
    ╚═════════════════════════════════════════════════╝
 ```
 
-Die Konfigurationsanweisung `pdo_dsn` von phpMussel sollte wie folgt konfiguriert werden.
+Die Konfigurationsdirektive `pdo_dsn` von phpMussel sollte wie folgt konfiguriert werden.
 
 ```
 Abhängig davon, welcher Datenbanktreiber verwendet wird...
@@ -1675,7 +1675,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
 │                    ├Kann eine Verbindung mit einem Host und einer Portnummer
 │                    │herstellen.
 │                    │
-│                    └Sie sollten auf die Firebird-Dokumentation lesen wenn Sie
+│                    └Sie sollten die Firebird-Dokumentation lesen, wenn Sie
 │                     diese verwenden möchten.
 ├─ibm
 │ │
@@ -1713,7 +1713,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
 │               ├Kann eine Verbindung mit einem Host und einer Portnummer
 │               │herstellen.
 │               │
-│               └Sie sollten auf die Oracle-Dokumentation lesen wenn Sie diese
+│               └Sie sollten die Oracle-Dokumentation lesen, wenn Sie diese
 │                verwenden möchten.
 ├─odbc
 │ │
@@ -1724,7 +1724,7 @@ Abhängig davon, welcher Datenbanktreiber verwendet wird...
 │         │
 │         ├Kann eine Verbindung mit einem Host und einer Portnummer herstellen.
 │         │
-│         └Sie sollten auf die ODBC/DB2-Dokumentation lesen wenn Sie diese
+│         └Sie sollten die ODBC/DB2-Dokumentation lesen, wenn Sie diese
 │          verwenden möchten.
 ├─pgsql
 │ │
@@ -1760,17 +1760,17 @@ Wenn Sie sich nicht sicher sind, was Sie für einen bestimmten Teil Ihres DSN ve
 
 Beachten Sie, dass `pdo_username` und `pdo_password` mit dem Benutzernamen und dem Passwort übereinstimmen sollten, die Sie für Ihre Datenbank ausgewählt haben.
 
-#### <a name="AJAX_AJAJ_JSON"></a>Meine Upload-Funktionalität ist asynchron (z.B., verwendet ajax, ajaj, json, u.s.w.). Ich sehe keine spezielle Nachricht oder Warnung, wenn ein Upload blockiert ist. Was ist los?
+#### <a name="AJAX_AJAJ_JSON"></a>Meine Upload-Funktionalität ist asynchron (z.B. verwendet sie ajax, ajaj, json, usw.). Ich sehe keine spezielle Nachricht oder Warnung, wenn ein Upload blockiert ist. Was ist los?
 
-Das ist normal. Die Standardseite „Upload verweigert“ von phpMussel wird als HTML-Code bereitgestellt, der für typische synchrone Anforderungen ausreichen sollte, aber das wird wahrscheinlich nicht ausreichen, wenn Ihre Upload-Funktionalität etwas anderes erwartet. Wenn Ihre Upload-Funktionalität asynchron ist, oder erwartet dass ein Upload-Status asynchron bereitgestellt wird, es gibt einige Dinge die Sie versuchen könnten, damit phpMussel die Anforderungen Ihrer Upload-Funktionalität erfüllt.
+Das ist normal. Die Standardseite „Upload verweigert“ von phpMussel wird als HTML-Code bereitgestellt, der für typische synchrone Anforderungen ausreichen sollte, aber das wird wahrscheinlich nicht ausreichen, wenn Ihre Upload-Funktionalität etwas anderes erwartet. Wenn Ihre Upload-Funktionalität asynchron ist oder erwartet, dass ein Upload-Status asynchron bereitgestellt wird, gibt es einige Dinge, die Sie versuchen könnten, damit phpMussel die Anforderungen Ihrer Upload-Funktionalität erfüllt.
 
-1. Erstellen einer benutzerdefinierten Ausgabevorlage für anderes als HTML zu bedienen.
-2. Erstellen einer benutzerdefinierten Plugin, um die Standardseite „Upload verweigert“ vollständig zu umgehen, und lassen Sie den Upload-Handler etwas anderes tun wenn ein Upload blockiert ist (es gibt einige Plugin-Hooks, die vom Upload-Handler bereitgestellt werden und für diese Aufgabe hilfreich sein könnten).
+1. Erstellen Sie eine benutzerdefinierte Ausgabevorlage, um etwas anderes als HTML auszugeben.
+2. Erstellen Sie ein benutzerdefiniertes Plugin, um die Standardseite „Upload verweigert“ vollständig zu umgehen, und lassen Sie den Upload-Handler etwas anderes tun, wenn ein Upload blockiert ist (es gibt einige Plugin-Hooks, die vom Upload-Handler bereitgestellt werden und für diese Aufgabe hilfreich sein könnten).
 3. Deaktivieren Sie den Upload-Handler vollständig und rufen Sie stattdessen einfach die phpMussel-API in Ihrer Upload-Funktionalität auf.
 
 #### <a name="DETECT_EICAR"></a>Kann phpMussel EICAR erkennen?
 
-Ja. Eine Signatur zum Erkennen von EICAR ist in der „phpMussel Standard Signaturdatei für reguläre Ausdrücke“ enthalten (`phpmussel_regex.db`). Solange diese Signaturdatei installiert und aktiviert ist, sollte phpMussel EICAR erkennen können. Da die ClamAV-Datenbank auch zahlreiche Signaturen speziell zur Erkennung von EICAR enthält, kann ClamAV EICAR problemlos erkennen, aber da phpMussel nur eine reduzierte Teilmenge der von ClamAV bereitgestellten Signaturen verwendet, reichen sie möglicherweise nicht aus damit phpMussel EICAR erkennt. Die Fähigkeit zu erkennen hängt auch von Ihrer genauen Konfiguration ab.
+Ja. Eine Signatur zum Erkennen von EICAR ist in der „phpMussel-Standardsignaturdatei für reguläre Ausdrücke“ enthalten (`phpmussel_regex.db`). Solange diese Signaturdatei installiert und aktiviert ist, sollte phpMussel EICAR erkennen können. Da die ClamAV-Datenbank auch zahlreiche Signaturen speziell zur Erkennung von EICAR enthält, kann ClamAV EICAR problemlos erkennen, aber da phpMussel nur eine reduzierte Teilmenge der von ClamAV bereitgestellten Signaturen verwendet, reichen sie möglicherweise nicht aus, damit phpMussel EICAR erkennt. Die Fähigkeit zu erkennen hängt auch von Ihrer genauen Konfiguration ab.
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>Wie schützt sich phpMussel beim Scannen von Archiven und komprimierten Dateien?
 
@@ -1810,11 +1810,11 @@ Es gelten dieselben Limits wie für Archive: Die Direktiven `max_decompressed_en
 
 Dieser Abschnitt der Dokumentation soll mögliche rechtliche Überlegungen zur Verwendung und Implementierung des Pakets beschreiben und einige grundlegende damit verbundene Informationen bereitstellen. Dies kann für einige Benutzer wichtig sein, um die Einhaltung gesetzlicher Anforderungen in den Ländern sicherzustellen, in denen sie tätig sind, und einige Benutzer müssen möglicherweise ihre Website-Richtlinien entsprechend diesen Informationen anpassen.
 
-Bitte beachten Sie zunächst, dass ich (der Autor des Pakets) weder Rechtsanwalt noch ein qualifizierter Jurist irgendeiner Art bin. Daher bin ich nicht rechtlich qualifiziert, Rechtsberatung zu erteilen. Außerdem können die genauen rechtlichen Anforderungen in einigen Fällen zwischen verschiedenen Ländern und Rechtsordnungen variieren, und diese unterschiedlichen rechtlichen Anforderungen können sich manchmal widersprechen (wie zum Beispiel bei Ländern, die [Privatsphäre](https://de.wikipedia.org/wiki/Privatsph%C3%A4re) und das [Recht auf Vergessenwerden](https://de.wikipedia.org/wiki/Recht_auf_Vergessenwerden) bevorzugen, gegenüber Ländern, die eine ausgedehnte [Vorratsdatenspeicherung](https://de.wikipedia.org/wiki/Vorratsdatenspeicherung) bevorzugen). Bedenken Sie auch, dass der Zugriff auf das Paket nicht auf bestimmte Länder oder Rechtsordnungen beschränkt ist und die Nutzerbasis des Pakets daher wahrscheinlich geografisch vielfältig ist. Vor diesem Hintergrund bin ich nicht in der Lage zu sagen, was es für alle Nutzer in jeder Hinsicht bedeutet, „rechtskonform“ zu sein. Ich hoffe jedoch, dass die hier enthaltenen Informationen Ihnen helfen, selbst zu entscheiden, was Sie tun müssen, um im Kontext des Pakets rechtskonform zu bleiben. Wenn Sie Zweifel oder Bedenken hinsichtlich der hier enthaltenen Informationen haben oder aus rechtlicher Sicht zusätzliche Hilfe und Beratung benötigen, würde ich Ihnen empfehlen, einen qualifizierten Rechtsberater zu konsultieren.
+Bitte beachten Sie zunächst, dass ich (der Autor des Pakets) weder Rechtsanwalt noch ein qualifizierter Jurist irgendeiner Art bin. Daher bin ich nicht rechtlich qualifiziert, Rechtsberatung zu erteilen. Außerdem können die genauen rechtlichen Anforderungen in einigen Fällen zwischen verschiedenen Ländern und Rechtsordnungen variieren, und diese unterschiedlichen rechtlichen Anforderungen können sich manchmal widersprechen (wie zum Beispiel bei Ländern, die [Privatsphäre](https://de.wikipedia.org/wiki/Privatsph%C3%A4re) und das [Recht auf Vergessenwerden](https://de.wikipedia.org/wiki/Recht_auf_Vergessenwerden) bevorzugen, gegenüber Ländern, die eine ausgedehnte [Vorratsdatenspeicherung](https://de.wikipedia.org/wiki/Vorratsdatenspeicherung) bevorzugen). Bedenken Sie auch, dass der Zugriff auf das Paket nicht auf bestimmte Länder oder Rechtsordnungen beschränkt ist und die Nutzerbasis des Pakets daher wahrscheinlich geografisch vielfältig ist. Vor diesem Hintergrund bin ich nicht in der Lage zu sagen, was es für alle Benutzer in jeder Hinsicht bedeutet, „rechtskonform“ zu sein. Ich hoffe jedoch, dass die hier enthaltenen Informationen Ihnen helfen, selbst zu entscheiden, was Sie tun müssen, um im Kontext des Pakets rechtskonform zu bleiben. Wenn Sie Zweifel oder Bedenken hinsichtlich der hier enthaltenen Informationen haben oder aus rechtlicher Sicht zusätzliche Hilfe und Beratung benötigen, würde ich Ihnen empfehlen, einen qualifizierten Rechtsberater zu konsultieren.
 
 #### 9.1 HAFTUNG UND VERANTWORTUNG
 
-Wie bereits in der Lizenz des Pakets angegeben, wird das Paket ohne jegliche Gewährleistung bereitgestellt. Dies schließt (ist aber nicht beschränkt auf) den gesamten Umfang der Haftung ein. Das Paket wird Ihnen zu Ihrer Bequemlichkeit zur Verfügung gestellt, in der Hoffnung, dass es nützlich ist und Ihnen einen Nutzen bringt. Ob Sie das Paket verwenden oder implementieren, ist jedoch Ihre eigene Entscheidung. Sie sind nicht gezwungen, das Paket zu verwenden oder zu implementieren, aber wenn Sie es tun, sind Sie für diese Entscheidung verantwortlich. Weder ich noch andere Mitwirkende am Paket sind rechtlich für die Folgen der Entscheidungen verantwortlich, die Sie treffen, unabhängig davon, ob direkt, indirekt, stillschweigend oder anderweitig.
+Wie bereits in der Lizenz des Pakets angegeben, wird das Paket ohne jegliche Gewährleistung bereitgestellt. Dies schließt (ist aber nicht beschränkt auf) den gesamten Umfang der Haftung ein. Das Paket wird Ihnen zu Ihrer Bequemlichkeit zur Verfügung gestellt, in der Hoffnung, dass es nützlich ist und Ihnen einen Nutzen bringt. Ob Sie das Paket verwenden oder implementieren, ist jedoch Ihre eigene Entscheidung. Sie sind nicht gezwungen, das Paket zu verwenden oder zu implementieren, aber wenn Sie es tun, sind Sie für diese Entscheidung verantwortlich. Weder ich noch andere Mitwirkende am Paket sind rechtlich für die Folgen der Entscheidungen verantwortlich, die Sie treffen, ob direkt, indirekt, stillschweigend oder in anderer Weise.
 
 #### 9.2 DRITTE
 
@@ -1826,37 +1826,37 @@ Aus Gründen der Transparenz wird im Folgenden beschrieben, welche Art von Infor
 
 ##### 9.2.1 URL-SCANNER
 
-URLs, die innerhalb von Dateiuploads gefunden werden, können je nach Konfiguration des Pakets mit der Google Safe Browsing-API geteilt werden. Die Google Safe Browsing-API benötigt API-Schlüssel, um ordnungsgemäß zu funktionieren, und ist daher standardmäßig deaktiviert.
+URLs, die innerhalb von Dateiuploads gefunden werden, können je nach Konfiguration des Pakets mit der Google-Safe-Browsing-API geteilt werden. Die Google-Safe-Browsing-API benötigt API-Schlüssel, um ordnungsgemäß zu funktionieren, und ist daher standardmäßig deaktiviert.
 
 *Relevante Konfigurationsdirektiven:*
 - `urlscanner` -> `google_api_key`
 
-##### 9.2.2 VIRUS TOTAL
+##### 9.2.2 VIRUSTOTAL
 
-Wenn phpMussel einen Dateiupload scannt, werden die Hashwerte dieser Dateien möglicherweise mit der Virus Total-API geteilt, je nachdem, wie das Paket konfiguriert ist. Es ist geplant, in der Zukunft auch ganze Dateien gemeinsam nutzen zu können, aber diese Funktion wird derzeit nicht vom Paket unterstützt. Die Virus Total API benötigt einen API-Schlüssel, um korrekt zu funktionieren, und ist daher standardmäßig deaktiviert.
+Wenn phpMussel einen Dateiupload scannt, werden die Hashwerte dieser Dateien möglicherweise mit der VirusTotal-API geteilt, je nachdem, wie das Paket konfiguriert ist. Es ist geplant, in der Zukunft auch ganze Dateien gemeinsam nutzen zu können, aber diese Funktion wird derzeit nicht vom Paket unterstützt. Die VirusTotal-API benötigt einen API-Schlüssel, um korrekt zu funktionieren, und ist daher standardmäßig deaktiviert.
 
-Informationen (einschließlich Dateien und zugehörige Dateimetadaten), die mit Virus Total geteilt werden, können auch mit ihren Partnern, verbundenen Unternehmen und verschiedenen anderen zu Forschungszwecken geteilt werden. Dies wird detaillierter durch ihre Datenschutzrichtlinie beschrieben.
+Informationen (einschließlich Dateien und zugehörige Dateimetadaten), die mit VirusTotal geteilt werden, können auch mit deren Partnern, verbundenen Unternehmen und verschiedenen anderen zu Forschungszwecken geteilt werden. Dies wird detaillierter durch ihre Datenschutzrichtlinie beschrieben.
 
-*Sehen: [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
+*Siehe: [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
 
 *Relevante Konfigurationsdirektiven:*
 - `virustotal` -> `vt_public_api_key`
 
 #### 9.3 PROTOKOLLIERUNG
 
-Protokollierung ist aus verschiedenen Gründen ein wichtiger Teil von phpMussel. Ohne Protokollierung kann es schwierig sein, falsche Positive zu diagnostizieren, um genau festzustellen, wie gut phpMussel in einem bestimmten Kontext funktioniert, und es kann schwierig sein zu bestimmen, wo seine Defizite liegen und welche Änderungen möglicherweise an seiner Konfiguration oder den Signatures vorgenommen werden müssen, damit es weiterhin wie beabsichtigt funktioniert. Ungeachtet, die Protokollierung ist möglicherweise nicht für alle Benutzer wünschenswert und bleibt vollständig optional. In phpMussel ist die Protokollierung standardmäßig deaktiviert. Um es zu aktivieren, muss phpMussel entsprechend konfiguriert werden.
+Protokollierung ist aus verschiedenen Gründen ein wichtiger Teil von phpMussel. Ohne Protokollierung kann es schwierig sein, Fehlalarme zu diagnostizieren, genau festzustellen, wie gut phpMussel in einem bestimmten Kontext funktioniert, und zu bestimmen, wo seine Defizite liegen und welche Änderungen an seiner Konfiguration oder den Signaturen vorgenommen werden müssen, damit es weiterhin wie beabsichtigt funktioniert. Ungeachtet dessen ist die Protokollierung möglicherweise nicht für alle Benutzer wünschenswert und bleibt vollständig optional. In phpMussel ist die Protokollierung standardmäßig deaktiviert. Um es zu aktivieren, muss phpMussel entsprechend konfiguriert werden.
 
-Zusätzlich, ob Protokollierung rechtlich zulässig ist, und in welchem Umfang es rechtlich zulässig ist (z.B., die Arten von Informationen, die protokolliert werden können, für wie lange und unter welchen Umständen), kann je nach Rechtsprechung und Kontext (z.B., ob Sie als Einzelperson, als juristische Person tätig sind, und ob auf kommerzieller oder nichtkommerzieller Basis), in dem phpMussel implementiert wird, variieren. Es kann daher sinnvoll sein, diesen Abschnitt sorgfältig durchzulesen.
+Außerdem kann es je nach Rechtsordnung und Kontext (z.B. ob Sie als Einzelperson oder als juristische Person tätig sind und ob auf kommerzieller oder nichtkommerzieller Basis) variieren, ob und in welchem Umfang die Protokollierung rechtlich zulässig ist (z.B. welche Arten von Informationen protokolliert werden können, für wie lange und unter welchen Umständen). Es kann daher sinnvoll sein, diesen Abschnitt sorgfältig durchzulesen.
 
-Es gibt mehrere Arten der Protokollierung, die phpMussel ausführen kann. Verschiedene Arten der Protokollierung beinhalten verschiedene Arten von Informationen, aus verschiedenen Gründen.
+Es gibt mehrere Arten der Protokollierung, die phpMussel ausführen kann. Die verschiedenen Arten beinhalten aus verschiedenen Gründen unterschiedliche Arten von Informationen.
 
-##### 9.3.0 SCAN PROTOKOLLIERUNG
+##### 9.3.0 SCAN-PROTOKOLLIERUNG
 
-Wenn in der Paketkonfiguration aktiviert, speichert phpMussel Protokolle der Dateien, die es gescannt. Diese Art der Protokollierung ist in zwei verschiedenen Formaten verfügbar:
-- Menschenlesbar oder benutzerfreundliche Protokolldateien.
+Wenn in der Paketkonfiguration aktiviert, speichert phpMussel Protokolle der Dateien, die es gescannt hat. Diese Art der Protokollierung ist in zwei verschiedenen Formaten verfügbar:
+- Menschenlesbare Protokolldateien.
 - Serialisierte Protokolldateien.
 
-Einträge in einer für menschenlesbaren Protokolldatei sehen in etwa wie folgt aus (als Beispiel):
+Einträge in einer menschenlesbaren Protokolldatei sehen in etwa wie folgt aus (als Beispiel):
 
 ```
 Sun, 19 Jul 2020 13:33:31 +0800 Gestartet.
@@ -1868,7 +1868,7 @@ Sun, 19 Jul 2020 13:33:31 +0800 Fertig.
 Ein Scan-Protokolleintrag enthält normalerweise die folgenden Informationen:
 - Datum und Uhrzeit, zu der die Datei gescannt wurde.
 - Der Name der gescannten Datei.
-- Was wurde in der Datei gefunden (falls etwas entdeckt wurde).
+- Was in der Datei gefunden wurde (falls etwas entdeckt wurde).
 
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `scan_log`
@@ -1876,7 +1876,7 @@ Ein Scan-Protokolleintrag enthält normalerweise die folgenden Informationen:
 
 Wenn diese Direktiven leer bleiben, bleibt diese Art der Protokollierung deaktiviert.
 
-##### 9.3.1 UPLOADS PROTOKOLLIERUNG
+##### 9.3.1 UPLOAD-PROTOKOLLIERUNG
 
 Wenn in der Paketkonfiguration aktiviert, speichert phpMussel Protokolle der Uploads, die blockiert wurden.
 
@@ -1884,7 +1884,7 @@ Wenn in der Paketkonfiguration aktiviert, speichert phpMussel Protokolle der Upl
 
 ```
 Datum: Sun, 19 Jul 2020 13:33:31 +0800
-IP Adresse: 127.0.0.x
+IP-Adresse: 127.0.0.x
 == Scan-Ergebnisse (warum gekennzeichnet) ==
 Entdeckt phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)!
 == Rekonstruktion der Hash-Signaturen ==
@@ -1897,23 +1897,23 @@ Diese Protokolleinträge enthalten normalerweise die folgenden Informationen:
 - Die IP-Adresse, von der der Upload stammt.
 - Der Grund, warum die Datei blockiert wurde (was entdeckt wurde).
 - Der Name der blockierten Datei.
-- Die Prüfsumme und die Größe der Datei sind blockiert.
+- Die Prüfsumme und die Größe der blockierten Datei.
 - Ob die Datei unter Quarantäne gestellt wurde, und unter welchem internen Namen.
 
 *Relevante Konfigurationsdirektiven:*
 - `web` -> `uploads_log`
 
-##### 9.3.2 FRONTEND PROTOKOLLIERUNG
+##### 9.3.2 FRONTEND-PROTOKOLLIERUNG
 
-Diese Art der Protokollierung bezieht sich auf Frontend-Einloggen-Versuchen und tritt nur auf, wenn ein Benutzer versucht, sich am Frontend anzumelden (vorausgesetzt, das Frontend-Zugriff ist aktiviert).
+Diese Art der Protokollierung bezieht sich auf Anmeldeversuche am Frontend und tritt nur auf, wenn ein Benutzer versucht, sich am Frontend anzumelden (vorausgesetzt, der Frontend-Zugriff ist aktiviert).
 
-Ein Frontend-Protokolleintrag enthält die IP-Adresse des Benutzers, der sich anzumelden versucht, das Datum und die Uhrzeit des Versuchs, und die Ergebnisse des Versuchs (erfolgreich eingeloggt oder könnte sich nicht einloggen). Ein Frontend-Protokolleintrag sieht in etwa wie folgt aus (als Beispiel):
+Ein Frontend-Protokolleintrag enthält die IP-Adresse des Benutzers, der sich anzumelden versucht, das Datum und die Uhrzeit des Versuchs, und die Ergebnisse des Versuchs (erfolgreich angemeldet oder Anmeldung fehlgeschlagen). Ein Frontend-Protokolleintrag sieht in etwa wie folgt aus (als Beispiel):
 
 ```
-x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - „admin“ - Eingeloggt.
+x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - „admin“ - Angemeldet.
 ```
 
-*Die für die Frontend-Protokollierung verantwortliche Konfigurationsdirektiven lautet:*
+*Die Konfigurationsdirektive, die für die Frontend-Protokollierung verantwortlich ist, lautet:*
 - `general` -> `frontend_log`
 
 ##### 9.3.3 PROTOKOLLROTATION
@@ -1937,7 +1937,7 @@ Es ist auch möglich, einzelne Protokolldateien zu kürzen, wenn sie eine bestim
 
 ##### 9.3.5 PSEUDONYMISIERUNG VON IP-ADRESSEN
 
-Zunächst, falls Ihnen der Begriff nicht vertraut ist: „Pseudonymisierung“ bezeichnet die Verarbeitung personenbezogener Daten in einer Weise, dass sie ohne Hinzuziehung zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können, sofern diese zusätzlichen Informationen gesondert aufbewahrt werden und technischen und organisatorischen Maßnahmen unterliegen, die gewährleisten, dass die personenbezogenen Daten keiner natürlichen Person zugewiesen werden können.
+Falls Ihnen der Begriff nicht vertraut ist: „Pseudonymisierung“ bezeichnet die Verarbeitung personenbezogener Daten in einer Weise, dass sie ohne Hinzuziehung zusätzlicher Informationen nicht mehr einer bestimmten Person zugeordnet werden können, sofern diese zusätzlichen Informationen gesondert aufbewahrt werden und technischen und organisatorischen Maßnahmen unterliegen, die gewährleisten, dass die personenbezogenen Daten keiner natürlichen Person zugeordnet werden können.
 
 Die folgenden Ressourcen können helfen, sie genauer zu erklären:
 - [[johner-institut.de] Anonymisierung und Pseudonymisierung](https://www.johner-institut.de/blog/gesundheitswesen/anonymisierung-und-pseudonymisierung/)
@@ -1946,7 +1946,7 @@ Die folgenden Ressourcen können helfen, sie genauer zu erklären:
 
 Unter bestimmten Umständen können Sie gesetzlich verpflichtet sein, alle erhobenen, verarbeiteten oder gespeicherten personenbezogenen Daten zu anonymisieren oder zu pseudonymisieren. Obwohl dieses Konzept schon seit einiger Zeit existiert, erwähnt die GDPR/DSGVO die „Pseudonymisierung“ ausdrücklich und fördert sie besonders.
 
-phpMussel ist in der Lage, IP-Adressen beim Protokollieren zu pseudonymisieren, falls Sie dies benötigen oder möchten. Wenn phpMussel IP-Adressen beim Protokollieren pseudonymisiert, werden das letzte Oktett von IPv4-Adressen und alles nach dem zweiten Teil von IPv6-Adressen durch ein „x“ ersetzt (wodurch IPv4-Adressen effektiv auf die Anfangsadresse des 24er-Subnetzes, zu dem sie gehören, und IPv6-Adressen auf die Anfangsadresse des 32er-Subnetzes, zu dem sie gehören, abgerundet werden).
+phpMussel ist in der Lage, IP-Adressen beim Protokollieren zu pseudonymisieren, falls Sie dies benötigen oder möchten. Wenn phpMussel IP-Adressen beim Protokollieren pseudonymisiert, werden das letzte Oktett von IPv4-Adressen und alles nach dem zweiten Teil von IPv6-Adressen durch ein „x“ ersetzt (wodurch IPv4-Adressen effektiv auf die Anfangsadresse des 24. Subnetzes, zu dem sie gehören, und IPv6-Adressen auf die Anfangsadresse des 32. Subnetzes, zu dem sie gehören, abgerundet werden).
 
 *Relevante Konfigurationsdirektiven:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1958,21 +1958,21 @@ phpMussel ist optional in der Lage, Statistiken wie die Gesamtzahl der gescannte
 *Relevante Konfigurationsdirektiven:*
 - `general` -> `statistics`
 
-##### 9.3.7 KRYPTOGRAPHIE
+##### 9.3.7 VERSCHLÜSSELUNG
 
-phpMussel verwendet keine [Kryptografie](https://de.wikipedia.org/wiki/Kryptographie) zu den Cache oder Protokollierung. Kryptographie für den Cache oder Protokollierung kann in Zukunft eingeführt werden, aber es gibt derzeit keine konkreten Pläne dafür. Wenn Sie befürchten, dass unbefugte Dritte Zugang zu Teilen von phpMussel erhalten, die PII oder vertrauliche Informationen wie Cache oder Protokolle enthalten, würde ich empfehlen, phpMussel nicht an einem öffentlich zugänglichen Ort zu installieren (z.B., installieren Sie phpMussel außerhalb des Standard-Verzeichnisses `public_html` oder eines entsprechenden Verzeichnisses, das für die meisten Standard-Webserver verfügbar ist) und dass entsprechend restriktive Berechtigungen für das Verzeichnis erzwungen werden, in dem sie sich befinden. Wenn dies nicht ausreicht, um Ihre Bedenken auszuräumen, konfigurieren Sie phpMussel so, dass die Arten von Informationen, die Ihre Bedenken verursachen, nicht erfasst oder protokolliert werden (z.B. durch Deaktivieren der Protokollierung).
+phpMussel verschlüsselt weder seinen Cache noch Protokollinformationen. Eine [Verschlüsselung](https://de.wikipedia.org/wiki/Kryptographie) von Cache und Protokollen könnte in Zukunft eingeführt werden, aber es gibt derzeit keine konkreten Pläne dafür. Wenn Sie befürchten, dass unbefugte Dritte Zugang zu Teilen von phpMussel erhalten, die PII oder vertrauliche Informationen wie Cache oder Protokolle enthalten, würde ich empfehlen, dass phpMussel nicht an einem öffentlich zugänglichen Ort installiert wird (z.B. außerhalb des Standard-Verzeichnisses `public_html` oder des entsprechenden Verzeichnisses, das auf den meisten Standard-Webservern verfügbar ist) und dass entsprechend restriktive Berechtigungen für das Verzeichnis erzwungen werden, in dem es sich befindet. Wenn dies nicht ausreicht, um Ihre Bedenken auszuräumen, konfigurieren Sie phpMussel so, dass die Arten von Informationen, die Ihre Bedenken verursachen, nicht erfasst oder protokolliert werden (z.B. durch Deaktivieren der Protokollierung).
 
 #### 9.4 COOKIES
 
-Wenn sich ein Benutzer erfolgreich am Frontend eingeloggt, phpMussel setzt eine einen [Cookie](https://de.wikipedia.org/wiki/HTTP-Cookie), um sich den Benutzer für nachfolgende Anfragen merken zu können (d.h., Cookies dienen zur Authentifizierung des Benutzers bei einer Einloggen-Sitzung). Auf der Einloggen-Seite wird eine Cookie-Warnung angezeigt, die den Benutzer warnen, dass ein Cookie gesetzt wird, wenn er die relevante Aktion ausführt. An anderen Stellen in der Codebasis werden keine Cookies gesetzt.
+Wenn sich ein Benutzer erfolgreich am Frontend anmeldet, setzt phpMussel einen [Cookie](https://de.wikipedia.org/wiki/HTTP-Cookie), um den Benutzer bei nachfolgenden Anfragen wiederzuerkennen (d.h. Cookies dienen zur Authentifizierung des Benutzers für eine Anmeldesitzung). Auf der Anmeldeseite wird eine Cookie-Warnung angezeigt, die den Benutzer darauf hinweist, dass ein Cookie gesetzt wird, wenn er die betreffende Aktion ausführt. An anderen Stellen in der Codebasis werden keine Cookies gesetzt.
 
 #### 9.5 VERMARKTUNG UND WERBUNG
 
-phpMussel sammelt und verarbeitet keine Informationen für der Zweck des Vermarktung oder Werbung, und weder verkauft noch profitiert von gesammelten oder protokolliert Informationen. phpMussel ist kein kommerzielles Unternehmen, noch bezieht es sich auf irgendwelche kommerziellen Interessen, daher macht es keinen Sinn, diese Dinge zu tun. Dies ist seit Beginn des Projekts der Fall und ist auch heute noch der Fall. Außerdem, diese Dinge wären kontraproduktiv für den Geist und den beabsichtigten Zweck des gesamten Projekts, und so lange ich das Projekt weiterführen, wird nie passieren.
+phpMussel sammelt und verarbeitet keine Informationen zu Vermarktungs- oder Werbezwecken und verkauft keine gesammelten oder protokollierten Informationen und profitiert auch nicht davon. phpMussel ist kein kommerzielles Unternehmen und steht in keiner Beziehung zu kommerziellen Interessen, daher würde es keinen Sinn ergeben, diese Dinge zu tun. Dies ist seit Beginn des Projekts der Fall und ist auch heute noch der Fall. Außerdem wären diese Dinge kontraproduktiv für den Geist und den beabsichtigten Zweck des gesamten Projekts, und solange ich das Projekt weiterführe, wird das nie passieren.
 
 #### 9.6 DATENSCHUTZERKLÄRUNG
 
-Unter bestimmten Umständen können Sie gesetzlich dazu verpflichtet sein, auf allen Seiten und Abschnitten Ihrer Website einen Link zu Ihrer Datenschutzerklärung deutlich anzuzeigen. Dies kann wichtig sein, um sicherzustellen, dass die Benutzer genau über Ihre genauen Datenschutzpraktiken, die Arten von personenbezogenen Daten, die Sie sammeln, und über Ihre beabsichtigte Verwendung informiert sind. Um einen solchen Link auf der Seite „Zugriff verweigert“ von phpMussel einzubinden, wird eine Konfigurationsdirektive bereitgestellt, um die URL zu Ihrer Datenschutzerklärung anzugeben.
+Unter bestimmten Umständen können Sie gesetzlich dazu verpflichtet sein, auf allen Seiten und Abschnitten Ihrer Website einen Link zu Ihrer Datenschutzerklärung deutlich anzuzeigen. Dies kann wichtig sein, um sicherzustellen, dass die Benutzer umfassend über Ihre Datenschutzpraktiken, die Arten der von Ihnen gesammelten personenbezogenen Daten und deren beabsichtigte Verwendung informiert sind. Um einen solchen Link auf der Seite „Upload verweigert“ von phpMussel einzubinden, wird eine Konfigurationsdirektive bereitgestellt, um die URL zu Ihrer Datenschutzerklärung anzugeben.
 
 *Relevante Konfigurationsdirektiven:*
 - `legal` -> `privacy_policy`
@@ -1987,7 +1987,7 @@ Daten dürfen nur verarbeitet werden, wenn dafür eine Rechtsgrundlage im Sinne 
 
 Da sich Aspekte der Verordnung im Laufe der Zeit weiterentwickeln können, ist es, um die Verbreitung veralteter Informationen zu vermeiden, möglicherweise besser, sich über die Verordnung aus einer maßgeblichen Quelle zu informieren, anstatt die relevanten Informationen einfach hier in die Paketdokumentation aufzunehmen (die mit der Weiterentwicklung der Verordnung irgendwann veralten könnte).
 
-[EUR-Lex](https://eur-lex.europa.eu/) (ein Teil der offiziellen Website der Europäischen Union, der Informationen zum EU-Recht bietet) stellt umfangreiche Informationen zur GDPR/DSGVO bereit, die (zum Zeitpunkt der Erstellung dieses Textes) in 24 Sprachen verfügbar sind und im PDF-Format heruntergeladen werden können. Ich würde auf jeden Fall empfehlen, die dort bereitgestellten Informationen zu lesen, um mehr über die GDPR/DSGVO zu erfahren:
+[EUR-Lex](https://eur-lex.europa.eu/) (ein Teil der offiziellen Website der Europäischen Union, der Informationen zum EU-Recht bietet) stellt umfangreiche Informationen zur GDPR/DSGVO bereit, die (zum Zeitpunkt der Erstellung dieses Textes) in 24 Sprachen verfügbar sind und im PDF-Format heruntergeladen werden können. Ich empfehle auf jeden Fall, die dort bereitgestellten Informationen zu lesen, um mehr über die GDPR/DSGVO zu erfahren:
 - [VERORDNUNG (EU) 2016/679 DES EUROPÄISCHEN PARLAMENTS UND DES RATES](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=celex:32016R0679)
 
 [Intersoft Consulting](https://www.intersoft-consulting.de/) bietet ebenfalls umfangreiche Informationen zur DSGVO, die auf Deutsch und Englisch verfügbar sind und nützlich sein könnten, um mehr über die GDPR/DSGVO zu erfahren:
