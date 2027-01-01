@@ -12,7 +12,6 @@ Because the documentation has been written slowly over numerous years, the taste
 
 *Progress (line removed when done):*
 - readme.ar.md
-- readme.fr.md
 - readme.id.md
 - readme.it.md
 - readme.ja.md
@@ -32,7 +31,6 @@ The English version of the documentation is the original, authoritative source. 
 
 *Progress (line removed when done):*
 - readme.ar.md
-- readme.fr.md
 - readme.id.md
 - readme.it.md
 - readme.ja.md
