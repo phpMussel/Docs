@@ -26,7 +26,7 @@ Dieses Skript ist freie Software; Sie können es weitergeben und/oder modifizier
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
-Besonderer Dank geht an [ClamAV](https://www.clamav.net/) für die Inspiration und die Signaturen, die dieses Script benutzt, ohne die dieses Script wahrscheinlich nicht existieren würde oder bestenfalls einen sehr begrenzten Wert hätte.
+Besonderer Dank geht an [ClamAV](https://www.clamav.net/) für die Inspiration und die Signaturen, die dieses Skript benutzt, ohne die dieses Skript wahrscheinlich nicht existieren würde oder bestenfalls einen sehr begrenzten Wert hätte.
 
 Besonderer Dank geht auch an GitHub und Bitbucket für das Hosten der Projektdateien und an die weiteren Quellen einiger von phpMussel verwendeter Signaturen: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/) und andere. Besonderer Dank geht an alle, die das Projekt unterstützen, an andere Personen, die ich möglicherweise zu erwähnen vergessen habe, und an Sie für die Verwendung des Skripts.
 

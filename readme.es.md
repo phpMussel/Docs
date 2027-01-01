@@ -18,17 +18,17 @@
 
 ### 1. <a name="SECTION1"></a>PREÁMBULO
 
-Gracias por usar phpMussel, un PHP script diseñado para detectar troyanos, virus, malware y otras amenazas en los archivos subidos en el sistema donde la script está adjunto, basado en las firmas de ClamAV y otros.
+Gracias por usar phpMussel, un script PHP diseñado para detectar troyanos, virus, malware y otras amenazas dentro de los archivos subidos a su sistema, allí donde el script esté integrado, basado en las firmas de ClamAV y otros.
 
-[PHPMUSSEL](https://phpmussel.github.io/) COPYRIGHT 2013 y más allá GNU/GPLv2 por [Caleb M (Maikuolan)](https://github.com/Maikuolan).
+[PHPMUSSEL](https://phpmussel.github.io/) COPYRIGHT 2013 y posteriores GNU/GPLv2 por [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Este script es un software gratuito; puede redistribuirlo y/o modificarlo según los términos de la GNU General Public License, publicada por la Free Software Foundation; tanto la versión 2 de la licencia como cualquier versión posterior. Este script es distribuido con la esperanza de que será útil, pero SIN NINGUNA GARANTÍA; también, sin ninguna garantía implícita de COMERCIALIZACIÓN o IDONEIDAD PARA UN PARTICULAR PROPÓSITO. Vea la GNU General Public License para más detalles, ubicada en el `LICENSE.txt` archivo también disponible en:
+Este script es software libre; puede redistribuirlo y/o modificarlo según los términos de la GNU General Public License, publicada por la Free Software Foundation; ya sea la versión 2 de la licencia o (a su elección) cualquier versión posterior. Este script se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA; ni siquiera las garantías implícitas de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. Vea la GNU General Public License para más detalles, ubicada en el archivo `LICENSE.txt` y también disponible en:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
-Un especial agradecimiento a [ClamAV](https://www.clamav.net/) para la inspiración del proyecto y para las firmas que este script utiliza, sin la cual, la script probablemente no existiría, o en el mejor de, tendría un muy limitado valor.
+Un agradecimiento especial a [ClamAV](https://www.clamav.net/) por la inspiración del proyecto y por las firmas que este script utiliza, sin las cuales el script probablemente no existiría o, en el mejor de los casos, tendría un valor muy limitado.
 
-Un especial agradecimiento a Bitbucket y GitHub para alojar los archivos de proyecto, y a las adicionales fuentes de un número de las firmas utilizadas por phpMussel: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/), [Malware.Expert](https://malware.expert/) y otros, y agradecimiento especial a todos aquellos que apoyan el proyecto, a cualquier otra persona que yo haya olvidado de lo contrario mencionar, y a usted, por el uso de la script.
+Un agradecimiento especial a GitHub y Bitbucket por alojar los archivos del proyecto, y a las fuentes adicionales de varias de las firmas utilizadas por phpMussel: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/), [Malware.Expert](https://malware.expert/) y otros; y un agradecimiento especial a todos quienes apoyan el proyecto, a cualquier otra persona que yo haya olvidado mencionar, y a usted, por usar el script.
 
 ---
 
@@ -43,17 +43,17 @@ Por conveniencia, puede instalar las dependencias phpMussel más comúnmente nec
 
 `composer require phpmussel/phpmussel`
 
-Alternativamente, puede elegir individualmente qué dependencias necesitará en su implementación. Es muy posible que solo desee dependencias específicas y no lo necesite todo.
+Alternativamente, puede elegir qué dependencias necesita para su implementación. Es posible que solo desee algunas dependencias específicas y no necesite todo.
 
-Para hacer algo con phpMussel, necesitará la base de código central de phpMussel:
+Para poder hacer algo con phpMussel, necesitará la base de código central de phpMussel:
 
 `composer require phpmussel/core`
 
-Proporciona una instalación administrativa front-end para phpMussel:
+Proporciona una interfaz administrativa front-end para phpMussel:
 
 `composer require phpmussel/frontend`
 
-Proporciona escaneo automático de cargas de archivos para su sitio web:
+Proporciona el escaneo automático de subidas de archivos para su sitio web:
 
 `composer require phpmussel/web`
 
@@ -61,7 +61,7 @@ Proporciona la capacidad de utilizar phpMussel como una aplicación interactiva 
 
 `composer require phpmussel/cli`
 
-Proporciona un puente entre phpMussel y PHPMailer, permitiendo que phpMussel utilice PHPMailer para la autenticación de dos factores, notificación por correo electrónico sobre cargas de archivos bloqueados, etc.
+Proporciona un puente entre phpMussel y PHPMailer, permitiendo a phpMussel utilizar PHPMailer para la autenticación de dos factores, notificaciones por correo electrónico sobre subidas de archivos bloqueadas, etc.
 
 `composer require phpmussel/phpmailer`
 
@@ -71,24 +71,24 @@ Alternativamente, si no desea utilizar Composer, puede descargar ZIP preempaquet
 
 https://github.com/phpMussel/Examples
 
-Los archivos ZIP preempaquetados incluyen todas las dependencias mencionadas anteriormente, así como todos los archivos de firma phpMussel estándar, junto con algunos ejemplos proporcionados sobre cómo usar phpMussel en su implementación.
+Los archivos ZIP preempaquetados incluyen todas las dependencias mencionadas anteriormente, así como todos los archivos de firma phpMussel estándar, junto con algunos ejemplos sobre cómo usar phpMussel en su implementación.
 
 #### <a name="INSTALLING_SIGNATURES"></a>2.1 INSTALACIÓN DE FIRMAS
 
 Las firmas son requeridas por phpMussel para detectar amenazas específicas. Existen 2 métodos principales para instalar firmas:
 
-1. Genere firmas usando "SigTool" e instale manualmente.
-2. Descargue las firmas de "phpMussel/Signatures" o "phpMussel/Examples" e instálelas manualmente.
+1. Genere firmas usando «SigTool» e instale manualmente.
+2. Descargue las firmas de «phpMussel/Signatures» o «phpMussel/Examples» e instálelas manualmente.
 
-##### 2.1.0 Genere firmas usando "SigTool" e instale manualmente
+##### 2.1.0 Genere firmas usando «SigTool» e instale manualmente
 
-*Ver: [SigTool documentación](https://github.com/phpMussel/SigTool#documentation).*
+*Véase: [Documentación de SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
-*También tenga en cuenta que SigTool solo procesa las firmas de ClamAV. Para obtener firmas de otras fuentes, como las escritas específicamente para phpMussel, que incluye las firmas necesarias para detectar las muestras de prueba de phpMussel, este método deberá complementarse con uno de los otros métodos mencionados aquí.*
+*Tenga en cuenta también que SigTool solo procesa firmas de ClamAV. Para obtener firmas de otras fuentes, como las escritas específicamente para phpMussel, incluidas las firmas necesarias para detectar las muestras de prueba de phpMussel, este método deberá complementarse con alguno de los otros métodos mencionados aquí.*
 
-##### 2.1.1 Descargue las firmas de "phpMussel/Signatures" o "phpMussel/Examples" e instálelas manualmente
+##### 2.1.1 Descargue las firmas de «phpMussel/Signatures» o «phpMussel/Examples» e instálelas manualmente
 
-Primeramente, ve a [phpMussel/Signatures](https://github.com/phpMussel/Signatures). El repositorio contiene varios archivos de firma que son comprimidos GZ. Descargue los archivos que necesita, descomprímalos, y cópielos en el directorio de firmas de su instalación.
+En primer lugar, vaya a [phpMussel/Signatures](https://github.com/phpMussel/Signatures). El repositorio contiene varios archivos de firma comprimidos con GZ. Descargue los archivos que necesite, descomprímalos y cópielos en el directorio de firmas de su instalación.
 
 Alternativamente, descargue el ZIP más reciente de [phpMussel/Examples](https://github.com/phpMussel/Examples). Luego puede copiar/pegar las firmas de ese archivo en su instalación.
 
@@ -103,9 +103,9 @@ Después de instalar phpMussel, necesitará un archivo de configuración para po
 
 Si está satisfecho con la configuración predeterminada de phpMussel y no desea cambiar nada, puede usar un archivo vacío como archivo de configuración. Todo lo que no esté configurado por su archivo de configuración utilizará su valor predeterminado, por lo que solo necesita configurar algo explícitamente si desea que sea diferente de su valor predeterminado (lo que significa que un archivo de configuración vacío hará que phpMussel utilice toda su configuración predeterminada).
 
-Si desea utilizar el front-end phpMussel, puede configurar todo desde la página de configuración del front-end. Pero, desde la v3 en adelante, la información de inicio de sesión front-end se almacena en su archivo de configuración, por lo que para iniciar sesión en el front-end, deberá configurar al menos una cuenta para iniciar sesión, y luego, a partir de ahí, podrá iniciar sesión y usar la página de configuración front-end para configurar todo lo demás.
+Si desea utilizar el front-end de phpMussel, puede configurar todo desde la página de configuración del front-end. Sin embargo, desde la v3, la información de inicio de sesión del front-end se almacena en su archivo de configuración, así que para iniciar sesión en el front-end deberá configurar al menos una cuenta con la que iniciar sesión y, a partir de ahí, podrá iniciar sesión y usar la página de configuración del front-end para configurar todo lo demás.
 
-Los siguientes extractos agregarán una nueva cuenta al front-end con el nombre de usuario "admin" y la contraseña "password".
+Los siguientes extractos agregarán una nueva cuenta al front-end con el nombre de usuario «admin» y la contraseña «password».
 
 Para archivos INI:
 
@@ -123,9 +123,9 @@ user.admin:
  permissions: 1
 ```
 
-Puedes nombrar tu configuración como quieras (siempre y cuando conserve su extensión, para que phpMussel sepa qué formato usa), y puedes guardarlo donde quieras. Puede decirle a phpMussel dónde encontrar su archivo de configuración al proporcionar su ruta al crear instancias del cargador. Si no se proporciona ninguna ruta, phpMussel intentará ubicarla dentro del directorio principal del vendor.
+Puede dar a su archivo de configuración el nombre que desee (siempre que conserve su extensión, para que phpMussel sepa qué formato usa), y puede guardarlo donde quiera. Puede indicar a phpMussel dónde encontrar su archivo de configuración proporcionando su ruta al instanciar el cargador. Si no se proporciona ninguna ruta, phpMussel intentará localizarlo en el directorio padre del directorio vendor.
 
-En algunos entornos, como Apache, incluso es posible colocar un punto en la parte delantera de su configuración para ocultarlo y evitar el acceso público.
+En algunos entornos, como Apache, también puede ocultar su archivo de configuración y evitar el acceso público colocando un punto al inicio de su nombre.
 
 Consulte la sección de configuración de este documento para obtener más información sobre las diversas directivas de configuración disponibles para phpMussel.
 
@@ -139,7 +139,7 @@ $Loader = new \phpMussel\Core\Loader();
 $Scanner = new \phpMussel\Core\Scanner($Loader);
 ```
 
-Como los nombres de estas clases implican, el cargador ("Loader") es responsable de la preparación de las necesidades básicas del uso de phpMussel, y el escáner ("Scanner") es responsable de toda la funcionalidad de escaneo.
+Como sugieren los nombres de estas clases, el cargador («Loader») se encarga de preparar lo básico para usar phpMussel, y el escáner («Scanner») se encarga de toda la funcionalidad esencial de escaneo.
 
 El constructor del cargador acepta cinco parámetros, todos opcionales.
 
@@ -153,17 +153,17 @@ public function __construct(
 )
 ```
 
-El primer parámetro es la ruta completa a su archivo de configuración. Cuando se omite, phpMussel buscará un archivo de configuración llamado `phpmussel.ini` o `phpmussel.yml`, en el padre del directorio vendor.
+El primer parámetro es la ruta completa a su archivo de configuración. Cuando se omite, phpMussel buscará un archivo de configuración llamado `phpmussel.ini` o `phpmussel.yml`, en el directorio padre del directorio vendor.
 
-El segundo parámetro es la ruta a un directorio que permite que phpMussel use para el almacenamiento en caché y el almacenamiento temporal de archivos. Cuando se omite, phpMussel intentará crear un nuevo directorio para usar, denominado como `phpmussel-cache`, en el padre del directorio vendor. Si desea especificar esta ruta usted mismo, sería mejor elegir un directorio vacío, para evitar la pérdida no deseada de otros datos en el directorio especificado.
+El segundo parámetro es la ruta a un directorio que permite a phpMussel usar para el almacenamiento en caché y el almacenamiento temporal de archivos. Cuando se omite, phpMussel intentará crear un nuevo directorio para usar, denominado `phpmussel-cache`, en el directorio padre del directorio vendor. Si desea especificar esta ruta usted mismo, sería mejor elegir un directorio vacío, para evitar la pérdida no deseada de otros datos en el directorio especificado.
 
-El tercer parámetro es la ruta a un directorio que permite que phpMussel use para su cuarentena. Cuando se omite, phpMussel intentará crear un nuevo directorio para usar, denominado como `phpmussel-quarantine`, en el padre del directorio vendor. Si desea especificar esta ruta usted mismo, sería mejor elegir un directorio vacío, para evitar la pérdida no deseada de otros datos en el directorio especificado. Se recomienda encarecidamente que evite el acceso público al directorio utilizado para la cuarentena.
+El tercer parámetro es la ruta a un directorio que permite a phpMussel usar para su cuarentena. Cuando se omite, phpMussel intentará crear un nuevo directorio para usar, denominado `phpmussel-quarantine`, en el directorio padre del directorio vendor. Si desea especificar esta ruta usted mismo, sería mejor elegir un directorio vacío, para evitar la pérdida no deseada de otros datos en el directorio especificado. Se recomienda encarecidamente que evite el acceso público al directorio utilizado para la cuarentena.
 
-El cuarto parámetro es la ruta al directorio que contiene los archivos de firma para phpMussel. Cuando se omite, phpMussel intentará buscar los archivos de firma en un directorio llamado `phpmussel-signatures`, en el padre del directorio vendor.
+El cuarto parámetro es la ruta al directorio que contiene los archivos de firma para phpMussel. Cuando se omite, phpMussel intentará buscar los archivos de firma en un directorio llamado `phpmussel-signatures`, en el directorio padre del directorio vendor.
 
 El quinto parámetro es la ruta a su directorio vendor. Nunca debe apuntar a otra cosa. Cuando se omite, phpMussel intentará localizar este directorio por sí mismo. Este parámetro se proporciona para facilitar una integración más fácil con implementaciones que no necesariamente tienen la misma estructura que un proyecto típico de Composer.
 
-El constructor para el escáner acepta solo un parámetro, y es obligatorio: el objeto cargador instanciado. Como se pasa por referencia, el cargador debe ser instanciado a una variable (instanciar el cargador directamente en el escáner para pasar por valor no es la forma correcta de usar phpMussel).
+El constructor del escáner acepta solo un parámetro, que es obligatorio: el objeto cargador instanciado. Como se pasa por referencia, el cargador debe instanciarse en una variable (instanciar el cargador directamente en el escáner para pasarlo por valor no es la forma correcta de usar phpMussel).
 
 ```PHP
 public function __construct(\phpMussel\Core\Loader &$Loader)
@@ -183,13 +183,13 @@ Para escanear subidas de archivos:
 $Web->scan();
 ```
 
-Opcionalmente, phpMussel puede intentar reparar los nombres de las subidas en caso de que haya algún problema, si desea:
+Opcionalmente, phpMussel puede intentar reparar los nombres de las subidas si hay algún problema con ellos:
 
 ```PHP
 $Web->demojibakefier();
 ```
 
-Como un ejemplo completo:
+Como ejemplo completo:
 
 ```PHP
 <?php
@@ -223,9 +223,9 @@ unset($Web, $Scanner, $Loader);
 </html>
 ```
 
-*Intentando subir el archivo `ascii_standard_testfile.txt`, que es una muestra benigna provista con el único propósito de probar phpMussel:*
+*Intentando subir el archivo `ascii_standard_testfile.txt`, una muestra benigna proporcionada con el único propósito de probar phpMussel:*
 
-![Screenshot](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/web-v3.0.0-alpha2.png)
+![Captura de pantalla](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/web-v3.0.0-alpha2.png)
 
 #### 3.3 MODO CLI
 
@@ -235,7 +235,7 @@ Para instanciar el controlador CLI:
 $CLI = new \phpMussel\CLI\CLI($Loader, $Scanner);
 ```
 
-Como un ejemplo completo:
+Como ejemplo completo:
 
 ```PHP
 <?php
@@ -252,9 +252,9 @@ $CLI = new \phpMussel\CLI\CLI($Loader, $Scanner);
 unset($CLI, $Scanner, $Loader);
 ```
 
-*Screenshot:*
+*Captura de pantalla:*
 
-![Screenshot](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/cli-v3.5.0.png)
+![Captura de pantalla](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/cli-v3.5.0.png)
 
 #### 3.4 FRONT-END
 
@@ -264,7 +264,7 @@ Para instanciar el front-end:
 $FrontEnd = new \phpMussel\FrontEnd\FrontEnd($Loader, $Scanner);
 ```
 
-Como un ejemplo completo:
+Como ejemplo completo:
 
 ```PHP
 <?php
@@ -293,15 +293,15 @@ $FrontEnd->view();
 unset($Web, $FrontEnd, $Scanner, $Loader);
 ```
 
-*Screenshot:*
+*Captura de pantalla:*
 
-![Screenshot](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/frontend-v3.4.0.png)
+![Captura de pantalla](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/frontend-v3.4.0.png)
 
 #### 3.5 API DE ESCÁNER
 
-También puede implementar la API del escáner phpMussel en otros programas y scripts, si lo desea.
+También puede implementar la API del escáner de phpMussel en otros programas y scripts, si lo desea.
 
-Como un ejemplo completo:
+Como ejemplo completo:
 
 ```PHP
 // Path to vendor directory.
@@ -326,41 +326,41 @@ unset($Scanner, $Loader);
 var_dump($Results);
 ```
 
-La parte importante a tener en cuenta de ese ejemplo es el método `scan()`. El método `scan()` acepta dos parámetros:
+La parte importante de ese ejemplo es el método `scan()`. El método `scan()` acepta dos parámetros:
 
 ```PHP
 public function scan(mixed $Files, int $Format = 0): mixed
 ```
 
-El primer parámetro puede ser una cadena o una matriz, y le dice al escáner qué debe escanear. Puede ser una cadena que indique un archivo o directorio específico, o una matriz de tales cadenas para especificar múltiples archivos/directorios.
+El primer parámetro puede ser una cadena o una matriz, y le indica al escáner qué debe escanear. Puede ser una cadena que indique un archivo o directorio específico, o una matriz de tales cadenas para especificar múltiples archivos/directorios.
 
-Cuando como una cadena, debe apuntar a donde se pueden encontrar los datos. Cuando como una matriz, las teclas de la matriz deben indicar los nombres originales de los elementos a escanear, y los valores deben apuntar a dónde se pueden encontrar los datos.
+Cuando es una cadena, debe apuntar a dónde se pueden encontrar los datos. Cuando es una matriz, las claves de la matriz deben indicar los nombres originales de los elementos que se van a escanear, y los valores deben apuntar a dónde se pueden encontrar los datos.
 
-El segundo parámetro es un número entero y le dice al escáner cómo debe devolver sus resultados de escaneo.
+El segundo parámetro es un número entero y le indica al escáner cómo debe devolver los resultados del escaneo.
 
-Especifique 1 para devolver los resultados del escaneo como una matriz para cada elemento escaneado como números enteros.
+Especifique 1 para devolver los resultados del escaneo como una matriz que contiene un número entero por cada elemento escaneado.
 
 Estos números enteros tienen los siguientes significados:
 
 Resultados | Descripción
 --:|:--
--5 | Indica que el escanear no se pudo completar por otros motivos.
+-5 | Indica que el escaneo no se pudo completar por otros motivos.
 -4 | Indica que los datos no se pudieron escanear debido al cifrado.
 -3 | Indica que se encontraron problemas con los archivos de firmas phpMussel.
--2 | Indica que se ha corruptos datos detectados durante el escanear y por lo tanto el escanear no pudo completar.
--1 | Indica que las extensiones o complementos requeridos por PHP para ejecutar el escaneo faltaban y por lo tanto el escanear no pudo completar, 0 indica que la escanear objetivo no existe y por lo tanto no había nada para escanear.
-0 | Indica que la escanear objetivo no existe y por lo tanto no había nada para escanear.
+-2 | Indica que se detectaron datos corruptos durante el escaneo y, por lo tanto, el escaneo no se pudo completar.
+-1 | Indica que faltaban extensiones requeridas por PHP para ejecutar el escaneo y, por lo tanto, el escaneo no se pudo completar.
+0 | Indica que el objetivo del escaneo no existe y, por lo tanto, no había nada que escanear.
 1 | Indica que el objetivo fue escaneado con éxito y no se detectaron problemas.
 2 | Indica que el objetivo fue escaneado con éxito y se detectaron problemas.
 
-Especifique 2 para devolver los resultados del análisis como un valor booleano.
+Especifique 2 para devolver los resultados del escaneo como un valor booleano.
 
 Resultados | Descripción
 :-:|:--
 `true` | Se detectaron problemas (el objetivo del escaneo es malo/peligroso).
-`false` | No se detectaron problemas (el objetivo del escaneo probablemente esté bien).
+`false` | No se detectaron problemas (el objetivo del escaneo probablemente sea seguro).
 
-Especifique 3 para devolver los resultados del escaneo como una matriz para cada elemento escaneado como texto legible por humanos.
+Especifique 3 para devolver los resultados del escaneo como una matriz que contiene texto legible por humanos por cada elemento escaneado.
 
 *Ejemplo de salida:*
 
@@ -375,7 +375,7 @@ array(3) {
 }
 ```
 
-Especifique 4 para devolver los resultados del escaneo como una cadena de texto legible por humanos (like 3, pero implotó).
+Especifique 4 para devolver los resultados del escaneo como una cadena de texto legible por humanos (como 3, pero unidos en una sola cadena).
 
 *Ejemplo de salida:*
 
@@ -437,7 +437,7 @@ Los demás formatos de retorno (enteros, booleanos y texto sin formato) no se ve
 
 #### 3.6 AUTENTICACIÓN DE DOS FACTORES
 
-Es posible hacer que el front-end sea más seguro habilitando la autenticación de dos factores ("2FA"). Al iniciar sesión con una cuenta con 2FA habilitada, se envía un correo electrónico a la dirección de correo electrónico asociada con esa cuenta. Este correo electrónico contiene un "código 2FA", que el usuario debe ingresar, además del nombre de usuario y la contraseña, para iniciar sesión con esa cuenta. Esto significa que obtener la contraseña de una cuenta no sería suficiente para que un atacante pueda iniciar sesión en ella, ya que también necesitaría acceso a la dirección de correo electrónico asociada con esa cuenta para recibir el código 2FA de la sesión, lo que hace que el front-end sea más seguro.
+Es posible hacer que el front-end sea más seguro habilitando la autenticación de dos factores («2FA»). Al iniciar sesión con una cuenta con 2FA habilitada, se envía un correo electrónico a la dirección de correo electrónico asociada con esa cuenta. Este correo electrónico contiene un «código 2FA», que el usuario debe ingresar, además del nombre de usuario y la contraseña, para iniciar sesión con esa cuenta. Esto significa que obtener la contraseña de una cuenta no sería suficiente para que un atacante pueda iniciar sesión en ella, ya que también necesitaría acceso a la dirección de correo electrónico asociada con esa cuenta para recibir el código 2FA de la sesión, lo que hace que el front-end sea más seguro.
 
 Después de instalar PHPMailer, deberá completar las directivas de configuración de PHPMailer a través de la página de configuración de phpMussel o del archivo de configuración. Se incluye más información sobre estas directivas de configuración en la sección de configuración de este documento. Después de completarlas, establezca `enable_two_factor` en `true`. La autenticación de dos factores ahora debería estar habilitada.
 
@@ -454,9 +454,9 @@ Desde v3, toda la funcionalidad de phpMussel existe como clases, lo que signific
 
 phpMussel también proporciona sus propios mecanismos de extensibilidad. Antes de v3, el mecanismo preferido era el sistema de complementos integrado para phpMussel. Desde v3, el mecanismo preferido es el orquestador de eventos.
 
-El código repetitivo para extender phpMussel y para escribir nuevos complementos está disponible públicamente en el [repositorio repetitivo](https://github.com/phpMussel/plugin-boilerplates). También se incluye una lista de todos los [eventos admitidos actualmente](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) e instrucciones más detalladas sobre cómo utilizar el código repetitivo.
+El código de plantilla (boilerplate) para extender phpMussel y para escribir nuevos complementos está disponible públicamente en el [repositorio de plantillas](https://github.com/phpMussel/plugin-boilerplates). También se incluye una lista de todos los [eventos admitidos actualmente](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) e instrucciones más detalladas sobre cómo utilizar el código de plantilla.
 
-Notarás que la estructura del código repetitivo v3 es idéntica a la estructura de los distintos repositorios de phpMussel v3 en la organización phpMussel. Eso no es una coincidencia. Siempre que sea posible, recomendaría utilizar el código repetitivo v3 con fines de extensibilidad y utilizar principios de diseño similares a los de phpMussel v3. Si elige publicar su nueva extensión o complemento, puede integrar el soporte de Composer para él, y entonces debería ser teóricamente posible que otros utilicen su extensión o complemento exactamente de la misma manera que phpMussel v3, simplemente requiriéndolo junto con sus otras dependencias de Composer y aplicando cualquier controlador de eventos necesario en su implementación. (Por supuesto, no olvide incluir instrucciones con sus publicaciones, para que otros sepan sobre cualquier controlador de eventos necesario que pueda existir y cualquier otra información que pueda ser necesaria para la correcta instalación y utilización de su publicación).
+Notará que la estructura del código de plantilla v3 es idéntica a la estructura de los distintos repositorios de phpMussel v3 en la organización phpMussel. Eso no es una coincidencia. Siempre que sea posible, recomendaría utilizar el código de plantilla v3 con fines de extensibilidad y utilizar principios de diseño similares a los de phpMussel v3. Si elige publicar su nueva extensión o complemento, puede integrar el soporte de Composer para él, y entonces debería ser teóricamente posible que otros utilicen su extensión o complemento exactamente de la misma manera que phpMussel v3, simplemente requiriéndolo junto con sus otras dependencias de Composer y aplicando cualquier controlador de eventos necesario en su implementación. (Por supuesto, no olvide incluir instrucciones con sus publicaciones, para que otros sepan sobre cualquier controlador de eventos necesario que pueda existir y cualquier otra información que pueda ser necesaria para la correcta instalación y utilización de su publicación).
 
 ---
 
@@ -1351,15 +1351,15 @@ smtp_secure
 
 ### 6. <a name="SECTION6"></a>FORMATOS DE FIRMAS
 
-Los primeros 9 bytes `[x0-x8]` de un archivo de firmas para phpMussel son `phpMussel`, y actuar como un "número mágico" (magic number), para identificarlos como archivos de firmas (esto ayuda a evitar que phpMussel accidentalmente intente utilizar archivos que no son archivos de firmas). El siguiente byte `[x9]` identifica el tipo de archivo de firma, que phpMussel debe conocer para poder interpretar correctamente el archivo de firmas. Se reconocen los siguientes tipos de archivos de firmas:
+Los primeros 9 bytes `[x0-x8]` de un archivo de firmas para phpMussel son `phpMussel` y actúan como un «número mágico» (magic number) para identificarlo como archivo de firmas (esto ayuda a evitar que phpMussel intente por accidente utilizar archivos que no son archivos de firmas). El siguiente byte `[x9]` identifica el tipo de archivo de firma, que phpMussel debe conocer para poder interpretar correctamente el archivo de firmas. Se reconocen los siguientes tipos de archivos de firmas:
 
 Tipo | Byte | Descripción
 ---|---|---
-`General_Command_Detections` | `0?` | Para archivos de firmas que usan CSV (valores separados por coma). Los valores (firmas) son cadenas codificadas hexadecimal para buscar dentro de los archivos. Las firmas aquí no tienen nombres ni otros detalles (sólo la cadena que se va a detectar).
+`General_Command_Detections` | `0?` | Para archivos de firmas que usan CSV (valores separados por coma). Los valores (firmas) son cadenas codificadas en hexadecimal que se buscan dentro de los archivos. Las firmas aquí no tienen nombres ni otros detalles (solo la cadena que se va a detectar).
 `Filename` | `1?` | Para firmas de nombre de archivo.
 `Hash` | `2?` | Para firmas hash.
-`Standard` | `3?` | Para archivos de firmas que trabajan directamente con el contenido del archivos.
-`Standard_RegEx` | `4?` | Para archivos de firmas que trabajan directamente con el contenido del archivos. Las firmas pueden contener expresiones regulares.
+`Standard` | `3?` | Para archivos de firmas que trabajan directamente con el contenido del archivo.
+`Standard_RegEx` | `4?` | Para archivos de firmas que trabajan directamente con el contenido del archivo. Las firmas pueden contener expresiones regulares.
 `Normalised` | `5?` | Para archivos de firmas que funcionan con el contenido de archivos normalizados ANSI.
 `Normalised_RegEx` | `6?` | Para archivos de firmas que funcionan con el contenido de archivos normalizados ANSI. Las firmas pueden contener expresiones regulares.
 `HTML` | `7?` | Para archivos de firmas que funcionan con el contenido de archivos normalizados HTML.
@@ -1369,66 +1369,66 @@ Tipo | Byte | Descripción
 `Complex_Extended` | `B?` | Para archivos de firmas que trabajan con varias reglas basadas en metadatos extendidos generados por phpMussel.
 `URL_Scanner` | `C?` | Para archivos de firmas que trabajan con URLs.
 
-El siguiente byte `[x10]` es una nueva línea `[0A]`, y concluye el encabezado del archivo de firmas de phpMussel.
+El siguiente byte `[x10]` es un salto de línea `[0A]` y concluye el encabezado del archivo de firmas de phpMussel.
 
-Cada línea después de que no está vacía es una firma o regla. Cada firma o regla ocupa una línea. Los formatos de firmas soportados se describen a continuación.
+Cada línea posterior que no esté vacía es una firma o regla. Cada firma o regla ocupa una línea. Los formatos de firmas soportados se describen a continuación.
 
-#### *FIRMAS BASADAS EN LAS NOMBRES DEL ARCHIVOS*
-Todas firmas basadas en las nombres del archivos seguir el formato:
+#### *FIRMAS BASADAS EN NOMBRES DE ARCHIVO*
+Todas las firmas basadas en nombres de archivo siguen el formato:
 
 `NOMBRE:FNRX`
 
-Donde NOMBRE es el nombre a citar para esa firma y FNRX es la regular expresión para cotejar nombres de archivos (sin codificar) con.
+Donde NOMBRE es el nombre que se cita para esa firma y FNRX es la expresión regular con la que se comparan los nombres de archivo (sin codificar).
 
-#### *HASH FIRMAS*
-Todos HASH firmas seguir el formato:
+#### *FIRMAS HASH*
+Todas las firmas hash siguen el formato:
 
 `HASH:TAMAÑO:NOMBRE`
 
-Donde HASH es el hash (usualmente MD5, SHA1, o SHA256) de un entero archivo, TAMAÑO es el total tamaño de eso archivo y NOMBRE es el nombre a citar para esa firma.
+Donde HASH es el hash (normalmente MD5, SHA1 o SHA256) de un archivo completo, TAMAÑO es el tamaño total de ese archivo y NOMBRE es el nombre que se cita para esa firma.
 
-#### *PE SECCIÓNAL FIRMAS*
-Todos PE Secciónal firmas seguir el formato:
+#### *FIRMAS SECCIONALES PE*
+Todas las firmas seccionales PE siguen el formato:
 
 `TAMAÑO:HASH:NOMBRE`
 
-Donde HASH es el hash MD5 de una sección del PE archivo, TAMAÑO es el total tamaño de esa sección y NOMBRE es el nombre a citar para esa firma.
+Donde HASH es el hash MD5 de una sección de un archivo PE, TAMAÑO es el tamaño total de esa sección y NOMBRE es el nombre que se cita para esa firma.
 
-#### *PE EXTENDIDAS FIRMAS*
-Todos PE extendidas firmas seguir el formato:
+#### *FIRMAS EXTENDIDAS PE*
+Todas las firmas extendidas PE siguen el formato:
 
 `$VAR:HASH:TAMAÑO:NOMBRE`
 
-Donde $VAR es el nombre de la PE variable para comprobar contra, HASH es el hash MD5 de esa variable, TAMAÑO es el total tamaño de esa variable y NOMBRE es el nombre de citar para esa firma.
+Donde $VAR es el nombre de la variable PE con la que se compara, HASH es el hash MD5 de esa variable, TAMAÑO es el tamaño total de esa variable y NOMBRE es el nombre que se cita para esa firma.
 
-#### *COMPLEJOS EXTENDIDAS FIRMAS*
-Complejos extendidas firmas son bastante diferentes a los otros tipos de firmas posibles con phpMussel, en que qué ellos son cotejando contra se especificado por las firmas ellos mismos y que ellos pueden cotejar contra múltiples criterios. La cotejar criterios están delimitados por ";" y la cotejar tipo y cotejar datos de cada cotejar criterio es delimitado por ":" como tal que formato para estas firmas tiene tendencia a aparecer como:
+#### *FIRMAS EXTENDIDAS COMPLEJAS*
+Las firmas extendidas complejas son bastante diferentes de los otros tipos de firmas posibles con phpMussel: aquello con lo que se comparan lo especifican las propias firmas, y pueden compararse con varios criterios. Los criterios de comparación están delimitados por «;», y el tipo y los datos de cada criterio están delimitados por «:», así que el formato de estas firmas suele verse así:
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;FirmaNombre`
 
-Los "tipos de cotejar" disponibles se basan en las variables expuestas al escáner en el punto en el que se procesan estas firmas.
+Los «tipos de comparación» disponibles se basan en las variables expuestas al escáner en el momento en que se procesan estas firmas.
 
 #### *TODO LO DEMÁS*
-Todas las demás firmas seguir el formato:
+Todas las demás firmas siguen el formato:
 
 `NOMBRE:HEX:DESDE:PARA`
 
-Donde `NOMBRE` es el nombre a citar para esa firma y `HEX` es un hexadecimal codificado segmento del archivo propuesto para ser comprobado por la firma dado. `DESDE` y `PARA` son opcionales parámetros, indicando desde cual y para cual posiciones en los datos de origen a cotejar contra. Cuando se omite (o cuando es `*`), no se aplica ninguna restricción y la firma se verifica con respecto a todos los datos de origen. Para las firmas que no contienen expresiones regulares, `HEX` puede dividirse opcionalmente en varias partes utilizando `>` como separador. En tal caso, cada parte debe encontrarse, una tras otra y en el mismo orden.
+Donde `NOMBRE` es el nombre que se cita para esa firma y `HEX` es un segmento del archivo codificado en hexadecimal que debe coincidir con la firma dada. `DESDE` y `PARA` son parámetros opcionales que indican desde y hasta qué posiciones de los datos de origen se comprueba. Cuando se omiten (o cuando se usa `*`), no se aplica ninguna restricción y la firma se comprueba con respecto a todos los datos de origen. Para las firmas que no contienen expresiones regulares, `HEX` puede dividirse opcionalmente en varias partes utilizando `>` como separador. En tal caso, cada parte debe encontrarse, una tras otra y en el mismo orden.
 
-Los desplazamientos se cuentan en bytes de los datos con los que trabaja el archivo de firmas (según los tipos enumerados anteriormente, ya sean el contenido del archivo, el contenido del archivo normalizado a ANSI o el contenido del archivo normalizado a HTML). Se aceptan los siguientes valores para FROM y TO:
+Los desplazamientos se cuentan en bytes de los datos con los que trabaja el archivo de firmas (según los tipos enumerados anteriormente, ya sean el contenido del archivo, el contenido del archivo normalizado a ANSI o el contenido del archivo normalizado a HTML). Se aceptan los siguientes valores para DESDE y PARA:
 
 Valor | Válido para | Descripción
 ---|---|---
-`*` | FROM, TO | Sin restricción.
-`N` (un número entero) | FROM | Omitir los primeros N bytes.
-`N` (un número entero) | TO | Comprobar solo N bytes, a partir de donde FROM coloque el inicio (así que TO es una cantidad de bytes a comprobar después de FROM, no una posición contada desde el inicio de los datos).
-`A` | FROM | La firma debe coincidir al principio exacto de los datos.
-`Z` | TO | La firma debe coincidir al final exacto de los datos (`A` y `Z` se pueden combinar).
-`SEn` | FROM | Comprobar solo la sección número n (contando desde 0) del archivo, ignorando TO.
-`Sn` | FROM | Empezar desde el principio de la sección número n (contando desde 0).
-`Sn+N` | FROM | Empezar N bytes después del principio de la sección número n.
-`SL` | FROM | Empezar desde el principio de la última sección.
-`SL+N` | FROM | Empezar N bytes después del principio de la última sección.
+`*` | DESDE, PARA | Sin restricción.
+`N` (un número entero) | DESDE | Omitir los primeros N bytes.
+`N` (un número entero) | PARA | Comprobar solo N bytes, a partir de donde DESDE coloque el inicio (así que PARA es una cantidad de bytes a comprobar después de DESDE, no una posición contada desde el inicio de los datos).
+`A` | DESDE | La firma debe coincidir al principio exacto de los datos.
+`Z` | PARA | La firma debe coincidir al final exacto de los datos (`A` y `Z` se pueden combinar).
+`SEn` | DESDE | Comprobar solo la sección número n (contando desde 0) del archivo, ignorando PARA.
+`Sn` | DESDE | Empezar desde el principio de la sección número n (contando desde 0).
+`Sn+N` | DESDE | Empezar N bytes después del principio de la sección número n.
+`SL` | DESDE | Empezar desde el principio de la última sección.
+`SL+N` | DESDE | Empezar N bytes después del principio de la última sección.
 
 Notas:
 
@@ -1438,8 +1438,8 @@ Notas:
 - Cualquier otra cosa que no se pueda leer como número se trata como cero.
 - Para las firmas que contienen expresiones regulares, `A` y `Z` se aplican como anclas de inicio de datos (`\A`) y fin de datos (`$`).
 
-#### *REGEX (REGULAR EXPRESSIONS)*
-Cualquier forma de regex entendido y correctamente procesado por PHP también debe entenderse y procesado correctamente por phpMussel y sus firmas. Pero, yo sugeriría tomar mucho cuidado cuando escribiendo nuevas firmas basado en regex, porque, si no estás del todo seguro de lo que estás haciendo, puede haber altamente irregulares e/o inesperados resultados. Mirar el código fuente para phpMussel si no estás del todo seguro sobre el contexto de que las regex declaraciones son procesado. También, recordar que todos los patrones (con excepción para nombre de archivo, compactado archivo metadato y MD5 patrones) debe ser hexadecimal codificado (con excepción de la patrón sintaxis)!
+#### *REGEX (EXPRESIONES REGULARES)*
+Cualquier forma de regex que PHP entienda y procese correctamente también debe ser entendida y procesada correctamente por phpMussel y sus firmas. Sin embargo, sugiero tener mucho cuidado al escribir nuevas firmas basadas en regex, porque, si no está completamente seguro de lo que está haciendo, los resultados pueden ser inesperados. Consulte el código fuente de phpMussel si no está seguro del contexto en el que se procesan las declaraciones regex. Además, recuerde que todos los patrones (con la excepción de los patrones de nombre de archivo, metadatos de archivos de almacenamiento y MD5) deben estar codificados en hexadecimal (excluyendo la sintaxis del patrón en sí).
 
 Como los patrones se codifican en hexadecimal, las secuencias largas de «cualquier byte» se escriben como pares de cualquier carácter; por ejemplo, `(?:..){11060,}` para «al menos 11060 bytes». PCRE (el motor de expresiones regulares que usa PHP) compila cada repetición de un grupo por separado y limita el tamaño compilado de un patrón, así que un patrón que repite un grupo miles de veces puede no compilarse («regular expression is too large»). Una firma que no se puede compilar nunca podrá coincidir con nada, y PHP no se lo dirá.
 
@@ -1456,11 +1456,11 @@ Para evitarlo, phpMussel reescribe automáticamente tales repeticiones al cargar
 
 ### 7. <a name="SECTION7"></a>CONOCIDOS PROBLEMAS DE COMPATIBILIDAD
 
-#### ANTI-VIRUS SOFTWARE COMPATIBILIDAD
+#### COMPATIBILIDAD CON SOFTWARE ANTIVIRUS
 
-Se sabe que los problemas de compatibilidad entre phpMussel y algunos proveedores de antivirus ocurren a veces en el pasado. Cuando pueda, comprobaré la última versión disponible del código fuente de phpMussel en VirusTotal y, si allí se informa de algún problema, lo indicaré aquí.
+En el pasado, han ocurrido a veces problemas de compatibilidad entre phpMussel y algunos proveedores de antivirus. Cuando pueda, comprobaré la última versión disponible del código fuente de phpMussel en VirusTotal y anotaré aquí cualquier problema que se informe.
 
-Cuando verifiqué más recientemente (2026.12.26), no se reportaron problemas.
+Cuando lo comprobé por última vez (2026.12.26), no se informó de ningún problema.
 
 No verifico los archivos de firma, la documentación u otro contenido periférico. Los archivos de firma siempre causan falsos positivos cuando otras soluciones antivirus los detectan. Por lo tanto, recomendaría encarecidamente que, si planea instalar phpMussel en una máquina donde ya existe otra solución antivirus, incluya en la lista blanca los archivos de firma de phpMussel.
 
@@ -1473,24 +1473,24 @@ No verifico los archivos de firma, la documentación u otro contenido periféric
 
 - [¿Con qué frecuencia se actualizan las firmas?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [¡He encontrado un problema mientras uso phpMussel y no sé qué hacer al respecto! ¡Por favor ayuda!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [Quiero usar phpMussel v3 con una versión de PHP más vieja que 7.2.0; ¿Puede usted ayudar?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [Quiero usar phpMussel v3 con una versión de PHP anterior a 7.2.0. ¿Puede usted ayudar?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [¿Puedo usar una sola instalación de phpMussel para proteger múltiples dominios?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [No quiero molestarme con la instalación de este y conseguir que funcione con mi sitio web; ¿Puedo pagarte por hacer todo por mí?](#user-content-PAY_YOU_TO_DO_IT)
-- [¿Puedo contratar a usted oa cualquiera de los desarrolladores de este proyecto para el trabajo privado?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [Necesito modificaciones especiales, personalizaciones, etc; ¿Puede usted ayudar?](#user-content-SPECIALIST_MODIFICATIONS)
+- [No quiero instalar esto ni conseguir que funcione con mi sitio web yo mismo. ¿Puedo simplemente pagarle para que lo haga por mí?](#user-content-PAY_YOU_TO_DO_IT)
+- [¿Puedo contratarle a usted o a cualquiera de los desarrolladores de este proyecto para trabajo privado?](#user-content-HIRE_FOR_PRIVATE_WORK)
+- [Necesito modificaciones especiales, personalizaciones, etc. ¿Puede usted ayudar?](#user-content-SPECIALIST_MODIFICATIONS)
 - [Soy desarrollador, diseñador de sitios web o programador. ¿Puedo aceptar u ofrecer trabajos relacionados con este proyecto?](#user-content-ACCEPT_OR_OFFER_WORK)
 - [Quiero contribuir al proyecto; ¿Puedo hacer esto?](#user-content-WANT_TO_CONTRIBUTE)
 - [¿Cómo acceder a detalles específicos sobre los archivos cuando se escanean?](#user-content-SCAN_DEBUGGING)
-- [Listas negras – Listas blancas – Listas grises – ¿Qué son y cómo los uso?](#user-content-BLACK_WHITE_GREY)
-- [¿Qué es un "PDO DSN"? Cómo puedo usar PDO con phpMussel?](#user-content-HOW_TO_USE_PDO)
-- [Mi recurso de subido es asíncrono (por ejemplo, usa ajax, ajaj, json, etc). No veo ningún mensaje especial o advertencia cuando se bloquea una subida. ¿Que esta pasando?](#user-content-AJAX_AJAJ_JSON)
+- [Listas negras – Listas blancas – Listas grises – ¿Qué son y cómo se usan?](#user-content-BLACK_WHITE_GREY)
+- [¿Qué es un «PDO DSN»? ¿Cómo puedo usar PDO con phpMussel?](#user-content-HOW_TO_USE_PDO)
+- [Mi recurso de subida es asíncrono (por ejemplo, usa ajax, ajaj, json, etc.). No veo ningún mensaje especial ni advertencia cuando se bloquea una subida. ¿Qué está pasando?](#user-content-AJAX_AJAJ_JSON)
 - [¿Puede phpMussel detectar EICAR?](#user-content-DETECT_EICAR)
 - [¿Cómo se protege phpMussel al escanear archivos de almacenamiento y archivos comprimidos?](#user-content-ARCHIVE_SAFEGUARDS)
 - [¿Qué escanea phpMussel dentro de documentos PDF y documentos de Microsoft Office?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>¿Con qué frecuencia se actualizan las firmas?
 
-La frecuencia de actualización varía dependiendo de los archivos de firma en cuestión. Todos los mantenedores de los archivos de firma para phpMussel generalmente tratan de mantener sus firmas tan actualizadas como sea posible, pero como todos nosotros tenemos varios otros compromisos, nuestras vidas fuera del proyecto, y como ninguno de nosotros es financieramente compensado (o pagado) por nuestros esfuerzos en el proyecto, no se puede garantizar un calendario de actualización preciso. Generalmente, las firmas se actualizan siempre que haya suficiente tiempo para actualizarlas. La ayuda siempre es apreciada si usted está dispuesto a ofrecer cualquiera.
+La frecuencia de actualización varía dependiendo de los archivos de firma en cuestión. Todos los mantenedores de los archivos de firma para phpMussel generalmente tratan de mantener sus firmas tan actualizadas como sea posible, pero como todos tenemos otros compromisos y una vida fuera del proyecto, y como ninguno de nosotros recibe compensación financiera (es decir, un pago) por nuestros esfuerzos en el proyecto, no se puede garantizar un calendario de actualización preciso. Por lo general, las firmas se actualizan siempre que hay tiempo suficiente para actualizarlas. La ayuda siempre es bienvenida si está dispuesto a ofrecerla.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>¡He encontrado un problema mientras uso phpMussel y no sé qué hacer al respecto! ¡Por favor ayuda!
 
@@ -1499,7 +1499,7 @@ La frecuencia de actualización varía dependiendo de los archivos de firma en c
 - ¿Ha revisado la **[página de issues](https://github.com/phpMussel/phpMussel/issues)**, para ver si el problema ha sido mencionado antes? Si se ha mencionado antes, compruebe si se han proporcionado sugerencias, ideas y/o soluciones, y siga según sea necesario para tratar de resolver el problema.
 - Si el problema persiste, solicite ayuda al crear un nuevo issue en la página de issues.
 
-#### <a name="MINIMUM_PHP_VERSION_V3"></a>Quiero usar phpMussel v3 con una versión de PHP más vieja que 7.2.0; ¿Puede usted ayudar?
+#### <a name="MINIMUM_PHP_VERSION_V3"></a>Quiero usar phpMussel v3 con una versión de PHP anterior a 7.2.0. ¿Puede usted ayudar?
 
 No. PHP≥7.2 es un requisito mínimo para phpMussel v3.
 
@@ -1509,17 +1509,17 @@ No. PHP≥7.2 es un requisito mínimo para phpMussel v3.
 
 Sí.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>No quiero molestarme con la instalación de este y conseguir que funcione con mi sitio web; ¿Puedo pagarte por hacer todo por mí?
+#### <a name="PAY_YOU_TO_DO_IT"></a>No quiero instalar esto ni conseguir que funcione con mi sitio web yo mismo. ¿Puedo simplemente pagarle para que lo haga por mí?
 
 Quizás. Esto se considera caso por caso. Háganos saber lo que necesita, lo que está ofreciendo y le diremos si podemos ayudar.
 
-#### <a name="HIRE_FOR_PRIVATE_WORK"></a>¿Puedo contratar a usted oa cualquiera de los desarrolladores de este proyecto para el trabajo privado?
+#### <a name="HIRE_FOR_PRIVATE_WORK"></a>¿Puedo contratarle a usted o a cualquiera de los desarrolladores de este proyecto para trabajo privado?
 
-*Ver la respuesta anterior.*
+*Véase la respuesta anterior.*
 
-#### <a name="SPECIALIST_MODIFICATIONS"></a>Necesito modificaciones especiales, personalizaciones, etc; ¿Puede usted ayudar?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>Necesito modificaciones especiales, personalizaciones, etc. ¿Puede usted ayudar?
 
-*Ver la respuesta anterior.*
+*Véase la respuesta anterior.*
 
 #### <a name="ACCEPT_OR_OFFER_WORK"></a>Soy desarrollador, diseñador de sitios web o programador. ¿Puedo aceptar u ofrecer trabajos relacionados con este proyecto?
 
@@ -1527,11 +1527,11 @@ Sí. Nuestra licencia no lo prohíbe.
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>Quiero contribuir al proyecto; ¿Puedo hacer esto?
 
-Sí. Las contribuciones al proyecto son muy bienvenidas. Consulte "CONTRIBUTING.md" para obtener más información.
+Sí. Las contribuciones al proyecto son muy bienvenidas. Consulte «CONTRIBUTING.md» para obtener más información.
 
 #### <a name="SCAN_DEBUGGING"></a>¿Cómo acceder a detalles específicos sobre los archivos cuando se escanean?
 
-Puede acceder a detalles específicos sobre los archivos cuando se analizan por medio de asignando una matriz para utilizarla con este fin antes de instruir a phpMussel para que los escanee.
+Puede acceder a detalles específicos sobre los archivos cuando se escanean asignando una matriz para este fin antes de indicar a phpMussel que los escanee.
 
 En el ejemplo siguiente, `$Foo` está asignado para este propósito. Después de escanear `/ruta/de/archivo/...`, `$Foo` contendrá información detallada sobre los archivos contenidos en `/ruta/de/archivo/...`.
 
@@ -1583,9 +1583,9 @@ La matriz es una matriz multidimensional que consta de elementos que representan
 - Results (`int`)
 - Output (`string`)
 
-*† - No se proporciona con resultados almacenados en caché (sólo se proporcionan para los nuevos resultados de escaneo).*
+*† - No se proporciona con los resultados almacenados en caché (solo se proporciona para los nuevos resultados de escaneo).*
 
-*‡ - Sólo se proporciona al escanear archivos PE.*
+*‡ - Solo se proporciona al escanear archivos PE.*
 
 Opcionalmente, esta matriz se puede destruir utilizando lo siguiente:
 
@@ -1593,27 +1593,27 @@ Opcionalmente, esta matriz se puede destruir utilizando lo siguiente:
 $Scanner->destroyScanDebugArray($Foo);
 ```
 
-#### <a name="BLACK_WHITE_GREY"></a>Listas negras – Listas blancas – Listas grises – ¿Qué son y cómo los uso?
+#### <a name="BLACK_WHITE_GREY"></a>Listas negras – Listas blancas – Listas grises – ¿Qué son y cómo se usan?
 
 Los términos transmiten diferentes significados en diferentes contextos. En phpMussel, hay tres contextos en los que se usan estos términos: Respuesta del tamaño de archivo, respuesta del tipo de archivo, y la lista gris de firmas.
 
-Para lograr un resultado deseado con un costo mínimo de procesamiento, hay algunas cosas simples que phpMussel puede verificar antes de escanear archivos, como el tamaño, el nombre y la extensión de un archivo. Por ejemplo; Si un archivo es demasiado grande o si su extensión indica un tipo de archivo que de todos modos no queremos permitir en nuestros sitios web, podemos marcar el archivo inmediatamente y no es necesario que lo analice.
+Para lograr un resultado deseado con un costo mínimo de procesamiento, hay algunas cosas simples que phpMussel puede verificar antes de escanear archivos, como el tamaño, el nombre y la extensión de un archivo. Por ejemplo, si un archivo es demasiado grande o si su extensión indica un tipo de archivo que de todos modos no queremos permitir en nuestros sitios web, podemos marcar el archivo de inmediato sin escanearlo.
 
 La respuesta del tamaño de archivo es la forma en que phpMussel responde cuando un archivo excede un límite especificado. Aunque no hay listas reales, un archivo se puede considerar efectivamente incluido en la lista negra, en la lista blanca o en la lista gris, según su tamaño. Existen dos directivas de configuración opcionales independientes para especificar un límite y la respuesta deseada, respectivamente.
 
 La respuesta del tipo de archivo es la forma en que phpMussel responde a la extensión del archivo. Existen tres directivas de configuración opcionales independientes para especificar explícitamente qué extensiones deben incluirse en la lista negra, en la lista blanca, o en la lista gris. Un archivo puede considerarse efectivamente incluido en la lista negra, en la lista blanca, o en la lista gris si su extensión coincide con cualquiera de las extensiones especificadas, respectivamente.
 
-En estos dos contextos, al ser incluido en la lista blanca significa que no debe escanearse ni marcarse; estar en la lista negra significa que debe estar marcado (y por lo tanto no es necesario escanearlo); y estar en la lista gris significa que se requiere un análisis adicional para determinar si debemos marcarlo (es decir, debe escanearse).
+En estos dos contextos, estar en la lista blanca significa que no debe escanearse ni marcarse; estar en la lista negra significa que debe marcarse (y, por lo tanto, no es necesario escanearlo); y estar en la lista gris significa que se requiere un análisis adicional para determinar si debemos marcarlo (es decir, debe escanearse).
 
-La lista gris de firmas es una lista de firmas que esencialmente deben ignorarse (esto se menciona brevemente anteriormente en la documentación). Cuando se desencadena una firma en la lista gris de la firma, phpMussel continúa trabajando a través de sus firmas y no toma ninguna medida particular con respecto a la firma desencadenada. No hay una lista negra de firmas, porque el comportamiento implícito es un comportamiento normal para las firmas desencadenadas de todos modos, y no hay una lista blanca de firmas, porque el comportamiento implícito no tendría sentido considerando el funcionamiento normal de phpMussel y las capacidades que ya posee.
+La lista gris de firmas es una lista de firmas que esencialmente deben ignorarse (esto se menciona brevemente anteriormente en la documentación). Cuando se activa una firma de la lista gris de firmas, phpMussel sigue procesando sus firmas y no toma ninguna medida concreta con respecto a la firma de la lista gris. No hay una lista negra de firmas, porque el comportamiento implícito es un comportamiento normal para las firmas desencadenadas de todos modos, y no hay una lista blanca de firmas, porque el comportamiento implícito no tendría sentido considerando el funcionamiento normal de phpMussel y las capacidades que ya posee.
 
 La lista gris de firmas es útil si necesita resolver problemas causados por una firma particular sin deshabilitar o desinstalar todo el archivo de firmas.
 
-#### <a name="HOW_TO_USE_PDO"></a>¿Qué es un "PDO DSN"? Cómo puedo usar PDO con phpMussel?
+#### <a name="HOW_TO_USE_PDO"></a>¿Qué es un «PDO DSN»? ¿Cómo puedo usar PDO con phpMussel?
 
-"PDO" es un acrónimo de "[PHP Data Objects](https://www.php.net/manual/es/intro.pdo.php)" (objetos de datos PHP). Proporciona una interfaz para PHP para poder conectarse a algunos sistemas de bases de datos comúnmente utilizados por varias aplicaciones PHP.
+«PDO» es un acrónimo de «[PHP Data Objects](https://www.php.net/manual/es/intro.pdo.php)» (objetos de datos PHP). Proporciona una interfaz para PHP para poder conectarse a algunos sistemas de bases de datos comúnmente utilizados por varias aplicaciones PHP.
 
-"DSN" es un acrónimo de "[data source name](https://es.wikipedia.org/wiki/Data_Source_Name)" (nombre de fuente de datos). El "PDO DSN" describe a PDO cómo debe conectarse a una base de datos.
+«DSN» es un acrónimo de «[data source name](https://es.wikipedia.org/wiki/Data_Source_Name)» (nombre de fuente de datos). El «PDO DSN» describe a PDO cómo debe conectarse a una base de datos.
 
 phpMussel ofrece la opción de utilizar PDO para fines de almacenamiento en caché. Para que esto funcione correctamente, deberá configurar phpMussel en consecuencia, habilitando PDO, crear una nueva base de datos para que phpMussel la use (si aún no tiene en mente una base de datos para que phpMussel la use) y crear una nueva tabla en su base de datos de acuerdo con la estructura que se describe a continuación.
 
@@ -1621,7 +1621,7 @@ Cuando una conexión de base de datos se realiza correctamente, pero la tabla ne
 
 Esto, por supuesto, solo se aplica si realmente desea que phpMussel use PDO. Si está lo suficientemente contento de que phpMussel use el almacenamiento en caché de archivos planos (según su configuración predeterminada), o cualquiera de las otras opciones de almacenamiento en caché proporcionadas, no tendrá que preocuparse de configurar bases de datos, tablas, etc.
 
-La estructura que se describe a continuación usa "phpmussel" como nombre de la base de datos, pero puede usar el nombre que desee para su base de datos, siempre que ese mismo nombre se replique en su configuración DSN.
+La estructura que se describe a continuación usa «phpmussel» como nombre de la base de datos, pero puede usar el nombre que desee para su base de datos, siempre que ese mismo nombre se replique en su configuración DSN.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1752,21 +1752,21 @@ Dependiendo de qué controlador de base de datos se use...
                    └El host con el que conectarse para encontrar la base de datos.
 ```
 
-Si no está seguro de qué usar para una parte particular de su DSN, intenta ver primero si funciona como está, sin cambiar nada.
+Si no está seguro de qué usar para una parte determinada de su DSN, intente primero comprobar si funciona tal como está, sin cambiar nada.
 
-Tenga en cuenta que `pdo_username` y` pdo_password` deben coincidir con el nombre de usuario y la contraseña que eligió para su base de datos.
+Tenga en cuenta que `pdo_username` y `pdo_password` deben coincidir con el nombre de usuario y la contraseña que eligió para su base de datos.
 
-#### <a name="AJAX_AJAJ_JSON"></a>Mi recurso de subido es asíncrono (por ejemplo, usa ajax, ajaj, json, etc). No veo ningún mensaje especial o advertencia cuando se bloquea una subida. ¿Que esta pasando?
+#### <a name="AJAX_AJAJ_JSON"></a>Mi recurso de subida es asíncrono (por ejemplo, usa ajax, ajaj, json, etc.). No veo ningún mensaje especial ni advertencia cuando se bloquea una subida. ¿Qué está pasando?
 
-Esto es normal. La página estándar "Subida Denegada" de phpMussel se sirve como HTML, que debería ser suficiente para las solicitudes síncronas típicas, pero que probablemente no será suficiente si su instalación de subida espera algo más. Si su recurso de subido es asíncrono, o espera que un estado de subida se sirva asincrónicamente, hay algunas cosas que podría intentar hacer para que phpMussel satisfaga las necesidades de su recurso de subido.
+Esto es normal. La página estándar «Subida Denegada» de phpMussel se sirve como HTML, que debería ser suficiente para las solicitudes síncronas típicas, pero que probablemente no será suficiente si su instalación de subida espera algo más. Si su recurso de subida es asíncrono, o espera que un estado de subida se sirva de forma asíncrona, hay algunas cosas que podría intentar para que phpMussel satisfaga las necesidades de su recurso de subida.
 
 1. Crear una plantilla de salida personalizada para servir algo que no sea HTML.
-2. Crear un complemento personalizado para omitir por completo la página estándar "Subida Denegada" y para que el controlador de subida haga algo más cuando se bloquea una subida (hay algunos puntos en el código proporcionado por el controlador de subida que podrían ser útiles para esto).
-3. Deshabilita el controlador de subida por completo y en su lugar solo llama a la API phpMussel desde tu recurso de subido.
+2. Crear un complemento personalizado para omitir por completo la página estándar «Subida Denegada» y para que el controlador de subida haga algo más cuando se bloquea una subida (hay algunos puntos en el código proporcionado por el controlador de subida que podrían ser útiles para esto).
+3. Deshabilitar el controlador de subida por completo y, en su lugar, llamar solo a la API de phpMussel desde su recurso de subida.
 
 #### <a name="DETECT_EICAR"></a>¿Puede phpMussel detectar EICAR?
 
-Sí. Se incluye una firma para detectar EICAR en el "archivo de firma de expresiones regulares estándar de phpMussel" (`phpmussel_regex.db`). Siempre que ese archivo de firma esté instalado y activado, phpMussel debería poder detectar EICAR. Dado que la base de datos de ClamAV también incluye numerosas firmas específicamente para detectar EICAR, ClamAV puede detectar fácilmente EICAR, pero dado que phpMussel utiliza solo un subconjunto reducido de las firmas totales proporcionadas por ClamAV, es posible que por sí mismas no sean suficientes para que phpMussel detecte EICAR. La capacidad de detectarlo también puede depender de su configuración exacta.
+Sí. Se incluye una firma para detectar EICAR en el «archivo de firma de expresiones regulares estándar de phpMussel» (`phpmussel_regex.db`). Siempre que ese archivo de firma esté instalado y activado, phpMussel debería poder detectar EICAR. Dado que la base de datos de ClamAV también incluye numerosas firmas específicamente para detectar EICAR, ClamAV puede detectar fácilmente EICAR, pero dado que phpMussel utiliza solo un subconjunto reducido de las firmas totales proporcionadas por ClamAV, es posible que por sí mismas no sean suficientes para que phpMussel detecte EICAR. La capacidad de detectarlo también puede depender de su configuración exacta.
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>¿Cómo se protege phpMussel al escanear archivos de almacenamiento y archivos comprimidos?
 
@@ -1806,7 +1806,7 @@ Se aplican los mismos límites que para los archivos de almacenamiento: las dire
 
 El propósito de esta sección de la documentación es describir posibles consideraciones legales relativas al uso y la implementación del paquete, y proporcionar cierta información básica relacionada. Esto puede ser importante para algunos usuarios como un medio para garantizar el cumplimiento de los requisitos legales que puedan existir en los países en los que operan, y algunos usuarios pueden necesitar ajustar las políticas de su sitio web de acuerdo con esta información.
 
-Tenga en cuenta que yo (el autor del paquete) no soy abogado ni profesional jurídico cualificado de ningún tipo. Por lo tanto, no estoy legalmente cualificado para ofrecer asesoramiento jurídico. Además, en algunos casos, los requisitos legales exactos pueden variar entre diferentes países y jurisdicciones, y estos diferentes requisitos legales pueden a veces entrar en conflicto (como, por ejemplo, en el caso de países que favorecen los [derechos de privacidad](https://es.wikipedia.org/wiki/Derecho_a_la_intimidad) y el [derecho a ser olvidado](https://es.wikipedia.org/wiki/Derecho_al_olvido), frente a los países que favorecen la [retención de datos extendida](https://es.wikipedia.org/wiki/Retenci%C3%B3n_de_datos_de_telecomunicaci%C3%B3n)). Considere también que el acceso al paquete no está restringido a países o jurisdicciones específicos, y por lo tanto, es probable que la base de usuarios del paquete sea geográficamente diversa. Teniendo en cuenta estos puntos, no estoy en condiciones de decir qué significa "cumplir la ley" para todos los usuarios, en todos los aspectos. Sin embargo, espero que la información de este documento le ayude a decidir qué debe hacer para cumplir la ley en el contexto del paquete. Si tiene alguna duda o inquietud con respecto a la información aquí incluida, o si necesita ayuda y asesoramiento adicional desde una perspectiva legal, le recomiendo consultar a un profesional jurídico cualificado.
+Tenga en cuenta que yo (el autor del paquete) no soy abogado ni profesional jurídico cualificado de ningún tipo. Por lo tanto, no estoy legalmente cualificado para ofrecer asesoramiento jurídico. Además, en algunos casos, los requisitos legales exactos pueden variar entre diferentes países y jurisdicciones, y estos diferentes requisitos legales pueden a veces entrar en conflicto (como, por ejemplo, en el caso de países que favorecen los [derechos de privacidad](https://es.wikipedia.org/wiki/Derecho_a_la_intimidad) y el [derecho a ser olvidado](https://es.wikipedia.org/wiki/Derecho_al_olvido), frente a los países que favorecen la [retención de datos extendida](https://es.wikipedia.org/wiki/Retenci%C3%B3n_de_datos_de_telecomunicaci%C3%B3n)). Considere también que el acceso al paquete no está restringido a países o jurisdicciones específicos, y por lo tanto, es probable que la base de usuarios del paquete sea geográficamente diversa. Teniendo en cuenta estos puntos, no estoy en condiciones de decir qué significa «cumplir la ley» para todos los usuarios, en todos los aspectos. Sin embargo, espero que la información de este documento le ayude a decidir qué debe hacer para cumplir la ley en el contexto del paquete. Si tiene alguna duda o inquietud con respecto a la información aquí incluida, o si necesita ayuda y asesoramiento adicional desde una perspectiva legal, le recomiendo consultar a un profesional jurídico cualificado.
 
 #### 9.1 RESPONSABILIDAD
 
@@ -1814,7 +1814,7 @@ Según lo establecido por la licencia del paquete, este se proporciona sin ningu
 
 #### 9.2 TERCEROS
 
-Dependiendo de su configuración e implementación exactas, el paquete puede comunicarse y compartir información con terceros en algunos casos. Esta información puede considerarse "[información personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal)" (PII) en algunos contextos, en algunas jurisdicciones.
+Dependiendo de su configuración e implementación exactas, el paquete puede comunicarse y compartir información con terceros en algunos casos. Esta información puede considerarse «[información personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal)» (PII) en algunos contextos, en algunas jurisdicciones.
 
 La forma en que esta información puede ser utilizada por estos terceros está sujeta a las diversas políticas establecidas por estos terceros y está fuera del alcance de esta documentación. Sin embargo, en todos estos casos se puede deshabilitar el intercambio de información con estos terceros. En todos estos casos, si decide habilitarlo, es su responsabilidad investigar cualquier inquietud que pueda tener con respecto a la privacidad, la seguridad y el uso de PII por parte de estos terceros. Si tiene alguna duda, o si no está satisfecho con la conducta de estos terceros en lo que respecta a PII, puede ser mejor desactivar el intercambio de información con estos terceros.
 
@@ -1827,11 +1827,11 @@ Las URL que se encuentran dentro de las subidas de archivos se pueden compartir 
 *Directivas de configuración relevantes:*
 - `urlscanner` -> `google_api_key`
 
-##### 9.2.2 VIRUS TOTAL
+##### 9.2.2 VIRUSTOTAL
 
-Cuando phpMussel escanea una subida de archivo, los valores hash de esos archivos se pueden compartir con la API de Virus Total, según cómo esté configurado el paquete. Hay planes para poder compartir archivos completos en algún momento en el futuro también, pero esta función no es soportado por el paquete en este momento. La API de Virus Total requiere una clave API para funcionar correctamente y, por lo tanto, está desactivada de forma predeterminada.
+Cuando phpMussel escanea una subida de archivo, los valores hash de esos archivos se pueden compartir con la API de VirusTotal, según cómo esté configurado el paquete. También hay planes para poder compartir archivos completos en algún momento en el futuro, pero el paquete no admite esta función por ahora. La API de VirusTotal requiere una clave API para funcionar correctamente y, por lo tanto, está desactivada de forma predeterminada.
 
-La información (incluidos los archivos y los metadatos de archivos relacionados) compartida con Virus Total, también se puede compartir con sus socios, afiliados, y varios otros con fines de investigación. Esto se describe con más detalle en su política de privacidad.
+La información (incluidos los archivos y los metadatos de archivos relacionados) compartida con VirusTotal también se puede compartir con sus socios, afiliados y otros terceros con fines de investigación. Esto se describe con más detalle en su política de privacidad.
 
 *Ver: [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
 
@@ -1842,7 +1842,7 @@ La información (incluidos los archivos y los metadatos de archivos relacionados
 
 El registro de datos es una parte importante de phpMussel por varias razones. Sin registro, puede ser difícil diagnosticar falsos positivos, determinar exactamente qué tan eficiente es el phpMussel en un contexto particular, y determinar dónde pueden encontrarse sus deficiencias, y qué cambios pueden requerirse en su configuración o firmas en consecuencia, para que continúe funcionando según lo previsto. En todo caso, el registro de datos puede no ser deseable para todos los usuarios, y sigue siendo totalmente opcional. En phpMussel, el registro de datos está deshabilitado de forma predeterminada. Para habilitarlo, phpMussel debe configurarse en consecuencia.
 
-Además, si el registro de datos es legalmente permisible, y en la medida en que sea legalmente permisible (por ejemplo, los tipos de información que pueden registrarse, por cuánto tiempo, y en qué circunstancias), puede variar, dependiendo de la jurisdicción y del contexto donde se implemente el phpMussel (por ejemplo, ya sea que esté operando como individuo, como una entidad corporativa, y sea comercial o no comercial). Por lo tanto, puede serle útil leer atentamente esta sección.
+Además, si el registro de datos es legalmente permisible, y en la medida en que sea legalmente permisible (por ejemplo, los tipos de información que pueden registrarse, por cuánto tiempo, y en qué circunstancias), puede variar, dependiendo de la jurisdicción y del contexto donde se implemente el phpMussel (por ejemplo, ya sea que se opere como individuo o como entidad corporativa, y ya sea con fines comerciales o no comerciales). Por lo tanto, puede serle útil leer atentamente esta sección.
 
 Existen varios tipos de registro que phpMussel puede realizar. Los diferentes tipos de registro implican diferentes tipos de información, por diferentes razones.
 
@@ -1852,7 +1852,7 @@ Cuando está habilitado en la configuración del paquete, phpMussel guarda los r
 - Archivos de registro legibles por humanos.
 - Archivos de registro serializados.
 
-Las entradas a un archivo de registro legible por humanos, normalmente se ve así (como un ejemplo):
+Las entradas de un archivo de registro legible por humanos normalmente se ven así (como ejemplo):
 
 ```
 Sun, 19 Jul 2020 13:33:31 +0800 Iniciado.
@@ -1861,7 +1861,7 @@ Sun, 19 Jul 2020 13:33:31 +0800 Iniciado.
 Sun, 19 Jul 2020 13:33:31 +0800 Terminado.
 ```
 
-Una entrada del registros de escanea normalmente incluye la siguiente información:
+Una entrada del registro de escaneo normalmente incluye la siguiente información:
 - La fecha y hora en que se escaneó el archivo.
 - El nombre del archivo escaneado.
 - Qué se detectó en el archivo (si se detectó algo).
@@ -1901,7 +1901,7 @@ Estas entradas de registro generalmente incluyen la siguiente información:
 
 ##### 9.3.2 REGISTROS DEL FRONT-END
 
-Este tipo de registro relaciona los intentos de inicio de sesión del front-end, y ocurre solo cuando un usuario intenta iniciar sesión en el front-end (suponiendo que el acceso al front-end esté habilitado).
+Este tipo de registro registra los intentos de inicio de sesión del front-end y solo se produce cuando un usuario intenta iniciar sesión en el front-end (suponiendo que el acceso al front-end esté habilitado).
 
 Una entrada de registro en el front-end contiene la dirección IP del usuario que intenta iniciar sesión, la fecha y la hora en que se produjo el intento, y los resultados del intento (inicio de sesión exitoso o fallido). Una entrada de registro del front-end generalmente se ve así (como un ejemplo):
 
@@ -1933,16 +1933,16 @@ También es posible truncar archivos de registro individuales cuando superan un 
 
 ##### 9.3.5 SEUDONIMIZACIÓN DE DIRECCIONES IP
 
-En primer lugar, si no está familiarizado con el término, "seudonimización" se refiere al tratamiento de datos personales de tal manera que ya no puedan atribuirse a un interesado específico sin utilizar información adicional, siempre que dicha información adicional figure por separado y esté sujeta a medidas técnicas y organizativas destinadas a garantizar que los datos personales no se atribuyan a una persona física identificada o identificable.
+En primer lugar, si no está familiarizado con el término, «seudonimización» se refiere al tratamiento de datos personales de tal manera que ya no puedan atribuirse a un interesado específico sin utilizar información adicional, siempre que dicha información adicional figure por separado y esté sujeta a medidas técnicas y organizativas destinadas a garantizar que los datos personales no se atribuyan a una persona física identificada o identificable.
 
 Los siguientes recursos pueden ayudar a explicarlo con más detalle:
 - [[confilegal.com] La importancia del seudonimización en el nuevo Reglamento de Protección de Datos](https://confilegal.com/20170129-la-importancia-del-seudonimizacion-en-el-nuevo-reglamento-de-proteccion-de-datos/)
 - [[forlopd.es] ¿Cómo me protege la seudonimización?](https://www.forlopd.es/web/blog/index.php/seudonimizacion-y-proteccion-de-datos/)
 - [[Wikipedia] Seudonimización](https://es.wikipedia.org/wiki/Seudonimizaci%C3%B3n)
 
-En algunas circunstancias, se le puede exigir legalmente anonimizar o seudonimizar cualquier PII recopilada, tratada o almacenada. Aunque este concepto existe desde hace bastante tiempo, el GDPR/DSGVO menciona expresamente la "seudonimización" y la fomenta de manera específica.
+En algunas circunstancias, se le puede exigir legalmente anonimizar o seudonimizar cualquier PII recopilada, tratada o almacenada. Aunque este concepto existe desde hace bastante tiempo, el GDPR/DSGVO menciona expresamente la «seudonimización» y la fomenta de manera específica.
 
-phpMussel puede seudonimizar las direcciones IP cuando las registra, si es algo que usted pueda necesitar o querer. Cuando phpMussel seudonimiza las direcciones IP al registrarlas, el último octeto de las direcciones IPv4 y todo lo que sigue a la segunda parte de las direcciones IPv6 se representa con una "x" (lo que equivale, en la práctica, a redondear las direcciones IPv4 a la dirección inicial de la subred /24 en la que se incluyen, y las direcciones IPv6 a la dirección inicial de la subred /32 en la que se incluyen).
+phpMussel puede seudonimizar las direcciones IP cuando las registra, si es algo que usted pueda necesitar o querer. Cuando phpMussel seudonimiza las direcciones IP al registrarlas, el último octeto de las direcciones IPv4 y todo lo que sigue a la segunda parte de las direcciones IPv6 se representa con una «x» (lo que equivale, en la práctica, a redondear las direcciones IPv4 a la dirección inicial de la subred /24 en la que se incluyen, y las direcciones IPv6 a la dirección inicial de la subred /32 en la que se incluyen).
 
 *Directivas de configuración relevantes:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1956,19 +1956,19 @@ phpMussel es opcionalmente capaz de rastrear estadísticas como el número total
 
 ##### 9.3.7 ENCRIPTACIÓN
 
-phpMussel no encripta su caché ni ninguna información de registro. [Encriptación](https://es.wikipedia.org/wiki/Cifrado_(criptograf%C3%ADa)) del caché y del registro se puede introducir en el futuro, pero no hay planes actuales para esto. Si le preocupa que terceros no autorizados accedan a partes de phpMussel que puedan contener PII o información confidencial, como su caché o registros, recomendaría que phpMussel no se instale en una ubicación de acceso público (por ejemplo, instale phpMussel fuera del directorio `public_html` o equivalente disponible para la mayoría de los servidores web estándar) y que los permisos apropiadamente restrictivos se apliquen para el directorio donde reside. Si eso no es suficiente para abordar sus inquietudes, configure phpMussel de forma que los tipos de información que causen sus inquietudes no se recopilen o registrado en primer lugar (por ejemplo, a modo de deshabilitar el registro).
+phpMussel no encripta su caché ni ninguna información de registro. La [encriptación](https://es.wikipedia.org/wiki/Cifrado_(criptograf%C3%ADa)) del caché y del registro podría introducirse en el futuro, pero no hay planes actuales para ello. Si le preocupa que terceros no autorizados accedan a partes de phpMussel que puedan contener PII o información confidencial, como su caché o registros, recomendaría que phpMussel no se instale en una ubicación de acceso público (por ejemplo, instale phpMussel fuera del directorio `public_html` o equivalente disponible para la mayoría de los servidores web estándar) y que se apliquen permisos suficientemente restrictivos al directorio donde reside. Si eso no es suficiente para abordar sus inquietudes, configure phpMussel de modo que los tipos de información que le preocupan no se recopilen ni se registren en primer lugar (por ejemplo, deshabilitando el registro).
 
 #### 9.4 COOKIES
 
-Cuando un usuario ha iniciado una sesión en el front-end, phpMussel establece una [cookie](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) para poder recordar al usuario para solicitudes posteriores (es decir, las cookies se usan para autenticar al usuario en una sesión). En la página de inicio de sesión, una advertencia de cookie se muestra prominentemente, advirtiendo al usuario que una cookie se establecerán si participan en la acción relevante. Las cookies no se establecen en ningún otro punto en la base de código.
+Cuando un usuario inicia sesión correctamente en el front-end, phpMussel establece una [cookie](https://es.wikipedia.org/wiki/Cookie_(inform%C3%A1tica)) para poder recordar al usuario en solicitudes posteriores (es decir, las cookies se usan para autenticar al usuario durante una sesión). En la página de inicio de sesión se muestra de forma destacada una advertencia sobre cookies, que avisa al usuario de que se establecerá una cookie si participa en la acción correspondiente. Las cookies no se establecen en ningún otro punto del código.
 
 #### 9.5 MARKETING Y PUBLICIDAD
 
-phpMussel no recopila ni procesa ninguna información con fines comerciales o publicitarios, y tampoco vende ni obtiene ganancias de ninguna información recopilada o registrada. phpMussel no es una empresa comercial, ni está relacionada con ningún interés comercial, por lo que hacer estas cosas no tendría ningún sentido. Este ha sido el caso desde el comienzo del proyecto, y sigue siendo el caso hoy en día. Además, hacer estas cosas sería contraproducente para el espíritu y el propósito del proyecto como un todo, y mientras continúe manteniendo el proyecto, nunca sucederá.
+phpMussel no recopila ni procesa ninguna información con fines comerciales o publicitarios, y tampoco vende ni obtiene ganancias de información recopilada o registrada. phpMussel no es una empresa comercial, ni está relacionada con ningún interés comercial, por lo que hacer estas cosas no tendría ningún sentido. Esto ha sido así desde el comienzo del proyecto y sigue siendo así hoy en día. Además, hacer estas cosas sería contraproducente para el espíritu y el propósito previsto del proyecto en su conjunto y, mientras yo siga manteniendo el proyecto, nunca sucederá.
 
 #### 9.6 POLÍTICA DE PRIVACIDAD
 
-En algunas circunstancias, se le puede exigir legalmente que muestre claramente un enlace a su política de privacidad en todas las páginas y secciones de su sitio web. Esto puede ser importante como un medio para garantizar que los usuarios estén bien informados sobre sus prácticas de privacidad exactas, los tipos de información personal que recopila y cómo piensa utilizarla. Para poder incluir un enlace en la página "Subida Denegada" de phpMussel, se proporciona una directiva de configuración para especificar la URL de su política de privacidad.
+En algunas circunstancias, se le puede exigir legalmente que muestre claramente un enlace a su política de privacidad en todas las páginas y secciones de su sitio web. Esto puede ser importante como un medio para garantizar que los usuarios estén bien informados sobre sus prácticas de privacidad exactas, los tipos de información personal que recopila y cómo piensa utilizarla. Para poder incluir un enlace en la página «Subida Denegada» de phpMussel, se proporciona una directiva de configuración para especificar la URL de su política de privacidad.
 
 *Directivas de configuración relevantes:*
 - `legal` -> `privacy_policy`
@@ -1977,7 +1977,7 @@ En algunas circunstancias, se le puede exigir legalmente que muestre claramente 
 
 El Reglamento General de Protección de Datos (GDPR) es un reglamento de la Unión Europea, que entró en vigor el 25 de mayo de 2018. El objetivo principal de la regulación es dar control a los ciudadanos y residentes de la UE con respecto a sus propios datos personales, y unificar la regulación dentro de la UE con respecto a la privacidad y los datos personales.
 
-El reglamento contiene disposiciones específicas relativas al procesamiento de [información de identificación personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal) de cualquier "sujeto de datos" (cualquier persona física identificada o identificable) de la UE o dentro de ella. Para cumplir con la regulación, las "empresas" (según lo definido por la regulación) y cualquier sistema y proceso relevante deben implementar "privacidad por diseño" como estándar, deben usar la configuración de privacidad más alta posible, deben implementar las salvaguardas necesarias para cualquier información almacenada o procesada (incluyendo, pero no limitado a, la implementación de seudonimización o anonimización completa de datos), deben declarar clara e inequívocamente los tipos de datos que recopilan, cómo los procesan, por qué motivos, por cuánto tiempo los conservan y si comparten estos datos con terceros, los tipos de datos compartidos con terceros, cómo, por qué, y así sucesivamente.
+El reglamento contiene disposiciones específicas relativas al procesamiento de [información de identificación personal](https://es.wikipedia.org/wiki/Informaci%C3%B3n_personal) de cualquier «sujeto de datos» (cualquier persona física identificada o identificable) de la UE o dentro de ella. Para cumplir con la regulación, las «empresas» (según lo definido por la regulación) y cualquier sistema y proceso relevante deben implementar «privacidad por diseño» como estándar, deben usar la configuración de privacidad más alta posible, deben implementar las salvaguardas necesarias para cualquier información almacenada o procesada (incluyendo, pero no limitado a, la implementación de seudonimización o anonimización completa de datos), deben declarar clara e inequívocamente los tipos de datos que recopilan, cómo los procesan, por qué motivos, por cuánto tiempo los conservan y si comparten estos datos con terceros, los tipos de datos compartidos con terceros, cómo, por qué, y así sucesivamente.
 
 Los datos no pueden procesarse a menos que haya una base legal para hacerlo, según lo definido por la regulación. Generalmente, esto significa que para procesar los datos de un sujeto de datos de manera legal, debe hacerse de conformidad con las obligaciones legales, o solo después de que se haya obtenido el consentimiento explícito, bien informado e inequívoco del sujeto de los datos.
 
@@ -1986,10 +1986,13 @@ Debido a que algunos aspectos de la regulación pueden evolucionar en el tiempo,
 [EUR-Lex](https://eur-lex.europa.eu/) (una parte del sitio web oficial de la Unión Europea que proporciona información sobre la legislación de la UE) proporciona amplia información sobre GDPR/DSGVO, disponible en 24 idiomas diferentes (al momento de escribir esto), y disponible para su descarga en formato PDF. Recomiendo encarecidamente leer la información que proporcionan, para aprender más sobre GDPR/DSGVO:
 - [REGLAMENTO (UE) 2016/679 DEL PARLAMENTO EUROPEO Y DEL CONSEJO](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=celex:32016R0679)
 
+[Intersoft Consulting](https://www.intersoft-consulting.de/) también proporciona amplia información sobre GDPR/DSGVO, disponible en alemán e inglés, que podría ser útil para aprender más sobre GDPR/DSGVO:
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
+
 Alternativamente, hay una breve descripción (no oficial) de GDPR/DSGVO disponible en Wikipedia:
 - [Reglamento General de Protección de Datos](https://es.wikipedia.org/wiki/Reglamento_General_de_Protecci%C3%B3n_de_Datos)
 
 ---
 
 
-Última Actualización: 29 de Diciembre de 2026 (2026.12.29).
+Última Actualización: 1 de Enero de 2027 (2027.01.01).
