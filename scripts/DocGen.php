@@ -127,7 +127,12 @@ if (!isset($_GET['language'])) {
                 }
                 $Iterant = 1;
                 foreach ($Choices as $Choice => $Value) {
-                    $Value = $Data->getString($Value) ?: $Value;
+                    foreach (['', 'response.', 'label.', 'field.'] as $Prefix) {
+                        if (($Try = $Data->getString($Prefix . $Value)) !== '') {
+                            $Value = $Try;
+                            break;
+                        }
+                    }
                     if (strpos($Value, "\n")) {
                         $Value = explode("\n", $Value);
                         $Value[0] = '"' . $Value[0] . '"';
