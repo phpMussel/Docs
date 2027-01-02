@@ -7,7 +7,7 @@
 - 4. [MỞ RỘNG PHPMUSSEL](#user-content-SECTION4)
 - 5. [TÙY CHỌN CHO CẤU HÌNH](#user-content-SECTION5)
 - 6. [ĐỊNH DẠNG CỦA CHỮ KÝ](#user-content-SECTION6)
-- 7. [NHỮNG VẤN ĐỀ HỢP TƯƠNG TÍCH](#user-content-SECTION7)
+- 7. [NHỮNG VẤN ĐỀ TƯƠNG THÍCH](#user-content-SECTION7)
 - 8. [NHỮNG CÂU HỎI THƯỜNG GẶP (FAQ)](#user-content-SECTION8)
 - 9. [THÔNG TIN HỢP PHÁP](#user-content-SECTION9)
 
@@ -18,17 +18,17 @@
 
 ### 1. <a name="SECTION1"></a>LỜI GIỚI THIỆU
 
-Cảm ơn bạn đã chọn phpMussel, một loại bản PHP được thiết kế để phát hiện trojan, vi rút, phần mềm đọc hại và những gì có thể gây nguy hiểm trong những các tập tin tài lên trên máy của bạn. Bất cứ nơi nào mà bản đã được nối, dưa trên chữ ký của ClamAV và những người khác.
+Cảm ơn bạn đã sử dụng phpMussel, một tập lệnh PHP được thiết kế để phát hiện trojan, vi-rút, phần mềm độc hại và các mối đe dọa khác trong các tập tin được tải lên hệ thống của bạn ở bất cứ nơi nào tập lệnh được tích hợp, dựa trên chữ ký của ClamAV và những nguồn khác.
 
-BẢN QUYỀN [PHPMUSSEL](https://phpmussel.github.io/) 2013 và hơn GNU/GPLv2 by [Caleb M (Maikuolan)](https://github.com/Maikuolan).
+BẢN QUYỀN [PHPMUSSEL](https://phpmussel.github.io/) 2013 trở đi, GNU/GPLv2 bởi [Caleb M (Maikuolan)](https://github.com/Maikuolan).
 
-Bản này là chương trình miễn phí; bạn có thể phân phối lại hoặc sửa đổi dưới điều kiện của GNU Giấy Phép Công Cộng xuất bản bởi Free Software Foundation; một trong giấy phép phiên bản hai, hoặc (tùy theo sự lựa chọn của bạn) bất kỳ phiên bản nào sau này. Bản này được phân phối với hy vọng rằng nó sẽ hữu ích, nhưng KHÔNG CÓ BẢO HÀNH; ngay cả những bảo đảm ngụ ý KHẢ NĂNG BÁN HÀNG hoặc PHÙ HỢP VỚI MỤC ĐÍCH CỤ THỂ. Hãy xem GNU Giấy Phép Công Cộng để biết thêm chi tiết, nằm trong tập tin `LICENSE.txt`, và kho chứa của tập tin này có thể tìm được tại:
+Tập lệnh này là phần mềm miễn phí; bạn có thể phân phối lại và/hoặc sửa đổi nó theo các điều khoản của Giấy phép Công cộng GNU do Free Software Foundation xuất bản; phiên bản 2 của Giấy phép, hoặc (tùy theo lựa chọn của bạn) bất kỳ phiên bản nào sau này. Tập lệnh này được phân phối với hy vọng rằng nó sẽ hữu ích, nhưng KHÔNG CÓ BẢO HÀNH; kể cả các bảo đảm ngụ ý về KHẢ NĂNG BÁN HÀNG hoặc PHÙ HỢP VỚI MỤC ĐÍCH CỤ THỂ. Xem Giấy phép Công cộng GNU để biết thêm chi tiết, nằm trong tập tin `LICENSE.txt` và cũng có sẵn tại:
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
 
-Chân thành cám ơn [ClamAV](https://www.clamav.net/) cho nguồn cảm hứng cho chương trình này, và cho những chữ ký mà kịch bản này sử dụng, mà nếu không, kịch bản này sẽ không có cơ hội tồn tại, hoặc ít nhất, sẽ có giá trị rất nhỏ.
+Xin chân thành cảm ơn [ClamAV](https://www.clamav.net/) vì đã truyền cảm hứng cho dự án và vì các chữ ký mà tập lệnh này sử dụng; nếu không có chúng, tập lệnh có lẽ đã không tồn tại, hoặc ít nhất là có giá trị rất hạn chế.
 
-Chân thành cám ơn GitHub và Bitbucket cho cung cấp một nơi cho các tập tin dự án, và những người cung cấp một số các chữ ký thêm mà được sử dụng bởi phpMussel: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/), [Malware.Expert](https://malware.expert/) vân vân, và chân thành cảm ơn những người đã ủng hộ chương trình này, và bất cứ ai khác mà tôi quên cảm ơn, và bạn, đã sử dụng bản này.
+Xin chân thành cảm ơn GitHub và Bitbucket vì đã lưu trữ các tập tin của dự án, và cảm ơn các nguồn bổ sung cho một số chữ ký mà phpMussel sử dụng: [PhishTank](https://www.phishtank.com/), [NLNetLabs](https://nlnetlabs.nl/), [Malware.Expert](https://malware.expert/) và những nguồn khác, và xin chân thành cảm ơn tất cả những người đã hỗ trợ dự án, bất kỳ ai khác mà tôi có thể đã quên nhắc đến, và bạn, vì đã sử dụng tập lệnh.
 
 ---
 
@@ -39,13 +39,13 @@ Chân thành cám ơn GitHub và Bitbucket cho cung cấp một nơi cho các t�
 
 Cách được khuyến khích để cài đặt phpMussel v3 là thông qua Composer.
 
-Để thuận tiện, bạn có thể cài đặt các phụ thuộc cho phpMussel cần thiết nhất thông qua kho lưu trữ phpMussel chính cũ:
+Để thuận tiện, bạn có thể cài đặt tất cả các phụ thuộc cần thiết cho phpMussel thông qua kho lưu trữ chính của phpMussel:
 
 `composer require phpmussel/phpmussel`
 
-Nếu không thì, bạn có thể chọn riêng những phụ thuộc mà bạn cần. Hoàn toàn có thể bạn sẽ chỉ muốn phụ thuộc cụ thể và sẽ không cần mọi thứ.
+Nếu không, bạn có thể chọn riêng các phụ thuộc mà bạn cần. Có thể bạn chỉ muốn một số phụ thuộc cụ thể và sẽ không cần mọi thứ.
 
-Để làm bất cứ điều gì với phpMussel, bạn sẽ cần cơ sở mã phpMussel lõi:
+Để sử dụng phpMussel cho bất kỳ việc gì, bạn sẽ cần mã lõi của phpMussel:
 
 `composer require phpmussel/core`
 
@@ -53,29 +53,29 @@ Cung cấp giao diện quản trị cho phpMussel:
 
 `composer require phpmussel/frontend`
 
-Cung cấp quét tập tin tải lên tự động cho trang web của bạn:
+Cung cấp tính năng quét tự động cho các tập tin tải lên trên trang web của bạn:
 
 `composer require phpmussel/web`
 
-Cung cấp khả năng sử dụng phpMussel như một ứng dụng chế độ CLI tương tác:
+Cung cấp khả năng sử dụng phpMussel như một ứng dụng CLI tương tác:
 
 `composer require phpmussel/cli`
 
-Cung cấp một cầu nối giữa phpMussel và PHPMailer, cho phép phpMussel sử dụng PHPMailer để xác thực hai yếu tố, thông báo qua email về việc tập tin tải lên bị chặn, vv:
+Cung cấp cầu nối giữa phpMussel và PHPMailer, cho phép phpMussel sử dụng PHPMailer cho xác thực hai yếu tố, thông báo qua email khi tập tin tải lên bị chặn, v.v.:
 
 `composer require phpmussel/phpmailer`
 
-Để phpMussel có thể phát hiện bất cứ điều gì, bạn sẽ cần cài đặt chữ ký. Không có một gói cụ thể cho điều đó. Để cài đặt chữ ký, tham khảo phần tiếp theo của tài liệu này.
+Để phpMussel có thể phát hiện bất cứ thứ gì, bạn sẽ cần cài đặt chữ ký. Không có gói nào riêng cho việc đó. Để cài đặt chữ ký, hãy xem phần tiếp theo của tài liệu này.
 
-Nếu không thì, nếu bạn không muốn sử dụng Composer, bạn có thể tải xuống các tập tin ZIP đóng gói sẵn từ đây:
+Nếu không muốn sử dụng Composer, bạn có thể tải xuống các tập tin ZIP đóng gói sẵn từ đây:
 
 https://github.com/phpMussel/Examples
 
-Các ZIP được đóng gói sẵn bao gồm tất cả các phụ thuộc đã nói ở trên, cũng như tất cả các tập tin chữ ký phpMussel tiêu chuẩn, cùng với một số ví dụ được cung cấp cho cách sử dụng phpMussel.
+Các ZIP đóng gói sẵn bao gồm tất cả các phụ thuộc nêu trên, cũng như tất cả các tập tin chữ ký phpMussel tiêu chuẩn, cùng với một số ví dụ về cách sử dụng phpMussel.
 
 #### <a name="INSTALLING_SIGNATURES"></a>2.1 CÀI ĐẶT CHỮ KÝ
 
-Chữ ký được yêu cầu bởi phpMussel để phát hiện các mối đe dọa cụ thể. Có 2 phương pháp chính để cài đặt chữ ký:
+phpMussel cần chữ ký để phát hiện các mối đe dọa cụ thể. Có 2 phương pháp chính để cài đặt chữ ký:
 
 1. Tạo chữ ký bằng cách sử dụng "SigTool" và cài đặt thủ công.
 2. Tải xuống chữ ký từ "phpMussel/Signatures" hoặc "phpMussel/Examples" và cài đặt thủ công.
@@ -84,13 +84,13 @@ Chữ ký được yêu cầu bởi phpMussel để phát hiện các mối đe 
 
 *Xem: [Tài liệu SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
-*Cũng lưu ý: SigTool chỉ xử lý chữ ký từ ClamAV. Để có được chữ ký từ các nguồn khác, chẳng hạn như các chữ ký được viết riêng cho phpMussel, bao gồm các chữ ký cần thiết để phát hiện các mẫu thử nghiệm của phpMussel, phương pháp này sẽ cần được bổ sung bằng một trong các phương pháp khác được đề cập ở đây.*
+*Cũng lưu ý: SigTool chỉ xử lý chữ ký từ ClamAV. Để nhận chữ ký từ các nguồn khác, chẳng hạn như chữ ký được viết riêng cho phpMussel, bao gồm cả chữ ký cần thiết để phát hiện các tập tin mẫu thử của phpMussel, phương pháp này cần được bổ sung bằng một trong các phương pháp khác được nêu ở đây.*
 
 ##### 2.1.1 Tải xuống chữ ký từ "phpMussel/Signatures" hoặc "phpMussel/Examples" và cài đặt thủ công
 
-Thứ nhất, đi đến [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Kho chứa các tập tin chữ ký nén GZ khác nhau. tải về các tập tin mà bạn cần, giải nén chúng, và sao chép chúng vào thư mục chữ ký của bản cài đặt của bạn.
+Trước tiên, hãy truy cập [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Kho lưu trữ chứa nhiều tập tin chữ ký nén GZ khác nhau. Tải xuống các tập tin bạn cần, giải nén chúng, và sao chép chúng vào thư mục chữ ký của bản cài đặt của bạn.
 
-Như một sự thay thế, tải xuống ZIP gần đây nhất từ [phpMussel/Examples](https://github.com/phpMussel/Examples). Sau đó, bạn có thể sao chép và dán chữ ký từ kho lưu trữ đó vào bản cài đặt của mình.
+Thay vào đó, bạn có thể tải xuống ZIP mới nhất từ [phpMussel/Examples](https://github.com/phpMussel/Examples). Sau đó, bạn có thể sao chép và dán chữ ký từ kho lưu trữ đó vào bản cài đặt của mình.
 
 ---
 
@@ -99,11 +99,11 @@ Như một sự thay thế, tải xuống ZIP gần đây nhất từ [phpMussel
 
 #### 3.0 ĐỂ CẤU HÌNH PHPMUSSEL
 
-Sau khi cài đặt phpMussel, bạn sẽ cần một tập tin cấu hình để bạn có thể định cấu hình nó. Các tập tin cấu hình phpMussel có thể được định dạng là các tập tin INI hoặc YML. Nếu bạn đang làm việc từ một trong các ZIP mẫu, bạn sẽ có sẵn hai tập tin cấu hình ví dụ, `phpmussel.ini` và `phpmussel.yml`; bạn có thể chọn một trong số đó để làm việc, nếu bạn muốn. Nếu bạn không làm việc từ một trong các ZIP mẫu, bạn sẽ cần tạo một tập tin mới.
+Sau khi cài đặt phpMussel, bạn sẽ cần một tập tin cấu hình để cấu hình nó. Các tập tin cấu hình của phpMussel có thể ở định dạng INI hoặc YML. Nếu bạn đang làm việc từ một trong các ZIP mẫu, bạn sẽ có sẵn hai tập tin cấu hình ví dụ, `phpmussel.ini` và `phpmussel.yml`; bạn có thể chọn một trong số đó để làm việc, nếu bạn muốn. Nếu bạn không làm việc từ một trong các ZIP mẫu, bạn sẽ cần tạo một tập tin mới.
 
-Nếu bạn hài lòng với cấu hình mặc định cho phpMussel và không muốn thay đổi bất cứ điều gì, bạn có thể sử dụng một tập tin trống làm tập tin cấu hình của mình. Bất cứ điều gì không được cấu hình bởi tập tin cấu hình của bạn sẽ sử dụng mặc định của nó, vì vậy bạn chỉ cần cấu hình rõ ràng một cái gì đó nếu bạn muốn nó khác với mặc định của nó (có nghĩa là, một tập tin cấu hình trống sẽ khiến phpMussel sử dụng tất cả cấu hình mặc định của nó).
+Nếu bạn hài lòng với cấu hình mặc định của phpMussel và không muốn thay đổi bất cứ điều gì, bạn có thể sử dụng một tập tin trống làm tập tin cấu hình. Bất cứ điều gì không được cấu hình trong tập tin cấu hình sẽ dùng giá trị mặc định của nó, vì vậy bạn chỉ cần cấu hình rõ ràng một mục nào đó nếu bạn muốn nó khác với mặc định (nghĩa là, một tập tin cấu hình trống sẽ khiến phpMussel sử dụng tất cả cấu hình mặc định của nó).
 
-Nếu bạn muốn sử dụng giao diện người dùng phpMussel, bạn có thể định cấu hình mọi thứ từ trang cấu hình giao diện người dùng. Nhưng, kể từ v3 trở đi, thông tin đăng nhập giao diện người dùng được lưu trữ trong tập tin cấu hình của bạn, vì vậy, để đăng nhập vào giao diện người dùng, ít nhất bạn sẽ cần định cấu hình tài khoản để sử dụng để đăng nhập, và sau đó, từ đó, bạn sẽ có thể đăng nhập và sử dụng trang cấu hình giao diện người dùng để định cấu hình mọi thứ khác.
+Nếu bạn muốn sử dụng giao diện người dùng của phpMussel, bạn có thể cấu hình mọi thứ từ trang cấu hình của giao diện người dùng. Tuy nhiên, kể từ v3, thông tin đăng nhập giao diện người dùng được lưu trữ trong tập tin cấu hình của bạn, vì vậy để đăng nhập vào giao diện người dùng, ít nhất bạn cần cấu hình một tài khoản để đăng nhập, và sau đó, từ đó, bạn có thể đăng nhập và sử dụng trang cấu hình giao diện người dùng để cấu hình mọi thứ khác.
 
 Các trích đoạn dưới đây sẽ thêm một tài khoản mới vào giao diện người dùng với tên người dùng "admin" và mật khẩu "password".
 
@@ -123,15 +123,15 @@ user.admin:
  permissions: 1
 ```
 
-Bạn có thể đặt tên cho cấu hình của bạn bất cứ điều gì bạn muốn (miễn là bạn giữ lại phần mở rộng của nó, để phpMussel biết nó sử dụng định dạng nào), và bạn có thể lưu trữ nó bất cứ nơi nào bạn muốn. Bạn có thể cho phpMussel biết nơi tìm tập tin cấu hình của bạn bằng cách cung cấp đường dẫn của nó khi khởi tạo loader. Nếu không có đường dẫn nào được cung cấp, phpMussel sẽ cố gắng định vị nó trong thư mục mẹ của thư mục vendor.
+Bạn có thể đặt tên cho tập tin cấu hình của bạn bất cứ điều gì bạn muốn (miễn là bạn giữ lại phần mở rộng của nó, để phpMussel biết nó sử dụng định dạng nào), và bạn có thể lưu trữ nó bất cứ nơi nào bạn muốn. Bạn có thể cho phpMussel biết nơi tìm tập tin cấu hình của bạn bằng cách cung cấp đường dẫn của nó khi khởi tạo bộ nạp. Nếu không có đường dẫn nào được cung cấp, phpMussel sẽ cố gắng định vị nó trong thư mục cha của thư mục vendor.
 
-Trong một số môi trường, chẳng hạn như Apache, thậm chí có thể đặt một dấu chấm ở phía trước cấu hình của bạn để ẩn nó và ngăn truy cập công khai.
+Trong một số môi trường, chẳng hạn như Apache, thậm chí có thể đặt một dấu chấm ở đầu tên tập tin cấu hình để ẩn nó và ngăn truy cập công khai.
 
 Tham khảo phần cấu hình của tài liệu này để biết thêm thông tin về các chỉ thị cấu hình khác nhau có sẵn cho phpMussel.
 
 #### 3.1 PHPMUSSEL CORE
 
-Bất kể bạn muốn sử dụng phpMussel như thế nào, hầu như mọi triển khai sẽ chứa một cái gì đó như thế này, ở mức tối thiểu:
+Dù bạn muốn sử dụng phpMussel theo cách nào, hầu như mọi triển khai sẽ chứa một đoạn như thế này, ở mức tối thiểu:
 
 ```PHP
 <?php
@@ -139,9 +139,9 @@ $Loader = new \phpMussel\Core\Loader();
 $Scanner = new \phpMussel\Core\Scanner($Loader);
 ```
 
-Như tên của các lớp này ngụ ý, loader chịu trách nhiệm chuẩn bị các nhu cầu cơ bản của việc sử dụng phpMussel, và máy quét (scanner) chịu trách nhiệm cho tất cả các chức năng quét lõi.
+Như tên của các lớp này ngụ ý, bộ nạp chịu trách nhiệm chuẩn bị các nhu cầu cơ bản cho việc sử dụng phpMussel, và máy quét chịu trách nhiệm cho tất cả chức năng quét lõi.
 
-Hàm tạo cho loader chấp nhận năm tham số, tất cả đều tùy chọn.
+Hàm tạo của bộ nạp chấp nhận năm tham số, tất cả đều tùy chọn.
 
 ```PHP
 public function __construct(
@@ -153,17 +153,17 @@ public function __construct(
 )
 ```
 
-Tham số đầu tiên là đường dẫn đầy đủ đến tập tin cấu hình của bạn. Khi bị bỏ qua, phpMussel sẽ tìm cho tập tin cấu hình có tên là `phpmussel.ini` hoặc `phpmussel.yml` trong cha mẹ của thư mục vendor.
+Tham số đầu tiên là đường dẫn đầy đủ đến tập tin cấu hình của bạn. Khi bị bỏ qua, phpMussel sẽ tìm tập tin cấu hình có tên `phpmussel.ini` hoặc `phpmussel.yml` trong thư mục cha của thư mục vendor.
 
-Tham số thứ hai là đường dẫn đến một thư mục mà bạn cho phép phpMussel sử dụng để lưu trữ tạm thời. Khi bị bỏ qua, phpMussel sẽ cố gắng tạo một thư mục mới để sử dụng, được đặt tên là `phpmussel-cache`, trong cha mẹ của thư mục vendor. Nếu bạn muốn tự chỉ định đường dẫn này, tốt nhất nên chọn một thư mục trống, để tránh mất dữ liệu khác trong thư mục được chỉ định.
+Tham số thứ hai là đường dẫn đến một thư mục mà bạn cho phép phpMussel sử dụng để lưu trữ tạm thời. Khi bị bỏ qua, phpMussel sẽ cố gắng tạo một thư mục mới để sử dụng, có tên là `phpmussel-cache`, trong thư mục cha của thư mục vendor. Nếu bạn muốn tự chỉ định đường dẫn này, tốt nhất nên chọn một thư mục trống, để tránh mất dữ liệu khác trong thư mục được chỉ định.
 
-Tham số thứ ba là đường dẫn đến một thư mục mà bạn cho phép phpMussel sử dụng để kiểm dịch. Khi bị bỏ qua, phpMussel sẽ cố gắng tạo một thư mục mới để sử dụng, được đặt tên là `phpmussel-quarantine`, trong cha mẹ của thư mục vendor. Nếu bạn muốn tự chỉ định đường dẫn này, tốt nhất nên chọn một thư mục trống, để tránh mất dữ liệu khác trong thư mục được chỉ định. Tôi thực sự khuyên bạn nên ngăn chặn truy cập công khai vào thư mục được sử dụng để kiểm dịch.
+Tham số thứ ba là đường dẫn đến một thư mục mà bạn cho phép phpMussel sử dụng để kiểm dịch. Khi bị bỏ qua, phpMussel sẽ cố gắng tạo một thư mục mới để sử dụng, có tên là `phpmussel-quarantine`, trong thư mục cha của thư mục vendor. Nếu bạn muốn tự chỉ định đường dẫn này, tốt nhất nên chọn một thư mục trống, để tránh mất dữ liệu khác trong thư mục được chỉ định. Tôi thực sự khuyên bạn nên ngăn chặn truy cập công khai vào thư mục được sử dụng để kiểm dịch.
 
-Tham số thứ tư là đường dẫn đến thư mục chứa các tập tin chữ ký cho phpMussel. Khi bị bỏ qua, phpMussel sẽ thử tìm kiếm các tập tin chữ ký trong một thư mục có tên là `phpmussel-signatures` trong cha mẹ của thư mục vendor.
+Tham số thứ tư là đường dẫn đến thư mục chứa các tập tin chữ ký cho phpMussel. Khi bị bỏ qua, phpMussel sẽ cố gắng tìm các tập tin chữ ký trong một thư mục có tên là `phpmussel-signatures` trong thư mục cha của thư mục vendor.
 
-Tham số thứ năm là đường dẫn đến thư mục vendor của bạn. Nó không bao giờ nên chỉ vào bất cứ điều gì khác. Khi bị bỏ qua, phpMussel sẽ cố gắng xác định vị trí thư mục này cho chính nó. Tham số này được cung cấp để tạo điều kiện tích hợp dễ dàng hơn với các triển khai có thể không nhất thiết phải có cấu trúc giống như một dự án Composer thông thường.
+Tham số thứ năm là đường dẫn đến thư mục vendor của bạn. Nó không bao giờ được trỏ đến bất cứ nơi nào khác. Khi bị bỏ qua, phpMussel sẽ cố gắng tự xác định vị trí thư mục này. Tham số này được cung cấp để tạo điều kiện tích hợp dễ dàng hơn với các triển khai có thể không có cấu trúc giống như một dự án Composer thông thường.
 
-Hàm tạo cho trình quét chỉ chấp nhận một tham số và nó là bắt buộc: Các đối tượng loader. Vì nó được truyền bằng tham chiếu, trình nạp phải được khởi tạo thành một biến (khởi tạo trình tải trực tiếp vào các tham số của máy quét không phải là cách chính xác để sử dụng phpMussel).
+Hàm tạo của máy quét chỉ chấp nhận một tham số, và tham số này là bắt buộc: đối tượng bộ nạp. Vì nó được truyền theo tham chiếu, bộ nạp phải được khởi tạo thành một biến (khởi tạo bộ nạp trực tiếp trong tham số của máy quét không phải là cách chính xác để sử dụng phpMussel).
 
 ```PHP
 public function __construct(\phpMussel\Core\Loader &$Loader)
@@ -177,19 +177,19 @@ public function __construct(\phpMussel\Core\Loader &$Loader)
 $Web = new \phpMussel\Web\Web($Loader, $Scanner);
 ```
 
-Để quét tập tin tải lên:
+Để quét các tập tin tải lên:
 
 ```PHP
 $Web->scan();
 ```
 
-Tùy chọn, phpMussel có thể cố gắng sửa tên của các tải lên trong trường hợp có gì đó không đúng, nếu bạn muốn:
+Nếu muốn, phpMussel có thể cố gắng sửa tên của các tập tin tải lên trong trường hợp có gì đó không đúng:
 
 ```PHP
 $Web->demojibakefier();
 ```
 
-Như một ví dụ đầy đủ:
+Một ví dụ đầy đủ:
 
 ```PHP
 <?php
@@ -223,7 +223,7 @@ unset($Web, $Scanner, $Loader);
 </html>
 ```
 
-*Đang cố tải lên tập tin `ascii_standard_testfile.txt`, một mẫu lành tính được cung cấp cho mục đích duy nhất là thử nghiệm phpMussel:*
+*Đang thử tải lên tập tin `ascii_standard_testfile.txt`, một mẫu lành tính được cung cấp chỉ để thử nghiệm phpMussel:*
 
 ![Ảnh chụp màn hình](https://raw.githubusercontent.com/phpMussel/extras/master/screenshots/web-v3.0.0-alpha2.png)
 
@@ -235,7 +235,7 @@ unset($Web, $Scanner, $Loader);
 $CLI = new \phpMussel\CLI\CLI($Loader, $Scanner);
 ```
 
-Như một ví dụ đầy đủ:
+Một ví dụ đầy đủ:
 
 ```PHP
 <?php
@@ -264,7 +264,7 @@ unset($CLI, $Scanner, $Loader);
 $FrontEnd = new \phpMussel\FrontEnd\FrontEnd($Loader, $Scanner);
 ```
 
-Như một ví dụ đầy đủ:
+Một ví dụ đầy đủ:
 
 ```PHP
 <?php
@@ -299,9 +299,9 @@ unset($Web, $FrontEnd, $Scanner, $Loader);
 
 #### 3.5 API MÁY QUÉT
 
-Bạn cũng có thể triển khai API trình quét phpMussel trong các chương trình và tập lệnh khác, nếu bạn muốn.
+Bạn cũng có thể triển khai API của máy quét phpMussel trong các chương trình và tập lệnh khác, nếu bạn muốn.
 
-Như một ví dụ đầy đủ:
+Một ví dụ đầy đủ:
 
 ```PHP
 // Path to vendor directory.
@@ -326,41 +326,41 @@ unset($Scanner, $Loader);
 var_dump($Results);
 ```
 
-Phần quan trọng cần lưu ý từ ví dụ đó là phương thức `scan()`. Phương thức `scan()` chấp nhận hai tham số:
+Phần quan trọng cần lưu ý trong ví dụ đó là phương thức `scan()`. Phương thức `scan()` chấp nhận hai tham số:
 
 ```PHP
 public function scan(mixed $Files, int $Format = 0): mixed
 ```
 
-Tham số đầu tiên có thể là một chuỗi hoặc một mảng và cho máy quét biết những gì nó cần quét. Nó có thể là chuỗi chỉ ra một tập tin hoặc thư mục cụ thể, hoặc một mảng các chuỗi như vậy để chỉ định nhiều tập tin và thư mục.
+Tham số đầu tiên có thể là một chuỗi hoặc một mảng và cho máy quét biết những gì nó cần quét. Nó có thể là một chuỗi chỉ ra một tập tin hoặc thư mục cụ thể, hoặc một mảng các chuỗi như vậy để chỉ định nhiều tập tin và thư mục.
 
-Khi là một chuỗi, nó sẽ trỏ đến nơi có thể tìm thấy dữ liệu. Khi là một mảng, các khóa mảng sẽ chỉ ra tên gốc của các mục sẽ được quét và các giá trị sẽ trỏ đến nơi có thể tìm thấy dữ liệu.
+Khi là một chuỗi, nó trỏ đến nơi có thể tìm thấy dữ liệu. Khi là một mảng, các khóa của mảng chỉ ra tên gốc của các mục sẽ được quét và các giá trị trỏ đến nơi có thể tìm thấy dữ liệu.
 
-Tham số thứ hai là một số nguyên và cho máy quét biết cách trả về kết quả quét của nó.
+Tham số thứ hai là một số nguyên và cho máy quét biết cách trả về kết quả quét.
 
-Chỉ định 1 để trả về kết quả quét dưới dạng một mảng cho mỗi mục được quét dưới dạng số nguyên.
+Chỉ định 1 để trả về kết quả quét dưới dạng một mảng, với kết quả cho mỗi mục được quét dưới dạng số nguyên.
 
 Các số nguyên này có ý nghĩa như sau:
 
-Các kết quả | Sự miêu tả
+Kết quả | Mô tả
 --:|:--
--5 | Chỉ ra rằng việc quét không hoàn thành vì lý do khác.
--4 | Chỉ ra rằng không thể quét dữ liệu vì mã hóa.
--3 | Chỉ ra rằng vấn đề gặp phải với các tập tin chữ ký.
--2 | Chỉ ra rằng dữ liệu bị hỏng đã được phát hiện trong quá trình quét và như vậy quét không hoàn thành.
--1 | Chỉ ra rằng mở rộng hay bổ sung theo yêu cầu của PHP để thực hiện quá trình quét bị mất tích và như vậy quét không hoàn thành.
-0 | Chỉ ra rằng mục tiêu quét không tồn tại và như vậy không có gì để quét.
-1 | Chỉ ra rằng các mục tiêu đã được quét thành công và không có vấn đề đã được phát hiện.
-2 | Chỉ ra rằng các mục tiêu đã được quét thành công và vấn đề đã được phát hiện.
+-5 | Cho biết quá trình quét không hoàn tất vì một lý do khác.
+-4 | Cho biết dữ liệu không thể được quét vì được mã hóa.
+-3 | Cho biết đã xảy ra vấn đề với các tập tin chữ ký.
+-2 | Cho biết phát hiện dữ liệu bị hỏng trong quá trình quét, vì vậy quá trình quét không hoàn tất.
+-1 | Cho biết thiếu phần mở rộng PHP cần thiết để thực hiện quét, vì vậy quá trình quét không hoàn tất.
+0 | Cho biết mục tiêu quét không tồn tại, vì vậy không có gì để quét.
+1 | Cho biết các mục tiêu đã được quét thành công và không phát hiện vấn đề nào.
+2 | Cho biết các mục tiêu đã được quét thành công và đã phát hiện vấn đề.
 
 Chỉ định 2 để trả về kết quả quét dưới dạng boolean.
 
-Các kết quả | Sự miêu tả
+Kết quả | Mô tả
 :-:|:--
-`true` | Vấn đề đã được phát hiện (mục tiêu quét là nguy hiểm).
-`false` | Vấn đề không được phát hiện (mục tiêu quét có thể an toàn).
+`true` | Đã phát hiện vấn đề (mục tiêu quét là nguy hiểm).
+`false` | Không phát hiện vấn đề (mục tiêu quét có thể an toàn).
 
-Chỉ định 3 để trả về kết quả quét dưới dạng một mảng cho mỗi mục được quét dưới dạng văn bản có thể đọc được.
+Chỉ định 3 để trả về kết quả quét dưới dạng một mảng, với kết quả cho mỗi mục được quét dưới dạng văn bản dễ đọc.
 
 *Ví dụ đầu ra:*
 
@@ -375,7 +375,7 @@ array(3) {
 }
 ```
 
-Chỉ định 4 để trả về kết quả quét dưới dạng một chuỗi văn bản có thể đọc được (thích 3, nhưng kết hợp).
+Chỉ định 4 để trả về kết quả quét dưới dạng một chuỗi văn bản dễ đọc (giống như 3, nhưng gộp lại).
 
 *Ví dụ đầu ra:*
 
@@ -383,7 +383,7 @@ Chỉ định 4 để trả về kết quả quét dưới dạng một chuỗi 
 Detected phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)! Detected phpMussel-Testfile.CoEx (coex_testfile.rtf)! Detected encrypted archive or container; Encrypted archives and containers not permitted (encrypted.zip)!
 ```
 
-Chỉ định *bất kỳ giá trị nào khác* để trả về văn bản có định dạng (giống như kết quả quét được thấy khi sử dụng CLI).
+Chỉ định *bất kỳ giá trị nào khác* để trả về văn bản có định dạng (giống như kết quả quét hiển thị khi sử dụng CLI).
 
 *Ví dụ đầu ra:*
 
@@ -425,10 +425,10 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### Quét một phần
 
-Đôi khi, phpMussel không thể quét mọi thứ mà một mục tiêu chứa. Điều này có thể xảy ra khi mục tiêu lớn hơn `scannable_threshold`, khi nội dung của một tập tin nén hoặc tệp lưu trữ bị cắt tại một trong các giới hạn được áp dụng khi giải nén nó (như `max_decompressed_entry_size` và `max_decompressed_total_size`), hoặc khi một tệp lưu trữ hoặc tài liệu được mã hóa và `block_encrypted_archives` bị tắt. Trong những trường hợp như vậy, mục tiêu không bị chặn, và những gì có thể được quét được báo cáo là không có vấn đề. Để phân biệt giữa "không tìm thấy vấn đề" và "không tìm thấy vấn đề, nhưng không thể kiểm tra mọi thứ", máy quét theo dõi các mục tiêu như vậy:
+Đôi khi, phpMussel không thể quét mọi thứ mà một mục tiêu chứa. Điều này có thể xảy ra khi mục tiêu lớn hơn `scannable_threshold`, khi nội dung của một tập tin nén hoặc tập tin lưu trữ bị cắt tại một trong các giới hạn được áp dụng khi giải nén (như `max_decompressed_entry_size` và `max_decompressed_total_size`), hoặc khi một tập tin lưu trữ hoặc tài liệu được mã hóa và `block_encrypted_archives` bị tắt. Trong những trường hợp như vậy, mục tiêu không bị chặn, và những gì có thể quét được sẽ được báo cáo là không có vấn đề. Để phân biệt giữa "không tìm thấy vấn đề" và "không tìm thấy vấn đề, nhưng không thể kiểm tra mọi thứ", máy quét theo dõi các mục tiêu như vậy:
 
 - `$Scanner->wasPartial()` trả về `true` khi bất kỳ mục tiêu nào trong lần quét gần nhất chỉ có thể được quét một phần.
-- `$Loader->ScanResultsPartial` là một mảng các mục tiêu chỉ được quét một phần. Khóa của nó là tên của các mục tiêu (như được sử dụng trong kết quả quét), và giá trị của nó là mảng các lý do: `scannable_threshold` (giới hạn kích thước cho dữ liệu có thể quét), `decompression_limit` (quá trình giải nén bị cắt), `archive_limit` (nội dung của một tệp lưu trữ bị cắt) hoặc `encrypted` (nội dung được mã hóa).
+- `$Loader->ScanResultsPartial` là một mảng các mục tiêu chỉ được quét một phần. Khóa của nó là tên của các mục tiêu (như được sử dụng trong kết quả quét), và giá trị của nó là một mảng các lý do: `scannable_threshold` (giới hạn kích thước cho dữ liệu có thể quét), `decompression_limit` (quá trình giải nén bị cắt), `archive_limit` (nội dung của một tập tin lưu trữ bị cắt) hoặc `encrypted` (nội dung được mã hóa).
 - Văn bản đã định dạng được trả về cho các mục tiêu không có vấn đề (ví dụ, đầu ra khi sử dụng chế độ CLI) ghi "No problems found, but the scan was only partial." thay vì "No problems found."
 
 Các định dạng trả về khác (số nguyên, boolean và văn bản không định dạng) không bị ảnh hưởng.
@@ -437,26 +437,26 @@ Các định dạng trả về khác (số nguyên, boolean và văn bản khôn
 
 #### 3.6 2FA (XÁC THỰC HAI YẾU TỐ)
 
-Việc bật xác thực hai yếu tố ("2FA") có thể làm cho front-end an toàn hơn. Khi đăng nhập vào tài khoản có hỗ trợ 2FA, một email sẽ được gửi đến địa chỉ email được liên kết với tài khoản đó. Email này chứa "mã 2FA", mà sau đó người dùng phải nhập, ngoài tên người dùng và mật khẩu, để có thể đăng nhập bằng tài khoản đó. Điều này có nghĩa là việc lấy mật khẩu tài khoản sẽ không đủ cho bất kỳ tin tặc hoặc kẻ tấn công tiềm năng nào có thể đăng nhập vào tài khoản đó, bởi vì họ cũng cần phải có quyền truy cập vào địa chỉ email được liên kết với tài khoản đó để có thể nhận và sử dụng mã 2FA được kết hợp với phiên, do đó làm cho front-end an toàn hơn.
+Việc bật xác thực hai yếu tố ("2FA") có thể làm cho front-end an toàn hơn. Khi đăng nhập vào một tài khoản có hỗ trợ 2FA, một email sẽ được gửi đến địa chỉ email được liên kết với tài khoản đó. Email này chứa "mã 2FA", là mã mà sau đó người dùng phải nhập, ngoài tên người dùng và mật khẩu, để đăng nhập vào tài khoản đó. Điều này có nghĩa là việc lấy được mật khẩu tài khoản sẽ không đủ cho bất kỳ tin tặc hoặc kẻ tấn công tiềm năng nào để đăng nhập vào tài khoản đó, bởi vì họ cũng cần quyền truy cập vào địa chỉ email được liên kết với tài khoản đó để nhận và sử dụng mã 2FA gắn với phiên, do đó làm cho front-end an toàn hơn.
 
-Sau khi bạn đã cài đặt PHPMailer, bạn sẽ cần điền các chỉ thị cấu hình cho PHPMailer thông qua trang cấu hình phpMussel hoặc tập tin cấu hình. Thông tin thêm về các chỉ thị cấu hình này được bao gồm trong phần cấu hình của tài liệu này. Sau khi bạn đã điền các chỉ thị cấu hình PHPMailer, hãy đặt `enable_two_factor` thành `true`. Xác thực hai yếu tố bây giờ sẽ được bật.
+Sau khi bạn đã cài đặt PHPMailer, bạn cần điền các chỉ thị cấu hình cho PHPMailer thông qua trang cấu hình của phpMussel hoặc tập tin cấu hình. Thông tin thêm về các chỉ thị cấu hình này có trong phần cấu hình của tài liệu này. Sau khi bạn đã điền các chỉ thị cấu hình PHPMailer, hãy đặt `enable_two_factor` thành `true`. Xác thực hai yếu tố sẽ được bật.
 
-Tiếp theo, bạn cần liên kết địa chỉ email với tài khoản, để phpMussel có thể biết nơi gửi mã 2FA khi đăng nhập bằng tài khoản đó. Để thực hiện việc này, hãy sử dụng địa chỉ email làm tên người dùng cho tài khoản (như `foo@bar.tld`), hoặc bao gồm địa chỉ email như một phần của tên người dùng giống như khi gửi email thông thường (như `Foo Bar <foo@bar.tld>`).
+Tiếp theo, bạn cần liên kết một địa chỉ email với tài khoản, để phpMussel có thể biết nơi gửi mã 2FA khi đăng nhập vào tài khoản đó. Để làm điều này, hãy sử dụng địa chỉ email làm tên người dùng cho tài khoản (như `foo@bar.tld`), hoặc bao gồm địa chỉ email như một phần của tên người dùng giống như khi gửi email thông thường (như `Foo Bar <foo@bar.tld>`).
 
 ---
 
 
 ### 4. <a name="SECTION4"></a>MỞ RỘNG PHPMUSSEL
 
-phpMussel được thiết kế với khả năng mở rộng trong tâm trí. Kéo yêu cầu cho bất kỳ kho lưu trữ nào tại tổ chức phpMussel và các [đóng góp](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) nói chung là luôn được chào đón. Ngoài ra, nếu bạn cần sửa đổi hay mở rộng phpMussel theo những cách không phù hợp để đóng góp lại các kho lưu trữ cụ thể đó, điều đó chắc chắn là có thể làm được (ví dụ, cho các sửa đổi hay mở rộng dành riêng cho việc triển khai cụ thể của bạn, mà không thể được phát hành bởi vì mối quan tâm riêng tư tại tổ chức của bạn, or which might be preferably published at their own repository, hoặc tốt nhất có thể được phát hành tại kho lưu trữ của riêng họ, chẳng hạn như cho plugins và cho gói Composer mới mà yêu cầu phpMussel).
+phpMussel được thiết kế với khả năng mở rộng. Các yêu cầu kéo (pull request) đến bất kỳ kho lưu trữ nào tại tổ chức phpMussel, và các [đóng góp](https://github.com/phpMussel/.github/blob/master/CONTRIBUTING.md) nói chung, luôn được chào đón. Tuy nhiên, nếu bạn cần sửa đổi hoặc mở rộng phpMussel theo những cách không phù hợp để đóng góp lại cho các kho lưu trữ cụ thể đó, điều đó vẫn có thể thực hiện được (ví dụ, các sửa đổi hoặc phần mở rộng dành riêng cho triển khai cụ thể của bạn, không thể công bố vì yêu cầu bảo mật hoặc riêng tư tại tổ chức của bạn, hoặc có thể tốt hơn là công bố tại kho lưu trữ riêng của chúng, chẳng hạn như cho plugin và gói Composer mới cần phpMussel).
 
-Kể từ v3, tất cả các chức năng của phpMussel đều tồn tại dưới dạng các lớp, có nghĩa là trong một số trường hợp, các cơ chế [kế thừa đối tượng](https://www.php.net/manual/en/language.oop5.inheritance.php) do PHP cung cấp có thể là một cách dễ dàng và thích hợp để mở rộng phpMussel.
+Kể từ v3, tất cả các chức năng của phpMussel đều tồn tại dưới dạng các lớp, nghĩa là trong một số trường hợp, các cơ chế [kế thừa đối tượng](https://www.php.net/manual/en/language.oop5.inheritance.php) do PHP cung cấp có thể là một cách dễ dàng và phù hợp để mở rộng phpMussel.
 
-phpMussel cũng cung cấp các cơ chế của riêng để có thể mở rộng. Trước v3, cơ chế được ưu tiên là hệ thống plugin tích hợp cho phpMussel. Kể từ v3, cơ chế được ưu tiên là trình điều phối sự kiện.
+phpMussel cũng cung cấp các cơ chế mở rộng của riêng nó. Trước v3, cơ chế được ưu tiên là hệ thống plugin tích hợp của phpMussel. Kể từ v3, cơ chế được ưu tiên là trình điều phối sự kiện.
 
-Mã boilerplate để mở rộng phpMussel và để viết các plugin mới là có sẵn công khai [tại kho lưu trữ boilerplates](https://github.com/phpMussel/plugin-boilerplates). Danh sách [tất cả các sự kiện hiện được hỗ trợ](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) và hướng dẫn chi tiết hơn liên quan đến cách sử dụng mã boilerplate cũng được bao gồm.
+Mã boilerplate để mở rộng phpMussel và để viết plugin mới có sẵn công khai tại [kho lưu trữ boilerplate](https://github.com/phpMussel/plugin-boilerplates). Ở đó cũng có danh sách [tất cả các sự kiện hiện được hỗ trợ](https://github.com/phpMussel/plugin-boilerplates/tree/master/boilerplate-v3#currently-supported-events) và hướng dẫn chi tiết hơn về cách sử dụng mã boilerplate.
 
-Bạn sẽ nhận thấy rằng cấu trúc của mã boilerplate v3 giống với cấu trúc của các kho lưu trữ phpMussel v3 khác nhau. Đó không phải là một sự ngẫu nhiên. Bất cứ khi nào có thể, tôi khuyên bạn nên sử dụng mã boilerplate v3 cho mục đích mở rộng và sử dụng các nguyên tắc thiết kế tương tự như của chính phpMussel v3. Nếu bạn chọn công khai tiện ích mở rộng hoặc plugin mới của mình, bạn có thể tích hợp hỗ trợ Composer cho nó và về mặt lý thuyết, những người khác có thể sử dụng tiện ích mở rộng hoặc plugin của bạn theo cách chính xác như chính phpMussel v3, chỉ cần yêu cầu nó cùng với các phụ thuộc Composer khác của họ và áp dụng bất kỳ trình xử lý sự kiện cần thiết nào khi triển khai chúng. (Tất nhiên, đừng quên bao gồm hướng dẫn với các ấn phẩm của bạn để những người khác sẽ biết về bất kỳ trình xử lý sự kiện cần thiết nào có thể tồn tại và bất kỳ thông tin nào khác có thể cần thiết để cài đặt và sử dụng chính xác ấn phẩm của bạn).
+Bạn sẽ thấy rằng cấu trúc của mã boilerplate v3 giống với cấu trúc của các kho lưu trữ phpMussel v3 khác nhau. Đó không phải là sự ngẫu nhiên. Bất cứ khi nào có thể, tôi khuyên bạn nên sử dụng mã boilerplate v3 cho mục đích mở rộng và sử dụng các nguyên tắc thiết kế tương tự như của chính phpMussel v3. Nếu bạn chọn công bố phần mở rộng hoặc plugin mới của mình, bạn có thể tích hợp hỗ trợ Composer cho nó, và về mặt lý thuyết, những người khác có thể sử dụng phần mở rộng hoặc plugin của bạn theo cách giống hệt như chính phpMussel v3, chỉ cần yêu cầu nó cùng với các phụ thuộc Composer khác của họ và áp dụng mọi trình xử lý sự kiện cần thiết trong phần triển khai của họ. (Tất nhiên, đừng quên kèm theo hướng dẫn trong những gì bạn công bố, để những người khác biết về mọi trình xử lý sự kiện cần thiết có thể tồn tại và mọi thông tin khác có thể cần thiết để cài đặt và sử dụng đúng cách sản phẩm của bạn.)
 
 ---
 
@@ -1352,71 +1352,71 @@ smtp_secure
 
 ### 6. <a name="SECTION6"></a>ĐỊNH DẠNG CỦA CHỮ KÝ
 
-9 byte đầu tiên `[x0-x8]` của một tập tin chữ ký cho phpMussel là `phpMussel`, và hoạt động như một "số ma thuật" (magic number), để xác định chúng như tập tin chữ ký (điều này giúp ngăn ngừa phpMussel vô tình cố gắng sử dụng các tập tin mà không phải là tập tin chữ ký). Byte tiếp theo `[x9]` xác định loại tập tin chữ ký, mà phpMussel phải biết để có thể giải thích chính xác các tập tin chữ ký. Các loại tập tin chữ ký sau đây được nhận dạng:
+9 byte đầu tiên `[x0-x8]` của một tập tin chữ ký phpMussel là `phpMussel`, và hoạt động như một "số ma thuật" (magic number) để nhận dạng chúng là tập tin chữ ký (điều này giúp ngăn phpMussel vô tình cố gắng sử dụng các tập tin không phải là tập tin chữ ký). Byte tiếp theo `[x9]` xác định loại tập tin chữ ký, mà phpMussel phải biết để có thể giải thích đúng các tập tin chữ ký. Các loại tập tin chữ ký sau được nhận dạng:
 
-Loại | Byte | Sự miêu tả
+Loại | Byte | Mô tả
 ---|---|---
-`General_Command_Detections` | `0?` | Cho các tập tin chữ ký CSV (giá trị được phân cách bằng dấu phẩy). Giá trị (chữ ký) là các chuỗi được mã hoá bằng hệ thập lục phân để tìm kiếm trong các tập tin. Chữ ký ở đây không có bất kỳ tên hoặc các chi tiết khác (chỉ có các chuỗi để phát hiện).
-`Filename` | `1?` | Cho các chữ ký tên tập tin.
-`Hash` | `2?` | Cho các chữ ký băm.
-`Standard` | `3?` | Cho các tập tin chữ ký mà làm việc trực tiếp với nội dung tập tin.
-`Standard_RegEx` | `4?` | Cho các tập tin chữ ký mà làm việc trực tiếp với nội dung tập tin. Chữ ký có thể chứa các biểu thức chính quy.
-`Normalised` | `5?` | Cho các tập tin chữ ký mà làm việc với nội dung tập tin bình thường hóa ANSI.
-`Normalised_RegEx` | `6?` | Cho các tập tin chữ ký mà làm việc với nội dung tập tin bình thường hóa ANSI. Chữ ký có thể chứa các biểu thức chính quy.
-`HTML` | `7?` | Cho các tập tin chữ ký mà làm việc với nội dung tập tin bình thường hóa HTML.
-`HTML_RegEx` | `8?` | Cho các tập tin chữ ký mà làm việc với nội dung tập tin bình thường hóa HTML. Chữ ký có thể chứa các biểu thức chính quy.
-`PE_Extended` | `9?` | Cho các tập tin chữ ký mà làm việc với siêu dữ liệu PE (nhưng không phải siêu dữ liệu PE phần).
-`PE_Sectional` | `A?` | Cho các tập tin chữ ký mà làm việc với siêu dữ liệu PE phần.
-`Complex_Extended` | `B?` | Cho các tập tin chữ ký mà làm việc với các quy tắc khác nhau dựa trên siêu dữ liệu mở rộng tạo bởi phpMussel.
-`URL_Scanner` | `C?` | Cho các tập tin chữ ký mà làm việc với các URL.
+`General_Command_Detections` | `0?` | Dành cho các tập tin chữ ký CSV (giá trị phân tách bằng dấu phẩy). Các giá trị (chữ ký) là các chuỗi được mã hóa thập lục phân để tìm kiếm trong các tập tin. Chữ ký ở đây không có tên hoặc chi tiết nào khác (chỉ có các chuỗi để phát hiện).
+`Filename` | `1?` | Dành cho chữ ký tên tập tin.
+`Hash` | `2?` | Dành cho chữ ký băm.
+`Standard` | `3?` | Dành cho các tập tin chữ ký làm việc trực tiếp với nội dung tập tin.
+`Standard_RegEx` | `4?` | Dành cho các tập tin chữ ký làm việc trực tiếp với nội dung tập tin. Chữ ký có thể chứa biểu thức chính quy.
+`Normalised` | `5?` | Dành cho các tập tin chữ ký làm việc với nội dung tập tin đã chuẩn hóa ANSI.
+`Normalised_RegEx` | `6?` | Dành cho các tập tin chữ ký làm việc với nội dung tập tin đã chuẩn hóa ANSI. Chữ ký có thể chứa biểu thức chính quy.
+`HTML` | `7?` | Dành cho các tập tin chữ ký làm việc với nội dung tập tin đã chuẩn hóa HTML.
+`HTML_RegEx` | `8?` | Dành cho các tập tin chữ ký làm việc với nội dung tập tin đã chuẩn hóa HTML. Chữ ký có thể chứa biểu thức chính quy.
+`PE_Extended` | `9?` | Dành cho các tập tin chữ ký làm việc với siêu dữ liệu PE (nhưng không phải siêu dữ liệu phần PE).
+`PE_Sectional` | `A?` | Dành cho các tập tin chữ ký làm việc với siêu dữ liệu phần PE.
+`Complex_Extended` | `B?` | Dành cho các tập tin chữ ký làm việc với các quy tắc khác nhau dựa trên siêu dữ liệu mở rộng do phpMussel tạo ra.
+`URL_Scanner` | `C?` | Dành cho các tập tin chữ ký làm việc với URL.
 
-Byte kế tiếp `[x10]` là một dòng mới `[0A]`, và kết luận tiêu đề của tập tin chữ ký cho phpMussel.
+Byte tiếp theo `[x10]` là một dòng mới `[0A]`, và kết thúc phần đầu của tập tin chữ ký phpMussel.
 
 Mỗi dòng không rỗng sau đó là một chữ ký hoặc quy tắc. Mỗi chữ ký hoặc quy tắc chiếm một dòng. Các định dạng chữ ký được hỗ trợ được mô tả dưới đây.
 
 #### *CHỮ KÝ CHO TÊN TẬP TIN*
-Tất cả các chữ ký cho tên tập tin tuân theo các định dạng:
+Tất cả các chữ ký cho tên tập tin tuân theo định dạng sau:
 
 `NAME:FNRX`
 
-NAME là tên cho các chữ ký và FNRX là mô hình biểu thức chính quy để kiểm tra tên tập tin (không mã hóa).
+NAME là tên của chữ ký và FNRX là mẫu biểu thức chính quy để kiểm tra tên tập tin (không mã hóa).
 
 #### *CHỮ KÝ BĂM*
-Tất cả các chữ ký băm tuân theo các định dạng:
+Tất cả các chữ ký băm tuân theo định dạng sau:
 
 `HASH:FILESIZE:NAME`
 
-HASH là băm (thường là MD5, SHA1, hoặc SHA256) của toàn bộ tập tin, FILESIZE là tổng dung lượng tập tin và NAME là tên cho các chữ ký.
+HASH là mã băm (thường là MD5, SHA1 hoặc SHA256) của toàn bộ tập tin, FILESIZE là tổng kích thước tập tin và NAME là tên của chữ ký.
 
 #### *CHỮ KÝ PHẦN PE*
-Tất cả các chữ ký phần PE tuân theo các định dạng:
+Tất cả các chữ ký phần PE tuân theo định dạng sau:
 
 `SIZE:HASH:NAME`
 
-HASH là băm MD5 của một phần của một tập tin PE, SIZE là tổng kích thước của phần đó và NAME là tên cho các chữ ký.
+HASH là mã băm MD5 của một phần của tập tin PE, SIZE là tổng kích thước của phần đó và NAME là tên của chữ ký.
 
 #### *CHỮ KÝ KÉO DÀI PE*
-Tất cả các chữ ký kéo dài PE tuân theo các định dạng:
+Tất cả các chữ ký PE mở rộng tuân theo định dạng sau:
 
 `$VAR:HASH:SIZE:NAME`
 
-$VAR là tên của các biến PE để kiểm tra, HASH là băm MD5 của biến đó, SIZE là tổng kích thước biến và NAME là tên cho các chữ ký.
+$VAR là tên của biến PE cần kiểm tra, HASH là mã băm MD5 của biến đó, SIZE là tổng kích thước của biến và NAME là tên của chữ ký.
 
 #### *CHỮ KÝ KÉO DÀI PHỨC TẠP*
-Chữ ký kéo dài phức tạp là khá khác nhau với các loại khác của chữ ký có thể với phpMussel, trong ý nghĩa rằng những gì họ đang kiểm tra cho được quy định bởi những chữ ký tự và họ có thể kiểm tra cho nhiều tiêu chí. Các tiêu chí được giới hạn bởi ";" và các loại kiểm tra và dữ liệu kiểm tra cho từng tiêu chí được giới hạn bởi ":" như vậy mà định dạng cho những chữ ký trông hơi giống như:
+Chữ ký mở rộng phức tạp khá khác so với các loại chữ ký khác mà phpMussel hỗ trợ, ở chỗ những gì chúng kiểm tra được quy định bởi chính chữ ký và chúng có thể kiểm tra nhiều tiêu chí. Các tiêu chí được phân tách bằng ";", và loại kiểm tra và dữ liệu kiểm tra cho từng tiêu chí được phân tách bằng ":", do đó định dạng của các chữ ký này trông giống như sau:
 
-`$Biến_Số1:Một_Số_Dữ_Liệu;$Biến_Số2:Một_Số_Dữ_Liệu;Tên_Chữ_Ký`
+`$biến1:SOMEDATA;$biến2:SOMEDATA;TênChữKý`
 
-Các "loại kiểm tra" khả dụng dựa trên các biến số được cung cấp cho trình quét tại thời điểm các chữ ký này được xử lý.
+Các "loại kiểm tra" khả dụng phụ thuộc vào các biến được cung cấp cho máy quét tại thời điểm các chữ ký này được xử lý.
 
 #### *MỌI THỨ KHÁC*
-Tất cả các chữ ký khác làm theo các định dạng:
+Tất cả các chữ ký khác tuân theo định dạng sau:
 
 `NAME:HEX:FROM:TO`
 
-`NAME` là tên cho các chữ ký và `HEX` là một phân khúc thập lục phân mã hóa của các tập tin dự định để được xuất hiện bởi các chữ ký. `FROM` và `TO` là thông số tùy chọn, cho thấy nơi trong nguồn dữ liệu, bắt đầu và kết thúc, để kiểm tra lại. Khi bị lược bỏ (hoặc khi là `*`), không có hạn chế nào được áp dụng và chữ ký sẽ được kiểm tra đối với toàn bộ dữ liệu nguồn. Đối với các chữ ký không chứa biểu thức chính quy, `HEX` có thể được chia tùy chọn thành nhiều phần bằng cách sử dụng ký tự `>` làm dấu phân cách. Trong trường hợp này, mỗi phần phải được tìm thấy lần lượt theo đúng thứ tự đó.
+`NAME` là tên của chữ ký và `HEX` là một đoạn mã thập lục phân của dữ liệu mà chữ ký dự kiến sẽ xuất hiện. `FROM` và `TO` là các tham số tùy chọn, cho biết vị trí bắt đầu và kết thúc trong nguồn dữ liệu để kiểm tra. Khi bị lược bỏ (hoặc khi là `*`), không có giới hạn nào được áp dụng và chữ ký sẽ được kiểm tra trên toàn bộ dữ liệu nguồn. Đối với các chữ ký không chứa biểu thức chính quy, `HEX` có thể được chia tùy chọn thành nhiều phần bằng cách sử dụng ký tự `>` làm dấu phân cách. Trong trường hợp này, mỗi phần phải được tìm thấy lần lượt theo đúng thứ tự đó.
 
-Độ lệch được đếm bằng byte của dữ liệu mà tập tin chữ ký làm việc cùng (theo các loại được liệt kê ở trên, cho dù đó là nội dung tập tin, nội dung tập tin đã chuẩn hóa ANSI, hay nội dung tập tin đã chuẩn hóa HTML). Các giá trị sau được chấp nhận cho FROM và TO:
+Độ lệch được đếm bằng byte của dữ liệu mà tập tin chữ ký làm việc (theo các loại được liệt kê ở trên, dù đó là nội dung tập tin, nội dung tập tin đã chuẩn hóa ANSI, hay nội dung tập tin đã chuẩn hóa HTML). Các giá trị sau được chấp nhận cho FROM và TO:
 
 Giá trị | Hợp lệ cho | Mô tả
 ---|---|---
@@ -1436,15 +1436,15 @@ Ghi chú:
 - Các phần chỉ tồn tại đối với tập tin Portable Executable (PE). Khi tập tin không có phần mà chữ ký đề cập đến, chữ ký được kiểm tra trên toàn bộ dữ liệu.
 - Khi một giá trị `+N` được theo sau bởi thứ gì đó không phải là số (ví dụ, `SL+0,4000`, nơi các máy quét khác sẽ dùng số thứ hai làm "độ dịch chuyển tối đa"), chỉ số đầu tiên được sử dụng, và phần còn lại bị bỏ qua (chữ ký được kiểm tra từ vị trí bắt đầu đó trở đi, không có độ dịch chuyển tối đa).
 - Các giá trị phần đề cập đến tập tin như nó có trên đĩa, vì vậy chúng chủ yếu có ý nghĩa trong các tập tin chữ ký làm việc trực tiếp với nội dung tập tin.
-- Bất kỳ thứ gì khác không thể đọc được như một số được coi là không.
+- Bất kỳ giá trị nào khác không đọc được như một số được coi là 0.
 - Đối với các chữ ký chứa biểu thức chính quy, `A` và `Z` được áp dụng như neo đầu dữ liệu (`\A`) và cuối dữ liệu (`$`).
 
 #### *BIỂU THỨC CHÍNH QUY*
-Bất kỳ cách thức biểu thức chính quy hiểu và xử lý một cách chính xác qua PHP cũng nên được hiểu hiểu và xử lý một cách chính xác bởi phpMussel và chữ ký của nó. Tuy nhiên, tôi muốn đề nghị lấy hết sức thận trọng khi viết chữ ký biểu thức chính quy mới, bởi vì, nếu bạn không hoàn toàn chắc chắn bạn đang làm gì vậy, có thể có kết quả rất bất thường hay bất ngờ. Nhìn vào các mã nguồn nếu bạn không hoàn toàn về bối cảnh rằng họ đang phân tích cú pháp. Ngoài ra, nhớ lại rằng tất cả mọi thứ (ngoại trừ tên tập tin, cú pháp, siêu dữ liệu kho lưu trữ và mẫu MD5) phải được mã hóa hệ thập lục phân!
+Mọi cách mà biểu thức chính quy được hiểu và xử lý đúng bởi PHP cũng nên được hiểu và xử lý đúng bởi phpMussel và các chữ ký của nó. Tuy nhiên, tôi muốn khuyên bạn hết sức thận trọng khi viết chữ ký biểu thức chính quy mới, bởi vì nếu bạn không hoàn toàn chắc chắn mình đang làm gì, kết quả có thể rất bất thường hoặc bất ngờ. Hãy xem mã nguồn nếu bạn không hoàn toàn chắc chắn về cách chúng phân tích cú pháp. Ngoài ra, hãy nhớ rằng mọi thứ (ngoại trừ tên tập tin, cú pháp, siêu dữ liệu tập tin lưu trữ và mẫu MD5) phải được mã hóa thập lục phân!
 
-Vì các mẫu được mã hóa theo hệ thập lục phân, các chuỗi dài "bất kỳ byte nào" được viết dưới dạng các cặp ký tự bất kỳ, ví dụ, `(?:..){11060,}` cho "ít nhất 11060 byte". PCRE (công cụ biểu thức chính quy được PHP sử dụng) biên dịch từng lần lặp của một nhóm riêng biệt và giới hạn kích thước biên dịch của một mẫu, vì vậy một mẫu lặp lại một nhóm hàng nghìn lần có thể không biên dịch được ("regular expression is too large"). Một chữ ký không thể biên dịch sẽ không bao giờ khớp với bất cứ thứ gì, và PHP sẽ không cho bạn biết.
+Vì các mẫu được mã hóa thập lục phân, các chuỗi dài "bất kỳ byte nào" được viết dưới dạng các cặp ký tự bất kỳ, ví dụ, `(?:..){11060,}` cho "ít nhất 11060 byte". PCRE (công cụ biểu thức chính quy mà PHP sử dụng) biên dịch từng lần lặp của một nhóm riêng biệt và có giới hạn kích thước biên dịch của một mẫu, vì vậy một mẫu lặp lại một nhóm hàng nghìn lần có thể không biên dịch được ("regular expression is too large"). Một chữ ký không biên dịch được sẽ không bao giờ khớp với bất cứ thứ gì, và PHP sẽ không cho bạn biết.
 
-Để tránh điều này, phpMussel tự động viết lại các lần lặp như vậy khi tải các chữ ký biểu thức chính quy cho nội dung tập tin, dữ liệu đã chuẩn hóa và dữ liệu đã chuẩn hóa HTML. Các lần lặp được viết chính xác là `(?:..){N}`, `(?:..){N,}` hoặc `(?:..){N,M}` được viết lại thành các dạng tương đương biên dịch ra kích thước nhỏ hơn nhiều (ví dụ, `(?:..){11060,}` trở thành `.{22120}(?:..)*`, và `(?:..){400,500}` trở thành `.{800}(?:..){0,100}`), bất cứ khi nào N là 256 hoặc lớn hơn. Một số giới hạn được áp dụng:
+Để tránh điều này, phpMussel tự động viết lại các lần lặp như vậy khi tải các chữ ký biểu thức chính quy cho nội dung tập tin, dữ liệu đã chuẩn hóa và dữ liệu đã chuẩn hóa HTML. Các lần lặp có dạng chính xác `(?:..){N}`, `(?:..){N,}` hoặc `(?:..){N,M}` được viết lại thành các dạng tương đương biên dịch ra kích thước nhỏ hơn nhiều (ví dụ, `(?:..){11060,}` trở thành `.{22120}(?:..)*`, và `(?:..){400,500}` trở thành `.{800}(?:..){0,100}`), bất cứ khi nào N là 256 hoặc lớn hơn. Một số giới hạn được áp dụng:
 
 - Chỉ các lần lặp của chính xác `(?:..)` được viết lại, và chỉ khi 2N không vượt quá 65535 (nếu không, mẫu được giữ nguyên, và có thể vẫn không biên dịch được).
 - Chỉ phần bắt buộc của một lần lặp (N) được làm nhỏ hơn. Phần tùy chọn của một phạm vi (M trừ N) thì không, vì vậy một phạm vi cho phép vài nghìn byte tùy chọn vẫn có thể không biên dịch được.
@@ -1455,15 +1455,15 @@ Vì các mẫu được mã hóa theo hệ thập lục phân, các chuỗi dài
 ---
 
 
-### 7. <a name="SECTION7"></a>NHỮNG VẤN ĐỀ HỢP TƯƠNG TÍCH
+### 7. <a name="SECTION7"></a>NHỮNG VẤN ĐỀ TƯƠNG THÍCH
 
-#### KHẢ NĂNG TƯƠNG THÍCH PHẦN MỀM CHỐNG VI RÚT
+#### KHẢ NĂNG TƯƠNG THÍCH VỚI PHẦN MỀM CHỐNG VI-RÚT
 
-Các vấn đề tương thích giữa phpMussel và một số nhà cung cấp chống vi-rút đã được biết là đôi khi xảy ra trong quá khứ. Khi có điều kiện, tôi sẽ kiểm tra phiên bản mới nhất hiện có của mã nguồn phpMussel trên VirusTotal, và nếu phát hiện vấn đề gì, tôi sẽ ghi chú lại tại đây.
+Các vấn đề tương thích giữa phpMussel và một số nhà cung cấp phần mềm chống vi-rút đôi khi đã được biết đến trong quá khứ. Khi có thể, tôi sẽ kiểm tra phiên bản mới nhất hiện có của mã nguồn phpMussel trên VirusTotal, và nếu phát hiện vấn đề gì, tôi sẽ ghi chú lại tại đây.
 
 Khi tôi kiểm tra gần đây nhất (2026.12.26), không có vấn đề nào được báo cáo.
 
-Tôi không kiểm tra các tập tin chữ ký, tài liệu hoặc nội dung ngoại vi khác. Các tập tin chữ ký luôn gây ra một số sai tích cực khi các giải pháp chống vi-rút khác phát hiện ra chúng. Do đó tôi rất muốn giới thiệu, nếu bạn có kế hoạch cài đặt phpMussel tại một máy đã có giải pháp chống vi-rút khác, đặt tập tin chữ ký của phpMussel trong danh sách trắng của bạn.
+Tôi không kiểm tra các tập tin chữ ký, tài liệu hoặc nội dung ngoại vi khác. Các tập tin chữ ký luôn gây ra một số dương tính giả khi các giải pháp chống vi-rút khác phát hiện ra chúng. Do đó, nếu bạn có kế hoạch cài đặt phpMussel trên một máy đã có giải pháp chống vi-rút khác, tôi rất khuyên bạn nên đặt các tập tin chữ ký của phpMussel vào danh sách trắng của mình.
 
 *Xem thêm: [Biểu đồ tương thích](https://maikuolan.github.io/Compatibility-Charts/).*
 
@@ -1474,33 +1474,33 @@ Tôi không kiểm tra các tập tin chữ ký, tài liệu hoặc nội dung n
 
 - [Tần suất cập nhật chữ ký là bao nhiêu?](#user-content-SIGNATURE_UPDATE_FREQUENCY)
 - [Tôi đã gặp một vấn đề trong khi sử dụng phpMussel và tôi không biết phải làm gì về nó! Hãy giúp tôi!](#user-content-ENCOUNTERED_PROBLEM_WHAT_TO_DO)
-- [Tôi muốn sử dụng phpMussel v3 với phiên bản PHP cũ hơn 7.2.0; Bạn có thể giúp?](#user-content-MINIMUM_PHP_VERSION_V3)
+- [Tôi muốn sử dụng phpMussel v3 với phiên bản PHP cũ hơn 7.2.0; bạn có thể giúp không?](#user-content-MINIMUM_PHP_VERSION_V3)
 - [Tôi có thể sử dụng một cài đặt phpMussel để bảo vệ nhiều tên miền?](#user-content-PROTECT_MULTIPLE_DOMAINS)
-- [Tôi không muốn lãng phí thời gian bằng cách cài đặt này và đảm bảo rằng nó hoạt động với trang web của tôi; Tôi có thể trả tiền cho bạn để làm điều đó cho tôi?](#user-content-PAY_YOU_TO_DO_IT)
+- [Tôi không muốn mất thời gian cài đặt nó và đảm bảo rằng nó hoạt động với trang web của tôi; tôi có thể trả tiền cho bạn để làm việc đó cho tôi không?](#user-content-PAY_YOU_TO_DO_IT)
 - [Tôi có thể thuê bạn hay bất kỳ nhà phát triển nào của dự án này cho công việc riêng tư?](#user-content-HIRE_FOR_PRIVATE_WORK)
-- [Tôi cần sửa đổi chuyên môn, tuỳ chỉnh, vv; Bạn có thể giúp?](#user-content-SPECIALIST_MODIFICATIONS)
-- [Tôi là nhà phát triển, nhà thiết kế trang web, hay lập trình viên. Tôi có thể chấp nhận hay cung cấp các công việc liên quan đến dự án này không?](#user-content-ACCEPT_OR_OFFER_WORK)
-- [Tôi muốn đóng góp cho dự án; Tôi có thể làm được điều này?](#user-content-WANT_TO_CONTRIBUTE)
+- [Tôi cần sửa đổi chuyên biệt, tùy chỉnh, v.v.; bạn có thể giúp không?](#user-content-SPECIALIST_MODIFICATIONS)
+- [Tôi là nhà phát triển, nhà thiết kế trang web hoặc lập trình viên. Tôi có thể nhận hoặc cung cấp công việc liên quan đến dự án này không?](#user-content-ACCEPT_OR_OFFER_WORK)
+- [Tôi muốn đóng góp cho dự án; tôi có thể làm điều này không?](#user-content-WANT_TO_CONTRIBUTE)
 - [Làm thế nào để truy cập chi tiết cụ thể về các tập tin khi chúng được quét?](#user-content-SCAN_DEBUGGING)
-- [Danh sách đen – Danh sách trắng – Danh sách xám – Họ là gì, và làm cách nào để sử dụng chúng?](#user-content-BLACK_WHITE_GREY)
+- [Danh sách đen – Danh sách trắng – Danh sách xám – Chúng là gì, và làm cách nào để sử dụng chúng?](#user-content-BLACK_WHITE_GREY)
 - ["PDO DSN" là gì? Làm cách nào tôi có thể sử dụng PDO với phpMussel?](#user-content-HOW_TO_USE_PDO)
-- [Chức năng tải lên của tôi không đồng bộ (ví dụ, sử dụng ajax, ajaj, json, vv). Tôi không thấy bất kỳ thông báo hoặc cảnh báo đặc biệt nào khi tải lên bị chặn. Chuyện gì đang xảy ra vậy?](#user-content-AJAX_AJAJ_JSON)
+- [Chức năng tải lên của tôi không đồng bộ (ví dụ, sử dụng ajax, ajaj, json, v.v.). Tôi không thấy thông báo hoặc cảnh báo đặc biệt nào khi tải lên bị chặn. Chuyện gì đang xảy ra vậy?](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel có thể phát hiện EICAR không?](#user-content-DETECT_EICAR)
-- [phpMussel tự bảo vệ như thế nào khi quét tệp lưu trữ và tập tin nén?](#user-content-ARCHIVE_SAFEGUARDS)
+- [phpMussel tự bảo vệ như thế nào khi quét tập tin lưu trữ và tập tin nén?](#user-content-ARCHIVE_SAFEGUARDS)
 - [phpMussel quét những gì bên trong tài liệu PDF và tài liệu Microsoft Office?](#user-content-PDF_OLE_SCANNING)
 
 #### <a name="SIGNATURE_UPDATE_FREQUENCY"></a>Tần suất cập nhật chữ ký là bao nhiêu?
 
-Tần suất cập nhật thay đổi tùy thuộc vào các tập tin chữ ký trong câu hỏi. Nói chung là, tất cả những người bảo trì của tất cả các tập tin chữ ký cố gắng đảm bảo rằng chữ ký của họ được cập nhật càng nhiều càng tốt, nhưng bởi vì tất cả chúng ta đều có nhiều cam kết khác, cuộc sống của chúng ta bên ngoài dự án, và bởi vì không ai trong chúng ta được bồi thường tài chính (hay được thanh toán) cho các nỗ lực dự án của chúng tôi, một lịch trình cập nhật chính xác không thể được đảm bảo. Nói chung là, chữ ký được cập nhật bất cứ khi nào có đủ thời gian để cập nhật chúng. Trợ giúp luôn được đánh giá cao nếu bạn sẵn sàng cung cấp bất kỳ.
+Tần suất cập nhật thay đổi tùy thuộc vào các tập tin chữ ký đang được xét. Nói chung, tất cả những người bảo trì của tất cả các tập tin chữ ký cố gắng đảm bảo rằng chữ ký của họ được cập nhật thường xuyên nhất có thể, nhưng vì tất cả chúng ta đều có cam kết khác trong cuộc sống bên ngoài dự án, và vì không ai trong chúng ta được trả tiền cho các nỗ lực dự án của mình, không thể đảm bảo một lịch trình cập nhật chính xác. Nói chung, chữ ký được cập nhật bất cứ khi nào có đủ thời gian để cập nhật chúng. Sự trợ giúp luôn được đánh giá cao nếu bạn sẵn sàng cung cấp.
 
 #### <a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>Tôi đã gặp một vấn đề trong khi sử dụng phpMussel và tôi không biết phải làm gì về nó! Hãy giúp tôi!
 
-- Bạn đang sử dụng phiên bản mới nhất của phần mềm? Bạn đang sử dụng phiên bản mới nhất của tập tin chữ ký của bạn? Nếu câu trả lời cho một trong hai những câu hỏi này là không, cố gắng cập nhật mọi thứ đầu tiên, và kiểm tra nếu vấn đề vẫn còn. Nếu nó vẫn còn, tiếp tục đọc.
-- Bạn đã kiểm tra tất cả các tài liệu chưa? Nếu không, xin hãy làm như vậy. Nếu vấn đề không thể giải quyết bằng cách sử dụng tài liệu, hãy tiếp tục đọc.
-- Bạn đã kiểm tra các **[trang issues](https://github.com/phpMussel/phpMussel/issues)** chưa, để xem nếu vấn đề đã được đề cập trước đó? Nếu nó đã được đề cập trước đó, kiểm tra nếu có bất kỳ đề xuất, ý tưởng, hay giải pháp đã được cung cấp, và làm theo như là cần thiết để cố gắng giải quyết vấn đề.
-- Nếu vấn đề vẫn còn, vui lòng hãy tìm sự giúp đỡ về nó bằng cách tạo ra một issue mới trên trang issues.
+- Bạn đang sử dụng phiên bản mới nhất của phần mềm? Bạn đang sử dụng phiên bản mới nhất của các tập tin chữ ký? Nếu câu trả lời cho một trong hai câu hỏi này là không, trước tiên hãy cố gắng cập nhật mọi thứ, và kiểm tra xem vấn đề có còn không. Nếu vấn đề vẫn còn, hãy tiếp tục đọc.
+- Bạn đã kiểm tra tất cả tài liệu chưa? Nếu chưa, xin hãy làm như vậy. Nếu vấn đề không thể giải quyết bằng tài liệu, hãy tiếp tục đọc.
+- Bạn đã kiểm tra **[trang issues](https://github.com/phpMussel/phpMussel/issues)** chưa, để xem vấn đề đã được đề cập trước đó hay chưa? Nếu đã được đề cập trước đó, hãy kiểm tra xem có đề xuất, ý tưởng hoặc giải pháp nào được đưa ra không, và làm theo nếu cần để cố gắng giải quyết vấn đề.
+- Nếu vấn đề vẫn còn, vui lòng tìm sự giúp đỡ bằng cách tạo một issue mới trên trang issues.
 
-#### <a name="MINIMUM_PHP_VERSION_V3"></a>Tôi muốn sử dụng phpMussel v3 với phiên bản PHP cũ hơn 7.2.0; Bạn có thể giúp?
+#### <a name="MINIMUM_PHP_VERSION_V3"></a>Tôi muốn sử dụng phpMussel v3 với phiên bản PHP cũ hơn 7.2.0; bạn có thể giúp không?
 
 Không. PHP≥7.2 là yêu cầu tối thiểu đối với phpMussel v3.
 
@@ -1508,33 +1508,33 @@ Không. PHP≥7.2 là yêu cầu tối thiểu đối với phpMussel v3.
 
 #### <a name="PROTECT_MULTIPLE_DOMAINS"></a>Tôi có thể sử dụng một cài đặt phpMussel để bảo vệ nhiều tên miền?
 
-Vâng.
+Có.
 
-#### <a name="PAY_YOU_TO_DO_IT"></a>Tôi không muốn lãng phí thời gian bằng cách cài đặt này và đảm bảo rằng nó hoạt động với trang web của tôi; Tôi có thể trả tiền cho bạn để làm điều đó cho tôi?
+#### <a name="PAY_YOU_TO_DO_IT"></a>Tôi không muốn mất thời gian cài đặt nó và đảm bảo rằng nó hoạt động với trang web của tôi; tôi có thể trả tiền cho bạn để làm việc đó cho tôi không?
 
-Có lẽ. Điều này được xem xét theo từng trường hợp cụ thể. Cho chúng tôi biết những gì bạn cần, những gì bạn đang cung cấp, và chúng tôi sẽ cho bạn biết liệu chúng tôi có thể giúp đỡ hay không.
+Có lẽ. Điều này được xem xét theo từng trường hợp cụ thể. Hãy cho chúng tôi biết bạn cần gì, bạn đề nghị gì, và chúng tôi sẽ cho bạn biết liệu chúng tôi có thể giúp hay không.
 
 #### <a name="HIRE_FOR_PRIVATE_WORK"></a>Tôi có thể thuê bạn hay bất kỳ nhà phát triển nào của dự án này cho công việc riêng tư?
 
 *Xem ở trên.*
 
-#### <a name="SPECIALIST_MODIFICATIONS"></a>Tôi cần sửa đổi chuyên môn, tuỳ chỉnh, vv; Bạn có thể giúp?
+#### <a name="SPECIALIST_MODIFICATIONS"></a>Tôi cần sửa đổi chuyên biệt, tùy chỉnh, v.v.; bạn có thể giúp không?
 
 *Xem ở trên.*
 
-#### <a name="ACCEPT_OR_OFFER_WORK"></a>Tôi là nhà phát triển, nhà thiết kế trang web, hay lập trình viên. Tôi có thể chấp nhận hay cung cấp các công việc liên quan đến dự án này không?
+#### <a name="ACCEPT_OR_OFFER_WORK"></a>Tôi là nhà phát triển, nhà thiết kế trang web hoặc lập trình viên. Tôi có thể nhận hoặc cung cấp công việc liên quan đến dự án này không?
 
-Vâng. Giấy phép của chúng tôi không cấm điều này.
+Có. Giấy phép của chúng tôi không cấm điều này.
 
-#### <a name="WANT_TO_CONTRIBUTE"></a>Tôi muốn đóng góp cho dự án; Tôi có thể làm được điều này?
+#### <a name="WANT_TO_CONTRIBUTE"></a>Tôi muốn đóng góp cho dự án; tôi có thể làm điều này không?
 
-Vâng. Đóng góp cho dự án rất được hoan nghênh. Vui lòng xem "CONTRIBUTING.md" để biết thêm thông tin.
+Có. Đóng góp cho dự án rất được hoan nghênh. Vui lòng xem "CONTRIBUTING.md" để biết thêm thông tin.
 
 #### <a name="SCAN_DEBUGGING"></a>Làm thế nào để truy cập chi tiết cụ thể về các tập tin khi chúng được quét?
 
-Bạn có thể truy cập chi tiết cụ thể về các tập tin khi chúng được quét bằng cách gán một mảng để sử dụng cho mục đích này trước khi hướng dẫn phpMussel để quét chúng.
+Bạn có thể truy cập chi tiết cụ thể về các tập tin khi chúng được quét bằng cách gán một mảng để sử dụng cho mục đích này trước khi yêu cầu phpMussel quét chúng.
 
-Trong ví dụ dưới đây, `$Foo` được gán cho mục đích này. Sau khi quét `/đường/dẫn/tập/tin/...`, thông tin chi tiết về các tập tin chứa bởi `/đường/dẫn/tập/tin/...` sẽ được chứa bởi `$Foo`.
+Trong ví dụ dưới đây, `$Foo` được gán cho mục đích này. Sau khi quét `/đường/dẫn/tập/tin/...`, thông tin chi tiết về các tập tin chứa trong `/đường/dẫn/tập/tin/...` sẽ được chứa trong `$Foo`.
 
 ```PHP
 <?php
@@ -1548,7 +1548,7 @@ $Results = $Scanner->scan('/đường/dẫn/tập/tin/...');
 var_dump($Foo);
 ```
 
-Mảng này là đa chiều. Các phần tử đại diện cho các tập tin được quét và các phần tử con đại diện cho các chi tiết về các tập tin này. Các phần tử con này như sau:
+Mảng này là đa chiều. Các phần tử đại diện cho các tập tin được quét và các phần tử con đại diện cho chi tiết về các tập tin này. Các phần tử con này như sau:
 
 - Filename (`string`)
 - FromCache (`bool`)
@@ -1584,45 +1584,45 @@ Mảng này là đa chiều. Các phần tử đại diện cho các tập tin �
 - Results (`int`)
 - Output (`string`)
 
-*† - Không được cung cấp với kết quả lưu trữ (chỉ cung cấp cho các kết quả quét mới).*
+*† - Không được cung cấp cho kết quả được lưu trong bộ nhớ đệm (chỉ cung cấp cho kết quả quét mới).*
 
-*‡ - Chỉ cung cấp khi quét tập tin PE.*
+*‡ - Chỉ được cung cấp khi quét tập tin PE.*
 
-Nếu bạn muốn, mảng này có thể bị phá hủy bằng cách sử dụng sau:
+Nếu bạn muốn, bạn có thể hủy mảng này bằng cách sử dụng:
 
 ```PHP
 $Scanner->destroyScanDebugArray($Foo);
 ```
 
-#### <a name="BLACK_WHITE_GREY"></a>Danh sách đen – Danh sách trắng – Danh sách xám – Họ là gì, và làm cách nào để sử dụng chúng?
+#### <a name="BLACK_WHITE_GREY"></a>Danh sách đen – Danh sách trắng – Danh sách xám – Chúng là gì, và làm cách nào để sử dụng chúng?
 
-Các thuật ngữ mang ý nghĩa khác nhau trong các ngữ cảnh khác nhau. Trong phpMussel, có ba ngữ cảnh mà các thuật ngữ này được sử dụng: Đáp ứng kích thước tập tin, đáp ứng loại tập tin, và danh sách xám cho chữ ký.
+Các thuật ngữ này mang ý nghĩa khác nhau trong các ngữ cảnh khác nhau. Trong phpMussel, có ba ngữ cảnh mà các thuật ngữ này được sử dụng: phản hồi kích thước tập tin, phản hồi loại tập tin, và danh sách xám chữ ký.
 
-Để đạt được một kết quả mong muốn với chi phí tối thiểu để xử lý, có một số điều đơn giản mà phpMussel có thể kiểm tra trước khi thực sự quét các tập tin, chẳng hạn như các kích thước, các tên, và các phần mở rộng của tập tin. Ví dụ; Nếu một tập tin quá lớn, hay nếu phần mở rộng của tập tin đó cho biết loại tập tin mà chúng tôi không muốn cho phép trên các trang web của chúng tôi, chúng tôi có thể đánh dấu tập tin ngay lập tức, và không cần quét nó.
+Để đạt được kết quả mong muốn với chi phí xử lý tối thiểu, có một số điều đơn giản mà phpMussel có thể kiểm tra trước khi thực sự quét các tập tin, chẳng hạn như kích thước, tên và phần mở rộng của tập tin. Ví dụ, nếu một tập tin quá lớn, hoặc nếu phần mở rộng của tập tin cho biết loại tập tin mà chúng tôi không muốn cho phép trên các trang web của mình, chúng tôi có thể gắn cờ tập tin ngay lập tức mà không cần quét nó.
 
-Đáp ứng kích thước tập tin là cách mà phpMussel đáp ứng khi tập tin vượt quá giới hạn được chỉ định. Mặc dù không có danh sách thực tế, một tập tin có thể được xem là có hiệu quả trong danh sách đen, danh sách trắng hoặc danh sách xám, dựa trên kích thước của tập tin. Hai chỉ thị cấu hình khác biệt tồn tại để chỉ định một giới hạn và đáp ứng mong muốn tương ứng.
+Phản hồi kích thước tập tin là cách phpMussel phản hồi khi tập tin vượt quá giới hạn được chỉ định. Mặc dù không có danh sách thực tế, một tập tin có thể được xem là có hiệu lực nằm trong danh sách đen, danh sách trắng hoặc danh sách xám, dựa trên kích thước của tập tin. Có hai chỉ thị cấu hình khác nhau để chỉ định giới hạn và phản hồi mong muốn tương ứng.
 
-Đáp ứng loại tập tin là cách mà phpMussel đáp ứng với phần mở rộng của tập tin. Có ba chỉ thị cấu hình khác biệt tồn tại để chỉ định các phần mở rộng nào sẽ nằm trong danh sách đen, danh sách trắng hoặc danh sách xám. Một tập tin có thể được xem xét có hiệu quả trên danh sách đen, danh sách trắng hoặc danh sách xám nếu phần mở rộng của nó khớp với bất kỳ phần mở rộng được chỉ định tương ứng.
+Phản hồi loại tập tin là cách phpMussel phản hồi với phần mở rộng của tập tin. Có ba chỉ thị cấu hình khác nhau để chỉ định các phần mở rộng nào thuộc danh sách đen, danh sách trắng hoặc danh sách xám. Một tập tin có thể được xem xét tương ứng với danh sách đen, danh sách trắng hoặc danh sách xám nếu phần mở rộng của nó khớp với bất kỳ phần mở rộng được chỉ định tương ứng.
 
-Trong hai ngữ cảnh này, nằm trong danh sách trắng có nghĩa là không được quét hoặc gắn cờ; nằm trong danh sách đen có nghĩa là nó phải được gắn cờ (và do đó không cần phải quét nó); và nằm trong danh sách xám có nghĩa là phân tích thêm là cần thiết để xác định xem chúng ta nên gắn cờ nó (và như vậy, nó nên được quét).
+Trong hai ngữ cảnh này, nằm trong danh sách trắng có nghĩa là không được quét hoặc gắn cờ; nằm trong danh sách đen có nghĩa là nó phải được gắn cờ (và do đó không cần quét); và nằm trong danh sách xám có nghĩa là cần phân tích thêm để xác định xem chúng ta có nên gắn cờ nó hay không (và do đó, nó nên được quét).
 
-Danh sách xám cho chữ ký là một danh sách các chữ ký mà về cơ bản sẽ được bỏ qua (điều này đã được đề cập trước đó trong tài liệu). Khi một chữ ký trên danh sách xám được kích hoạt, phpMussel tiếp tục làm việc thông qua các chữ ký của nó và không có hành động cụ thể liên quan đến chữ ký trên danh sách xám. Không có danh sách đen chữ ký, bởi vì hành vi ngụ ý là hành vi bình thường cho chữ ký kích hoạt, và không có danh sách trắng chữ ký, bởi vì hành vi ngụ ý sẽ không thực sự có ý nghĩa trong việc xem xét như thế nào phpMussel hoạt động bình thường và những điều đã có thể đã làm.
+Danh sách xám chữ ký là một danh sách các chữ ký về cơ bản sẽ được bỏ qua (điều này đã được đề cập trước đó trong tài liệu). Khi một chữ ký trong danh sách xám được kích hoạt, phpMussel tiếp tục xử lý các chữ ký của nó và không thực hiện hành động cụ thể nào liên quan đến chữ ký trong danh sách xám. Không có danh sách đen chữ ký, bởi vì hành vi ngụ ý là hành vi bình thường đối với chữ ký được kích hoạt, và không có danh sách trắng chữ ký, bởi vì hành vi ngụ ý sẽ không thực sự có ý nghĩa khi xem xét cách phpMussel hoạt động bình thường và những gì nó đã có thể làm.
 
-Danh sách xám chữ ký rất hữu ích nếu bạn cần giải quyết các vấn đề gây ra bởi một chữ ký cụ thể mà không cần vô hiệu hoặc gỡ cài đặt toàn bộ tập tin chữ ký.
+Danh sách xám chữ ký rất hữu ích nếu bạn cần giải quyết các vấn đề gây ra bởi một chữ ký cụ thể mà không cần vô hiệu hóa hoặc gỡ cài đặt toàn bộ tập tin chữ ký.
 
 #### <a name="HOW_TO_USE_PDO"></a>"PDO DSN" là gì? Làm cách nào tôi có thể sử dụng PDO với phpMussel?
 
-"PDO" là từ viết tắt của "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)" (đối tượng dữ liệu PHP). Nó cung cấp một giao diện cho PHP để có thể kết nối với một số hệ thống cơ sở dữ liệu thường được sử dụng bởi các ứng dụng PHP khác nhau.
+"PDO" là từ viết tắt của "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)" (đối tượng dữ liệu PHP). Nó cung cấp một giao diện cho PHP để kết nối với một số hệ thống cơ sở dữ liệu thường được sử dụng bởi các ứng dụng PHP khác nhau.
 
-"DSN" là từ viết tắt của "[data source name](https://en.wikipedia.org/wiki/Data_source_name)" (tên nguồn dữ liệu). "PDO DSN" mô tả với PDO cách nó sẽ kết nối với cơ sở dữ liệu.
+"DSN" là từ viết tắt của "[data source name](https://en.wikipedia.org/wiki/Data_source_name)" (tên nguồn dữ liệu). "PDO DSN" cho PDO biết cách kết nối với cơ sở dữ liệu.
 
-phpMussel cung cấp tùy chọn để sử dụng PDO cho mục đích bộ nhớ cache. Để điều này hoạt động chính xác, bạn sẽ cần định cấu hình phpMussel phù hợp, do đó cho phép PDO, tạo cơ sở dữ liệu mới cho phpMussel để sử dụng (nếu bạn chưa có cơ sở dữ liệu cho phpMussel để sử dụng), và tạo một bảng mới trong cơ sở dữ liệu của bạn theo cấu trúc được mô tả dưới đây.
+phpMussel cung cấp tùy chọn sử dụng PDO cho bộ nhớ cache. Để tính năng này hoạt động đúng, bạn cần cấu hình phpMussel cho phù hợp, do đó cho phép PDO, tạo một cơ sở dữ liệu mới cho phpMussel sử dụng (nếu bạn chưa có cơ sở dữ liệu cho phpMussel sử dụng), và tạo một bảng mới trong cơ sở dữ liệu của bạn theo cấu trúc được mô tả dưới đây.
 
-Khi kết nối cơ sở dữ liệu thành công, nhưng bảng cần thiết không tồn tại, nó sẽ cố gắng tạo nó tự động. Tuy nhiên, hành vi này đã không được thử nghiệm rộng rãi và thành công không thể được đảm bảo.
+Khi kết nối cơ sở dữ liệu thành công nhưng bảng cần thiết không tồn tại, nó sẽ cố gắng tự động tạo bảng đó. Tuy nhiên, hành vi này chưa được thử nghiệm rộng rãi và không thể đảm bảo thành công.
 
-Tất nhiên, điều này chỉ áp dụng nếu bạn thực sự muốn phpMussel sử dụng PDO. Nếu bạn đủ hạnh phúc cho phpMussel để sử dụng bộ đệm ẩn phẳng (theo cấu hình mặc định của nó) hoặc bất kỳ tùy chọn bộ nhớ cache nào khác được cung cấp, bạn sẽ không cần phải lo lắng về việc thiết lập cơ sở dữ liệu, bảng, vv.
+Tất nhiên, điều này chỉ áp dụng nếu bạn thực sự muốn phpMussel sử dụng PDO. Nếu bạn hài lòng để phpMussel sử dụng bộ nhớ cache dạng tệp phẳng (theo cấu hình mặc định) hoặc bất kỳ tùy chọn bộ nhớ cache nào khác được cung cấp, bạn không cần lo lắng về việc thiết lập cơ sở dữ liệu, bảng, v.v.
 
-Cấu trúc được mô tả dưới đây sử dụng "phpmussel" làm tên cơ sở dữ liệu của nó, nhưng bạn có thể sử dụng bất kỳ tên nào bạn muốn cho cơ sở dữ liệu của mình, miễn là cùng tên đó được sao chép trong cấu hình DSN của bạn.
+Cấu trúc được mô tả dưới đây sử dụng "phpmussel" làm tên cơ sở dữ liệu, nhưng bạn có thể sử dụng bất kỳ tên nào bạn muốn cho cơ sở dữ liệu của mình, miễn là tên đó được sao chép trong cấu hình DSN của bạn.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1705,7 +1705,7 @@ Tùy thuộc vào trình điều khiển cơ sở dữ liệu nào được sử
 │ │            ╔═════╗
 │ └─oci:dbname=example
 │              ╚╤════╝
-│               ├Can refer to the specific catalogued database.
+│               ├Có thể tham chiếu đến cơ sở dữ liệu danh mục cụ thể.
 │               │
 │               ├Có thể kết nối với một máy chủ và số cổng.
 │               │
@@ -1750,50 +1750,50 @@ Tùy thuộc vào trình điều khiển cơ sở dữ liệu nào được sử
                    └Máy chủ để kết nối với để tìm cơ sở dữ liệu.
 ```
 
-Nếu bạn không chắc chắn về việc sử dụng cái gì cho một phần cụ thể trong DSN của mình, hãy thử xem trước tiên xem nó có hoạt động như cũ không mà không thay đổi gì.
+Nếu bạn không chắc nên dùng gì cho một phần cụ thể trong DSN của mình, trước tiên hãy thử giữ nguyên không thay đổi gì và xem nó có hoạt động không.
 
 Lưu ý rằng `pdo_username` và `pdo_password` phải giống với tên người dùng và mật khẩu bạn đã chọn cho cơ sở dữ liệu của mình.
 
-#### <a name="AJAX_AJAJ_JSON"></a>Chức năng tải lên của tôi không đồng bộ (ví dụ, sử dụng ajax, ajaj, json, vv). Tôi không thấy bất kỳ thông báo hoặc cảnh báo đặc biệt nào khi tải lên bị chặn. Chuyện gì đang xảy ra vậy?
+#### <a name="AJAX_AJAJ_JSON"></a>Chức năng tải lên của tôi không đồng bộ (ví dụ, sử dụng ajax, ajaj, json, v.v.). Tôi không thấy thông báo hoặc cảnh báo đặc biệt nào khi tải lên bị chặn. Chuyện gì đang xảy ra vậy?
 
-Điều này là bình thường. Trang "sự tải lên đã bị từ chối" tiêu chuẩn của phpMussel được phục vụ dưới dạng HTML. Nó phải đủ cho các yêu cầu đồng bộ điển hình, nhưng có lẽ sẽ không đủ nếu chức năng tải lên của bạn đang mong đợi điều gì khác. Nếu chức năng tải lên của bạn không đồng bộ hoặc mong muốn trạng thái tải lên được cung cấp không đồng bộ, có một số điều bạn có thể thử làm để phpMussel phục vụ nhu cầu về chức năng tải lên của bạn.
+Điều này là bình thường. Trang "Tải lên bị từ chối" tiêu chuẩn của phpMussel được phục vụ dưới dạng HTML, đủ cho các yêu cầu đồng bộ điển hình, nhưng có lẽ sẽ không đủ nếu chức năng tải lên của bạn mong đợi điều gì khác. Nếu chức năng tải lên của bạn không đồng bộ, hoặc mong đợi trạng thái tải lên được cung cấp không đồng bộ, có một số điều bạn có thể thử để phpMussel đáp ứng nhu cầu của chức năng tải lên.
 
-1. Tạo một mẫu đầu ra tùy chỉnh để phục vụ một cái gì đó ngoài HTML.
-2. Tạo một plugin tùy chỉnh để hoàn toàn bỏ qua trang "sự tải lên đã bị từ chối" tiêu chuẩn và yêu cầu trình xử lý tải lên làm một cái gì đó khác khi tải lên bị chặn (có một số hook plugin được cung cấp bởi trình xử lý tải lên có thể hữu ích cho việc này).
+1. Tạo một mẫu đầu ra tùy chỉnh để phục vụ một cái gì đó khác với HTML.
+2. Tạo một plugin tùy chỉnh để bỏ qua hoàn toàn trang "Tải lên bị từ chối" tiêu chuẩn và khiến trình xử lý tải lên làm việc khác khi tải lên bị chặn (trình xử lý tải lên cung cấp một số hook plugin có thể hữu ích cho việc này).
 3. Vô hiệu hóa hoàn toàn trình xử lý tải lên và thay vào đó chỉ gọi API phpMussel từ bên trong chức năng tải lên của bạn.
 
 #### <a name="DETECT_EICAR"></a>phpMussel có thể phát hiện EICAR không?
 
-Vâng. Chữ ký để phát hiện EICAR được bao gồm trong "tập tin chữ ký biểu thức chính quy chuẩn phpMussel" (`phpmussel_regex.db`). Miễn là tập tin chữ ký đó được cài đặt và kích hoạt, phpMussel sẽ có thể phát hiện EICAR. Vì cơ sở dữ liệu ClamAV cũng bao gồm nhiều chữ ký đặc biệt để phát hiện EICAR, ClamAV có thể dễ dàng phát hiện EICAR, nhưng vì phpMussel chỉ sử dụng một tập hợp con nhỏ hơn trong tổng số chữ ký do ClamAV cung cấp, có thể bản thân chúng sẽ không đủ để phpMussel phát hiện ra EICAR. Khả năng phát hiện nó cũng có thể phụ thuộc vào cấu hình chính xác của bạn.
+Có. Chữ ký để phát hiện EICAR được bao gồm trong "tập tin chữ ký biểu thức chính quy chuẩn của phpMussel" (`phpmussel_regex.db`). Miễn là tập tin chữ ký đó được cài đặt và kích hoạt, phpMussel sẽ có thể phát hiện EICAR. Vì cơ sở dữ liệu ClamAV cũng bao gồm nhiều chữ ký đặc biệt để phát hiện EICAR, ClamAV có thể dễ dàng phát hiện EICAR, nhưng vì phpMussel chỉ sử dụng một tập hợp con nhỏ hơn trong tổng số chữ ký do ClamAV cung cấp, bản thân chúng có thể không đủ để phpMussel phát hiện EICAR. Khả năng phát hiện EICAR cũng có thể phụ thuộc vào cấu hình chính xác của bạn.
 
-#### <a name="ARCHIVE_SAFEGUARDS"></a>phpMussel tự bảo vệ như thế nào khi quét tệp lưu trữ và tập tin nén?
+#### <a name="ARCHIVE_SAFEGUARDS"></a>phpMussel tự bảo vệ như thế nào khi quét tập tin lưu trữ và tập tin nén?
 
-Tệp lưu trữ và tập tin nén có thể được dùng để giấu nội dung độc hại, và cũng có thể được dùng để tấn công chính máy quét (ví dụ, bằng một tập tin rất nhỏ phình ra thành một lượng dữ liệu khổng lồ, bằng các tệp lưu trữ lồng trong tệp lưu trữ đến độ sâu vô lý, hoặc bằng một tệp lưu trữ chứa bản sao của chính nó). phpMussel áp dụng một số biện pháp bảo vệ chống lại điều này:
+Tập tin lưu trữ và tập tin nén có thể được dùng để che giấu nội dung độc hại, và cũng có thể được dùng để tấn công chính máy quét (ví dụ, bằng một tập tin rất nhỏ phình ra thành một lượng dữ liệu khổng lồ, bằng các tập tin lưu trữ lồng trong tập tin lưu trữ đến độ sâu quá mức, hoặc bằng một tập tin lưu trữ chứa bản sao của chính nó). phpMussel áp dụng một số biện pháp bảo vệ chống lại điều này:
 
-- **Độ sâu đệ quy:** Tệp lưu trữ nằm trong tệp lưu trữ chỉ được quét đến độ sâu được chỉ định bởi `max_recursion` (mặc định là 3). Bất cứ thứ gì lồng sâu hơn được phát hiện là "Recursion depth limit exceeded".
-- **Quine:** Trong ngữ cảnh tệp lưu trữ, "quine" là một tệp lưu trữ hoặc tập tin nén chứa bản sao chính xác của chính nó (hoặc của bất kỳ tệp lưu trữ nào chứa nó), điều này sẽ khiến một máy quét giải nén tệp lưu trữ một cách đệ quy chạy cho đến khi cạn kiệt tài nguyên. Những thứ này được phát hiện là "Quine", và không được giải nén thêm.
+- **Độ sâu đệ quy:** Tập tin lưu trữ nằm trong tập tin lưu trữ chỉ được quét đến độ sâu được chỉ định bởi `max_recursion` (mặc định là 3). Bất cứ thứ gì lồng sâu hơn được phát hiện là "Recursion depth limit exceeded".
+- **Quine:** Trong ngữ cảnh tập tin lưu trữ, "quine" là một tập tin lưu trữ hoặc tập tin nén chứa bản sao chính xác của chính nó (hoặc của bất kỳ tập tin lưu trữ nào chứa nó), điều này sẽ khiến một máy quét giải nén các tập tin lưu trữ một cách đệ quy chạy cho đến khi cạn kiệt tài nguyên. Những thứ này được phát hiện là "Quine", và không được giải nén thêm.
 - **Giới hạn kích thước:** Các chỉ thị `max_decompressed_entry_size` và `max_decompressed_total_size` giới hạn mức độ lớn mà nội dung đã giải nén có thể đạt tới. Nội dung vượt quá giới hạn bị cắt (những gì trong giới hạn vẫn được quét), và lần quét được đánh dấu là một phần (xem [API của máy quét](#user-content-SECTION3)). Các giới hạn được giảm tự động khi PHP có ít bộ nhớ khả dụng.
-- **Số lượng tập tin:** Chỉ thị `max_files_in_archives` giới hạn số lượng tập tin sẽ được quét từ bên trong một tệp lưu trữ (mặc định là không giới hạn).
+- **Số lượng tập tin:** Chỉ thị `max_files_in_archives` giới hạn số lượng tập tin sẽ được quét từ bên trong một tập tin lưu trữ (mặc định là không giới hạn).
 - **Lớp và thời gian:** Dữ liệu nén bên trong dữ liệu nén (ví dụ, một tập tin GZ chứa một tập tin BZ chứa...) được giải nén đến tối đa 16 lớp, và việc giải nén tập tin nén phải tuân theo ngân sách thời gian (một phần ba `max_execution_time` của PHP khi PHP giới hạn thời gian thực thi, nếu không thì 30 giây).
-- **Mã hóa:** Vì nội dung của tệp lưu trữ được mã hóa (và của các vùng chứa được mã hóa khác, như tài liệu PDF và tài liệu Microsoft Office được bảo vệ bằng mật khẩu) không thể được quét, chỉ thị `block_encrypted_archives` có thể được dùng để chặn chúng.
+- **Mã hóa:** Vì nội dung của tập tin lưu trữ được mã hóa (và của các vùng chứa được mã hóa khác, như tài liệu PDF và tài liệu Microsoft Office được bảo vệ bằng mật khẩu) không thể được quét, chỉ thị `block_encrypted_archives` có thể được dùng để chặn chúng.
 
-Hầu hết các định dạng được giải nén bởi mã riêng của phpMussel, nhưng một số phụ thuộc vào tiện ích mở rộng của PHP (ZIP phụ thuộc `zip`, RAR phụ thuộc `rar`, LZF phụ thuộc `lzf` và BZ phụ thuộc `bz2`; một số định dạng dùng `zlib` cho nội dung nén deflate). Khi thiếu tiện ích mở rộng, bất cứ thứ gì phụ thuộc vào nó không thể được giải nén.
+Hầu hết các định dạng được giải nén bởi mã riêng của phpMussel, nhưng một số phụ thuộc vào phần mở rộng của PHP (ZIP phụ thuộc `zip`, RAR phụ thuộc `rar`, LZF phụ thuộc `lzf` và BZ phụ thuộc `bz2`; một số định dạng dùng `zlib` cho nội dung nén deflate). Khi thiếu phần mở rộng, bất cứ thứ gì phụ thuộc vào nó không thể được giải nén.
 
 #### <a name="PDF_OLE_SCANNING"></a>phpMussel quét những gì bên trong tài liệu PDF và tài liệu Microsoft Office?
 
-Mỗi tập tin trước tiên được quét toàn bộ. Điều đó đủ cho nội dung được lưu trữ nguyên trạng, nhưng không đủ cho nội dung được lưu trữ ở dạng đã biến đổi (chẳng hạn như đã nén), mà các chữ ký không thể nhìn thấy nếu không giải mã trước. Đối với tài liệu PDF và tệp hợp nhất OLE (định dạng nhị phân được các tài liệu Microsoft Office cũ như DOC, XLS và PPT sử dụng, và được các phần macro `vbaProject.bin` bên trong tài liệu Office hiện đại sử dụng), phpMussel do đó giải mã nội dung đó và cũng quét nó, xử lý nó gần giống như cách nó xử lý nội dung của một tệp lưu trữ:
+Mỗi tập tin trước tiên được quét toàn bộ. Điều đó đủ cho nội dung được lưu trữ nguyên trạng, nhưng không đủ cho nội dung được lưu trữ ở dạng đã biến đổi (chẳng hạn như đã nén), mà các chữ ký không thể thấy nếu không giải mã trước. Đối với tài liệu PDF và tập tin hợp nhất OLE (định dạng nhị phân được các tài liệu Microsoft Office cũ như DOC, XLS và PPT sử dụng, và được các phần macro `vbaProject.bin` bên trong tài liệu Office hiện đại sử dụng), phpMussel do đó giải mã nội dung đó và cũng quét nó, xử lý nó gần giống như cách nó xử lý nội dung của một tập tin lưu trữ:
 
 - **Tài liệu PDF:**
-  - Tập tin nhúng (được quét dưới tên thật của chúng, và nếu bản thân chúng là tệp lưu trữ hoặc tài liệu, được quét tiếp theo lượt).
+  - Tập tin nhúng (được quét dưới tên thật của chúng, và nếu bản thân chúng là tập tin lưu trữ hoặc tài liệu, được quét tiếp theo lượt).
   - JavaScript.
   - Nội dung đã giải mã của các luồng đối tượng, vì nếu không, nén sẽ che giấu những thứ như hành động khởi chạy và mở khỏi các chữ ký.
   - Dữ liệu tham chiếu chéo của tài liệu không được tin cậy (nó thường bị hỏng hoặc bị làm giả trong các tập tin độc hại). Thay vào đó, mọi đối tượng được tìm thấy trong tập tin đều được xem xét, bao gồm cả các bản sửa đổi bị thay thế còn sót lại từ các cập nhật tăng dần.
-- **Tệp hợp nhất OLE:**
+- **Tập tin hợp nhất OLE:**
   - Mã nguồn macro VBA (được lưu trữ ở dạng nén, và được giải nén để quét).
   - Các đối tượng được nhúng trong tài liệu (ví dụ, tập tin được nhúng trong tài liệu Word hoặc Excel, và các đối tượng được nhúng của bài trình bày PowerPoint), lần lượt được quét, bao gồm cả bất kỳ macro nào bên trong chúng.
-  - Tài liệu Office hiện đại (DOCX, XLSX, PPTX và vân vân) và tập tin OpenDocument là tệp lưu trữ ZIP, và được quét như vậy, bao gồm cả bất kỳ phần macro nào bên trong chúng.
+  - Tài liệu Office hiện đại (DOCX, XLSX, PPTX và v.v.) và tập tin OpenDocument là tập tin lưu trữ ZIP, và được quét như vậy, bao gồm cả bất kỳ phần macro nào bên trong chúng.
 
-Các giới hạn tương tự được áp dụng như đối với tệp lưu trữ: các chỉ thị `max_decompressed_entry_size` và `max_decompressed_total_size` giới hạn lượng nội dung được giải mã (nội dung vượt quá giới hạn bị cắt, và lần quét được đánh dấu là một phần), số lượng mục được đưa ra từ một tài liệu PDF bị giới hạn, và tài liệu PDF và tài liệu Office được mã hóa bị chặn khi `block_encrypted_archives` được bật (nếu không, lần quét được đánh dấu là một phần, vì nội dung được mã hóa không thể được quét). Xem [API của máy quét](#user-content-SECTION3) để biết cách quét một phần được báo cáo.
+Các giới hạn tương tự được áp dụng như đối với tập tin lưu trữ: các chỉ thị `max_decompressed_entry_size` và `max_decompressed_total_size` giới hạn lượng nội dung được giải mã (nội dung vượt quá giới hạn bị cắt, và lần quét được đánh dấu là một phần), số lượng mục được đưa ra từ một tài liệu PDF bị giới hạn, và tài liệu PDF và tài liệu Office được mã hóa bị chặn khi `block_encrypted_archives` được bật (nếu không, lần quét được đánh dấu là một phần, vì nội dung được mã hóa không thể được quét). Xem [API của máy quét](#user-content-SECTION3) để biết cách quét một phần được báo cáo.
 
 ---
 
@@ -1802,34 +1802,34 @@ Các giới hạn tương tự được áp dụng như đối với tệp lưu 
 
 #### 9.0 PHẦN MỞ ĐẦU
 
-Phần tài liệu này nhằm mô tả các cân nhắc pháp lý có thể có về việc sử dụng và thực hiện của gói, và cung cấp một số thông tin liên quan cơ bản. Điều này có thể quan trọng đối với một số người dùng như một phương tiện để đảm bảo tuân thủ mọi yêu cầu pháp lý có thể tồn tại ở các quốc gia mà họ hoạt động, và một số người dùng có thể cần phải điều chỉnh chính sách trang web của họ theo thông tin này.
+Phần tài liệu này nhằm mô tả các cân nhắc pháp lý có thể có về việc sử dụng và triển khai gói, và cung cấp một số thông tin liên quan cơ bản. Điều này có thể quan trọng đối với một số người dùng như một phương tiện để đảm bảo tuân thủ mọi yêu cầu pháp lý có thể tồn tại ở các quốc gia mà họ hoạt động, và một số người dùng có thể cần điều chỉnh chính sách trang web của họ theo thông tin này.
 
-Đầu tiên và quan trọng nhất, xin vui lòng nhận ra rằng tôi (tác giả gói) không phải là luật sư, cũng không phải là một chuyên gia pháp lý đủ điều kiện. Do đó, tôi không đủ tư cách pháp lý để cung cấp tư vấn pháp lý. Ngoài ra, trong một số trường hợp, yêu cầu pháp lý chính xác có thể khác nhau giữa các quốc gia và khu vực pháp lý khác nhau, và các yêu cầu pháp lý khác nhau đôi khi có thể xung đột (chẳng hạn như, ví dụ, trong trường hợp các quốc gia mà ủng hộ [quyền riêng tư](https://vi.wikipedia.org/wiki/Quy%E1%BB%81n_%C4%91%C6%B0%E1%BB%A3c_b%E1%BA%A3o_v%E1%BB%87_%C4%91%E1%BB%9Di_t%C6%B0) và quyền bị lãng quên, so với các quốc gia mà ủng hộ luật lưu giữ dữ liệu). Cũng xem xét việc truy cập vào gói không bị giới hạn ở các quốc gia hoặc khu vực pháp lý cụ thể, và do đó, cơ sở người dùng gói có khả năng đa dạng về mặt địa lý. Những điểm này được xem xét, tôi không ở trong một vị trí để tuyên bố những gì nó có nghĩa là để "tuân thủ về mặt pháp lý" cho tất cả người dùng, trong tất cả các liên quan. Tuy nhiên, tôi hy vọng rằng thông tin trong tài liệu này sẽ giúp bạn tự quyết định về những gì bạn phải làm để duy trì tuân thủ về mặt pháp lý trong bối cảnh của gói. Nếu bạn có bất kỳ nghi ngờ hoặc quan tâm nào về thông tin ở đây, hoặc nếu bạn cần thêm trợ giúp và tư vấn từ góc độ pháp lý, tôi khuyên bạn nên tham khảo ý kiến chuyên gia pháp lý đủ điều kiện.
+Đầu tiên và quan trọng nhất, xin lưu ý rằng tôi (tác giả gói) không phải là luật sư, cũng không phải là chuyên gia pháp lý đủ điều kiện. Do đó, tôi không đủ tư cách pháp lý để cung cấp tư vấn pháp lý. Ngoài ra, trong một số trường hợp, yêu cầu pháp lý chính xác có thể khác nhau giữa các quốc gia và khu vực pháp lý khác nhau, và các yêu cầu pháp lý khác nhau này đôi khi có thể xung đột (chẳng hạn như, ví dụ, trường hợp các quốc gia ủng hộ [quyền riêng tư](https://vi.wikipedia.org/wiki/Quy%E1%BB%81n_%C4%91%C6%B0%E1%BB%A3c_b%E1%BA%A3o_v%E1%BB%87_%C4%91%E1%BB%9Di_t%C6%B0) và [quyền được lãng quên](https://en.wikipedia.org/wiki/Right_to_be_forgotten), so với các quốc gia ủng hộ [lưu giữ dữ liệu](https://en.wikipedia.org/wiki/Data_retention) kéo dài). Cũng hãy xem xét rằng quyền truy cập vào gói không bị giới hạn ở các quốc gia hoặc khu vực pháp lý cụ thể, và do đó, cơ sở người dùng của gói có khả năng đa dạng về mặt địa lý. Sau khi xem xét những điểm này, tôi không ở vị trí có thể tuyên bố "tuân thủ pháp luật" nghĩa là gì cho tất cả người dùng, trong mọi khía cạnh. Tuy nhiên, tôi hy vọng rằng thông tin trong tài liệu này sẽ giúp bạn tự quyết định những gì bạn phải làm để duy trì tuân thủ pháp luật trong bối cảnh của gói. Nếu bạn có bất kỳ nghi ngờ hoặc lo ngại nào về thông tin ở đây, hoặc nếu bạn cần thêm trợ giúp và tư vấn từ góc độ pháp lý, tôi khuyên bạn nên tham khảo ý kiến chuyên gia pháp lý đủ điều kiện.
 
 #### 9.1 TRÁCH NHIỆM PHÁP LÝ
 
-Theo như đã nêu trong giấy phép gói, gói được cung cấp mà không có bất kỳ bảo hành nào. Điều này bao gồm (nhưng không giới hạn) tất cả phạm vi trách nhiệm pháp lý. Gói phần mềm được cung cấp cho bạn để thuận tiện cho bạn, với hy vọng rằng nó sẽ hữu ích, và rằng nó sẽ cung cấp một số lợi ích cho bạn. Tuy nhiên, việc sử dụng hoặc triển khai gói, là lựa chọn của riêng bạn. Bạn không bị buộc phải sử dụng hoặc triển khai gói, nhưng khi bạn làm như vậy, bạn chịu trách nhiệm về quyết định đó. Tôi và những người đóng góp gói khác, không chịu trách nhiệm pháp lý về hậu quả của các quyết định mà bạn đưa ra, bất kể trực tiếp, gián tiếp, ngụ ý, hay nói cách khác.
+Theo như đã nêu trong giấy phép của gói, gói được cung cấp không kèm bất kỳ bảo hành nào. Điều này bao gồm (nhưng không giới hạn) mọi phạm vi trách nhiệm pháp lý. Gói được cung cấp cho bạn để thuận tiện, với hy vọng rằng nó sẽ hữu ích và mang lại một số lợi ích cho bạn. Tuy nhiên, việc bạn sử dụng hoặc triển khai gói là lựa chọn của riêng bạn. Bạn không bắt buộc phải sử dụng hoặc triển khai gói, nhưng khi bạn làm vậy, bạn chịu trách nhiệm về quyết định đó. Tôi và những người đóng góp khác cho gói không chịu trách nhiệm pháp lý về hậu quả của các quyết định mà bạn đưa ra, bất kể là trực tiếp, gián tiếp, ngụ ý hay cách khác.
 
 #### 9.2 BÊN THỨ BA
 
-Tùy thuộc vào cấu hình và triển khai chính xác của nó, gói có thể giao tiếp và chia sẻ thông tin với bên thứ ba trong một số trường hợp. Thông tin này có thể được định nghĩa là "[thông tin nhận dạng cá nhân](https://www.pcworld.com.vn/articles/cong-nghe/an-ninh-mang/2016/05/1248000/thong-tin-ca-nhan-tai-san-rieng-cung-la-tien/)" (PII) trong một số ngữ cảnh, bởi một số khu vực pháp lý.
+Tùy thuộc vào cấu hình và cách triển khai chính xác, gói có thể giao tiếp và chia sẻ thông tin với bên thứ ba trong một số trường hợp. Thông tin này có thể được định nghĩa là "[thông tin nhận dạng cá nhân](https://en.wikipedia.org/wiki/Personal_data)" (PII) trong một số ngữ cảnh, bởi một số khu vực pháp lý.
 
-Thông tin này có thể được các bên thứ ba này sử dụng như thế nào, là tuân theo của chính sách của các bên thứ ba, và nằm ngoài phạm vi của tài liệu này. Tuy nhiên, trong tất cả các trường hợp như vậy, việc chia sẻ thông tin với các bên thứ ba này có thể bị vô hiệu hóa. Trong tất cả các trường hợp như vậy, nếu bạn chọn kích hoạt nó, bạn có trách nhiệm nghiên cứu bất kỳ mối lo ngại nào về sự riêng tư, bảo mật, và việc sử dụng PII của các bên thứ ba này. Nếu có bất kỳ nghi ngờ nào, hoặc nếu bạn không hài lòng với hành vi của các bên thứ ba liên quan đến PII, tốt nhất là nên vô hiệu hóa tất cả việc chia sẻ thông tin với các bên thứ ba này.
+Thông tin này có thể được các bên thứ ba sử dụng như thế nào tùy thuộc vào các chính sách do các bên thứ ba đó đặt ra, và nằm ngoài phạm vi của tài liệu này. Tuy nhiên, trong tất cả các trường hợp như vậy, việc chia sẻ thông tin với các bên thứ ba này có thể bị vô hiệu hóa. Trong tất cả các trường hợp như vậy, nếu bạn chọn kích hoạt, bạn có trách nhiệm nghiên cứu mọi mối lo ngại của mình về quyền riêng tư, bảo mật và việc sử dụng PII của các bên thứ ba này. Nếu có bất kỳ nghi ngờ nào, hoặc nếu bạn không hài lòng với hành vi của các bên thứ ba về PII, tốt nhất nên vô hiệu hóa toàn bộ việc chia sẻ thông tin với các bên thứ ba này.
 
-Với mục đích minh bạch, loại thông tin được chia sẻ, và với ai, được mô tả dưới đây.
+Vì mục đích minh bạch, loại thông tin được chia sẻ và được chia sẻ với ai được mô tả dưới đây.
 
 ##### 9.2.1 MÁY QUÉT URL
 
-Các URL được tìm thấy trong các tải lên tập tin có thể được chia sẻ với API duyệt web an toàn của Google, tùy thuộc vào cách gói được định cấu hình. API duyệt web an toàn của Google yêu cầu các khóa API để hoạt động chính xác, và do đó được vô hiệu hóa theo mặc định.
+Các URL được tìm thấy trong các tập tin tải lên có thể được chia sẻ với API Duyệt web an toàn của Google, tùy thuộc vào cách gói được cấu hình. API Duyệt web an toàn của Google yêu cầu khóa API để hoạt động đúng, và do đó bị vô hiệu hóa theo mặc định.
 
 *Chỉ thị cấu hình có liên quan:*
 - `urlscanner` -> `google_api_key`
 
 ##### 9.2.2 VIRUS TOTAL
 
-Khi phpMussel quét một tập tin tải lên, các băm của các tập tin đó có thể được chia sẻ với API Virus Total, tùy thuộc vào cách gói được định cấu hình. Có những kế hoạch để có thể chia sẻ toàn bộ tập tin tại một số thời điểm trong tương lai, nhưng tính năng này không được gói hỗ trợ tại thời điểm này. API Virus Total yêu cầu khóa API để hoạt động chính xác, và do đó được vô hiệu hóa theo mặc định.
+Khi phpMussel quét một tập tin tải lên, mã băm của các tập tin đó có thể được chia sẻ với API Virus Total, tùy thuộc vào cách gói được cấu hình. Có kế hoạch cho phép chia sẻ toàn bộ tập tin tại một thời điểm nào đó trong tương lai, nhưng tính năng này chưa được gói hỗ trợ tại thời điểm này. API Virus Total yêu cầu khóa API để hoạt động đúng, và do đó bị vô hiệu hóa theo mặc định.
 
-Thông tin (bao gồm các tập tin và siêu dữ liệu tập tin có liên quan) được chia sẻ với Virus Total, cũng có thể được chia sẻ với các đối tác, chi nhánh, và nhiều người khác cho mục đích nghiên cứu. Điều này được mô tả chi tiết hơn theo chính sách bảo mật của họ.
+Thông tin (bao gồm các tập tin và siêu dữ liệu tập tin liên quan) được chia sẻ với Virus Total cũng có thể được chia sẻ với các đối tác, chi nhánh và nhiều đơn vị khác cho mục đích nghiên cứu. Điều này được mô tả chi tiết hơn trong chính sách bảo mật của họ.
 
 *Xem: [Privacy Policy &ndash; VirusTotal](https://support.virustotal.com/hc/en-us/articles/115002168385-Privacy-Policy).*
 
@@ -1838,28 +1838,28 @@ Thông tin (bao gồm các tập tin và siêu dữ liệu tập tin có liên q
 
 #### 9.3 NHẬT KÝ
 
-Nhật ký là một phần quan trọng của phpMussel vì một số lý do. Khi không có nhật ký, có thể khó để chẩn đoán sai tích cực, để xác định chính xác phpMussel hoạt động tốt như thế nào trong bất kỳ ngữ cảnh cụ thể nào, và để xác định nơi bất cập của nó, và những thay đổi nào có thể cần thiết đối với cấu hình hay chữ ký của nó, để nó có thể tiếp tục hoạt động như dự định. Bất kể, nhật ký có thể không được mong muốn cho tất cả người dùng, và vẫn hoàn toàn tùy chọn. Trong phpMussel, ghi nhật ký bị vô hiệu hóa theo mặc định. Để kích hoạt nó, phpMussel phải được cấu hình cho phù hợp.
+Nhật ký là một phần quan trọng của phpMussel vì một số lý do. Nếu không có nhật ký, có thể khó chẩn đoán dương tính giả, xác định chính xác phpMussel hoạt động hiệu quả như thế nào trong bất kỳ ngữ cảnh cụ thể nào, và xác định những thiếu sót của nó, cũng như những thay đổi nào có thể cần thiết đối với cấu hình hoặc chữ ký của nó để nó có thể tiếp tục hoạt động như dự định. Tuy nhiên, nhật ký có thể không được mong muốn cho tất cả người dùng, và vẫn hoàn toàn tùy chọn. Trong phpMussel, ghi nhật ký bị vô hiệu hóa theo mặc định. Để kích hoạt, phpMussel phải được cấu hình cho phù hợp.
 
-Ngoài ra, việc nhật ký có được cho phép hợp pháp hay không, và trong phạm vi được cho phép hợp pháp (ví dụ, các loại thông tin có thể được nhật ký, bao lâu, và trong hoàn cảnh gì), có thể thay đổi, tùy thuộc vào thẩm quyền pháp lý và trong bối cảnh phpMussel được triển khai (ví dụ, nếu bạn đang hoạt động như một cá nhân, như một thực thể công ty, và nếu trên cơ sở thương mại hay phi thương mại). Do đó, nó có thể hữu ích cho bạn để đọc kỹ phần này.
+Ngoài ra, việc ghi nhật ký có được phép hợp pháp hay không, và trong phạm vi được phép hợp pháp (ví dụ, các loại thông tin có thể được ghi nhật ký, trong bao lâu, và trong hoàn cảnh nào), có thể thay đổi tùy thuộc vào thẩm quyền pháp lý và bối cảnh triển khai phpMussel (ví dụ, bạn đang hoạt động với tư cách cá nhân hay pháp nhân công ty, và trên cơ sở thương mại hay phi thương mại). Do đó, việc đọc kỹ phần này có thể hữu ích cho bạn.
 
 Có nhiều kiểu ghi nhật ký mà phpMussel có thể thực hiện. Các loại ghi nhật ký khác nhau liên quan đến các loại thông tin khác nhau, vì các lý do khác nhau.
 
 ##### 9.3.0 NHẬT KÝ QUÉT
 
 Khi được kích hoạt trong cấu hình gói, phpMussel lưu nhật ký của các tập tin mà nó quét. Loại ghi nhật ký này có sẵn ở hai định dạng khác nhau:
-- Tập tin nhật ký mà có thể được đọc bởi con người.
+- Tập tin nhật ký dễ đọc cho con người.
 - Tập tin nhật ký được tuần tự hóa.
 
-Các mục nhập vào một tập tin nhật ký mà có thể được đọc bởi con người thường trông giống như sau (ví dụ):
+Một mục trong tập tin nhật ký dễ đọc cho con người thường trông giống như sau (ví dụ):
 
 ```
 Sun, 19 Jul 2020 13:33:31 +0800 Đã bắt đầu.
 → Đang kiểm tra "ascii_standard_testfile.txt".
-─→ Đã được phát hiện phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)!
+─→ Đã phát hiện phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)!
 Sun, 19 Jul 2020 13:33:31 +0800 Hoàn thành.
 ```
 
-Mục nhập nhật ký quét thường bao gồm các thông tin sau:
+Mục nhật ký quét thường bao gồm các thông tin sau:
 - Ngày và giờ tập tin được quét.
 - Tên của tập tin được quét.
 - Những gì đã được phát hiện trong tập tin (nếu bất cứ điều gì đã được phát hiện).
@@ -1880,43 +1880,43 @@ Khi được kích hoạt trong cấu hình gói, phpMussel lưu nhật ký củ
 Ngày: Sun, 19 Jul 2020 13:33:31 +0800
 Địa chỉ IP: 127.0.0.x
 == Kết quả quét (tại sao được gắn cờ) ==
-Đã được phát hiện phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)!
+Đã phát hiện phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)!
 == Tái thiết chữ ký băm ==
 dcacac499064454218823fbabff7e09b5b011c0c877ee6f215f35bffb195b6e9:654:ascii_standard_testfile.txt
-Đã được kiểm dịch là "1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu".
+Đã được đưa vào kiểm dịch với tên "1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu".
 ```
 
 Các mục nhật ký này thường bao gồm các thông tin sau:
 - Ngày và giờ tải lên bị chặn.
 - Địa chỉ IP nơi tải lên bắt nguồn từ đó.
-- Lý do tại sao tập tin bị chặn (những gì đã được phát hiện).
+- Lý do tập tin bị chặn (những gì đã được phát hiện).
 - Tên của tập tin bị chặn.
-- Tổng kiểm tra và kích thước của tập tin bị chặn.
-- Liệu tập tin có bị đưa vào kiểm dịch hay không và dưới tên nội bộ nào.
+- Mã kiểm tra và kích thước của tập tin bị chặn.
+- Liệu tập tin có được đưa vào kiểm dịch hay không và dưới tên nội bộ nào.
 
 *Chỉ thị cấu hình có liên quan:*
 - `web` -> `uploads_log`
 
 ##### 9.3.2 NHẬT KÝ FRONT-END
 
-Loại nhật ký này liên quan đến các cố gắng đăng nhập, và chỉ xảy ra khi người dùng cố gắng đăng nhập vào front-end (giả sử truy cập front-end được kích hoạt).
+Loại nhật ký này liên quan đến các lần thử đăng nhập vào front-end, và chỉ xảy ra khi người dùng cố gắng đăng nhập vào front-end (giả sử quyền truy cập front-end được kích hoạt).
 
-Mục nhập nhật ký front-end chứa địa chỉ IP của người dùng đang cố gắng đăng nhập, ngày và giờ xảy ra điều này, và kết quả của cố gắng này (đăng nhập thành công, hoặc đăng nhập không thành công). Mục nhập nhật ký front-end thường trông giống như thế này (ví dụ):
+Mục nhập nhật ký front-end chứa địa chỉ IP của người dùng đang cố gắng đăng nhập, ngày và giờ xảy ra lần thử đó, và kết quả của lần thử (đăng nhập thành công hoặc đăng nhập không thành công). Một mục nhật ký front-end thường trông giống như sau (ví dụ):
 
 ```
 x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - Đã đăng nhập.
 ```
 
-*Chỉ thị cấu hình chịu trách nhiệm cho nhật ký front-end là:*
+*Các chỉ thị cấu hình liên quan đến nhật ký front-end:*
 - `general` -> `frontend_log`
 
 ##### 9.3.3 XOAY VÒNG NHẬT KÝ
 
-Bạn có thể muốn thanh lọc nhật ký sau một khoảng thời gian, hoặc có thể được yêu cầu làm như vậy theo luật pháp (khoảng thời gian được phép giữ nhật ký hợp pháp có thể bị giới hạn bởi luật pháp). Bạn có thể đạt được điều này bằng cách đưa dấu ngày/giờ vào tên tập tin nhật ký của bạn theo quy định của cấu hình gói của bạn (ví dụ, `{yyyy}-{mm}-{dd}.log`), và sau đó kích hoạt xoay vòng nhật ký (xoay vòng nhật ký cho phép bạn thực hiện một số hành động trên tập tin nhật ký khi vượt quá giới hạn được chỉ định).
+Bạn có thể muốn xóa bớt nhật ký sau một khoảng thời gian, hoặc có thể được yêu cầu làm như vậy theo luật (khoảng thời gian bạn được phép lưu giữ nhật ký hợp pháp có thể bị luật giới hạn). Bạn có thể đạt được điều này bằng cách đưa các dấu ngày/giờ vào tên tập tin nhật ký của bạn theo quy định trong cấu hình gói của bạn (ví dụ, `{yyyy}-{mm}-{dd}.log`), và sau đó kích hoạt xoay vòng nhật ký (xoay vòng nhật ký cho phép bạn thực hiện một số hành động trên các tập tin nhật ký khi vượt quá giới hạn được chỉ định).
 
-Ví dụ: Nếu tôi được yêu cầu xóa nhật ký sau 30 ngày theo pháp luật, tôi có thể chỉ định `{dd}.log` trong tên của tập tin nhật ký của tôi (`{dd}` đại diện cho ngày), đặt giá trị của `log_rotation_limit` thành 30, và đặt giá trị của `log_rotation_action` thành `Delete`.
+Ví dụ: nếu tôi được yêu cầu xóa nhật ký sau 30 ngày theo pháp luật, tôi có thể chỉ định `{dd}.log` trong tên các tập tin nhật ký của mình (`{dd}` đại diện cho ngày), đặt giá trị của `log_rotation_limit` thành 30, và đặt giá trị của `log_rotation_action` thành `Delete`.
 
-Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong một khoảng thời gian dài, bạn có thể cân nhắc không sử dụng xoay vòng nhật ký, hoặc bạn có thể đặt giá trị của `log_rotation_action` thành `Archive`, để nén tập tin nhật ký, do đó làm giảm tổng dung lượng đĩa mà họ chiếm.
+Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong một khoảng thời gian dài, bạn có thể không sử dụng xoay vòng nhật ký, hoặc bạn có thể đặt giá trị của `log_rotation_action` thành `Archive` để nén các tập tin nhật ký, qua đó giảm tổng dung lượng đĩa mà chúng chiếm.
 
 *Chỉ thị cấu hình có liên quan:*
 - `general` -> `log_rotation_limit`
@@ -1924,63 +1924,73 @@ Ngược lại, nếu bạn được yêu cầu giữ lại nhật ký trong m�
 
 ##### 9.3.4 CẮT NGẮN NHẬT KÝ
 
-Cũng có thể cắt ngắn các tập tin nhật ký riêng lẻ khi chúng vượt quá một kích thước nhất định, nếu bạn cần hoặc muốn làm điều này.
+Cũng có thể cắt ngắn từng tập tin nhật ký riêng lẻ khi chúng vượt quá một kích thước nhất định, nếu bạn cần hoặc muốn làm điều này.
 
 *Chỉ thị cấu hình có liên quan:*
 - `general` -> `truncate`
 
 ##### 9.3.5 PSEUDONYMISATION ĐỊA CHỈ IP
 
-Thứ nhất, nếu bạn không quen thuộc với thuật ngữ này, "pseudonymisation" đề cập đến việc xử lý dữ liệu cá nhân sao cho không thể xác định được dữ liệu cá nhân cho bất kỳ chủ đề dữ liệu cụ thể nào nữa trừ khi có thông tin bổ sung, và miễn là thông tin bổ sung đó được duy trì riêng biệt và phải chịu các biện pháp kỹ thuật và tổ chức để đảm bảo rằng dữ liệu cá nhân không thể được xác định cho bất kỳ người tự nhiên nào.
+Thứ nhất, nếu bạn chưa quen với thuật ngữ này, "pseudonymisation" đề cập đến việc xử lý dữ liệu cá nhân sao cho dữ liệu đó không thể còn được gán cho bất kỳ chủ thể dữ liệu cụ thể nào nếu không có thông tin bổ sung, và với điều kiện thông tin bổ sung đó được duy trì riêng biệt và chịu các biện pháp kỹ thuật và tổ chức để đảm bảo dữ liệu cá nhân không thể được gán cho bất kỳ người tự nhiên nào.
 
-Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý để sử dụng "anonymisation" hoặc "pseudonymisation" cho bất kỳ PII nào được thu thập, xử lý hoặc lưu trữ. Mặc dù khái niệm này đã tồn tại trong một thời gian khá lâu, GDPR/DSGVO đề cập đến, và đặc biệt khuyến khích "pseudonymisation".
+Các tài nguyên sau có thể giúp giải thích chi tiết hơn:
+- [[trust-hub.com] Pseudonymisation là gì?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
+- [[dataprotection.ie] Ẩn danh hóa và giả danh hóa](https://www.dataprotection.ie/docs/Anonymisation-and-pseudonymisation/1594.htm)
+- [[Wikipedia] Pseudonymization](https://en.wikipedia.org/wiki/Pseudonymization)
 
-phpMussel có thể sử dụng "pseudonymisation" cho các địa chỉ IP khi nhật ký chúng vào bản ghi, nếu bạn cần hoặc muốn làm điều này. Khi phpMussel sử dụng "pseudonymisation" cho các địa chỉ IP, khi nhật ký chúng vào bản ghi, octet cuối cùng của địa chỉ IPv4, và mọi thứ sau phần thứ hai của địa chỉ IPv6 được đại diện bởi một "x" (hiệu quả làm tròn địa chỉ IPv4 đến địa chỉ đầu tiên của mạng con thứ 24 mà chúng thuộc về, và địa chỉ IPv6 đến địa chỉ đầu tiên của mạng con thứ 32 mà chúng thuộc về).
+Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý phải ẩn danh hóa hoặc giả danh hóa bất kỳ PII nào được thu thập, xử lý hoặc lưu trữ. Mặc dù khái niệm này đã tồn tại khá lâu, GDPR/DSGVO đáng chú ý có đề cập và đặc biệt khuyến khích "pseudonymisation".
+
+phpMussel có thể giả danh hóa địa chỉ IP khi ghi nhật ký chúng, nếu bạn cần hoặc muốn làm điều này. Khi phpMussel giả danh hóa địa chỉ IP, khi được ghi nhật ký, octet cuối cùng của địa chỉ IPv4, và mọi thứ sau phần thứ hai của địa chỉ IPv6 được biểu diễn bằng "x" (thực chất là làm tròn địa chỉ IPv4 về địa chỉ đầu tiên của mạng con thứ 24 mà nó thuộc về, và địa chỉ IPv6 về địa chỉ đầu tiên của mạng con thứ 32 mà nó thuộc về).
 
 *Chỉ thị cấu hình có liên quan:*
 - `legal` -> `pseudonymise_ip_addresses`
 
 ##### 9.3.6 SỐ LIỆU THỐNG KÊ
 
-phpMussel có thể tùy chọn theo dõi số liệu thống kê như tổng số tập tin được quét và bị chặn kể từ một số thời điểm cụ thể. Tính năng này được vô hiệu hóa theo mặc định, nhưng có thể được kích hoạt thông qua cấu hình gói. Tính năng này chỉ theo dõi tổng số sự kiện đã xảy ra và không bao gồm bất kỳ thông tin nào về các sự kiện cụ thể (và do đó, không nên được coi là PII).
+phpMussel có thể tùy chọn theo dõi số liệu thống kê như tổng số tập tin được quét và bị chặn kể từ một thời điểm cụ thể. Tính năng này bị vô hiệu hóa theo mặc định, nhưng có thể được kích hoạt thông qua cấu hình gói. Loại thông tin được theo dõi không nên được coi là PII.
 
 *Chỉ thị cấu hình có liên quan:*
 - `general` -> `statistics`
 
 ##### 9.3.7 MÃ HÓA
 
-phpMussel không mã hóa bộ nhớ cache của nó hoặc bất kỳ thông tin log nào. [Mã hóa](https://vi.wikipedia.org/wiki/M%C3%A3_h%C3%B3a) bộ nhớ cache và log có thể được giới thiệu trong tương lai, nhưng hiện tại không có bất kỳ kế hoạch cụ thể nào. Nếu bạn lo lắng về các bên thứ ba không được phép truy cập vào các phần của phpMussel có thể chứa thông tin nhận dạng cá nhân hay thông tin nhạy cảm như bộ nhớ cache hoặc nhật ký của nó, tôi khuyên bạn không nên cài đặt phpMussel tại vị trí có thể truy cập công khai (ví dụ, cài đặt phpMussel bên ngoài thư mục `public_html` tiêu chuẩn hoặc tương đương thường có sẵn cho hầu hết các máy chủ web tiêu chuẩn) và các quyền hạn chế thích hợp sẽ được thực thi cho thư mục nơi nó cư trú (đặc biệt, cho thư mục vault). Nếu điều đó không đủ để giải quyết mối quan ngại của bạn, hãy định cấu hình phpMussel để các loại thông tin gây ra mối lo ngại của bạn sẽ không được thu thập hoặc ghi nhật ký ngay từ đầu (ví dụ, bằng cách tắt ghi nhật ký).
+phpMussel không mã hóa bộ nhớ cache của nó hoặc bất kỳ thông tin nhật ký nào. [Mã hóa](https://vi.wikipedia.org/wiki/M%C3%A3_h%C3%B3a) bộ nhớ cache và nhật ký có thể được giới thiệu trong tương lai, nhưng hiện tại không có kế hoạch cụ thể nào. Nếu bạn lo lắng về việc các bên thứ ba không được phép truy cập vào các phần của phpMussel có thể chứa PII hoặc thông tin nhạy cảm như bộ nhớ cache hoặc nhật ký của nó, tôi khuyên bạn không nên cài đặt phpMussel tại vị trí có thể truy cập công khai (ví dụ, cài đặt phpMussel bên ngoài thư mục `public_html` tiêu chuẩn hoặc tương đương thường có trên hầu hết các máy chủ web tiêu chuẩn) và nên áp dụng các quyền hạn chế phù hợp cho thư mục nơi nó nằm. Nếu điều đó không đủ để giải quyết mối quan ngại của bạn, hãy cấu hình phpMussel để các loại thông tin gây lo ngại không được thu thập hoặc ghi nhật ký ngay từ đầu (ví dụ, bằng cách tắt ghi nhật ký).
 
-#### 9.4 COOKIE
+#### 9.4 COOKIES
 
-Khi người dùng đăng nhập thành công vào front-end, phpMussel đặt [cookie](https://vi.wikipedia.org/wiki/Cookie_(tin_h%E1%BB%8Dc)) để có thể nhớ người dùng cho các yêu cầu tiếp theo (cookie được sử dụng để xác thực người dùng đến phiên đăng nhập). Trên trang đăng nhập, cảnh báo cookie được hiển thị nổi bật, cảnh báo người dùng rằng cookie sẽ được đặt nếu họ tham gia vào các hành động có liên quan. Cookie không được đặt ở bất kỳ điểm nào khác trong cơ sở mã.
+Khi người dùng đăng nhập thành công vào front-end, phpMussel đặt một [cookie](https://vi.wikipedia.org/wiki/Cookie_(tin_h%E1%BB%8Dc)) để có thể ghi nhớ người dùng cho các yêu cầu tiếp theo (nghĩa là cookie được sử dụng để xác thực người dùng cho phiên đăng nhập). Trên trang đăng nhập, cảnh báo cookie được hiển thị nổi bật, cảnh báo người dùng rằng cookie sẽ được đặt nếu họ thực hiện hành động liên quan. Cookie không được đặt ở bất kỳ điểm nào khác trong cơ sở mã.
 
 #### 9.5 TIẾP THỊ VÀ QUẢNG CÁO
 
-phpMussel không thu thập hoặc xử lý bất kỳ thông tin nào cho mục đích tiếp thị hoặc quảng cáo, và không bán hoặc thu lợi nhuận từ bất kỳ thông tin được thu thập hoặc ghi lại nào. phpMussel không phải là một doanh nghiệp thương mại, cũng không liên quan đến bất kỳ lợi ích thương mại nào, do đó, làm những việc này sẽ không có ý nghĩa gì cả. Đây là trường hợp kể từ khi bắt đầu dự án, và tiếp tục là trường hợp ngày hôm nay. Ngoài ra, làm những việc này sẽ phản tác dụng với tinh thần và mục đích dự định của toàn bộ dự án, và miễn là tôi tiếp tục duy trì dự án, sẽ không bao giờ xảy ra.
+phpMussel không thu thập hoặc xử lý bất kỳ thông tin nào cho mục đích tiếp thị hoặc quảng cáo, và không bán hoặc thu lợi nhuận từ bất kỳ thông tin nào được thu thập hoặc ghi nhật ký. phpMussel không phải là doanh nghiệp thương mại, cũng không liên quan đến bất kỳ lợi ích thương mại nào, nên làm những việc này sẽ không có ý nghĩa gì. Điều này đúng kể từ khi dự án bắt đầu, và vẫn đúng cho đến hôm nay. Ngoài ra, làm những việc này sẽ đi ngược lại tinh thần và mục đích dự định của toàn bộ dự án, và chừng nào tôi còn duy trì dự án, điều đó sẽ không bao giờ xảy ra.
 
 #### 9.6 CHÍNH SÁCH BẢO MẬT
 
-Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý để hiển thị rõ ràng liên kết đến chính sách bảo mật của bạn trên tất cả các trang và phần trong trang web của bạn. Điều này có thể quan trọng như một phương tiện để đảm bảo rằng người dùng được thông báo đầy đủ về các thực tiễn bảo mật chính xác của bạn, loại PII bạn thu thập, và cách bạn định sử dụng. Để có thể bao gồm một liên kết trên trang "Sự tải lên đã bị từ chối" của phpMussel, một chỉ thị cấu hình được cung cấp để chỉ định URL cho chính sách bảo mật của bạn.
+Trong một số trường hợp, bạn có thể được yêu cầu về mặt pháp lý phải hiển thị rõ ràng liên kết đến chính sách bảo mật của bạn trên tất cả các trang và phần trong trang web của bạn. Điều này có thể quan trọng như một phương tiện để đảm bảo rằng người dùng được thông báo đầy đủ về các thực tiễn bảo mật chính xác của bạn, loại PII bạn thu thập và cách bạn định sử dụng nó. Để có thể bao gồm một liên kết như vậy trên trang "Tải lên bị từ chối" của phpMussel, một chỉ thị cấu hình được cung cấp để chỉ định URL cho chính sách bảo mật của bạn.
 
 *Chỉ thị cấu hình có liên quan:*
 - `legal` -> `privacy_policy`
 
 #### 9.7 GDPR/DSGVO
 
-Quy định bảo vệ dữ liệu chung (GDPR) là một quy định của Liên minh châu Âu, có hiệu lực kể từ ngày 25 tháng 5 năm 2018. Mục tiêu chính của quy định là cung cấp quyền kiểm soát cho công dân và cư dân EU về dữ liệu cá nhân của riêng họ, và thống nhất quy định trong EU về quyền riêng tư và dữ liệu cá nhân.
+Quy định Bảo vệ Dữ liệu Chung (GDPR) là một quy định của Liên minh châu Âu, có hiệu lực từ ngày 25 tháng 5 năm 2018. Mục tiêu chính của quy định là trao quyền kiểm soát cho công dân và cư dân EU đối với dữ liệu cá nhân của chính họ, và thống nhất quy định trong EU về quyền riêng tư và dữ liệu cá nhân.
 
-Quy định này bao gồm các điều khoản cụ thể liên quan đến việc xử lý "thông tin nhận dạng cá nhân" (PII) của bất kỳ "chủ đề dữ liệu" nào (bất kỳ người tự nhiên được xác định hoặc có thể nhận dạng được) từ hoặc trong EU. Để tuân thủ quy định, "enterprise" hoặc "doanh nghiệp" (theo định nghĩa của quy định), và bất kỳ hệ thống và quy trình có liên quan nào phải ghi nhớ sự riêng tư ngay từ đầu, phải sử dụng cài đặt bảo mật cao nhất có thể, phải thực hiện các biện pháp bảo vệ thích hợp cho bất kỳ thông tin được lưu trữ hay xử lý nào (bao gồm nhưng không giới hạn trong việc thực hiện "pseudonymisation" hoặc "anonymisation" đầy đủ của dữ liệu), phải khai báo rõ ràng các loại dữ liệu mà họ thu thập, cách họ xử lý nó, vì lý do gì, trong bao lâu họ giữ nó, và nếu họ chia sẻ dữ liệu này với bất kỳ bên thứ ba nào, các loại dữ liệu được chia sẻ với bên thứ ba, cách, tại sao, vv.
+Quy định bao gồm các điều khoản cụ thể liên quan đến việc xử lý "[thông tin nhận dạng cá nhân](https://en.wikipedia.org/wiki/Personal_data)" (PII) của bất kỳ "chủ thể dữ liệu" nào (bất kỳ người tự nhiên được xác định hoặc có thể nhận dạng được) từ hoặc trong EU. Để tuân thủ quy định, "doanh nghiệp" (theo định nghĩa của quy định), và bất kỳ hệ thống và quy trình liên quan nào, phải thực hiện "[quyền riêng tư ngay từ thiết kế](https://en.wikipedia.org/wiki/Privacy_by_design)" theo mặc định, phải sử dụng cài đặt bảo mật cao nhất có thể, phải thực hiện các biện pháp bảo vệ cần thiết cho bất kỳ thông tin nào được lưu trữ hoặc xử lý (bao gồm nhưng không giới hạn ở việc thực hiện giả danh hóa hoặc ẩn danh hóa hoàn toàn dữ liệu), phải khai báo rõ ràng và không mơ hồ các loại dữ liệu mà họ thu thập, cách họ xử lý dữ liệu đó, vì lý do gì, trong bao lâu họ lưu giữ nó, và liệu họ có chia sẻ dữ liệu này với bất kỳ bên thứ ba nào hay không, các loại dữ liệu được chia sẻ với bên thứ ba, cách thức, lý do, v.v.
 
-Dữ liệu có thể không được xử lý trừ khi có cơ sở hợp pháp để làm như vậy, theo định nghĩa của quy định. Nói chung, điều này có nghĩa là để xử lý dữ liệu của chủ đề dữ liệu trên cơ sở hợp pháp, nó phải được thực hiện theo một nghĩa vụ pháp lý, hoặc chỉ được thực hiện sau khi có sự đồng ý rõ ràng và đầy đủ thông tin đã được lấy từ chủ đề dữ liệu.
+Dữ liệu không được xử lý trừ khi có cơ sở hợp pháp để làm như vậy, theo định nghĩa của quy định. Nói chung, điều này có nghĩa là để xử lý dữ liệu của một chủ thể dữ liệu trên cơ sở hợp pháp, việc đó phải được thực hiện theo các nghĩa vụ pháp lý, hoặc chỉ được thực hiện sau khi đã có sự đồng ý rõ ràng, đầy đủ thông tin và không mơ hồ từ chủ thể dữ liệu.
 
-Bởi vì các khía cạnh của quy định có thể phát triển trong thời gian, để tránh việc truyền bá thông tin lỗi thời, có thể tốt hơn nếu tìm hiểu về các quy định từ một nguồn có thẩm quyền, trái ngược với việc chỉ bao gồm các thông tin có liên quan ở đây trong tài liệu gói (mà cuối cùng có thể trở nên lỗi thời khi quy định phát triển).
+Vì các khía cạnh của quy định có thể phát triển theo thời gian, để tránh truyền bá thông tin lỗi thời, có thể tốt hơn nếu tìm hiểu về quy định từ một nguồn có thẩm quyền, thay vì chỉ bao gồm thông tin liên quan ở đây trong tài liệu gói (có thể cuối cùng trở nên lỗi thời khi quy định phát triển).
 
-Một số tài nguyên được khuyến khích để tìm hiểu thêm thông tin:
-- [REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
-- [Quy định bảo vệ dữ liệu chung](https://vi.wikipedia.org/wiki/Quy_%C4%91%E1%BB%8Bnh_b%E1%BA%A3o_v%E1%BB%87_d%E1%BB%AF_li%E1%BB%87u_chung)
+[EUR-Lex](https://eur-lex.europa.eu/) (một phần của trang web chính thức của Liên minh châu Âu cung cấp thông tin về luật EU) cung cấp thông tin phong phú về GDPR/DSGVO, có sẵn bằng 24 ngôn ngữ khác nhau (tại thời điểm viết), và có thể tải xuống ở định dạng PDF. Tôi khuyên bạn nên đọc thông tin họ cung cấp để tìm hiểu thêm về GDPR/DSGVO:
+- [QUY ĐỊNH (EU) 2016/679 CỦA NGHỊ VIỆN CHÂU ÂU VÀ HỘI ĐỒNG](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32016R0679)
+
+[Intersoft Consulting](https://www.intersoft-consulting.de/) cũng cung cấp thông tin phong phú về GDPR/DSGVO, có sẵn bằng tiếng Đức và tiếng Anh, có thể hữu ích để tìm hiểu thêm về GDPR/DSGVO:
+- [General Data Protection Regulation (GDPR) – Final text neatly arranged](https://gdpr-info.eu/)
+
+Ngoài ra, có một tổng quan ngắn (không có thẩm quyền) về GDPR/DSGVO trên Wikipedia:
+- [Quy định Bảo vệ Dữ liệu Chung](https://vi.wikipedia.org/wiki/Quy_%C4%91%E1%BB%8Bnh_b%E1%BA%A3o_v%E1%BB%87_d%E1%BB%AF_li%E1%BB%87u_chung)
 
 ---
 
 
-Lần cuối cập nhật: 2027.01.01.
+Lần cuối cập nhật: 2027.01.02.

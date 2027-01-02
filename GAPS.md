@@ -12,7 +12,6 @@ Because the documentation has been written slowly over numerous years, the taste
 
 *Progress (line removed when done):*
 - readme.ur.md
-- readme.vi.md
 
 ## 2. Basic spellchecking and grammar checking
 
@@ -25,7 +24,6 @@ The English version of the documentation is the original, authoritative source. 
 
 *Progress (line removed when done):*
 - readme.ur.md
-- readme.vi.md
 
 ## 3. Check UI label references against the l10n data (GATED)
 
