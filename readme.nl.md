@@ -11,7 +11,7 @@
 - 8. [VEELGESTELDE VRAGEN (FAQ)](#user-content-SECTION8)
 - 9. [JURIDISCHE INFORMATIE](#user-content-SECTION9)
 
-*Over de vertalingen: Mijn moedertaal is Engels. Omdat dit een gratis en open-source hobbyproject is dat geen inkomsten genereert, en de te vertalen inhoud waarschijnlijk verandert naarmate de functies en mogelijkheden van het project veranderen, heeft het voor mij geen zin om geld aan vertalingen uit te geven. Omdat ik de enige auteur/ontwikkelaar/beheerder van het project ben en geen polyglot ben, is de kans groot dat vertalingen die ik maak fouten bevatten. Helaas zal dat waarschijnlijk niet veranderen. Als u zulke fouten vindt, wordt uw hulp bij het corrigeren ervan zeer op prijs gesteld. Pull-requests zijn welkom en worden aangemoedigd. Als u anders moeilijk met deze fouten overweg kunt, raadpleeg dan de oorspronkelijke Engelse tekst. Als een vertaling onherstelbaar onbegrijpelijk is, laat me dan weten welke, en ik kan deze verwijderen. Als u niet weet hoe u een pull-request maakt, vraag het dan gerust; ik kan u helpen.*
+*Regarding translations: My native language is English. Because this is a free and open-source hobby project which generates zero income, and translatable content is likely to change as the features and functionality supported by the project change, it doesn't make sense for me to spend money on translations. Because I'm the sole author/developer/maintainer for the project and I'm not a polyglot, any translations I produce are very likely to contain errors. Unfortunately, that isn't likely to change. If you find any such errors, your help in correcting them would be very much appreciated. Pull requests are invited and encouraged. Otherwise, if you find these errors too difficult to work with, please refer to the original English source. If a translation is incomprehensible beyond repair, let me know which, and I can delete it. If you're not sure how to create a pull request, please ask; I can help.*
 
 ---
 
@@ -1349,7 +1349,7 @@ smtp_secure
 ---
 
 
-### 6. <a name="SECTION6"></a>### 6. <a name="SECTION6"></a>SIGNATUURFORMAAT
+### 6. <a name="SECTION6"></a>SIGNATUURFORMAAT
 
 De eerste 9 bytes `[x0-x8]` van een phpMussel-signatuurbestand zijn `phpMussel` en fungeren als een "magic number" (magisch getal) om ze als signatuurbestanden te identificeren (dit helpt te voorkomen dat phpMussel per ongeluk bestanden probeert te gebruiken die geen signatuurbestanden zijn). De volgende byte `[x9]` identificeert het type signatuurbestand, dat phpMussel moet kennen om het bestand correct te kunnen interpreteren. De volgende typen signatuurbestanden worden herkend:
 

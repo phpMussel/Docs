@@ -14,7 +14,6 @@ Because the documentation has been written slowly over numerous years, the taste
 - readme.ar.md
 - readme.id.md
 - readme.ja.md
-- readme.pt.md
 - readme.ur.md
 - readme.vi.md
 
@@ -31,7 +30,6 @@ The English version of the documentation is the original, authoritative source. 
 - readme.ar.md
 - readme.id.md
 - readme.ja.md
-- readme.pt.md
 - readme.ur.md
 - readme.vi.md
 
