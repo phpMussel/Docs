@@ -77,16 +77,16 @@ Os ZIPs pré-empacotados incluem todas as dependências mencionadas acima, bem c
 
 As assinaturas são necessárias para que o phpMussel detecte ameaças específicas. Existem 2 métodos principais para instalar assinaturas:
 
-1. Gerar assinaturas usando "SigTool" e instalá-las manualmente.
-2. Baixar as assinaturas de "phpMussel/Signatures" ou "phpMussel/Examples" e instalá-las manualmente.
+1. Gerar assinaturas usando “SigTool” e instalá-las manualmente.
+2. Baixar as assinaturas de “phpMussel/Signatures” ou “phpMussel/Examples” e instalá-las manualmente.
 
-##### 2.1.0 Gerar assinaturas usando "SigTool" e instalá-las manualmente
+##### 2.1.0 Gerar assinaturas usando “SigTool” e instalá-las manualmente
 
 *Veja: [Documentação do SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
 *Observe também: O SigTool processa apenas as assinaturas do ClamAV. Para obter assinaturas de outras fontes, como as escritas especificamente para o phpMussel, que incluem as assinaturas necessárias para detectar as amostras de teste do phpMussel, esse método precisará ser complementado por um dos outros métodos mencionados aqui.*
 
-##### 2.1.1 Baixar as assinaturas de "phpMussel/Signatures" ou "phpMussel/Examples" e instalá-las manualmente
+##### 2.1.1 Baixar as assinaturas de “phpMussel/Signatures” ou “phpMussel/Examples” e instalá-las manualmente
 
 Primeiramente, acesse [phpMussel/Signatures](https://github.com/phpMussel/Signatures). O repositório contém vários arquivos de assinatura compactados em GZ. Baixe os arquivos que você precisa, descomprima-os e copie-os para o diretório de assinaturas da sua instalação.
 
@@ -105,7 +105,7 @@ Se você estiver satisfeito com a configuração padrão do phpMussel e não qui
 
 Se você quiser usar o front-end do phpMussel, poderá configurar tudo na página de configuração do front-end. Porém, desde a v3, as informações de login do front-end são armazenadas no seu arquivo de configuração; portanto, para fazer login no front-end, você precisará configurar pelo menos uma conta para usar no login e, a partir daí, poderá fazer login e usar a página de configuração do front-end para configurar todo o resto.
 
-Os trechos abaixo adicionarão uma nova conta ao front-end com o nome de usuário "admin" e a senha "password".
+Os trechos abaixo adicionarão uma nova conta ao front-end com o nome de usuário “admin” e a senha “password”.
 
 Para arquivos INI:
 
@@ -425,11 +425,11 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### Análises parciais
 
-Às vezes, o phpMussel não consegue analisar tudo o que um alvo contém. Isso pode acontecer quando o alvo é maior que `scannable_threshold`, quando o conteúdo de um arquivo compactado ou arquivo é cortado em um dos limites aplicados ao descompactá-lo (como `max_decompressed_entry_size` e `max_decompressed_total_size`), ou quando um arquivo ou documento está criptografado e `block_encrypted_archives` está desativado. Nesses casos, o alvo não é bloqueado, e o que pôde ser analisado é relatado como sem problemas. Para distinguir entre "nenhum problema encontrado" e "nenhum problema encontrado, mas nem tudo pôde ser verificado", o scanner mantém um registro desses alvos:
+Às vezes, o phpMussel não consegue analisar tudo o que um alvo contém. Isso pode acontecer quando o alvo é maior que `scannable_threshold`, quando o conteúdo de um arquivo compactado ou arquivo é cortado em um dos limites aplicados ao descompactá-lo (como `max_decompressed_entry_size` e `max_decompressed_total_size`), ou quando um arquivo ou documento está criptografado e `block_encrypted_archives` está desativado. Nesses casos, o alvo não é bloqueado, e o que pôde ser analisado é relatado como sem problemas. Para distinguir entre “nenhum problema encontrado” e “nenhum problema encontrado, mas nem tudo pôde ser verificado”, o scanner mantém um registro desses alvos:
 
 - `$Scanner->wasPartial()` retorna `true` quando qualquer alvo na análise mais recente só pôde ser analisado parcialmente.
 - `$Loader->ScanResultsPartial` é um array dos alvos que foram analisados apenas parcialmente. Suas chaves são os nomes dos alvos (como usados nos resultados da análise), e seus valores são arrays dos motivos: `scannable_threshold` (o limite de tamanho para dados analisáveis), `decompression_limit` (a descompactação foi cortada), `archive_limit` (o conteúdo de um arquivo foi cortado) ou `encrypted` (o conteúdo estava criptografado).
-- O texto formatado retornado para alvos sem problemas (por exemplo, a saída ao usar o modo CLI) diz "No problems found, but the scan was only partial." em vez de "No problems found."
+- O texto formatado retornado para alvos sem problemas (por exemplo, a saída ao usar o modo CLI) diz “No problems found, but the scan was only partial.” em vez de “No problems found.”
 
 Os outros formatos de retorno (inteiros, booleanos e texto sem formatação) não são afetados.
 
@@ -437,7 +437,7 @@ Os outros formatos de retorno (inteiros, booleanos e texto sem formatação) nã
 
 #### 3.6 AUTENTICAÇÃO DE DOIS FATORES
 
-É possível tornar o front-end mais seguro habilitando a autenticação de dois fatores ("2FA"). Ao fazer login em uma conta com 2FA habilitado, um e-mail é enviado para o endereço de e-mail associado a essa conta. Esse e-mail contém um "código 2FA", que o usuário deve então inserir, além do nome de usuário e da senha, para poder fazer login usando essa conta. Isso significa que obter a senha de uma conta não seria suficiente para um atacante fazer login nessa conta, pois ele também precisaria ter acesso ao endereço de e-mail associado a essa conta para receber e usar o código 2FA associado à sessão.
+É possível tornar o front-end mais seguro habilitando a autenticação de dois fatores (“2FA”). Ao fazer login em uma conta com 2FA habilitado, um e-mail é enviado para o endereço de e-mail associado a essa conta. Esse e-mail contém um “código 2FA”, que o usuário deve então inserir, além do nome de usuário e da senha, para poder fazer login usando essa conta. Isso significa que obter a senha de uma conta não seria suficiente para um atacante fazer login nessa conta, pois ele também precisaria ter acesso ao endereço de e-mail associado a essa conta para receber e usar o código 2FA associado à sessão.
 
 Depois de instalar o PHPMailer, você precisará preencher as diretivas de configuração do PHPMailer na página de configuração do phpMussel ou no arquivo de configuração. Mais informações sobre essas diretivas de configuração estão incluídas na seção de configuração deste documento. Depois de preencher as diretivas de configuração do PHPMailer, defina `enable_two_factor` como `true`. A autenticação de dois fatores agora deve estar habilitada.
 
@@ -607,36 +607,36 @@ Configuração (v3)
         add_reply_to_name [string]
 ```
 
-#### "core" (Categoria)
+#### “core” (Categoria)
 Configuração geral (quaisquer diretivas de configuração básicas que não pertençam a outras categorias).
 
-##### "scan_log" `[string]`
+##### “scan_log” `[string]`
 - O nome do arquivo para registrar todos os resultados das análises. Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "scan_log_serialized" `[string]`
+##### “scan_log_serialized” `[string]`
 - O nome do arquivo para registrar todos os resultados das análises (em formato serializado). Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "error_log" `[string]`
+##### “error_log” `[string]`
 - Um arquivo para registrar erros detectados que não são fatais. Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "outbound_request_log" `[string]`
+##### “outbound_request_log” `[string]`
 - Um arquivo para registrar os resultados de quaisquer solicitações de saída. Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "truncate" `[string]`
+##### “truncate” `[string]`
 - Truncar arquivos de log quando atingirem um determinado tamanho? O valor é o tamanho máximo em B/KB/MB/GB/TB que um arquivo de log pode atingir antes de ser truncado. O valor padrão de 0KB desativa o truncamento (arquivos de log podem crescer indefinidamente). Nota: Aplica-se a arquivos de log individuais! O tamanho dos arquivos de log não é considerado coletivamente.
 
-##### "log_rotation_limit" `[int]`
+##### “log_rotation_limit” `[int]`
 - A rotação de log limita o número de arquivos de log que podem existir a qualquer momento. Quando novos arquivos de log são criados, se o número total de arquivos de log exceder o limite especificado, a ação especificada será executada. Você pode especificar o limite desejado aqui. Um valor de 0 desativará a rotação de log.
 
-##### "log_rotation_action" `[string]`
+##### “log_rotation_action” `[string]`
 - A rotação de log limita o número de arquivos de log que podem existir a qualquer momento. Quando novos arquivos de log são criados, se o número total de arquivos de log exceder o limite especificado, a ação especificada será executada. Você pode especificar a ação desejada aqui.
 
 ```
@@ -645,8 +645,8 @@ log_rotation_action
 └─Archive ("Primeiro arquivar e depois excluir os arquivos de log mais antigos, até que o limite não seja mais excedido.")
 ```
 
-##### "timezone" `[string]`
-- Isso serve para especificar o fuso horário a ser usado (por exemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc.). Especifique "SYSTEM" para permitir que o PHP lide com isso automaticamente.
+##### “timezone” `[string]`
+- Isso serve para especificar o fuso horário a ser usado (por exemplo, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, etc.). Especifique “SYSTEM” para permitir que o PHP lide com isso automaticamente.
 
 ```
 timezone
@@ -655,10 +655,10 @@ timezone
 └─…Outros
 ```
 
-##### "time_offset" `[int]`
+##### “time_offset” `[int]`
 - Deslocamento do fuso horário em minutos.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - O formato de notação de data/hora usado pelo phpMussel. Opções adicionais podem ser adicionadas mediante solicitação.
 
 ```
@@ -755,7 +755,7 @@ __*Espaço reservado – Explicação – Exemplo baseado em 2024-04-30T18:27:49
 `{tz}` – O fuso horário (sem dois pontos) – Por exemplo, +0800.<br />
 `{t:z}` – O fuso horário (com dois pontos) – Por exemplo, +08:00.
 
-##### "ipaddr" `[string]`
+##### “ipaddr” `[string]`
 - Onde encontrar o endereço IP das solicitações recebidas? Útil para serviços como o Cloudflare. Padrão = REMOTE_ADDR. ATENÇÃO: Não altere isto, a menos que compreenda as consequências.
 
 ```
@@ -775,10 +775,10 @@ Veja também:
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "delete_on_sight" `[bool]`
-- Ativar esta diretiva instrui o script a tentar excluir imediatamente qualquer arquivo de carregamento analisado que corresponda a algum critério de detecção, seja por assinaturas ou de outra forma. Arquivos considerados "limpos" não serão tocados. No caso de arquivos compactados, todo o arquivo será excluído, independentemente de o arquivo problemático ser apenas um entre vários contidos no arquivo compactado. Para a análise de carregamentos de arquivos, normalmente não é necessário ativar esta diretiva, porque o PHP costuma limpar automaticamente o conteúdo do seu cache quando a execução termina, excluindo todos os arquivos carregados por meio dele para o servidor, salvo se já tiverem sido movidos, copiados ou excluídos. Esta diretiva é adicionada aqui como medida extra de segurança para quem tem cópias do PHP que nem sempre se comportam como esperado. False = Após a análise, deixar o arquivo em paz [Padrão]; True = Após a análise, se não estiver limpo, excluir imediatamente.
+##### “delete_on_sight” `[bool]`
+- Ativar esta diretiva instrui o script a tentar excluir imediatamente qualquer arquivo de carregamento analisado que corresponda a algum critério de detecção, seja por assinaturas ou de outra forma. Arquivos considerados “limpos” não serão tocados. No caso de arquivos compactados, todo o arquivo será excluído, independentemente de o arquivo problemático ser apenas um entre vários contidos no arquivo compactado. Para a análise de carregamentos de arquivos, normalmente não é necessário ativar esta diretiva, porque o PHP costuma limpar automaticamente o conteúdo do seu cache quando a execução termina, excluindo todos os arquivos carregados por meio dele para o servidor, salvo se já tiverem sido movidos, copiados ou excluídos. Esta diretiva é adicionada aqui como medida extra de segurança para quem tem cópias do PHP que nem sempre se comportam como esperado. False = Após a análise, deixar o arquivo em paz [Padrão]; True = Após a análise, se não estiver limpo, excluir imediatamente.
 
-##### "lang" `[string]`
+##### “lang” `[string]`
 - Especificar o idioma padrão do phpMussel.
 
 ```
@@ -831,22 +831,22 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### “lang_override” `[bool]`
 - Detectar automaticamente o idioma conforme HTTP_ACCEPT_LANGUAGE sempre que possível? True = Sim [Padrão]; False = Não.
 
-##### "scan_cache_expiry" `[int]`
+##### “scan_cache_expiry” `[int]`
 - Por quanto tempo o phpMussel deve armazenar em cache os resultados da análise? O valor é o número de segundos durante os quais os resultados da análise ficam em cache. O padrão é 21600 segundos (6 horas); um valor de 0 desativará o cache dos resultados da análise.
 
-##### "maintenance_mode" `[bool]`
+##### “maintenance_mode” `[bool]`
 - Ativar o modo de manutenção? True = Sim; False = Não [Padrão]. Desativa tudo além do front-end. Às vezes é útil quando você atualiza seu CMS, frameworks, etc.
 
-##### "statistics" `[bool]`
+##### “statistics” `[bool]`
 - Acompanhar as estatísticas de uso do phpMussel? True = Sim; False = Não [Padrão].
 
-##### "hide_version" `[bool]`
+##### “hide_version” `[bool]`
 - Ocultar informações de versão dos logs e da saída das páginas? True = Sim; False = Não [Padrão].
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - Isso pode ser usado para impedir que o phpMussel use canais específicos ao enviar solicitações.
 
 ```
@@ -857,183 +857,183 @@ disabled_channels
 └─VirusTotal_HTTP ("VirusTotal (HTTP)")
 ```
 
-##### "request_proxy" `[string]`
+##### “request_proxy” `[string]`
 - Se você quiser que as solicitações de saída sejam enviadas por meio de um proxy, especifique esse proxy aqui. Caso contrário, deixe em branco.
 
-##### "request_proxyauth" `[string]`
+##### “request_proxyauth” `[string]`
 - Se estiver enviando solicitações de saída por meio de um proxy e esse proxy exigir um nome de usuário e uma senha, especifique esse nome de usuário e senha aqui (por exemplo, `user:pass`). Caso contrário, deixe em branco.
 
-##### "default_timeout" `[int]`
+##### “default_timeout” `[int]`
 - Tempo limite padrão a usar para solicitações externas? Padrão = 12 segundos.
 
-#### "signatures" (Categoria)
+#### “signatures” (Categoria)
 Configuração para assinaturas, arquivos de assinatura, etc.
 
-##### "active" `[string]`
+##### “active” `[string]`
 - Uma lista dos arquivos de assinatura ativos, delimitados por vírgulas. Nota: os arquivos de assinatura devem ser instalados antes de você poder ativá-los. Para que os arquivos de teste funcionem corretamente, os arquivos de assinatura devem estar instalados e ativados.
 
-##### "fail_silently" `[bool]`
+##### “fail_silently” `[bool]`
 - O phpMussel deve relatar quando arquivos de assinatura estiverem ausentes ou corrompidos? Se `fail_silently` estiver desativado, arquivos ausentes e corrompidos serão relatados durante a análise e, se `fail_silently` estiver ativado, arquivos ausentes e corrompidos serão ignorados e a análise relatará que não há problemas nesses arquivos. Isso geralmente deve ser deixado como está, a menos que você esteja enfrentando falhas ou problemas semelhantes. False = Desativado; True = Ativado [Padrão].
 
-##### "fail_extensions_silently" `[bool]`
+##### “fail_extensions_silently” `[bool]`
 - O phpMussel deve relatar quando extensões estiverem ausentes? Se `fail_extensions_silently` estiver desativado, extensões ausentes serão relatadas durante a análise e, se `fail_extensions_silently` estiver ativado, extensões ausentes serão ignoradas e a análise relatará que não há problemas nesses arquivos. Desativar esta diretiva pode aumentar a sua segurança, mas também pode levar a um aumento de falsos positivos. False = Desativado; True = Ativado [Padrão].
 
-##### "detect_adware" `[bool]`
+##### “detect_adware” `[bool]`
 - O phpMussel deve usar assinaturas para detectar adware? False = Não; True = Sim [Padrão].
 
-##### "detect_joke_hoax" `[bool]`
+##### “detect_joke_hoax” `[bool]`
 - O phpMussel deve usar assinaturas para detectar malware/vírus de piada/engano? False = Não; True = Sim [Padrão].
 
-##### "detect_pua_pup" `[bool]`
+##### “detect_pua_pup” `[bool]`
 - O phpMussel deve usar assinaturas para detectar PUAs/PUPs? False = Não; True = Sim [Padrão].
 
-##### "detect_packer_packed" `[bool]`
+##### “detect_packer_packed” `[bool]`
 - O phpMussel deve usar assinaturas para detectar embaladores e dados embalados? False = Não; True = Sim [Padrão].
 
-##### "detect_shell" `[bool]`
+##### “detect_shell” `[bool]`
 - O phpMussel deve usar assinaturas para detectar shell scripts? False = Não; True = Sim [Padrão].
 
-##### "detect_deface" `[bool]`
+##### “detect_deface” `[bool]`
 - O phpMussel deve usar assinaturas para detectar desfigurações e defacers? False = Não; True = Sim [Padrão].
 
-##### "detect_encryption" `[bool]`
+##### “detect_encryption” `[bool]`
 - O phpMussel deve detectar e bloquear arquivos criptografados? False = Não; True = Sim [Padrão].
 
-##### "heuristic_threshold" `[int]`
-- Algumas assinaturas do phpMussel destinam-se a identificar indicadores suspeitos e potencialmente maliciosos em arquivos, sem por si só identificarem esses arquivos como maliciosos. Este valor de "threshold" (limiar) informa ao phpMussel o peso máximo permitido antes de sinalizar esses arquivos como maliciosos. A definição de peso neste contexto é o número total de indicadores suspeitos e potencialmente maliciosos identificados. Por padrão, este valor será definido como 3. Um valor mais baixo geralmente resultará em uma maior ocorrência de falsos positivos, mas em um maior número de arquivos maliciosos sinalizados, enquanto um valor mais alto geralmente resultará em uma menor ocorrência de falsos positivos, mas em um menor número de arquivos maliciosos sinalizados. Geralmente é melhor deixar este valor no padrão, a menos que você esteja enfrentando problemas relacionados a ele.
+##### “heuristic_threshold” `[int]`
+- Algumas assinaturas do phpMussel destinam-se a identificar indicadores suspeitos e potencialmente maliciosos em arquivos, sem por si só identificarem esses arquivos como maliciosos. Este valor de “threshold” (limiar) informa ao phpMussel o peso máximo permitido antes de sinalizar esses arquivos como maliciosos. A definição de peso neste contexto é o número total de indicadores suspeitos e potencialmente maliciosos identificados. Por padrão, este valor será definido como 3. Um valor mais baixo geralmente resultará em uma maior ocorrência de falsos positivos, mas em um maior número de arquivos maliciosos sinalizados, enquanto um valor mais alto geralmente resultará em uma menor ocorrência de falsos positivos, mas em um menor número de arquivos maliciosos sinalizados. Geralmente é melhor deixar este valor no padrão, a menos que você esteja enfrentando problemas relacionados a ele.
 
-#### "files" (Categoria)
+#### “files” (Categoria)
 Os detalhes de como lidar com arquivos durante a análise.
 
-##### "filesize_limit" `[string]`
+##### “filesize_limit” `[string]`
 - Limite de tamanho de arquivo em KB. 65536 = 64MB [Padrão]; 0 = Sem limite (sempre na greylist). Qualquer valor numérico (positivo) é aceito. Isso pode ser útil quando sua configuração do PHP limita a quantidade de memória que um processo pode ocupar ou se sua configuração do PHP limita o tamanho dos arquivos carregados.
 
-##### "filesize_response" `[bool]`
+##### “filesize_response” `[bool]`
 - O que fazer com arquivos que excedam o limite de tamanho de arquivo (se existir). False = Whitelist; True = Blacklist [Padrão].
 
-##### "filetype_whitelist" `[string]`
+##### “filetype_whitelist” `[string]`
 - Whitelist:
 
 __Como isso funciona.__ Se seu sistema permite apenas que certos tipos de arquivos sejam carregados, ou se seu sistema nega explicitamente certos tipos de arquivos, especificar esses tipos de arquivos nas whitelists, blacklists e greylists pode aumentar a velocidade da análise, permitindo que o script ignore certos tipos de arquivos. O formato é CSV (valores separados por vírgula).
 
 __Ordem lógica de processamento.__ Se o tipo de arquivo estiver na whitelist, não analise o arquivo, não o bloqueie e não o verifique em relação à blacklist ou à greylist. Se o tipo de arquivo estiver na blacklist, não analise o arquivo, mas bloqueie-o de qualquer forma, e não o verifique em relação à greylist. Se a greylist estiver vazia ou se a greylist não estiver vazia e o tipo de arquivo estiver na greylist, analise o arquivo normalmente e determine se deve bloqueá-lo com base nos resultados da análise; mas, se a greylist não estiver vazia e o tipo de arquivo não estiver na greylist, trate o arquivo como se estivesse na blacklist, ou seja, não o analise, mas bloqueie-o de qualquer forma.
 
-##### "filetype_blacklist" `[string]`
+##### “filetype_blacklist” `[string]`
 - Blacklist:
 
 __Como isso funciona.__ Se seu sistema permite apenas que certos tipos de arquivos sejam carregados, ou se seu sistema nega explicitamente certos tipos de arquivos, especificar esses tipos de arquivos nas whitelists, blacklists e greylists pode aumentar a velocidade da análise, permitindo que o script ignore certos tipos de arquivos. O formato é CSV (valores separados por vírgula).
 
 __Ordem lógica de processamento.__ Se o tipo de arquivo estiver na whitelist, não analise o arquivo, não o bloqueie e não o verifique em relação à blacklist ou à greylist. Se o tipo de arquivo estiver na blacklist, não analise o arquivo, mas bloqueie-o de qualquer forma, e não o verifique em relação à greylist. Se a greylist estiver vazia ou se a greylist não estiver vazia e o tipo de arquivo estiver na greylist, analise o arquivo normalmente e determine se deve bloqueá-lo com base nos resultados da análise; mas, se a greylist não estiver vazia e o tipo de arquivo não estiver na greylist, trate o arquivo como se estivesse na blacklist, ou seja, não o analise, mas bloqueie-o de qualquer forma.
 
-##### "filetype_greylist" `[string]`
+##### “filetype_greylist” `[string]`
 - Greylist:
 
 __Como isso funciona.__ Se seu sistema permite apenas que certos tipos de arquivos sejam carregados, ou se seu sistema nega explicitamente certos tipos de arquivos, especificar esses tipos de arquivos nas whitelists, blacklists e greylists pode aumentar a velocidade da análise, permitindo que o script ignore certos tipos de arquivos. O formato é CSV (valores separados por vírgula).
 
 __Ordem lógica de processamento.__ Se o tipo de arquivo estiver na whitelist, não analise o arquivo, não o bloqueie e não o verifique em relação à blacklist ou à greylist. Se o tipo de arquivo estiver na blacklist, não analise o arquivo, mas bloqueie-o de qualquer forma, e não o verifique em relação à greylist. Se a greylist estiver vazia ou se a greylist não estiver vazia e o tipo de arquivo estiver na greylist, analise o arquivo normalmente e determine se deve bloqueá-lo com base nos resultados da análise; mas, se a greylist não estiver vazia e o tipo de arquivo não estiver na greylist, trate o arquivo como se estivesse na blacklist, ou seja, não o analise, mas bloqueie-o de qualquer forma.
 
-##### "check_archives" `[bool]`
+##### “check_archives” `[bool]`
 - Tentar analisar o conteúdo de arquivos compactados? False = Não analisar; True = Analisar [Padrão]. Suportados: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
-##### "filesize_archives" `[bool]`
+##### “filesize_archives” `[bool]`
 - Herdar a blacklist/whitelist de tamanho de arquivo para o conteúdo de arquivos compactados? False = Não (colocar tudo na greylist); True = Sim [Padrão].
 
-##### "filetype_archives" `[bool]`
+##### “filetype_archives” `[bool]`
 - Herdar a blacklist/whitelist de tipo de arquivo para o conteúdo de arquivos compactados? False = Não (colocar tudo na greylist) [Padrão]; True = Sim.
 
-##### "max_recursion" `[int]`
+##### “max_recursion” `[int]`
 - Profundidade máxima de recursão para arquivos compactados. Padrão = 3.
 
-##### "block_encrypted_archives" `[bool]`
+##### “block_encrypted_archives” `[bool]`
 - Detectar e bloquear arquivos compactados criptografados e outros contêineres criptografados (como documentos PDF e documentos do Microsoft Office protegidos por senha)? Como o phpMussel não consegue analisar o conteúdo de arquivos compactados e contêineres criptografados, é possível que a criptografia seja usada por um atacante como meio de tentar contornar o phpMussel, analisadores antivírus e outras proteções semelhantes. Bloqueá-los pode ajudar a reduzir esses riscos. Quando não são bloqueados, a análise é relatada como apenas parcial. False = Não; True = Sim [Padrão].
 
-##### "max_files_in_archives" `[int]`
+##### “max_files_in_archives” `[int]`
 - Número máximo de arquivos a analisar dentro de arquivos compactados antes de abortar a análise. Padrão = 0 (sem máximo).
 
-##### "max_decompressed_entry_size" `[string]`
-- Tamanho máximo que qualquer elemento de conteúdo pode atingir após ser descompactado ou decodificado quando o phpMussel analisa arquivos compactados (como GZ, BZ, XZ, Zstandard, LZMA, Z e LZF), arquivos contidos em arquivos compactados (como ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR e AR), bem como o conteúdo de documentos PDF e arquivos compostos OLE (como documentos antigos do Microsoft Office). Arquivos TAR não são afetados, pois seu conteúdo não é compactado. O conteúdo que exceder esse tamanho é cortado nesse limite. Padrão = 32MB. Um valor igual ou inferior a zero restaura o padrão (não existe deliberadamente uma configuração para "sem limite", pois isso deixaria o phpMussel exposto a "bombas de descompressão"). A análise exige várias vezes mais memória do que os dados que estão sendo analisados; portanto, assim como a diretiva scannable_threshold, esse valor não deve ultrapassar aproximadamente um quinto da memória alocada ao PHP (o phpMussel reduz o limite automaticamente quando o PHP dispõe de pouca memória). Este valor não deve ser superior ao limite de tamanho total.
+##### “max_decompressed_entry_size” `[string]`
+- Tamanho máximo que qualquer elemento de conteúdo pode atingir após ser descompactado ou decodificado quando o phpMussel analisa arquivos compactados (como GZ, BZ, XZ, Zstandard, LZMA, Z e LZF), arquivos contidos em arquivos compactados (como ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR e AR), bem como o conteúdo de documentos PDF e arquivos compostos OLE (como documentos antigos do Microsoft Office). Arquivos TAR não são afetados, pois seu conteúdo não é compactado. O conteúdo que exceder esse tamanho é cortado nesse limite. Padrão = 32MB. Um valor igual ou inferior a zero restaura o padrão (não existe deliberadamente uma configuração para “sem limite”, pois isso deixaria o phpMussel exposto a “bombas de descompressão”). A análise exige várias vezes mais memória do que os dados que estão sendo analisados; portanto, assim como a diretiva scannable_threshold, esse valor não deve ultrapassar aproximadamente um quinto da memória alocada ao PHP (o phpMussel reduz o limite automaticamente quando o PHP dispõe de pouca memória). Este valor não deve ser superior ao limite de tamanho total.
 
-##### "max_decompressed_total_size" `[string]`
+##### “max_decompressed_total_size” `[string]`
 - Tamanho combinado máximo que todo o conteúdo extraído de um único arquivo compactado (como ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR ou AR), documento PDF ou arquivo composto OLE (como um documento antigo do Microsoft Office) pode atingir após ser descompactado ou decodificado quando o phpMussel analisa o conteúdo desse arquivo. Assim que esse tamanho é atingido, nenhum conteúdo adicional é extraído. Padrão = 128MB. Um valor igual ou inferior a zero restaura o padrão. Esta diretiva existe para impedir que um arquivo pequeno consuma memória em excesso ao ser decodificado. Assim como o limite de tamanho de entrada, ele é reduzido automaticamente quando o PHP dispõe de pouca memória.
 
-##### "chameleon_from_php" `[bool]`
+##### “chameleon_from_php” `[bool]`
 - Procurar cabeçalhos PHP em arquivos que não são arquivos PHP nem arquivos compactados reconhecidos. False = Inativo; True = Ativo.
 
-##### "can_contain_php_file_extensions" `[string]`
+##### “can_contain_php_file_extensions” `[string]`
 - Uma lista de extensões de arquivos permitidas a conter código PHP, separadas por vírgulas. Se a detecção de ataques de camaleão PHP estiver ativada, os arquivos que contêm código PHP e possuem extensões que não estão nesta lista serão detectados como ataques de camaleão PHP.
 
-##### "chameleon_from_exe" `[bool]`
+##### “chameleon_from_exe” `[bool]`
 - Procurar cabeçalhos de executáveis em arquivos que não são executáveis nem arquivos compactados reconhecidos, e em executáveis cujos cabeçalhos estão incorretos. False = Inativo; True = Ativo.
 
-##### "chameleon_to_archive" `[bool]`
+##### “chameleon_to_archive” `[bool]`
 - Detectar cabeçalhos incorretos em arquivos compactados. Suportados: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Inativo; True = Ativo.
 
-##### "chameleon_to_doc" `[bool]`
+##### “chameleon_to_doc” `[bool]`
 - Procurar documentos do Office cujos cabeçalhos estão incorretos. Suportados: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Inativo; True = Ativo.
 
-##### "chameleon_to_img" `[bool]`
+##### “chameleon_to_img” `[bool]`
 - Procurar imagens cujos cabeçalhos estão incorretos. Suportados: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Inativo; True = Ativo.
 
-##### "chameleon_to_pdf" `[bool]`
+##### “chameleon_to_pdf” `[bool]`
 - Procurar arquivos PDF cujos cabeçalhos estão incorretos. False = Inativo; True = Ativo.
 
-##### "archive_file_extensions" `[string]`
+##### “archive_file_extensions” `[string]`
 - Extensões de arquivos compactados reconhecidas (formato CSV; só deve adicionar ou remover quando ocorrerem problemas; remover desnecessariamente pode causar falsos positivos para arquivos compactados, ao passo que adicionar desnecessariamente colocará essencialmente na whitelist o que você está adicionando contra a detecção de ataques específicos; modifique com cautela; observe também que isso não tem efeito sobre quais arquivos compactados podem ou não ser analisados em termos de conteúdo). Por padrão, a lista contém os formatos usados mais comumente pela maioria dos sistemas e CMS, mas não pretende ser abrangente.
 
-##### "block_control_characters" `[bool]`
+##### “block_control_characters” `[bool]`
 - Bloquear todos os arquivos que contenham caracteres de controle (exceto quebras de linha)? Se você estiver carregando __*APENAS*__ texto simples, poderá ativar esta opção para fornecer alguma proteção adicional ao seu sistema. Contudo, se você carregar qualquer coisa que não seja texto simples, ativar esta opção pode resultar em falsos positivos. False = Não bloquear [Padrão]; True = Bloquear.
 
-##### "corrupted_exe" `[bool]`
+##### “corrupted_exe” `[bool]`
 - Arquivos corrompidos e erros de análise. False = Ignorar; True = Bloquear [Padrão]. Detectar e bloquear arquivos PE (Portable Executable) potencialmente corrompidos? Muitas vezes (mas não sempre), quando certos aspectos de um arquivo PE estão corrompidos ou não podem ser analisados corretamente, isso pode indicar uma infecção viral. Os processos usados pela maioria dos programas antivírus para detectar vírus em arquivos PE exigem analisar esses arquivos de certas maneiras; o programador de um vírus pode estar ciente disso e tentar especificamente impedi-lo, para que o seu vírus permaneça não detectado.
 
-##### "decode_threshold" `[string]`
+##### “decode_threshold” `[string]`
 - Limite para o comprimento de dados brutos dentro do qual comandos de decodificação devem ser detectados (caso existam problemas notáveis de desempenho durante a análise). Padrão = 512KB. Zero ou nulo desativa o limite (removendo qualquer limitação baseada no tamanho do arquivo).
 
-##### "scannable_threshold" `[string]`
-- Limite para o comprimento de dados brutos que o phpMussel tem permissão para ler e analisar (caso existam problemas notáveis de desempenho durante a análise). Padrão = 32MB. Zero ou nulo desativa o limite. Em geral, esse valor não deve ser menor que o tamanho médio dos arquivos carregados que você quer e espera receber no seu servidor ou site, não deve ser superior à diretiva filesize_limit e não deve ser superior a aproximadamente um quinto da memória total permitida ao PHP pelo arquivo de configuração "php.ini". Esta diretiva existe para tentar impedir que o phpMussel use memória em excesso (o que o impediria de analisar com sucesso arquivos acima de um certo tamanho).
+##### “scannable_threshold” `[string]`
+- Limite para o comprimento de dados brutos que o phpMussel tem permissão para ler e analisar (caso existam problemas notáveis de desempenho durante a análise). Padrão = 32MB. Zero ou nulo desativa o limite. Em geral, esse valor não deve ser menor que o tamanho médio dos arquivos carregados que você quer e espera receber no seu servidor ou site, não deve ser superior à diretiva filesize_limit e não deve ser superior a aproximadamente um quinto da memória total permitida ao PHP pelo arquivo de configuração “php.ini”. Esta diretiva existe para tentar impedir que o phpMussel use memória em excesso (o que o impediria de analisar com sucesso arquivos acima de um certo tamanho).
 
-##### "allow_leading_trailing_dots" `[bool]`
+##### “allow_leading_trailing_dots” `[bool]`
 - Permitir pontos no início e no final de nomes de arquivos? Às vezes, isso pode ser usado para ocultar arquivos ou enganar alguns sistemas para permitir a passagem de diretórios. False = Não permitir [Padrão]. True = Permitir.
 
-##### "block_macros" `[bool]`
+##### “block_macros” `[bool]`
 - Tentar bloquear todos os arquivos que contenham macros? Alguns tipos de documentos e planilhas podem conter macros executáveis, fornecendo assim um vetor potencialmente perigoso de malware. False = Não bloquear [Padrão]; True = Bloquear.
 
-##### "only_allow_images" `[bool]`
+##### “only_allow_images” `[bool]`
 - Quando definido como true, todos os arquivos encontrados pelo scanner que não sejam imagens serão sinalizados imediatamente, sem serem analisados. Isso pode ajudar a reduzir o tempo necessário para concluir uma análise em alguns casos. Definido como false por padrão.
 
-##### "entropy_limit" `[float]`
+##### “entropy_limit” `[float]`
 - O limite de entropia para assinaturas que usam dados normalizados (o padrão é 7.7). Neste contexto, a entropia é definida como a entropia de Shannon do conteúdo do arquivo que está sendo analisado. Quando tanto o limite de entropia quanto o limite de tamanho de arquivo para entropia forem excedidos, para reduzir o risco de falsos positivos, algumas assinaturas que usam dados normalizados serão ignoradas.
 
-##### "entropy_filesize_limit" `[string]`
+##### “entropy_filesize_limit” `[string]`
 - O limite de tamanho de arquivo para entropia de assinaturas que usam dados normalizados (o padrão é 256KB). Quando tanto o limite de entropia quanto o limite de tamanho de arquivo para entropia forem excedidos, para reduzir o risco de falsos positivos, algumas assinaturas que usam dados normalizados serão ignoradas.
 
-#### "quarantine" (Categoria)
+#### “quarantine” (Categoria)
 Configuração para a quarentena.
 
-##### "quarantine_key" `[string]`
+##### “quarantine_key” `[string]`
 - O phpMussel pode colocar em quarentena os carregamentos de arquivos bloqueados, se for algo que você queira que ele faça. Usuários casuais do phpMussel que simplesmente desejam proteger seus sites ou ambiente de hospedagem, sem interesse em analisar profundamente carregamentos de arquivos sinalizados, devem deixar esta funcionalidade desativada; já os usuários interessados em analisar mais profundamente carregamentos de arquivos sinalizados para pesquisa de malware ou fins semelhantes devem ativar esta funcionalidade. Colocar em quarentena carregamentos de arquivos sinalizados às vezes também pode ajudar a depurar falsos positivos, se isso ocorrer com frequência para você. Para desativar a funcionalidade de quarentena, basta deixar a diretiva `quarantine_key` vazia ou apagar o conteúdo dessa diretiva, se ainda não estiver vazia. Para ativar a funcionalidade de quarentena, insira algum valor na diretiva. A `quarantine_key` é uma característica de segurança importante da funcionalidade de quarentena, necessária como meio de impedir que a funcionalidade de quarentena seja explorada por potenciais atacantes e como meio de evitar qualquer execução potencial de dados armazenados dentro da quarentena. A `quarantine_key` deve ser tratada da mesma maneira que suas senhas: quanto mais longa, melhor, e guarde-a com força. Para melhor efeito, use em conjunto com `delete_on_sight`.
 
-##### "quarantine_max_filesize" `[string]`
+##### “quarantine_max_filesize” `[string]`
 - O tamanho máximo permitido para arquivos colocados em quarentena. Arquivos maiores que este valor NÃO serão colocados em quarentena. Esta diretiva é importante como meio de tornar mais difícil para qualquer potencial atacante inundar sua quarentena com dados indesejados, causando potencialmente uso excessivo de dados no seu serviço de hospedagem. Padrão = 2MB.
 
-##### "quarantine_max_usage" `[string]`
+##### “quarantine_max_usage” `[string]`
 - O uso máximo de memória permitido para a quarentena. Se o total de memória usada pela quarentena atingir este valor, os arquivos em quarentena mais antigos serão excluídos até que o total de memória usada não atinja mais este valor. Esta diretiva é importante como meio de tornar mais difícil para qualquer potencial atacante inundar sua quarentena com dados indesejados, causando potencialmente uso excessivo de dados no seu serviço de hospedagem. Padrão = 64MB.
 
-##### "quarantine_max_files" `[int]`
+##### “quarantine_max_files” `[int]`
 - O número máximo de arquivos que podem existir na quarentena. Quando novos arquivos são adicionados à quarentena, se esse número for excedido, os arquivos mais antigos serão excluídos até que o restante não exceda mais esse número. Padrão = 100.
 
-#### "virustotal" (Categoria)
+#### “virustotal” (Categoria)
 Configuração para a integração com o VirusTotal.
 
-##### "vt_public_api_key" `[string]`
-- Opcionalmente, o phpMussel pode analisar arquivos usando a API do VirusTotal como forma de fornecer um nível muito maior de proteção contra vírus, trojans, malware e outras ameaças. Por padrão, a análise de arquivos usando a API do VirusTotal está desativada. Para ativá-la, é necessária uma chave de API do VirusTotal. Devido ao benefício significativo que isso pode proporcionar a você, recomendo fortemente ativá-la. Observe, no entanto, que para usar a API do VirusTotal, você __*DEVE*__ concordar com os Termos de Serviço do VirusTotal e __*DEVE*__ aderir a todas as diretrizes descritas na documentação do VirusTotal! Você NÃO tem permissão para usar este recurso de integração A MENOS QUE: tenha lido e concordado com os Termos de Serviço do VirusTotal e da sua API; e tenha lido e compreendido, no mínimo, o preâmbulo da documentação da API Pública do VirusTotal (tudo o que vem depois de "VirusTotal Public API v2.0" e antes de "Contents").
+##### “vt_public_api_key” `[string]`
+- Opcionalmente, o phpMussel pode analisar arquivos usando a API do VirusTotal como forma de fornecer um nível muito maior de proteção contra vírus, trojans, malware e outras ameaças. Por padrão, a análise de arquivos usando a API do VirusTotal está desativada. Para ativá-la, é necessária uma chave de API do VirusTotal. Devido ao benefício significativo que isso pode proporcionar a você, recomendo fortemente ativá-la. Observe, no entanto, que para usar a API do VirusTotal, você __*DEVE*__ concordar com os Termos de Serviço do VirusTotal e __*DEVE*__ aderir a todas as diretrizes descritas na documentação do VirusTotal! Você NÃO tem permissão para usar este recurso de integração A MENOS QUE: tenha lido e concordado com os Termos de Serviço do VirusTotal e da sua API; e tenha lido e compreendido, no mínimo, o preâmbulo da documentação da API Pública do VirusTotal (tudo o que vem depois de “VirusTotal Public API v2.0” e antes de “Contents”).
 
 Veja também:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
-##### "vt_suspicion_level" `[int]`
-- Por padrão, o phpMussel restringirá os arquivos que analisa usando a API do VirusTotal àqueles que considera "suspeitos". Opcionalmente, você pode ajustar essa restrição alterando o valor da diretiva `vt_suspicion_level`.
+##### “vt_suspicion_level” `[int]`
+- Por padrão, o phpMussel restringirá os arquivos que analisa usando a API do VirusTotal àqueles que considera “suspeitos”. Opcionalmente, você pode ajustar essa restrição alterando o valor da diretiva `vt_suspicion_level`.
 
 ```
 vt_suspicion_level
@@ -1049,101 +1049,101 @@ vt_suspicion_level
 └─2 (Analisar todos os arquivos.)
 ```
 
-##### "vt_weighting" `[int]`
+##### “vt_weighting” `[int]`
 - O phpMussel deve aplicar os resultados da análise usando a API do VirusTotal como detecções ou como ponderação de detecções? Esta diretiva existe porque, embora analisar um arquivo usando vários mecanismos (como o VirusTotal faz) deva resultar em uma taxa de detecção maior (e, portanto, em um número maior de arquivos maliciosos detectados), também pode resultar em um número maior de falsos positivos; assim, em algumas circunstâncias, pode ser melhor usar os resultados da análise como uma pontuação de confiança e não como uma conclusão definitiva. Se for usado um valor de 0, os resultados da análise usando a API do VirusTotal serão aplicados como detecções e, portanto, se qualquer mecanismo usado pelo VirusTotal marcar o arquivo que está sendo analisado como malicioso, o phpMussel considerará o arquivo malicioso. Se for usado qualquer outro valor, os resultados da análise usando a API do VirusTotal serão aplicados como ponderação de detecções e, portanto, o número de mecanismos usados pelo VirusTotal que marcarem o arquivo que está sendo analisado como malicioso servirá como pontuação de confiança (ou ponderação de detecções) para determinar se o arquivo que está sendo analisado deve ou não ser considerado malicioso pelo phpMussel (o valor usado representará a pontuação de confiança ou o peso mínimo exigido para ser considerado malicioso). Um valor de 0 é usado por padrão.
 
-##### "vt_quota_rate" `[int]`
+##### “vt_quota_rate” `[int]`
 - De acordo com a documentação da API do VirusTotal, ela está limitada a, no máximo, 4 solicitações de qualquer natureza em qualquer período de 1 minuto. Se você executar um honeyclient, honeypot ou qualquer outra automação que fornecerá recursos ao VirusTotal e não apenas recuperará relatórios, você tem direito a uma cota de solicitações mais alta. Por padrão, o phpMussel aderirá estritamente a essas limitações, mas, devido à possibilidade de essas cotas serem aumentadas, estas duas diretivas são fornecidas como meio para você instruir o phpMussel sobre qual limite ele deve seguir. A menos que tenha sido instruído a fazê-lo, não é recomendável aumentar esses valores, mas, se você tiver encontrado problemas relacionados a atingir sua cota, diminuir esses valores __*PODE*__ às vezes ajudá-lo a lidar com esses problemas. Seu limite de taxa é determinado como `vt_quota_rate` solicitações de qualquer natureza em qualquer período de `vt_quota_time` minutos.
 
-##### "vt_quota_time" `[int]`
+##### “vt_quota_time” `[int]`
 - (Ver descrição acima).
 
-#### "urlscanner" (Categoria)
+#### “urlscanner” (Categoria)
 Configuração para o analisador de URL.
 
-##### "google_api_key" `[string]`
+##### “google_api_key” `[string]`
 - Permite o uso da API Google Safe Browsing quando a chave de API necessária está definida.
 
 Veja também:
 - [Google API Console](https://console.developers.google.com/)
 
-##### "maximum_api_lookups" `[int]`
+##### “maximum_api_lookups” `[int]`
 - Número máximo permitido de consultas à API a realizar por cada iteração de análise. Como cada consulta adicional à API aumenta o tempo total necessário para concluir cada iteração de análise, você pode querer definir um limite para acelerar o processo geral de análise. Quando definido como 0, nenhum número máximo permitido será aplicado. Definido como 10 por padrão.
 
-##### "maximum_api_lookups_response" `[bool]`
+##### “maximum_api_lookups_response” `[bool]`
 - O que fazer se o número máximo permitido de consultas à API for excedido? False = Não fazer nada (continuar o processamento) [Padrão]; True = Sinalizar/bloquear o arquivo.
 
-##### "cache_time" `[int]`
+##### “cache_time” `[int]`
 - Por quanto tempo (em segundos) os resultados da API devem ser armazenados em cache? O padrão é 3600 segundos (1 hora).
 
-#### "legal" (Categoria)
+#### “legal” (Categoria)
 Configuração para requisitos legais.
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### “pseudonymise_ip_addresses” `[bool]`
 - Pseudonimizar endereços IP ao registrar os arquivos de log? True = Sim [Padrão]; False = Não.
 
-##### "privacy_policy" `[string]`
+##### “privacy_policy” `[string]`
 - O endereço de uma política de privacidade relevante a exibir no rodapé de qualquer página gerada. Especifique um URL ou deixe em branco para desativar.
 
-#### "supplementary_cache_options" (Categoria)
+#### “supplementary_cache_options” (Categoria)
 Opções de cache suplementares. Nota: alterar estes valores pode potencialmente terminar a sua sessão.
 
-##### "prefix" `[string]`
-- O valor especificado aqui será adicionado ao início das chaves de todas as entradas de cache. Padrão = "phpMussel_". Quando existem várias instalações no mesmo servidor, isso pode ser útil para manter os caches separados uns dos outros.
+##### “prefix” `[string]`
+- O valor especificado aqui será adicionado ao início das chaves de todas as entradas de cache. Padrão = “phpMussel_”. Quando existem várias instalações no mesmo servidor, isso pode ser útil para manter os caches separados uns dos outros.
 
-##### "enable_apcu" `[bool]`
+##### “enable_apcu” `[bool]`
 - Especifica se deve tentar usar o APCu para armazenamento em cache. Padrão = True.
 
-##### "enable_memcached" `[bool]`
+##### “enable_memcached” `[bool]`
 - Especifica se deve tentar usar o Memcached para armazenamento em cache. Padrão = False.
 
-##### "enable_redis" `[bool]`
+##### “enable_redis” `[bool]`
 - Especifica se deve tentar usar o Redis para armazenamento em cache. Padrão = False.
 
-##### "enable_pdo" `[bool]`
+##### “enable_pdo” `[bool]`
 - Especifica se deve tentar usar o PDO para armazenamento em cache. Padrão = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Valor do host do Memcached. Padrão = localhost.
 
-##### "memcached_port" `[int]`
-- Valor da porta do Memcached. Padrão = "11211".
+##### “memcached_port” `[int]`
+- Valor da porta do Memcached. Padrão = “11211”.
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Valor do host do Redis. Padrão = localhost.
 
-##### "redis_port" `[int]`
-- Valor da porta do Redis. Padrão = "6379".
+##### “redis_port” `[int]`
+- Valor da porta do Redis. Padrão = “6379”.
 
-##### "redis_timeout" `[float]`
-- Valor de tempo limite do Redis. Padrão = "2.5".
+##### “redis_timeout” `[float]`
+- Valor de tempo limite do Redis. Padrão = “2.5”.
 
-##### "redis_database_number" `[int]`
+##### “redis_database_number” `[int]`
 - Número do banco de dados Redis. Padrão = 0. Nota: não é possível usar valores diferentes de 0 com o Redis Cluster.
 
-##### "pdo_dsn" `[string]`
-- Valor DSN do PDO. Padrão = "mysql:dbname=phpmussel;host=localhost;port=3306".
+##### “pdo_dsn” `[string]`
+- Valor DSN do PDO. Padrão = “mysql:dbname=phpmussel;host=localhost;port=3306”.
 
-__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.pt.md#user-content-HOW_TO_USE_PDO" hreflang="pt">O que é um "PDO DSN"? Como posso usar o PDO com o phpMussel?</a>*
+__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.pt.md#user-content-HOW_TO_USE_PDO" hreflang="pt">O que é um “PDO DSN”? Como posso usar o PDO com o phpMussel?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - O nome de usuário do PDO.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - A senha do PDO.
 
-#### "frontend" (Categoria)
+#### “frontend” (Categoria)
 Configuração para o front-end.
 
-##### "frontend_log" `[string]`
+##### “frontend_log” `[string]`
 - Um arquivo para registrar tentativas de login no front-end. Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "max_login_attempts" `[int]`
+##### “max_login_attempts” `[int]`
 - Número máximo de tentativas de login no front-end. Padrão = 5.
 
-##### "numbers" `[string]`
+##### “numbers” `[string]`
 - Como você prefere que os números sejam exibidos? Selecione o exemplo que lhe parecer mais correto.
 
 ```
@@ -1194,7 +1194,7 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "default_algo" `[string]`
+##### “default_algo” `[string]`
 - Define qual algoritmo usar para todas as futuras senhas e sessões.
 
 ```
@@ -1205,12 +1205,12 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - O tema a usar no front-end.
 
 ```
 theme
-├─default ("Default")
+├─default ("Padrão")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1221,7 +1221,7 @@ theme
 └─…Outros
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - O modo do tema a usar no front-end.
 
 ```
@@ -1230,41 +1230,41 @@ theme_mode
 └─inverted ("Invertido")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Ampliação da fonte. Padrão = 1.
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - Inserido como HTML no início de todas as páginas do front-end. Isso pode ser útil se você quiser incluir um logotipo do site, cabeçalho personalizado, scripts ou algo semelhante em todas essas páginas.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - Inserido como HTML na parte inferior de todas as páginas do front-end. Isso pode ser útil se você quiser incluir um aviso legal, link de contato, informações comerciais ou algo semelhante em todas essas páginas.
 
-#### "web" (Categoria)
+#### “web” (Categoria)
 Configuração para o manipulador de carregamentos.
 
-##### "uploads_log" `[string]`
+##### “uploads_log” `[string]`
 - Onde todos os carregamentos bloqueados devem ser registrados. Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "forbid_on_block" `[bool]`
+##### “forbid_on_block” `[bool]`
 - O phpMussel deve enviar cabeçalhos 403 com a mensagem de bloqueio do carregamento de arquivos, ou manter os habituais 200 OK? False = Não (200); True = Sim (403) [Padrão].
 
-##### "unsupported_media_type_header" `[bool]`
+##### “unsupported_media_type_header” `[bool]`
 - O phpMussel deve enviar cabeçalhos 415 quando os carregamentos são bloqueados devido a tipos de arquivo na lista negra? Quando true, esta configuração substitui `forbid_on_block`. False = Não [Padrão]; True = Sim.
 
-##### "max_uploads" `[int]`
+##### “max_uploads” `[int]`
 - Número máximo de arquivos que o phpMussel pode analisar durante a análise de carregamentos antes de abortar a análise e informar ao usuário que ele está carregando arquivos demais de uma vez! Oferece proteção contra um ataque teórico no qual um atacante tenta causar DDoS no seu sistema ou CMS sobrecarregando o phpMussel para desacelerar o processo do PHP até travá-lo. Recomendado: 10. Você pode aumentar ou diminuir esse número dependendo do desempenho do seu hardware. Observe que esse número não considera nem inclui o conteúdo dos arquivos compactados.
 
-##### "ignore_upload_errors" `[bool]`
+##### “ignore_upload_errors” `[bool]`
 - Esta diretiva geralmente deve ficar desativada, a menos que seja necessária para o funcionamento correto do phpMussel no seu sistema específico. Normalmente, quando está desativada, se o phpMussel detectar a presença de elementos no array `$_FILES`, ele tentará iniciar uma análise dos arquivos representados por esses elementos e, se esses elementos estiverem em branco ou vazios, o phpMussel retornará uma mensagem de erro. Esse é o comportamento adequado do phpMussel. No entanto, em alguns CMS, elementos vazios em `$_FILES` podem ocorrer como resultado do comportamento natural desses CMS, ou erros podem ser relatados mesmo quando não há nenhum; nesse caso, o comportamento normal do phpMussel estaria interferindo no comportamento normal desses CMS. Se tal situação ocorrer com você, ativar esta opção instruirá o phpMussel a não tentar iniciar uma análise para esses elementos vazios, a ignorá-los quando encontrados e a não retornar nenhuma mensagem de erro relacionada, permitindo assim a continuação da solicitação da página. False = DESATIVADO; True = ATIVADO.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - O tema a usar para eventos de bloqueio.
 
 ```
 theme
-├─default ("Default")
+├─default ("Padrão")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1275,7 +1275,7 @@ theme
 └─…Outros
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - O modo do tema a usar para eventos de bloqueio.
 
 ```
@@ -1284,39 +1284,39 @@ theme_mode
 └─inverted ("Invertido")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Ampliação da fonte. Padrão = 1.
 
-##### "custom_header" `[string]`
-- Inserido como HTML no início de todas as páginas de "carregamento negado". Isso pode ser útil se você quiser incluir um logotipo do site, cabeçalho personalizado, scripts ou algo semelhante em todas essas páginas.
+##### “custom_header” `[string]`
+- Inserido como HTML no início de todas as páginas de “carregamento negado”. Isso pode ser útil se você quiser incluir um logotipo do site, cabeçalho personalizado, scripts ou algo semelhante em todas essas páginas.
 
-##### "custom_footer" `[string]`
-- Inserido como HTML na parte inferior de todas as páginas de "carregamento negado". Isso pode ser útil se você quiser incluir um aviso legal, link de contato, informações comerciais ou algo semelhante em todas essas páginas.
+##### “custom_footer” `[string]`
+- Inserido como HTML na parte inferior de todas as páginas de “carregamento negado”. Isso pode ser útil se você quiser incluir um aviso legal, link de contato, informações comerciais ou algo semelhante em todas essas páginas.
 
-#### "phpmailer" (Categoria)
+#### “phpmailer” (Categoria)
 Configuração para o PHPMailer (usado para autenticação de dois fatores e para notificações por e-mail).
 
-##### "event_log" `[string]`
+##### “event_log” `[string]`
 - Um arquivo para registrar todos os eventos relacionados ao PHPMailer. Especifique um nome de arquivo ou deixe em branco para desativar.
 
 Dica útil: você pode anexar informações de data/hora aos nomes dos arquivos de log usando espaços reservados de formato de hora. Os espaços reservados de formato de hora disponíveis são exibidos em <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - Esta diretiva determina se deve usar 2FA para contas do front-end.
 
-##### "enable_notifications" `[string]`
+##### “enable_notifications” `[string]`
 - Se você quiser ser notificado por e-mail quando um carregamento for bloqueado, especifique aqui o endereço de e-mail do destinatário.
 
-##### "skip_auth_process" `[bool]`
+##### “skip_auth_process” `[bool]`
 - Definir esta diretiva como `true` instrui o PHPMailer a ignorar o processo de autenticação que normalmente ocorre ao enviar e-mail via SMTP. Isso deve ser evitado, porque ignorar esse processo pode expor o e-mail de saída a ataques MITM, mas pode ser necessário nos casos em que esse processo impede o PHPMailer de se conectar a um servidor SMTP.
 
-##### "host" `[string]`
+##### “host” `[string]`
 - O host SMTP a usar para e-mail de saída.
 
-##### "port" `[int]`
+##### “port” `[int]`
 - O número da porta a usar para e-mail de saída. Padrão = 587.
 
-##### "smtp_secure" `[string]`
+##### “smtp_secure” `[string]`
 - O protocolo a usar ao enviar e-mail via SMTP (TLS ou SSL).
 
 ```
@@ -1326,25 +1326,25 @@ smtp_secure
 └─ssl ("SSL")
 ```
 
-##### "smtp_auth" `[bool]`
+##### “smtp_auth” `[bool]`
 - Esta diretiva determina se as sessões SMTP devem ser autenticadas (geralmente deve ser deixado como está).
 
-##### "username" `[string]`
+##### “username” `[string]`
 - O nome de usuário a usar ao enviar e-mail via SMTP.
 
-##### "password" `[string]`
+##### “password” `[string]`
 - A senha a usar ao enviar e-mail via SMTP.
 
-##### "set_from_address" `[string]`
+##### “set_from_address” `[string]`
 - O endereço do remetente a indicar ao enviar e-mail via SMTP.
 
-##### "set_from_name" `[string]`
+##### “set_from_name” `[string]`
 - O nome do remetente a indicar ao enviar e-mail via SMTP.
 
-##### "add_reply_to_address" `[string]`
+##### “add_reply_to_address” `[string]`
 - O endereço de resposta a indicar ao enviar e-mail via SMTP.
 
-##### "add_reply_to_name" `[string]`
+##### “add_reply_to_name” `[string]`
 - O nome de resposta a indicar ao enviar e-mail via SMTP.
 
 ---
@@ -1352,7 +1352,7 @@ smtp_secure
 
 ### 6. <a name="SECTION6"></a>FORMATO DE ASSINATURAS
 
-Os primeiros 9 bytes `[x0-x8]` de um arquivo de assinaturas do phpMussel são `phpMussel`, e atuam como um "número mágico" (magic number), para identificá-los como arquivos de assinaturas (isso ajuda a evitar que o phpMussel tente usar acidentalmente arquivos que não são arquivos de assinaturas). O próximo byte `[x9]` identifica o tipo do arquivo de assinaturas, que o phpMussel deve conhecer para interpretar corretamente o arquivo de assinaturas. Os seguintes tipos de arquivos de assinaturas são reconhecidos:
+Os primeiros 9 bytes `[x0-x8]` de um arquivo de assinaturas do phpMussel são `phpMussel`, e atuam como um “número mágico” (magic number), para identificá-los como arquivos de assinaturas (isso ajuda a evitar que o phpMussel tente usar acidentalmente arquivos que não são arquivos de assinaturas). O próximo byte `[x9]` identifica o tipo do arquivo de assinaturas, que o phpMussel deve conhecer para interpretar corretamente o arquivo de assinaturas. Os seguintes tipos de arquivos de assinaturas são reconhecidos:
 
 Tipo | Byte | Descrição
 ---|---|---
@@ -1403,11 +1403,11 @@ Todas as assinaturas PE estendidas seguem o formato:
 Onde `$VAR` é o nome da variável PE a ser comparada, `HASH` é o hash MD5 dessa variável, `SIZE` é o tamanho total dessa variável e `NAME` é o nome a citar para essa assinatura.
 
 #### *ASSINATURAS ESTENDIDAS COMPLEXAS*
-As assinaturas estendidas complexas são bastante diferentes dos outros tipos de assinaturas possíveis com o phpMussel, pois o que elas comparam é especificado pelas próprias assinaturas, e elas podem corresponder a vários critérios. Os critérios de correspondência são delimitados por ";", e o tipo de correspondência e os dados de correspondência de cada critério são delimitados por ":", de modo que o formato dessas assinaturas tende a se parecer com:
+As assinaturas estendidas complexas são bastante diferentes dos outros tipos de assinaturas possíveis com o phpMussel, pois o que elas comparam é especificado pelas próprias assinaturas, e elas podem corresponder a vários critérios. Os critérios de correspondência são delimitados por “;”, e o tipo de correspondência e os dados de correspondência de cada critério são delimitados por “:”, de modo que o formato dessas assinaturas tende a se parecer com:
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
-Os "tipos de correspondência" disponíveis baseiam-se nas variáveis expostas ao scanner no ponto em que essas assinaturas são processadas.
+Os “tipos de correspondência” disponíveis baseiam-se nas variáveis expostas ao scanner no ponto em que essas assinaturas são processadas.
 
 #### *TODO O RESTO*
 Todas as outras assinaturas seguem o formato:
@@ -1434,7 +1434,7 @@ Valor | Válido para | Descrição
 Notas:
 
 - As seções existem apenas para arquivos Portable Executable (PE). Quando o arquivo não tem a seção à qual a assinatura se refere, a assinatura é verificada em todos os dados.
-- Quando um valor `+N` é seguido por algo diferente de um número (por exemplo, `SL+0,4000`, onde outros scanners usariam o segundo número como "deslocamento máximo"), apenas o primeiro número é usado e o restante é ignorado (a assinatura é verificada a partir dessa posição inicial, sem deslocamento máximo).
+- Quando um valor `+N` é seguido por algo diferente de um número (por exemplo, `SL+0,4000`, onde outros scanners usariam o segundo número como “deslocamento máximo”), apenas o primeiro número é usado e o restante é ignorado (a assinatura é verificada a partir dessa posição inicial, sem deslocamento máximo).
 - Os valores de seção se referem ao arquivo como está no disco, então fazem sentido principalmente em arquivos de assinaturas que trabalham diretamente com o conteúdo do arquivo.
 - Qualquer outra coisa que não possa ser lida como um número é tratada como zero.
 - Para assinaturas que contêm expressões regulares, `A` e `Z` são aplicados como âncoras de início dos dados (`\A`) e fim dos dados (`$`).
@@ -1442,7 +1442,7 @@ Notas:
 #### *REGEX (EXPRESSÕES REGULARES)*
 Qualquer forma de regex compreendida e processada corretamente pelo PHP também deve ser corretamente compreendida e processada pelo phpMussel e suas assinaturas. Porém, sugiro tomar muito cuidado ao escrever novas assinaturas baseadas em regex, porque, se você não estiver inteiramente certo do que está fazendo, os resultados podem ser inesperados. Consulte o código-fonte do phpMussel se não tiver certeza sobre o contexto em que as expressões regulares são processadas. Além disso, lembre-se de que todos os padrões (com exceção dos padrões de nome de arquivo, metadados de arquivo e MD5) devem ser codificados em hexadecimal (excluindo, é claro, a própria sintaxe do padrão)!
 
-Como os padrões são codificados em hexadecimal, longas sequências de "qualquer byte" são escritas como pares de quaisquer caracteres, por exemplo, `(?:..){11060,}` para "pelo menos 11060 bytes". O PCRE (o mecanismo de expressões regulares usado pelo PHP) compila cada repetição de um grupo separadamente e limita o tamanho compilado de um padrão, então um padrão que repete um grupo milhares de vezes pode não compilar ("regular expression is too large"). Uma assinatura que não pode ser compilada nunca pode corresponder a nada, e isso acontece silenciosamente.
+Como os padrões são codificados em hexadecimal, longas sequências de “qualquer byte” são escritas como pares de quaisquer caracteres, por exemplo, `(?:..){11060,}` para “pelo menos 11060 bytes”. O PCRE (o mecanismo de expressões regulares usado pelo PHP) compila cada repetição de um grupo separadamente e limita o tamanho compilado de um padrão, então um padrão que repete um grupo milhares de vezes pode não compilar (“regular expression is too large”). Uma assinatura que não pode ser compilada nunca pode corresponder a nada, e isso acontece silenciosamente.
 
 Para evitar isso, o phpMussel reescreve automaticamente essas repetições ao carregar assinaturas de expressões regulares para o conteúdo do arquivo, os dados normalizados e os dados normalizados em HTML. Repetições escritas exatamente como `(?:..){N}`, `(?:..){N,}` ou `(?:..){N,M}` são reescritas em formas equivalentes que compilam para um tamanho muito menor (por exemplo, `(?:..){11060,}` se torna `.{22120}(?:..)*`, e `(?:..){400,500}` se torna `.{800}(?:..){0,100}`), sempre que N for 256 ou mais. Alguns limites se aplicam:
 
@@ -1483,7 +1483,7 @@ Não verifico os arquivos de assinaturas, a documentação nem outros conteúdos
 - [Quero contribuir com o projeto. Posso fazer isso?](#user-content-WANT_TO_CONTRIBUTE)
 - [Como posso acessar detalhes específicos sobre os arquivos quando eles são escaneados?](#user-content-SCAN_DEBUGGING)
 - [Listas negras – Listas brancas – Listas cinzentas – O que são e como usá-las?](#user-content-BLACK_WHITE_GREY)
-- [O que é um "PDO DSN"? Como posso usar o PDO com o phpMussel?](#user-content-HOW_TO_USE_PDO)
+- [O que é um “PDO DSN”? Como posso usar o PDO com o phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Meu recurso de carregamento é assíncrono (por exemplo, usa ajax, ajaj, json etc.). Não vejo nenhuma mensagem ou aviso especial quando um carregamento é bloqueado. O que está acontecendo?](#user-content-AJAX_AJAJ_JSON)
 - [O phpMussel pode detectar o EICAR?](#user-content-DETECT_EICAR)
 - [Como o phpMussel se protege ao analisar arquivos e arquivos compactados?](#user-content-ARCHIVE_SAFEGUARDS)
@@ -1528,7 +1528,7 @@ Sim. Nossa licença não proíbe isso.
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>Quero contribuir com o projeto. Posso fazer isso?
 
-Sim. Contribuições para o projeto são muito bem-vindas. Consulte "CONTRIBUTING.md" para obter mais informações.
+Sim. Contribuições para o projeto são muito bem-vindas. Consulte “CONTRIBUTING.md” para obter mais informações.
 
 #### <a name="SCAN_DEBUGGING"></a>Como posso acessar detalhes específicos sobre os arquivos quando eles são escaneados?
 
@@ -1610,11 +1610,11 @@ A lista cinza de assinaturas é uma lista de assinaturas que devem ser essencial
 
 A lista cinza de assinaturas é útil se você precisar resolver problemas causados por uma assinatura específica sem desabilitar ou desinstalar todo o arquivo de assinaturas.
 
-#### <a name="HOW_TO_USE_PDO"></a>O que é um "PDO DSN"? Como posso usar o PDO com o phpMussel?
+#### <a name="HOW_TO_USE_PDO"></a>O que é um “PDO DSN”? Como posso usar o PDO com o phpMussel?
 
-"PDO" é um acrônimo para "[PHP data objects](https://www.php.net/manual/pt_BR/intro.pdo.php)" (objetos de dados do PHP). Ele fornece uma interface para que o PHP possa se conectar a alguns sistemas de banco de dados comumente usados por várias aplicações PHP.
+“PDO” é um acrônimo para “[PHP data objects](https://www.php.net/manual/pt_BR/intro.pdo.php)” (objetos de dados do PHP). Ele fornece uma interface para que o PHP possa se conectar a alguns sistemas de banco de dados comumente usados por várias aplicações PHP.
 
-"DSN" é um acrônimo para "[data source name](https://pt.wikipedia.org/wiki/Data_source_name)" (nome da fonte de dados). O "PDO DSN" descreve ao PDO como ele deve se conectar a um banco de dados.
+“DSN” é um acrônimo para “[data source name](https://pt.wikipedia.org/wiki/Data_source_name)” (nome da fonte de dados). O “PDO DSN” descreve ao PDO como ele deve se conectar a um banco de dados.
 
 O phpMussel oferece a opção de usar o PDO para fins de cache. Para que isso funcione corretamente, você precisará configurar o phpMussel adequadamente (habilitando o PDO), criar um novo banco de dados para o phpMussel usar (se você ainda não tiver um em mente) e criar uma nova tabela no seu banco de dados de acordo com a estrutura descrita abaixo.
 
@@ -1622,7 +1622,7 @@ Quando uma conexão com o banco de dados é bem-sucedida, mas a tabela necessár
 
 Isso, é claro, só se aplica se você realmente quiser que o phpMussel use o PDO. Se você estiver satisfeito com o phpMussel usando cache em arquivo simples (seu padrão) ou qualquer uma das outras opções de cache fornecidas, não precisará configurar bancos de dados, tabelas etc.
 
-A estrutura descrita abaixo usa "phpmussel" como nome do banco de dados, mas você pode usar qualquer nome para o seu banco de dados, desde que o mesmo nome seja reproduzido na configuração do seu DSN.
+A estrutura descrita abaixo usa “phpmussel” como nome do banco de dados, mas você pode usar qualquer nome para o seu banco de dados, desde que o mesmo nome seja reproduzido na configuração do seu DSN.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1760,22 +1760,22 @@ Observe que `pdo_username` e `pdo_password` devem ser iguais ao nome de usuário
 
 #### <a name="AJAX_AJAJ_JSON"></a>Meu recurso de carregamento é assíncrono (por exemplo, usa ajax, ajaj, json etc.). Não vejo nenhuma mensagem ou aviso especial quando um carregamento é bloqueado. O que está acontecendo?
 
-Isto é normal. A página "Carregar Negado" padrão do phpMussel é servida como HTML, o que deve ser suficiente para solicitações síncronas típicas, mas provavelmente não será suficiente se o seu recurso de carregamento esperar outra coisa. Se o seu recurso de carregamento for assíncrono, ou esperar que um status de carregamento seja servido de forma assíncrona, há algumas coisas que você pode tentar fazer para que o phpMussel atenda às necessidades do seu recurso de carregamento.
+Isto é normal. A página “Carregar Negado” padrão do phpMussel é servida como HTML, o que deve ser suficiente para solicitações síncronas típicas, mas provavelmente não será suficiente se o seu recurso de carregamento esperar outra coisa. Se o seu recurso de carregamento for assíncrono, ou esperar que um status de carregamento seja servido de forma assíncrona, há algumas coisas que você pode tentar fazer para que o phpMussel atenda às necessidades do seu recurso de carregamento.
 
 1. Criar um modelo de saída personalizado para servir algo diferente de HTML.
-2. Criar um plugin personalizado para contornar completamente a página "Carregar Negado" padrão e fazer com que o manipulador de carregamentos faça outra coisa quando um carregamento for bloqueado (há alguns ganchos de plugin fornecidos pelo manipulador de carregamentos que podem ser úteis para isso).
+2. Criar um plugin personalizado para contornar completamente a página “Carregar Negado” padrão e fazer com que o manipulador de carregamentos faça outra coisa quando um carregamento for bloqueado (há alguns ganchos de plugin fornecidos pelo manipulador de carregamentos que podem ser úteis para isso).
 3. Desabilitar completamente o manipulador de carregamentos e, em vez disso, apenas chamar a API do phpMussel de dentro do seu recurso de carregamento.
 
 #### <a name="DETECT_EICAR"></a>O phpMussel pode detectar o EICAR?
 
-Sim. Uma assinatura para detectar o EICAR está incluída no "arquivo de assinaturas de expressões regulares padrão do phpMussel" (`phpmussel_regex.db`). Desde que esse arquivo de assinaturas esteja instalado e ativado, o phpMussel deve ser capaz de detectar o EICAR. Como o banco de dados do ClamAV também inclui várias assinaturas específicas para detectar o EICAR, o ClamAV pode detectar o EICAR facilmente; mas, como o phpMussel usa apenas um subconjunto reduzido do total de assinaturas fornecidas pelo ClamAV, elas podem não ser suficientes por si sós para o phpMussel detectar o EICAR. A capacidade de detectá-lo também pode depender da sua configuração exata.
+Sim. Uma assinatura para detectar o EICAR está incluída no “arquivo de assinaturas de expressões regulares padrão do phpMussel” (`phpmussel_regex.db`). Desde que esse arquivo de assinaturas esteja instalado e ativado, o phpMussel deve ser capaz de detectar o EICAR. Como o banco de dados do ClamAV também inclui várias assinaturas específicas para detectar o EICAR, o ClamAV pode detectar o EICAR facilmente; mas, como o phpMussel usa apenas um subconjunto reduzido do total de assinaturas fornecidas pelo ClamAV, elas podem não ser suficientes por si sós para o phpMussel detectar o EICAR. A capacidade de detectá-lo também pode depender da sua configuração exata.
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>Como o phpMussel se protege ao analisar arquivos e arquivos compactados?
 
 Arquivos e arquivos compactados podem ser usados para ocultar conteúdo malicioso, e também podem ser usados para atacar o próprio scanner (por exemplo, por um arquivo muito pequeno que se expande para uma enorme quantidade de dados, por arquivos aninhados dentro de arquivos até uma profundidade excessiva, ou por um arquivo que contém uma cópia de si mesmo). O phpMussel aplica várias proteções contra isso:
 
-- **Profundidade de recursão:** Arquivos dentro de arquivos são escaneados apenas até a profundidade especificada por `max_recursion` (o padrão é 3). Qualquer coisa aninhada mais profundamente é detectada como "Recursion depth limit exceeded".
-- **Quines:** No contexto de arquivos, um "quine" é um arquivo ou arquivo compactado que contém uma cópia exata de si mesmo (ou de qualquer arquivo que o contenha), o que faria um scanner que descompacta arquivos recursivamente continuar executando até ficar sem recursos. Eles são detectados como "Quine" e não são descompactados mais adiante.
+- **Profundidade de recursão:** Arquivos dentro de arquivos são escaneados apenas até a profundidade especificada por `max_recursion` (o padrão é 3). Qualquer coisa aninhada mais profundamente é detectada como “Recursion depth limit exceeded”.
+- **Quines:** No contexto de arquivos, um “quine” é um arquivo ou arquivo compactado que contém uma cópia exata de si mesmo (ou de qualquer arquivo que o contenha), o que faria um scanner que descompacta arquivos recursivamente continuar executando até ficar sem recursos. Eles são detectados como “Quine” e não são descompactados mais adiante.
 - **Limites de tamanho:** As diretivas `max_decompressed_entry_size` e `max_decompressed_total_size` limitam o tamanho que o conteúdo descompactado pode atingir. O conteúdo além dos limites é cortado (o que está dentro dos limites ainda é escaneado), e a análise é marcada como parcial (consulte [a API do scanner](#user-content-SECTION3)). Os limites são reduzidos automaticamente quando o PHP tem pouca memória disponível.
 - **Número de arquivos:** A diretiva `max_files_in_archives` limita o número de arquivos que serão escaneados dentro de um único arquivo (o padrão é sem limite).
 - **Camadas e tempo:** Dados compactados dentro de dados compactados (por exemplo, um arquivo GZ que contém um arquivo BZ que contém...) são descompactados até no máximo 16 camadas, e a descompactação de arquivos compactados está sujeita a um limite de tempo (um terço do `max_execution_time` do PHP quando o PHP limita o tempo de execução; caso contrário, 30 segundos).
@@ -1808,7 +1808,7 @@ Os mesmos limites se aplicam aos arquivos: as diretivas `max_decompressed_entry_
 
 Esta seção da documentação destina-se a descrever possíveis considerações legais sobre o uso e a implementação do pacote, e a fornecer algumas informações básicas relacionadas. Isso pode ser importante para alguns usuários como meio de garantir a conformidade com quaisquer requisitos legais que possam existir nos países em que operam, e alguns usuários podem precisar ajustar as políticas do site de acordo com essas informações.
 
-Observe que eu (o autor do pacote) não sou advogado nem profissional jurídico qualificado de qualquer tipo. Portanto, não estou legalmente qualificado para fornecer aconselhamento jurídico. Além disso, em alguns casos, os requisitos legais exatos podem variar entre diferentes países e jurisdições, e esses requisitos variados podem, às vezes, entrar em conflito (como, por exemplo, no caso de países que defendem os [direitos de privacidade](https://pt.wikipedia.org/wiki/Direito_%C3%A0_privacidade) e o [direito de ser esquecido](https://pt.wikipedia.org/wiki/Direito_ao_esquecimento), em contraste com países que favorecem a [retenção prolongada de dados](https://en.wikipedia.org/wiki/Data_retention)). Considere também que o acesso ao pacote não está restrito a países ou jurisdições específicos e, portanto, é provável que a base de usuários do pacote seja geograficamente diversa. Considerando esses pontos, não estou em posição de afirmar o que significa estar "em conformidade legal" para todos os usuários, em todos os aspectos. No entanto, espero que as informações aqui contidas o ajudem a tomar sua própria decisão sobre o que você deve fazer para permanecer em conformidade legal no contexto do pacote. Se tiver dúvidas ou preocupações sobre as informações aqui contidas, ou se precisar de ajuda e orientação adicionais de uma perspectiva legal, recomendo consultar um profissional jurídico qualificado.
+Observe que eu (o autor do pacote) não sou advogado nem profissional jurídico qualificado de qualquer tipo. Portanto, não estou legalmente qualificado para fornecer aconselhamento jurídico. Além disso, em alguns casos, os requisitos legais exatos podem variar entre diferentes países e jurisdições, e esses requisitos variados podem, às vezes, entrar em conflito (como, por exemplo, no caso de países que defendem os [direitos de privacidade](https://pt.wikipedia.org/wiki/Direito_%C3%A0_privacidade) e o [direito de ser esquecido](https://pt.wikipedia.org/wiki/Direito_ao_esquecimento), em contraste com países que favorecem a [retenção prolongada de dados](https://en.wikipedia.org/wiki/Data_retention)). Considere também que o acesso ao pacote não está restrito a países ou jurisdições específicos e, portanto, é provável que a base de usuários do pacote seja geograficamente diversa. Considerando esses pontos, não estou em posição de afirmar o que significa estar “em conformidade legal” para todos os usuários, em todos os aspectos. No entanto, espero que as informações aqui contidas o ajudem a tomar sua própria decisão sobre o que você deve fazer para permanecer em conformidade legal no contexto do pacote. Se tiver dúvidas ou preocupações sobre as informações aqui contidas, ou se precisar de ajuda e orientação adicionais de uma perspectiva legal, recomendo consultar um profissional jurídico qualificado.
 
 #### 9.1 RESPONSABILIDADE
 
@@ -1816,7 +1816,7 @@ Conforme já declarado pela licença do pacote, o pacote é fornecido sem qualqu
 
 #### 9.2 TERCEIROS
 
-Dependendo de sua configuração e implementação exatas, o pacote pode se comunicar e compartilhar informações com terceiros em alguns casos. Essas informações podem ser consideradas "[informação pessoalmente identificável](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)" (PII) em alguns contextos, por algumas jurisdições.
+Dependendo de sua configuração e implementação exatas, o pacote pode se comunicar e compartilhar informações com terceiros em alguns casos. Essas informações podem ser consideradas “[informação pessoalmente identificável](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)” (PII) em alguns contextos, por algumas jurisdições.
 
 A forma como essas informações podem ser usadas por esses terceiros está sujeita às várias políticas estabelecidas por eles e está fora do escopo desta documentação. Porém, em todos esses casos, o compartilhamento de informações com esses terceiros pode ser desativado. Em todos esses casos, se você optar por habilitá-lo, é sua responsabilidade pesquisar quaisquer preocupações que possa ter sobre privacidade, segurança e uso de PII por esses terceiros. Se houver alguma dúvida, ou se você estiver insatisfeito com a conduta desses terceiros em relação a PII, talvez seja melhor desativar todo o compartilhamento de informações com esses terceiros.
 
@@ -1935,16 +1935,16 @@ Também é possível truncar arquivos de log individuais quando eles excedem um 
 
 ##### 9.3.5 PSEUDONIMIZAÇÃO DE ENDEREÇOS IP
 
-Primeiramente, se você não estiver familiarizado com o termo, "pseudonimização" refere-se ao processamento de dados pessoais de tal forma que eles não possam mais ser atribuídos a um titular de dados específico sem informações suplementares, desde que essas informações suplementares sejam mantidas separadamente e sujeitas a medidas técnicas e organizacionais destinadas a garantir que os dados pessoais não possam ser atribuídos a uma pessoa natural.
+Primeiramente, se você não estiver familiarizado com o termo, “pseudonimização” refere-se ao processamento de dados pessoais de tal forma que eles não possam mais ser atribuídos a um titular de dados específico sem informações suplementares, desde que essas informações suplementares sejam mantidas separadamente e sujeitas a medidas técnicas e organizacionais destinadas a garantir que os dados pessoais não possam ser atribuídos a uma pessoa natural.
 
 Os seguintes recursos podem ajudar a explicá-la com mais detalhes:
 - [[trust-hub.com] O que é pseudonimização?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
 - [[dataprotection.ie] Anonimização e pseudonimização](https://www.dataprotection.ie/docs/Anonymisation-and-pseudonymisation/1594.htm)
 - [[Wikipedia] Pseudonimização](https://en.wikipedia.org/wiki/Pseudonymization)
 
-Em algumas circunstâncias, você pode ser legalmente obrigado a anonimizar ou pseudonimizar qualquer PII coletada, processada ou armazenada. Embora esse conceito exista há algum tempo, o GDPR/DSGVO menciona e incentiva especificamente a "pseudonimização".
+Em algumas circunstâncias, você pode ser legalmente obrigado a anonimizar ou pseudonimizar qualquer PII coletada, processada ou armazenada. Embora esse conceito exista há algum tempo, o GDPR/DSGVO menciona e incentiva especificamente a “pseudonimização”.
 
-O phpMussel é capaz de pseudonimizar endereços IP ao registrá-los, se isso for algo que você precise ou queira fazer. Quando o phpMussel pseudonimiza endereços IP ao registrá-los, o último octeto dos endereços IPv4 e tudo o que vem após a segunda parte dos endereços IPv6 são representados por um "x" (efetivamente arredondando os endereços IPv4 para o endereço inicial da 24ª sub-rede em que se enquadram, e os endereços IPv6 para o endereço inicial da 32ª sub-rede em que se enquadram).
+O phpMussel é capaz de pseudonimizar endereços IP ao registrá-los, se isso for algo que você precise ou queira fazer. Quando o phpMussel pseudonimiza endereços IP ao registrá-los, o último octeto dos endereços IPv4 e tudo o que vem após a segunda parte dos endereços IPv6 são representados por um “x” (efetivamente arredondando os endereços IPv4 para o endereço inicial da 24ª sub-rede em que se enquadram, e os endereços IPv6 para o endereço inicial da 32ª sub-rede em que se enquadram).
 
 *Diretivas de configuração relevantes:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1970,7 +1970,7 @@ O phpMussel não coleta nem processa qualquer informação para fins de marketin
 
 #### 9.6 POLÍTICA DE PRIVACIDADE
 
-Em algumas circunstâncias, você pode ser legalmente obrigado a exibir claramente um link para a sua política de privacidade em todas as páginas e seções do seu site. Isso pode ser importante como meio de garantir que os usuários estejam bem informados sobre suas práticas de privacidade exatas, os tipos de PII que você coleta e como pretende usá-la. Para poder incluir esse link na página "Carregar Negado" do phpMussel, é fornecida uma diretiva de configuração para especificar a URL da sua política de privacidade.
+Em algumas circunstâncias, você pode ser legalmente obrigado a exibir claramente um link para a sua política de privacidade em todas as páginas e seções do seu site. Isso pode ser importante como meio de garantir que os usuários estejam bem informados sobre suas práticas de privacidade exatas, os tipos de PII que você coleta e como pretende usá-la. Para poder incluir esse link na página “Carregar Negado” do phpMussel, é fornecida uma diretiva de configuração para especificar a URL da sua política de privacidade.
 
 *Diretivas de configuração relevantes:*
 - `legal` -> `privacy_policy`
@@ -1979,7 +1979,7 @@ Em algumas circunstâncias, você pode ser legalmente obrigado a exibir claramen
 
 O Regulamento Geral sobre a Proteção de Dados (GDPR) é um regulamento da União Europeia que entrou em vigor em 25 de maio de 2018. O principal objetivo do regulamento é dar aos cidadãos e residentes da UE controle sobre seus próprios dados pessoais e unificar a regulamentação dentro da UE relativa à privacidade e aos dados pessoais.
 
-O regulamento contém disposições específicas relativas ao processamento de "[informação pessoalmente identificável](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)" (PII) de quaisquer "titulares de dados" (qualquer pessoa natural identificada ou identificável) provenientes ou dentro da UE. Para estar em conformidade com o regulamento, as "empresas" (conforme definido pelo regulamento) e quaisquer sistemas e processos relevantes devem implementar "[privacidade desde a concepção](https://pt.wikipedia.org/wiki/Privacidade_desde_a_concep%C3%A7%C3%A3o)" por padrão, devem usar as configurações de privacidade mais altas possíveis, devem implementar as proteções necessárias para qualquer informação armazenada ou processada (incluindo, mas não se limitando a, a implementação de pseudonimização ou anonimização completa de dados), e devem declarar de forma clara e inequívoca os tipos de dados que coletam, como os processam, por quais motivos, por quanto tempo os retêm, se compartilham esses dados com terceiros, os tipos de dados compartilhados com terceiros, como, por que e assim por diante.
+O regulamento contém disposições específicas relativas ao processamento de “[informação pessoalmente identificável](https://pt.wikipedia.org/wiki/Informa%C3%A7%C3%A3o_pessoalmente_identific%C3%A1vel)” (PII) de quaisquer “titulares de dados” (qualquer pessoa natural identificada ou identificável) provenientes ou dentro da UE. Para estar em conformidade com o regulamento, as “empresas” (conforme definido pelo regulamento) e quaisquer sistemas e processos relevantes devem implementar “[privacidade desde a concepção](https://pt.wikipedia.org/wiki/Privacidade_desde_a_concep%C3%A7%C3%A3o)” por padrão, devem usar as configurações de privacidade mais altas possíveis, devem implementar as proteções necessárias para qualquer informação armazenada ou processada (incluindo, mas não se limitando a, a implementação de pseudonimização ou anonimização completa de dados), e devem declarar de forma clara e inequívoca os tipos de dados que coletam, como os processam, por quais motivos, por quanto tempo os retêm, se compartilham esses dados com terceiros, os tipos de dados compartilhados com terceiros, como, por que e assim por diante.
 
 Os dados não podem ser processados a menos que exista uma base legal para isso, conforme definido pelo regulamento. Geralmente, isso significa que, para processar os dados de um titular com base legal, isso deve ser feito em conformidade com obrigações legais ou somente após a obtenção do consentimento explícito, bem informado e inequívoco do titular dos dados.
 

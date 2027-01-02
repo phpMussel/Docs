@@ -77,16 +77,16 @@ https://github.com/phpMussel/Examples
 
 phpMussel은 특정 위협을 감지하기 위해 서명을 요구합니다. 서명을 설치하는 2가지 주요 방법이 있습니다:
 
-1. "SigTool"을 이용하여 서명 생성 및 수동 설치.
-2. "phpMussel/Signatures"나 "phpMussel/Examples"에서 서명 다운로드 후 수동 설치.
+1. “SigTool”을 이용하여 서명 생성 및 수동 설치.
+2. “phpMussel/Signatures”나 “phpMussel/Examples”에서 서명 다운로드 후 수동 설치.
 
-##### 2.1.0 "SigTool"을 이용하여 서명 생성 및 수동 설치
+##### 2.1.0 “SigTool”을 이용하여 서명 생성 및 수동 설치
 
 *참조: [SigTool 설명서](https://github.com/phpMussel/SigTool#documentation).*
 
 *참고 사항: SigTool은 ClamAV의 서명만 처리합니다. phpMussel의 테스트 샘플을 탐지하는 데 필요한 서명이 포함된 phpMussel 전용 서명과 같이 다른 소스에서 서명을 얻으려면 여기에 언급된 다른 방법으로 보완해야 합니다.*
 
-##### 2.1.1 "phpMussel/Signatures"나 "phpMussel/Examples"에서 서명 다운로드 후 수동 설치
+##### 2.1.1 “phpMussel/Signatures”나 “phpMussel/Examples”에서 서명 다운로드 후 수동 설치
 
 먼저 [phpMussel/Signatures](https://github.com/phpMussel/Signatures)로 이동하십시오. 저장소에 다양한 GZ 압축 서명 파일이 포함되어 있습니다. 필요한 파일을 다운로드하고 압축을 푼 다음 설치본의 signatures 디렉토리에 복사하십시오.
 
@@ -105,7 +105,7 @@ phpMussel의 기본 구성에 만족하고 아무것도 변경하지 않으려�
 
 phpMussel 프론트엔드를 사용하고 싶다면 프론트엔드 구성 페이지에서 모든 것을 구성할 수 있습니다. 단 v3부터는 프론트엔드 로그인 정보가 구성 파일에 저장되므로 프론트엔드에 로그인하려면 최소한 로그인할 때 사용할 계정을 구성해야 하며, 그런 다음 로그인한 후 프론트엔드 구성 페이지를 이용하여 다른 것들을 구성할 수 있습니다.
 
-아래는 사용자 이름이 "admin"이고 비밀번호가 "password"인 새 계정을 프론트엔드에 추가합니다.
+아래는 사용자 이름이 “admin”이고 비밀번호가 “password”인 새 계정을 프론트엔드에 추가합니다.
 
 INI 파일의 경우:
 
@@ -425,11 +425,11 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### 부분 스캔
 
-때때로 phpMussel은 대상에 포함된 모든 것을 스캔할 수 없습니다. 이는 대상이 `scannable_threshold`보다 크거나, 압축 파일이나 아카이브의 내용이 압축을 풀 때 적용되는 제한 중 하나에서 잘릴 때(예: `max_decompressed_entry_size` 및 `max_decompressed_total_size`), 또는 아카이브나 문서가 암호화되어 있고 `block_encrypted_archives`가 비활성화되어 있을 때 발생합니다. 이러한 경우 대상은 차단되지 않으며, 스캔할 수 있었던 내용은 문제 없음으로 보고됩니다. "문제 없음"과 "문제 없음, 하지만 모든 것을 확인하지 못함"을 구분하기 위해 스캐너는 이러한 대상을 기록합니다:
+때때로 phpMussel은 대상에 포함된 모든 것을 스캔할 수 없습니다. 이는 대상이 `scannable_threshold`보다 크거나, 압축 파일이나 아카이브의 내용이 압축을 풀 때 적용되는 제한 중 하나에서 잘릴 때(예: `max_decompressed_entry_size` 및 `max_decompressed_total_size`), 또는 아카이브나 문서가 암호화되어 있고 `block_encrypted_archives`가 비활성화되어 있을 때 발생합니다. 이러한 경우 대상은 차단되지 않으며, 스캔할 수 있었던 내용은 문제 없음으로 보고됩니다. “문제 없음”과 “문제 없음, 하지만 모든 것을 확인하지 못함”을 구분하기 위해 스캐너는 이러한 대상을 기록합니다:
 
 - `$Scanner->wasPartial()`은 최근 스캔에서 어떤 대상이라도 부분적으로만 스캔될 수 있었을 때 `true`를 반환합니다.
 - `$Loader->ScanResultsPartial`은 부분적으로만 스캔된 대상의 배열입니다. 키는 대상의 이름(스캔 결과에서 사용되는 것)이고, 값은 이유의 배열입니다: `scannable_threshold`(스캔 가능한 데이터의 크기 제한), `decompression_limit`(압축 풀기가 잘림), `archive_limit`(아카이브 내용이 잘림), `encrypted`(내용이 암호화됨).
-- 문제가 없는 대상에 대해 반환되는 서식 있는 텍스트(예: CLI 모드 사용 시 출력)는 "No problems found." 대신 "No problems found, but the scan was only partial."라고 말합니다.
+- 문제가 없는 대상에 대해 반환되는 서식 있는 텍스트(예: CLI 모드 사용 시 출력)는 “No problems found.” 대신 “No problems found, but the scan was only partial.”라고 말합니다.
 
 다른 반환 형식(정수, 부울, 서식 없는 텍스트)은 영향을 받지 않습니다.
 
@@ -437,7 +437,7 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 #### 3.6 2단계 인증
 
-2단계 인증 ("2FA")을 활성화해서 프론트엔드를 더 안전하게 만들 수 있습니다. 2FA를 사용하는 계정에 로그인하면 해당 계정과 연결된 이메일 주소로 이메일이 전송됩니다. 이 이메일에는 "2FA 코드"가 포함되어 있습니다. 사용자는 이 계정으로 로그인하기 위해 사용자 이름과 비밀번호 외에도 해당 코드를 입력해야 합니다. 즉, 공격자가 해당 계정에 로그인하려면 계정 비밀번호만으로는 충분하지 않습니다. 세션과 관련된 2FA 코드를 수신하고 활용하려면 해당 계정과 연결된 이메일 주소에 대한 액세스 권한이 있어야 합니다.
+2단계 인증 (“2FA”)을 활성화해서 프론트엔드를 더 안전하게 만들 수 있습니다. 2FA를 사용하는 계정에 로그인하면 해당 계정과 연결된 이메일 주소로 이메일이 전송됩니다. 이 이메일에는 “2FA 코드”가 포함되어 있습니다. 사용자는 이 계정으로 로그인하기 위해 사용자 이름과 비밀번호 외에도 해당 코드를 입력해야 합니다. 즉, 공격자가 해당 계정에 로그인하려면 계정 비밀번호만으로는 충분하지 않습니다. 세션과 관련된 2FA 코드를 수신하고 활용하려면 해당 계정과 연결된 이메일 주소에 대한 액세스 권한이 있어야 합니다.
 
 PHPMailer를 설치한 후 phpMussel 구성 페이지 또는 구성 파일을 통해 PHPMailer의 구성 지시문을 채워야 합니다. 이러한 구성 지시문에 대한 자세한 내용은 이 설명서의 구성 섹션에 포함되어 있습니다. PHPMailer 구성 지시문을 채운 후에는 `enable_two_factor`를 `true`로 설정하십시오. 이제 2FA가 활성화되어야 합니다.
 
@@ -606,36 +606,36 @@ v3 보일러플레이트 코드의 구조는 phpMussel 조직의 다양한 phpMu
         add_reply_to_name [string]
 ```
 
-#### "core" (카테고리)
+#### “core” (카테고리)
 일반 구성 (다른 카테고리에 속하지 않는 핵심 구성).
 
-##### "scan_log" `[string]`
+##### “scan_log” `[string]`
 - 모든 검사 결과를 기록할 파일의 이름. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "scan_log_serialized" `[string]`
+##### “scan_log_serialized” `[string]`
 - 모든 검사 결과를 기록할 파일의 이름 (직렬화된 형식 사용). 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "error_log" `[string]`
+##### “error_log” `[string]`
 - 감지된 치명적이지 않은 오류를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "outbound_request_log" `[string]`
+##### “outbound_request_log” `[string]`
 - 아웃바운드 요청의 결과를 기록할 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "truncate" `[string]`
+##### “truncate” `[string]`
 - 로그 파일이 특정 크기에 도달하면 로그 파일을 자르시겠습니까? 값은 로그 파일이 잘리기 전에 커질 수 있는 최대 크기(B/KB/MB/GB/TB 단위)입니다. 기본값인 0KB는 잘라내기를 비활성화합니다 (로그 파일이 무한정 커질 수 있음). 참고: 개별 로그 파일에 적용됩니다! 로그 파일의 크기는 전체적으로 고려되지 않습니다.
 
-##### "log_rotation_limit" `[int]`
+##### “log_rotation_limit” `[int]`
 - 로그 회전은 한 번에 존재할 수 있는 로그 파일 수를 제한합니다. 새 로그 파일이 만들어질 때 로그 파일 총 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 제한을 지정할 수 있습니다. 값을 0으로 설정하면 로그 회전이 비활성화됩니다.
 
-##### "log_rotation_action" `[string]`
+##### “log_rotation_action” `[string]`
 - 로그 회전은 한 번에 존재할 수 있는 로그 파일 수를 제한합니다. 새 로그 파일이 만들어질 때 로그 파일 총 개수가 지정된 제한을 초과하면 지정된 동작이 수행됩니다. 여기에서 원하는 동작을 지정할 수 있습니다.
 
 ```
@@ -644,8 +644,8 @@ log_rotation_action
 └─Archive ("먼저 보관한 후, 제한을 더 이상 초과하지 않을 때까지 가장 오래된 로그 파일을 삭제합니다.")
 ```
 
-##### "timezone" `[string]`
-- 사용할 시간대를 지정하는 데 사용됩니다 (예: Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam 등). PHP가 이를 자동으로 처리하도록 하려면 "SYSTEM"을 지정하십시오.
+##### “timezone” `[string]`
+- 사용할 시간대를 지정하는 데 사용됩니다 (예: Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam 등). PHP가 이를 자동으로 처리하도록 하려면 “SYSTEM”을 지정하십시오.
 
 ```
 timezone
@@ -654,10 +654,10 @@ timezone
 └─…다른
 ```
 
-##### "time_offset" `[int]`
+##### “time_offset” `[int]`
 - 분 단위 시간대 오프셋.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - phpMussel이 사용하는 날짜/시간 표기 형식. 요청 시 옵션이 추가될 수 있습니다.
 
 ```
@@ -754,7 +754,7 @@ __*Placeholder – 설명 – 2024-04-30T18:27:49+08:00 기준 예시.*__<br />
 `{tz}` – 시간대 (콜론 없음) – 예: +0800.<br />
 `{t:z}` – 시간대 (콜론 있음) – 예: +08:00.
 
-##### "ipaddr" `[string]`
+##### “ipaddr” `[string]`
 - 연결 요청의 IP 주소를 찾을 위치? Cloudflare와 같은 서비스에 유용합니다. Default (기본 설정) = REMOTE_ADDR. 주의: 결과를 이해하지 않는 한 이를 변경하지 마십시오.
 
 ```
@@ -774,10 +774,10 @@ ipaddr
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "delete_on_sight" `[bool]`
-- 이 지시문을 활성화하면 스크립트가 감지 기준(서명 또는 기타 방식)에 해당하는 업로드된 파일을 검사 후 즉시 삭제하려고 시도합니다. "클린"으로 판단된 파일은 건드리지 않습니다. 아카이브의 경우, 문제의 파일이 아카이브에 포함된 여러 파일 중 하나에 불과하더라도 아카이브 전체가 삭제됩니다. 파일 업로드 검사에서는 일반적으로 이 지시문을 활성화할 필요가 없습니다. 왜냐하면 PHP는 보통 실행이 끝나면 캐시의 내용을 자동으로 정리하므로, 파일이 이미 이동, 복사 또는 삭제되지 않은 한 서버에 업로드된 파일을 삭제하기 때문입니다. 이 지시문은 PHP가 항상 예상대로 동작하지 않을 수 있는 환경에서 추가적인 보안 조치로 마련되어 있습니다. False = 검사 후 파일을 그대로 둠 (기본 설정); True = 검사 후 클린 상태가 아니면 즉시 삭제.
+##### “delete_on_sight” `[bool]`
+- 이 지시문을 활성화하면 스크립트가 감지 기준(서명 또는 기타 방식)에 해당하는 업로드된 파일을 검사 후 즉시 삭제하려고 시도합니다. “클린”으로 판단된 파일은 건드리지 않습니다. 아카이브의 경우, 문제의 파일이 아카이브에 포함된 여러 파일 중 하나에 불과하더라도 아카이브 전체가 삭제됩니다. 파일 업로드 검사에서는 일반적으로 이 지시문을 활성화할 필요가 없습니다. 왜냐하면 PHP는 보통 실행이 끝나면 캐시의 내용을 자동으로 정리하므로, 파일이 이미 이동, 복사 또는 삭제되지 않은 한 서버에 업로드된 파일을 삭제하기 때문입니다. 이 지시문은 PHP가 항상 예상대로 동작하지 않을 수 있는 환경에서 추가적인 보안 조치로 마련되어 있습니다. False = 검사 후 파일을 그대로 둠 (기본 설정); True = 검사 후 클린 상태가 아니면 즉시 삭제.
 
-##### "lang" `[string]`
+##### “lang” `[string]`
 - phpMussel의 기본 언어를 설정합니다.
 
 ```
@@ -830,22 +830,22 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### “lang_override” `[bool]`
 - 가능할 때마다 HTTP_ACCEPT_LANGUAGE에 따라 현지화하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
-##### "scan_cache_expiry" `[int]`
+##### “scan_cache_expiry” `[int]`
 - phpMussel이 스캐닝 결과를 얼마 동안 캐시해야 합니까? 값은 스캐닝 결과를 캐시할 시간(초)입니다. 기본값은 21600초 (6시간)이며, 값을 0으로 설정하면 스캐닝 결과 캐싱이 비활성화됩니다.
 
-##### "maintenance_mode" `[bool]`
+##### “maintenance_mode” `[bool]`
 - 유지 관리 모드를 활성화하시겠습니까? True = 예; False = 아니오 (Default / 기본 설정). 프론트엔드 이외의 모든 것을 비활성화합니다. CMS, 프레임워크 등을 업데이트할 때 유용합니다.
 
-##### "statistics" `[bool]`
+##### “statistics” `[bool]`
 - phpMussel 사용 통계를 추적합니까? True = 예; False = 아니오 (Default / 기본 설정).
 
-##### "hide_version" `[bool]`
+##### “hide_version” `[bool]`
 - 로그 및 페이지 출력에서 버전 정보 숨기기? True = 예; False = 아니오 (Default / 기본 설정).
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - 이것은 phpMussel이 요청을 보낼 때 특정 채널을 사용하지 못하게 하는 데 사용할 수 있습니다.
 
 ```
@@ -856,183 +856,183 @@ disabled_channels
 └─VirusTotal_HTTP ("VirusTotal (HTTP)")
 ```
 
-##### "request_proxy" `[string]`
+##### “request_proxy” `[string]`
 - 아웃바운드 요청을 프록시를 통해 보내려면, 여기에 해당 프록시를 지정하십시오. 그렇지 않은 경우, 이 항목을 비워 두십시오.
 
-##### "request_proxyauth" `[string]`
+##### “request_proxyauth” `[string]`
 - 프록시를 통해 아웃바운드 요청을 보내고 해당 프록시에 사용자 이름과 비밀번호가 필요한 경우, 여기에 해당 사용자 이름과 비밀번호를 지정하십시오 (예를 들어, `user:pass`). 그렇지 않은 경우, 이 항목을 비워 두십시오.
 
-##### "default_timeout" `[int]`
+##### “default_timeout” `[int]`
 - 외부 요청에 사용할 기본 제한 시간? Default (기본 설정) = 12초.
 
-#### "signatures" (카테고리)
+#### “signatures” (카테고리)
 서명, 서명 파일, 등의 설정.
 
-##### "active" `[string]`
+##### “active” `[string]`
 - 쉼표로 구분된 활성 서명 파일 목록입니다. 참고: 서명 파일은 설치한 후에만 활성화할 수 있습니다. 테스트 파일이 올바르게 작동하려면 서명 파일을 설치하고 활성화해야 합니다.
 
-##### "fail_silently" `[bool]`
+##### “fail_silently” `[bool]`
 - 서명 파일이 누락되거나 손상된 경우 phpMussel이 이를 보고해야 합니까? `fail_silently`가 비활성화된 경우 스캔 시 누락되거나 손상된 파일이 보고되고, `fail_silently`가 활성화된 경우 무시되어 해당 파일에 대해 스캔 보고서에 문제가 보고되지 않습니다. 충돌이나 이와 유사한 문제가 발생하지 않는 한 일반적으로 이 설정을 그대로 두는 것이 좋습니다. False = 비활성화; True = 활성화 (Default / 기본 설정).
 
-##### "fail_extensions_silently" `[bool]`
+##### “fail_extensions_silently” `[bool]`
 - 확장자가 없는 경우 phpMussel이 이를 보고해야 합니까? `fail_extensions_silently`가 비활성화된 경우 스캔 시 누락된 확장자가 보고되고, `fail_extensions_silently`가 활성화된 경우 누락된 확장자가 무시되어 해당 파일에 대해 스캔 보고서에 문제가 보고되지 않습니다. 이 지시문을 비활성화하면 보안이 향상될 수 있지만 거짓 양성이 증가할 수도 있습니다. False = 비활성화; True = 활성화 (Default / 기본 설정).
 
-##### "detect_adware" `[bool]`
+##### “detect_adware” `[bool]`
 - phpMussel이 애드웨어 탐지를 위해 서명을 분석해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "detect_joke_hoax" `[bool]`
+##### “detect_joke_hoax” `[bool]`
 - phpMussel이 장난/허위 맬웨어/바이러스 탐지를 위해 서명을 분석해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "detect_pua_pup" `[bool]`
+##### “detect_pua_pup” `[bool]`
 - phpMussel이 PUA/PUP 탐지를 위해 서명을 분석해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "detect_packer_packed" `[bool]`
+##### “detect_packer_packed” `[bool]`
 - phpMussel이 패커와 패킹된 데이터 탐지를 위해 서명을 분석해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "detect_shell" `[bool]`
+##### “detect_shell” `[bool]`
 - phpMussel이 셸 스크립트 탐지를 위해 서명을 분석해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "detect_deface" `[bool]`
+##### “detect_deface” `[bool]`
 - phpMussel이 훼손 및 훼손자를 탐지하기 위해 서명을 분석해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "detect_encryption" `[bool]`
+##### “detect_encryption” `[bool]`
 - phpMussel이 암호화된 파일을 탐지하고 차단해야 합니까? `false` = 아니오; True = 예 (Default / 기본 설정).
 
-##### "heuristic_threshold" `[int]`
+##### “heuristic_threshold” `[int]`
 - 일부 phpMussel 서명은 파일에서 의심스럽고 잠재적으로 악의적인 징후를 식별하기 위한 것으로, 그 자체로 해당 파일을 악성으로 식별하지는 않습니다. 이 임계값은 phpMussel이 해당 파일에 악성으로 플래그를 지정하기 전에 허용되는 최대 가중치를 알려줍니다. 이 맥락에서 가중치의 정의는 식별된 의심스럽고 잠재적으로 악의적인 징후의 총 수입니다. 기본적으로 이 값은 3으로 설정됩니다. 값이 낮으면 일반적으로 거짓 양성 발생률이 높아지고 플래그가 지정되는 악성 파일 수는 늘어나며, 값이 높으면 일반적으로 거짓 양성 발생률이 낮아지고 플래그가 지정되는 악성 파일 수는 줄어듭니다. 일반적으로 이 값과 관련된 문제가 발생하지 않는 한 기본값으로 두는 것이 가장 좋습니다.
 
-#### "files" (카테고리)
+#### “files” (카테고리)
 스캔 시 파일을 처리하는 방법에 대한 세부 사항.
 
-##### "filesize_limit" `[string]`
+##### “filesize_limit” `[string]`
 - 파일 크기 제한 (단위: KB). 65536 = 64MB (Default / 기본 설정); 0 = 제한 없음 (항상 그레이리스트 처리). 양수 값은 모두 허용됩니다. PHP 설정에서 프로세스의 메모리 양을 제한하거나 업로드 파일 크기를 제한하는 경우 유용할 수 있습니다.
 
-##### "filesize_response" `[bool]`
+##### “filesize_response” `[bool]`
 - 파일 크기 제한을 초과하는 파일을 처리하는 방법. False = 화이트리스트; True = 블랙리스트 (Default / 기본 설정).
 
-##### "filetype_whitelist" `[string]`
+##### “filetype_whitelist” `[string]`
 - 파일 유형 화이트리스트:
 
 __작동 원리.__ 시스템이 특정 유형의 파일만 업로드하도록 허용하거나 특정 유형의 파일을 명시적으로 거부하는 경우, 해당 파일 유형을 화이트리스트, 블랙리스트 및 그레이리스트에 지정하면 스크립트가 특정 파일 유형을 건너뛸 수 있으므로 스캔 속도가 빨라질 수 있습니다. 형식은 CSV(쉼표로 구분된 값)입니다.
 
 __프로세스의 논리적 순서.__ 파일 유형이 화이트리스트에 있으면 파일을 스캔하지 않고 차단하지 않으며, 블랙리스트나 그레이리스트와 비교하지 않습니다. 파일 유형이 블랙리스트에 있으면 파일을 스캔하지 않지만 차단하며, 그레이리스트와 비교하지 않습니다. 그레이리스트가 비어 있거나, 그레이리스트가 비어 있지 않고 파일 유형이 그레이리스트에 있으면 평소처럼 파일을 스캔하고 스캔 결과에 따라 차단 여부를 결정합니다. 그러나 그레이리스트가 비어 있지 않고 파일 유형이 그레이리스트에 없으면 파일을 블랙리스트로 취급하여 스캔하지 않고 차단합니다.
 
-##### "filetype_blacklist" `[string]`
+##### “filetype_blacklist” `[string]`
 - 파일 유형 블랙리스트:
 
 __작동 원리.__ 시스템이 특정 유형의 파일만 업로드하도록 허용하거나 특정 유형의 파일을 명시적으로 거부하는 경우, 해당 파일 유형을 화이트리스트, 블랙리스트 및 그레이리스트에 지정하면 스크립트가 특정 파일 유형을 건너뛸 수 있으므로 스캔 속도가 빨라질 수 있습니다. 형식은 CSV(쉼표로 구분된 값)입니다.
 
 __프로세스의 논리적 순서.__ 파일 유형이 화이트리스트에 있으면 파일을 스캔하지 않고 차단하지 않으며, 블랙리스트나 그레이리스트와 비교하지 않습니다. 파일 유형이 블랙리스트에 있으면 파일을 스캔하지 않지만 차단하며, 그레이리스트와 비교하지 않습니다. 그레이리스트가 비어 있거나, 그레이리스트가 비어 있지 않고 파일 유형이 그레이리스트에 있으면 평소처럼 파일을 스캔하고 스캔 결과에 따라 차단 여부를 결정합니다. 그러나 그레이리스트가 비어 있지 않고 파일 유형이 그레이리스트에 없으면 파일을 블랙리스트로 취급하여 스캔하지 않고 차단합니다.
 
-##### "filetype_greylist" `[string]`
+##### “filetype_greylist” `[string]`
 - 파일 유형 그레이리스트:
 
 __작동 원리.__ 시스템이 특정 유형의 파일만 업로드하도록 허용하거나 특정 유형의 파일을 명시적으로 거부하는 경우, 해당 파일 유형을 화이트리스트, 블랙리스트 및 그레이리스트에 지정하면 스크립트가 특정 파일 유형을 건너뛸 수 있으므로 스캔 속도가 빨라질 수 있습니다. 형식은 CSV(쉼표로 구분된 값)입니다.
 
 __프로세스의 논리적 순서.__ 파일 유형이 화이트리스트에 있으면 파일을 스캔하지 않고 차단하지 않으며, 블랙리스트나 그레이리스트와 비교하지 않습니다. 파일 유형이 블랙리스트에 있으면 파일을 스캔하지 않지만 차단하며, 그레이리스트와 비교하지 않습니다. 그레이리스트가 비어 있거나, 그레이리스트가 비어 있지 않고 파일 유형이 그레이리스트에 있으면 평소처럼 파일을 스캔하고 스캔 결과에 따라 차단 여부를 결정합니다. 그러나 그레이리스트가 비어 있지 않고 파일 유형이 그레이리스트에 없으면 파일을 블랙리스트로 취급하여 스캔하지 않고 차단합니다.
 
-##### "check_archives" `[bool]`
+##### “check_archives” `[bool]`
 - 아카이브의 콘텐츠를 검사할지 여부. False = 검사하지 않음; True = 검사 (Default / 기본 설정). 지원 대상: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
-##### "filesize_archives" `[bool]`
+##### “filesize_archives” `[bool]`
 - 파일 크기 블랙리스트/화이트리스트 적용을 아카이브의 콘텐츠에도 적용할지 여부? `false` = 아니오 (모두 그레이리스트만 적용); True = 예 (Default / 기본 설정).
 
-##### "filetype_archives" `[bool]`
+##### “filetype_archives” `[bool]`
 - 파일 유형 블랙리스트/화이트리스트 적용을 아카이브의 콘텐츠에도 적용할지 여부? `false` = 아니오 (모두 그레이리스트만 적용) (Default / 기본 설정); True = 예.
 
-##### "max_recursion" `[int]`
+##### “max_recursion” `[int]`
 - 아카이브에 대한 최대 재귀 깊이입니다. 기본 설정 = 3.
 
-##### "block_encrypted_archives" `[bool]`
+##### “block_encrypted_archives” `[bool]`
 - 암호화된 아카이브 및 기타 암호화된 컨테이너(비밀번호로 보호된 PDF 문서나 Microsoft Office 문서 등)를 탐지하고 차단하시겠습니까? phpMussel은 암호화된 아카이브나 컨테이너 내부의 콘텐츠를 검사할 수 없기 때문에, 공격자가 phpMussel이나 안티바이러스 스캐너, 기타 유사한 보호 수단을 우회하려는 목적으로 암호화를 악용할 가능성이 있습니다. 이러한 항목을 차단하면 그러한 위험을 줄이는 데 도움이 될 수 있습니다. 차단되지 않은 경우, 해당 스캔은 부분적인 것으로 보고됩니다. False = 아니오; True = 예 (Default / 기본 설정).
 
-##### "max_files_in_archives" `[int]`
+##### “max_files_in_archives” `[int]`
 - 검사를 중단하기 전에 아카이브에서 검사할 최대 파일 수입니다. 기본 설정 = 0 (최대값 없음).
 
-##### "max_decompressed_entry_size" `[string]`
-- phpMussel이 압축 파일(GZ, BZ, XZ, Zstandard, LZMA, Z 및 LZF 등), 아카이브(ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, AR 등) 내의 파일, 그리고 PDF 문서와 OLE 복합 파일(구형 Microsoft Office 문서 등)의 콘텐츠를 검사할 때, 개별 콘텐츠 항목 하나가 압축 해제되거나 디코딩될 수 있는 최대 크기입니다. TAR 아카이브는 그 내부 콘텐츠가 압축되어 있지 않기 때문에 영향을 받지 않습니다. 이 크기를 초과하는 콘텐츠는 해당 크기에서 잘립니다. Default / 기본 설정 = 32MB. "0" 이하의 값을 설정하면 기본값으로 복원됩니다("제한 없음"을 위한 설정은 의도적으로 마련되어 있지 않은데, 이는 "압축 폭탄" 공격에 phpMussel이 노출될 위험이 있기 때문입니다). 스캔 작업에는 스캔 대상 데이터보다 몇 배 더 많은 메모리가 필요합니다. 따라서 scannable_threshold 지시문과 마찬가지로, 이 설정값은 PHP에 할당된 메모리의 약 5분의 1을 넘지 않아야 합니다(PHP에서 사용 가능한 메모리가 부족할 경우, phpMussel이 스스로 이 제한값을 낮춥니다). 이 값은 전체 크기 제한을 초과해서는 안 됩니다.
+##### “max_decompressed_entry_size” `[string]`
+- phpMussel이 압축 파일(GZ, BZ, XZ, Zstandard, LZMA, Z 및 LZF 등), 아카이브(ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, AR 등) 내의 파일, 그리고 PDF 문서와 OLE 복합 파일(구형 Microsoft Office 문서 등)의 콘텐츠를 검사할 때, 개별 콘텐츠 항목 하나가 압축 해제되거나 디코딩될 수 있는 최대 크기입니다. TAR 아카이브는 그 내부 콘텐츠가 압축되어 있지 않기 때문에 영향을 받지 않습니다. 이 크기를 초과하는 콘텐츠는 해당 크기에서 잘립니다. Default / 기본 설정 = 32MB. “0” 이하의 값을 설정하면 기본값으로 복원됩니다(“제한 없음”을 위한 설정은 의도적으로 마련되어 있지 않은데, 이는 “압축 폭탄” 공격에 phpMussel이 노출될 위험이 있기 때문입니다). 스캔 작업에는 스캔 대상 데이터보다 몇 배 더 많은 메모리가 필요합니다. 따라서 scannable_threshold 지시문과 마찬가지로, 이 설정값은 PHP에 할당된 메모리의 약 5분의 1을 넘지 않아야 합니다(PHP에서 사용 가능한 메모리가 부족할 경우, phpMussel이 스스로 이 제한값을 낮춥니다). 이 값은 전체 크기 제한을 초과해서는 안 됩니다.
 
-##### "max_decompressed_total_size" `[string]`
-- phpMussel이 단일 아카이브(ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR 또는 AR 등), PDF 문서나 OLE 복합 파일(예: 구형 Microsoft Office 문서)의 내용을 검사할 때, 해당 파일에서 추출된 모든 콘텐츠가 압축 해제되거나 디코딩된 상태에서 가질 수 있는 최대 합산 크기입니다. 이 크기에 도달하면, 그 이후의 콘텐츠는 추출되지 않습니다. Default / 기본 설정 = 128MB. "0" 이하의 값은 기본값으로 되돌립니다. 이 지시문은 작은 파일이 디코딩될 때 과도한 메모리를 점유하는 것을 막기 위해 존재합니다. 항목 크기 제한과 마찬가지로, PHP에서 사용 가능한 메모리가 부족해지면 이 값도 자동으로 줄어듭니다.
+##### “max_decompressed_total_size” `[string]`
+- phpMussel이 단일 아카이브(ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR 또는 AR 등), PDF 문서나 OLE 복합 파일(예: 구형 Microsoft Office 문서)의 내용을 검사할 때, 해당 파일에서 추출된 모든 콘텐츠가 압축 해제되거나 디코딩된 상태에서 가질 수 있는 최대 합산 크기입니다. 이 크기에 도달하면, 그 이후의 콘텐츠는 추출되지 않습니다. Default / 기본 설정 = 128MB. “0” 이하의 값은 기본값으로 되돌립니다. 이 지시문은 작은 파일이 디코딩될 때 과도한 메모리를 점유하는 것을 막기 위해 존재합니다. 항목 크기 제한과 마찬가지로, PHP에서 사용 가능한 메모리가 부족해지면 이 값도 자동으로 줄어듭니다.
 
-##### "chameleon_from_php" `[bool]`
+##### “chameleon_from_php” `[bool]`
 - PHP 파일도 아니고 인식된 아카이브도 아닌 파일에서 PHP 헤더를 찾습니다. False = 끄기; True = 켜기.
 
-##### "can_contain_php_file_extensions" `[string]`
+##### “can_contain_php_file_extensions” `[string]`
 - 쉼표로 구분된, PHP 코드를 포함할 수 있는 파일 확장자 목록. PHP 카멜레온 공격 탐지가 활성화된 경우 이 목록에 없는 확장자를 가진, PHP 코드를 포함한 파일은 PHP 카멜레온 공격으로 탐지됩니다.
 
-##### "chameleon_from_exe" `[bool]`
+##### “chameleon_from_exe” `[bool]`
 - 실행 파일도 아니고 인식된 아카이브도 아닌 파일에서 실행 파일 헤더를, 그리고 헤더가 잘못된 실행 파일을 찾습니다. False = 끄기; True = 켜기.
 
-##### "chameleon_to_archive" `[bool]`
+##### “chameleon_to_archive” `[bool]`
 - 아카이브 및 압축 파일에서 잘못된 헤더를 탐지합니다 (7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD가 지원됩니다). False = 끄기; True = 켜기.
 
-##### "chameleon_to_doc" `[bool]`
+##### “chameleon_to_doc” `[bool]`
 - 헤더가 잘못된 오피스 문서를 찾습니다 (DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW가 지원됩니다). False = 끄기; True = 켜기.
 
-##### "chameleon_to_img" `[bool]`
+##### “chameleon_to_img” `[bool]`
 - 헤더가 잘못된 이미지 파일을 찾습니다 (BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP가 지원됩니다). False = 끄기; True = 켜기.
 
-##### "chameleon_to_pdf" `[bool]`
+##### “chameleon_to_pdf” `[bool]`
 - 헤더가 잘못된 PDF 파일을 찾습니다. False = 끄기; True = 켜기.
 
-##### "archive_file_extensions" `[string]`
+##### “archive_file_extensions” `[string]`
 - 인식 가능한 아카이브 파일 확장자 (CSV 형식; 문제가 발생할 때만 추가하거나 제거해야 합니다. 불필요하게 제거하면 아카이브 파일에 오진이 발생할 수 있고, 불필요하게 추가하면 추가한 확장자가 공격별 탐지에서 사실상 화이트리스트에 등록됩니다. 주의하여 수정하십시오. 또한 이는 콘텐츠 수준에서 아카이브를 분석할 수 있는지 여부에는 영향을 주지 않습니다). 기본적으로 대부분의 시스템과 CMS에서 가장 흔히 사용되는 형식을 나열하며, 모든 형식을 포함하는 것을 목적으로 하지는 않습니다.
 
-##### "block_control_characters" `[bool]`
+##### “block_control_characters” `[bool]`
 - 줄 바꿈을 제외한 제어 문자를 포함하는 파일을 차단할지 여부? 일반 텍스트만 업로드하는 경우 이 옵션을 켜서 시스템에 추가 보호를 제공할 수 있습니다. 그러나 일반 텍스트 이외의 파일도 업로드하는 경우 이 옵션을 켜면 오진이 발생할 수 있습니다. False = 차단하지 않음 (Default / 기본 설정); True = 차단.
 
-##### "corrupted_exe" `[bool]`
+##### “corrupted_exe” `[bool]`
 - 손상된 파일 및 구문 분석 오류. False = 무시; True = 차단 (Default / 기본 설정). 손상되었을 가능성이 있는 PE(Portable Executable) 파일을 탐지하고 차단할지 여부. PE 파일의 일부가 손상되었거나 올바르게 구문 분석할 수 없는 경우는 항상 그런 것은 아니지만 바이러스 감염의 징후일 수 있습니다. 대부분의 안티바이러스 프로그램이 PE 파일에서 바이러스를 탐지하는 과정은 해당 파일을 특정 방식으로 구문 분석해야 하며, 바이러스 제작자는 이를 알고 바이러스가 탐지되지 않도록 그러한 분석을 피하려고 시도할 수 있습니다.
 
-##### "decode_threshold" `[string]`
+##### “decode_threshold” `[string]`
 - 디코드 명령을 탐지할 원시 데이터의 길이 임계값 (스캐닝 중 눈에 띄는 성능 문제가 있는 경우 필요에 따라 설정). 기본값 = 512KB. 0 또는 null 값은 임계값을 비활성화합니다 (파일 크기에 따른 제한을 제거합니다).
 
-##### "scannable_threshold" `[string]`
-- phpMussel이 읽고 스캔할 수 있는 원시 데이터의 길이 임계값 (스캐닝 중 눈에 띄는 성능 문제가 있는 경우 필요에 따라 설정). 기본값 = 32MB. 0 또는 null 값은 임계값을 비활성화합니다. 일반적으로 이 값은 서버나 웹사이트에서 받기를 원하고 예상하는 업로드 파일의 평균 파일 크기보다 작아서는 안 되고, filesize_limit 지시문보다 커서도 안 되며, "php.ini" 설정을 통해 PHP에 할당된 전체 허용 메모리의 약 5분의 1을 초과해서도 안 됩니다. 이 지시문은 phpMussel이 메모리를 너무 많이 사용하지 않도록 하기 위해 존재합니다 (이로 인해 일정 크기 이상의 파일을 성공적으로 스캔하지 못할 수 있습니다).
+##### “scannable_threshold” `[string]`
+- phpMussel이 읽고 스캔할 수 있는 원시 데이터의 길이 임계값 (스캐닝 중 눈에 띄는 성능 문제가 있는 경우 필요에 따라 설정). 기본값 = 32MB. 0 또는 null 값은 임계값을 비활성화합니다. 일반적으로 이 값은 서버나 웹사이트에서 받기를 원하고 예상하는 업로드 파일의 평균 파일 크기보다 작아서는 안 되고, filesize_limit 지시문보다 커서도 안 되며, “php.ini” 설정을 통해 PHP에 할당된 전체 허용 메모리의 약 5분의 1을 초과해서도 안 됩니다. 이 지시문은 phpMussel이 메모리를 너무 많이 사용하지 않도록 하기 위해 존재합니다 (이로 인해 일정 크기 이상의 파일을 성공적으로 스캔하지 못할 수 있습니다).
 
-##### "allow_leading_trailing_dots" `[bool]`
+##### “allow_leading_trailing_dots” `[bool]`
 - 파일 이름에 선행 및 후행 점을 허용하시겠습니까? 이것은 때때로 파일을 숨기거나 일부 시스템을 속여 디렉토리 트래버설을 허용하는 데 사용될 수 있습니다. False = 허용하지 않음 (Default / 기본 설정); True = 허용.
 
-##### "block_macros" `[bool]`
+##### “block_macros” `[bool]`
 - 매크로가 포함된 파일을 차단하려고 합니까? 일부 유형의 문서 및 스프레드시트에는 실행 매크로가 포함될 수 있으므로 잠재적으로 위험한 맬웨어 경로를 제공합니다. False = 차단하지 않음 (Default / 기본 설정); True = 차단.
 
-##### "only_allow_images" `[bool]`
+##### “only_allow_images” `[bool]`
 - true로 설정하면 스캐너가 발견한 이미지가 아닌 파일은 스캔하지 않고 즉시 플래그가 지정됩니다. 경우에 따라 스캔을 완료하는 데 필요한 시간을 줄이는 데 도움이 될 수 있습니다. 기본값은 false입니다.
 
-##### "entropy_limit" `[float]`
+##### “entropy_limit” `[float]`
 - 정규화된 데이터를 사용하는 서명의 엔트로피 제한 (기본값은 7.7입니다). 이 맥락에서 엔트로피는 스캔되는 파일 내용의 섀넌 엔트로피로 정의됩니다. 엔트로피 한도와 엔트로피 파일 크기 한도를 모두 초과하는 경우, 오진의 위험을 줄이기 위해 정규화된 데이터를 사용하는 일부 서명은 무시됩니다.
 
-##### "entropy_filesize_limit" `[string]`
+##### “entropy_filesize_limit” `[string]`
 - 정규화된 데이터를 사용하는 서명의 엔트로피 파일 크기 제한 (기본값은 256KB입니다). 엔트로피 한도와 엔트로피 파일 크기 한도를 모두 초과하는 경우, 오진의 위험을 줄이기 위해 정규화된 데이터를 사용하는 일부 서명은 무시됩니다.
 
-#### "quarantine" (카테고리)
+#### “quarantine” (카테고리)
 격리 설정.
 
-##### "quarantine_key" `[string]`
+##### “quarantine_key” `[string]`
 - phpMussel은 원하는 경우 차단된 파일 업로드를 격리할 수 있습니다. 웹사이트나 호스팅 환경을 보호하기만 하면 되고 플래그가 지정된 업로드 파일을 깊이 분석하는 데 관심이 없는 일반 사용자는 이 기능을 비활성화된 상태로 두어야 하지만, 맬웨어 연구 등을 위해 플래그가 지정된 업로드 파일을 더 분석하려는 사용자는 이 기능을 활성화하는 것이 좋습니다. 플래그가 지정된 업로드 파일을 격리하면 거짓 양성이 자주 발생하는 경우 디버깅에 도움이 될 수도 있습니다. 격리 기능을 비활성화하려면 `quarantine_key` 지시문을 비워 두거나, 이미 비어 있지 않은 경우 해당 지시문의 내용을 지우십시오. 격리 기능을 활성화하려면 지시문에 값을 입력하십시오. `quarantine_key`는 격리 기능의 중요한 보안 요소로, 격리 기능이 잠재적 공격자에 의해 악용되는 것과 격리된 데이터가 실행되는 것을 방지하는 역할을 합니다. `quarantine_key`는 비밀번호처럼 취급해야 합니다. 길수록 더 안전하며, 안전하게 보관하십시오. 최상의 효과를 얻으려면 `delete_on_sight`와 함께 사용하십시오.
 
-##### "quarantine_max_filesize" `[string]`
+##### “quarantine_max_filesize” `[string]`
 - 격리할 수 있는 최대 파일 크기. 이 값보다 큰 파일은 격리되지 않습니다. 이 지시문은 잠재적 공격자가 비정상적으로 큰 파일로 격리를 가득 채워 호스팅 서비스의 데이터 사용량이 폭증하는 것을 막는 데 중요합니다. 기본값 = 2MB.
 
-##### "quarantine_max_usage" `[string]`
+##### “quarantine_max_usage” `[string]`
 - 격리에 사용할 수 있는 최대 메모리 양. 격리가 사용하는 총 메모리가 이 값에 도달하면, 총 사용 메모리가 더 이상 이 값에 도달하지 않을 때까지 가장 오래된 격리 파일이 삭제됩니다. 이 지시문은 잠재적 공격자가 원치 않는 데이터로 격리를 가득 채워 호스팅 서비스의 데이터 사용량이 폭증하는 것을 막는 데 중요합니다. 기본 설정 = 64MB.
 
-##### "quarantine_max_files" `[int]`
+##### “quarantine_max_files” `[int]`
 - 격리에 존재할 수 있는 최대 파일 수입니다. 격리 저장소에 새 파일이 추가되었을 때 이 수를 초과하면, 나머지 파일이 더 이상 이 수를 초과하지 않을 때까지 오래된 파일이 삭제됩니다. 기본 설정 = 100.
 
-#### "virustotal" (카테고리)
+#### “virustotal” (카테고리)
 VirusTotal 통합 설정.
 
-##### "vt_public_api_key" `[string]`
+##### “vt_public_api_key” `[string]`
 - 선택 사항이지만, phpMussel은 VirusTotal API를 사용하여 파일을 스캔함으로써 바이러스, 트로이 목마, 맬웨어 및 기타 위협에 대한 보호 수준을 크게 높일 수 있습니다. 기본적으로 VirusTotal API를 사용한 파일 스캔은 비활성화되어 있습니다. 활성화하려면 VirusTotal의 API 키가 필요합니다. 이 기능이 제공할 수 있는 이점이 매우 크기 때문에 활성화하는 것을 강력히 권장합니다. 그러나 VirusTotal API를 사용하려면 VirusTotal의 서비스 약관에 동의하고 VirusTotal 문서에 설명된 모든 지침을 준수해야 합니다! 다음 조건을 충족하지 않으면 이 통합 기능을 사용할 수 없습니다: VirusTotal 및 해당 API의 서비스 약관을 읽고 이에 동의해야 합니다. 최소한 VirusTotal Public API 문서의 전문(VirusTotal Public API v2.0 이후부터 Contents 이전까지)을 읽고 이해해야 합니다.
 
 참조:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
-##### "vt_suspicion_level" `[int]`
-- 기본적으로 phpMussel은 VirusTotal API를 사용하여 검사할 파일을 "의심스럽다"고 판단하는 파일로 제한합니다. 선택적으로 `vt_suspicion_level` 지시문의 값을 변경하여 이 제한을 조정할 수 있습니다.
+##### “vt_suspicion_level” `[int]`
+- 기본적으로 phpMussel은 VirusTotal API를 사용하여 검사할 파일을 “의심스럽다”고 판단하는 파일로 제한합니다. 선택적으로 `vt_suspicion_level` 지시문의 값을 변경하여 이 제한을 조정할 수 있습니다.
 
 ```
 vt_suspicion_level
@@ -1049,101 +1049,101 @@ vt_suspicion_level
 └─2 (모든 파일을 스캔합니다.)
 ```
 
-##### "vt_weighting" `[int]`
+##### “vt_weighting” `[int]`
 - phpMussel이 VirusTotal API를 사용한 스캔 결과를 탐지로 적용할지, 탐지 가중치로 적용할지 여부? 이 지시문이 존재하는 이유는, 여러 엔진(VirusTotal처럼)을 사용하여 파일을 스캔하면 탐지율이 높아지고(따라서 탐지되는 악성 파일 수가 늘어나지만) 거짓 양성도 증가할 수 있으므로, 어떤 상황에서는 스캔 결과를 확정적인 결론이 아니라 신뢰 점수로 사용하는 것이 더 나을 수 있기 때문입니다. 값이 0이면 VirusTotal API를 사용한 스캔 결과는 탐지로 적용되며, 따라서 VirusTotal이 사용하는 엔진 중 하나라도 스캔 중인 파일에 악성으로 플래그를 지정하면 phpMussel은 해당 파일을 악성으로 간주합니다. 다른 값을 사용하면 VirusTotal API를 사용한 스캔 결과는 탐지 가중치로 적용되며, 따라서 스캔 중인 파일에 악성으로 플래그를 지정한 VirusTotal 엔진의 수가, 해당 파일을 phpMussel이 악성으로 간주해야 하는지 여부에 대한 신뢰 점수(또는 탐지 가중치) 역할을 합니다(사용되는 값은 악성으로 간주되기 위해 필요한 최소 신뢰 점수 또는 가중치를 나타냅니다). 기본값은 0입니다.
 
-##### "vt_quota_rate" `[int]`
-- VirusTotal API 문서에 따르면 "1분당 최대 4회의 모든 종류의 요청으로 제한됩니다. 허니클라이언트, 허니팟 또는 보고서만 검색하는 것이 아니라 VirusTotal에 리소스를 제공하는 기타 자동화를 운영하는 경우에는 더 높은 요청 속도 할당량을 받을 수 있습니다". 기본적으로 phpMussel은 이러한 제한을 엄격히 준수하지만, 속도 할당량이 증가할 가능성이 있으므로, phpMussel이 준수해야 할 한도를 지정할 수 있도록 이 두 지시문이 제공됩니다. 지시를 받지 않는 한 이 값을 높이는 것은 권장되지 않지만, 속도 할당량에 도달하는 문제가 발생한 경우 이 값을 낮추면 그러한 문제를 해결하는 데 도움이 될 수 있습니다. 속도 제한은 지정된 `vt_quota_time`분 시간 범위 내에서의 `vt_quota_rate`회의 모든 종류의 요청으로 결정됩니다.
+##### “vt_quota_rate” `[int]`
+- VirusTotal API 문서에 따르면 “1분당 최대 4회의 모든 종류의 요청으로 제한됩니다. 허니클라이언트, 허니팟 또는 보고서만 검색하는 것이 아니라 VirusTotal에 리소스를 제공하는 기타 자동화를 운영하는 경우에는 더 높은 요청 속도 할당량을 받을 수 있습니다”. 기본적으로 phpMussel은 이러한 제한을 엄격히 준수하지만, 속도 할당량이 증가할 가능성이 있으므로, phpMussel이 준수해야 할 한도를 지정할 수 있도록 이 두 지시문이 제공됩니다. 지시를 받지 않는 한 이 값을 높이는 것은 권장되지 않지만, 속도 할당량에 도달하는 문제가 발생한 경우 이 값을 낮추면 그러한 문제를 해결하는 데 도움이 될 수 있습니다. 속도 제한은 지정된 `vt_quota_time`분 시간 범위 내에서의 `vt_quota_rate`회의 모든 종류의 요청으로 결정됩니다.
 
-##### "vt_quota_time" `[int]`
+##### “vt_quota_time” `[int]`
 - (위의 설명 참조).
 
-#### "urlscanner" (카테고리)
+#### “urlscanner” (카테고리)
 URL 스캐너 설정.
 
-##### "google_api_key" `[string]`
+##### “google_api_key” `[string]`
 - 필요한 API 키가 정의되면 Google Safe Browsing API 조회가 활성화됩니다.
 
 참조:
 - [Google API Console](https://console.developers.google.com/)
 
-##### "maximum_api_lookups" `[int]`
+##### “maximum_api_lookups” `[int]`
 - 개별 스캔 반복당 수행할 수 있는 최대 API 조회 횟수입니다. API 조회가 추가될 때마다 각 스캔 반복을 완료하는 데 필요한 총 시간이 늘어나므로, 전체 스캔 속도를 높이기 위해 제한을 설정하고 싶을 수 있습니다. 0으로 설정하면 최대 허용 횟수가 적용되지 않습니다. 기본값은 10입니다.
 
-##### "maximum_api_lookups_response" `[bool]`
+##### “maximum_api_lookups_response” `[bool]`
 - 허용된 최대 API 조회 횟수를 초과한 경우의 처리입니다. False = 아무것도 하지 않음 (처리 계속) (Default / 기본 설정); True = 파일에 플래그 지정/차단.
 
-##### "cache_time" `[int]`
+##### “cache_time” `[int]`
 - API 조회의 결과를 얼마나 캐시할지 (초 단위)? 기본값은 3600초 (1시간).
 
-#### "legal" (카테고리)
+#### “legal” (카테고리)
 법적 요구 사항 설정.
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### “pseudonymise_ip_addresses” `[bool]`
 - 로그 파일을 쓸 때 IP 주소를 가명화하시겠습니까? True = 예 (Default / 기본 설정); False = 아니오.
 
-##### "privacy_policy" `[string]`
+##### “privacy_policy” `[string]`
 - 생성된 페이지의 바닥글에 표시할 관련 개인 정보 처리 방침의 주소입니다. URL을 지정하거나, 사용하지 않으려면 비워 두십시오.
 
-#### "supplementary_cache_options" (카테고리)
+#### “supplementary_cache_options” (카테고리)
 보충 캐시 옵션. 참고: 이 값을 변경하면 잠재적으로 로그아웃될 수 있습니다.
 
-##### "prefix" `[string]`
-- 여기에 지정된 값은 모든 캐시 항목 키 앞에 추가됩니다. Default (기본값) = "phpMussel_". 동일한 서버에 여러 설치가 있는 경우, 캐시를 서로 분리하여 유지하는 데 유용할 수 있습니다.
+##### “prefix” `[string]`
+- 여기에 지정된 값은 모든 캐시 항목 키 앞에 추가됩니다. Default (기본값) = “phpMussel_”. 동일한 서버에 여러 설치가 있는 경우, 캐시를 서로 분리하여 유지하는 데 유용할 수 있습니다.
 
-##### "enable_apcu" `[bool]`
+##### “enable_apcu” `[bool]`
 - 캐싱에 APCu를 사용할지 여부를 지정합니다. Default (기본값) = True.
 
-##### "enable_memcached" `[bool]`
+##### “enable_memcached” `[bool]`
 - 캐싱에 Memcached를 사용할지 여부를 지정합니다. Default (기본값) = False.
 
-##### "enable_redis" `[bool]`
+##### “enable_redis” `[bool]`
 - 캐싱에 Redis를 사용할지 여부를 지정합니다. Default (기본값) = False.
 
-##### "enable_pdo" `[bool]`
+##### “enable_pdo” `[bool]`
 - 캐싱에 PDO를 사용할지 여부를 지정합니다. Default (기본값) = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Memcached 호스트 값. Default (기본값) = localhost.
 
-##### "memcached_port" `[int]`
-- Memcached 포트 값. Default (기본값) = "11211".
+##### “memcached_port” `[int]`
+- Memcached 포트 값. Default (기본값) = “11211”.
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Redis 호스트 값. Default (기본값) = localhost.
 
-##### "redis_port" `[int]`
-- Redis 포트 값. Default (기본값) = "6379".
+##### “redis_port” `[int]`
+- Redis 포트 값. Default (기본값) = “6379”.
 
-##### "redis_timeout" `[float]`
-- Redis 시간 초과 값. Default (기본값) = "2.5".
+##### “redis_timeout” `[float]`
+- Redis 시간 초과 값. Default (기본값) = “2.5”.
 
-##### "redis_database_number" `[int]`
+##### “redis_database_number” `[int]`
 - Redis 데이터베이스 번호입니다. Default (기본값) = 0. 참고: Redis 클러스터에서는 0 이외의 값을 사용할 수 없습니다.
 
-##### "pdo_dsn" `[string]`
-- PDO DSN 값. Default (기본값) = "mysql:dbname=phpmussel;host=localhost;port=3306".
+##### “pdo_dsn” `[string]`
+- PDO DSN 값. Default (기본값) = “mysql:dbname=phpmussel;host=localhost;port=3306”.
 
-__자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?</a>*
+__자주하는 질문.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ko.md#user-content-HOW_TO_USE_PDO" hreflang="ko-KR">“PDO DSN”은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - PDO 사용자 이름.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - PDO 암호.
 
-#### "frontend" (카테고리)
+#### “frontend” (카테고리)
 프론트엔드 설정.
 
-##### "frontend_log" `[string]`
+##### “frontend_log” `[string]`
 - 프론트엔드 로그인 시도를 기록하는 파일. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "max_login_attempts" `[int]`
+##### “max_login_attempts” `[int]`
 - 프론트엔드 최대 로그인 시도 횟수. Default / 기본 설정 = 5.
 
-##### "numbers" `[string]`
+##### “numbers” `[string]`
 - 숫자를 어떻게 표시하는 것을 선호합니까? 가장 정확해 보이는 예를 선택하십시오.
 
 ```
@@ -1194,7 +1194,7 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "default_algo" `[string]`
+##### “default_algo” `[string]`
 - 향후 모든 암호와 세션에 사용할 알고리즘을 정의합니다.
 
 ```
@@ -1205,12 +1205,12 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - 프론트엔드에 사용할 테마입니다.
 
 ```
 theme
-├─default ("Default")
+├─default ("기본값")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1221,7 +1221,7 @@ theme
 └─…다른
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - 프론트엔드에 사용할 테마의 모드입니다.
 
 ```
@@ -1230,41 +1230,41 @@ theme_mode
 └─inverted ("반전")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - 글꼴 배율. Default (기본 설정) = 1.
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - 모든 프론트엔드 페이지의 맨 처음에 HTML로 삽입됩니다. 웹사이트 로고, 개인화된 헤더, 스크립트 등을 모든 페이지에 포함하려는 경우 유용할 수 있습니다.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - 모든 프론트엔드 페이지의 맨 아래에 HTML로 삽입됩니다. 법적 고지, 연락처 링크, 비즈니스 정보 등을 모든 페이지에 포함하려는 경우 유용할 수 있습니다.
 
-#### "web" (카테고리)
+#### “web” (카테고리)
 업로드 핸들러 설정.
 
-##### "uploads_log" `[string]`
+##### “uploads_log” `[string]`
 - 차단된 모든 업로드를 기록할 위치. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "forbid_on_block" `[bool]`
+##### “forbid_on_block” `[bool]`
 - phpMussel이 파일 업로드 차단 메시지와 함께 403 헤더를 보내야 합니까, 아니면 일반적인 200 OK를 사용해야 합니까? False = 아니오 (200); True = 예 (403) (Default / 기본 설정).
 
-##### "unsupported_media_type_header" `[bool]`
+##### “unsupported_media_type_header” `[bool]`
 - 블랙리스트에 등록된 파일 유형으로 인해 업로드가 차단될 때 phpMussel이 415 헤더를 보내야 합니까? true인 경우 이 설정이 `forbid_on_block`보다 우선합니다. False = 아니오 (Default / 기본 설정); True = 예.
 
-##### "max_uploads" `[int]`
+##### “max_uploads” `[int]`
 - 업로드를 스캔할 때 phpMussel이 스캔을 중단하고 사용자에게 한 번에 너무 많은 파일을 업로드하고 있다고 알리기 전까지 스캔할 수 있는 최대 파일 수입니다. 공격자가 phpMussel에 부하를 주어 PHP 프로세스가 멈출 정도로 느려지게 만들어 시스템이나 CMS에 DDoS 공격을 시도하는 이론적인 공격으로부터 보호합니다. 권장 값: 10. 하드웨어 속도에 따라 이 숫자를 높이거나 낮출 수 있습니다. 이 숫자는 아카이브의 내용을 계산하거나 포함하지 않는다는 점에 유의하십시오.
 
-##### "ignore_upload_errors" `[bool]`
+##### “ignore_upload_errors” `[bool]`
 - 일반적으로 이 지시문은 특정 시스템에서 phpMussel이 올바르게 작동하기 위해 필요한 경우가 아니면 비활성화된 상태로 두어야 합니다. 비활성화된 상태에서 phpMussel이 `$_FILES` array()에 요소가 있는 것을 감지하면, 그 요소가 나타내는 파일의 스캔을 시작하려고 시도하며, 해당 요소가 비어 있으면 phpMussel은 오류 메시지를 반환합니다. 이는 phpMussel의 올바른 동작입니다. 그러나 일부 CMS에서는 `$_FILES`의 빈 요소가 해당 CMS의 정상적인 동작의 결과로 발생하거나, 오류가 없는데도 오류가 보고될 수 있으며, 이 경우 phpMussel의 정상 동작이 해당 CMS의 정상 동작을 방해합니다. 이러한 상황이 발생하는 경우 이 옵션을 활성화하면 phpMussel이 이러한 빈 요소에 대해 스캔을 시작하지 않고, 발견 시 무시하며, 관련 오류 메시지를 반환하지 않도록 지시하여 해당 페이지 요청을 계속 진행할 수 있습니다. False = OFF (비활성화); True = ON (활성화).
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - 블록 이벤트에 사용할 테마입니다.
 
 ```
 theme
-├─default ("Default")
+├─default ("기본값")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1275,7 +1275,7 @@ theme
 └─…다른
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - 블록 이벤트에 사용할 테마의 모드입니다.
 
 ```
@@ -1284,39 +1284,39 @@ theme_mode
 └─inverted ("반전")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - 글꼴 배율. Default (기본 설정) = 1.
 
-##### "custom_header" `[string]`
-- 모든 "업로드 거부" 페이지의 맨 처음에 HTML로 삽입됩니다. 웹사이트 로고, 개인화된 헤더, 스크립트 등을 모든 페이지에 포함하려는 경우 유용할 수 있습니다.
+##### “custom_header” `[string]`
+- 모든 “업로드 거부” 페이지의 맨 처음에 HTML로 삽입됩니다. 웹사이트 로고, 개인화된 헤더, 스크립트 등을 모든 페이지에 포함하려는 경우 유용할 수 있습니다.
 
-##### "custom_footer" `[string]`
-- 모든 "업로드 거부" 페이지의 맨 아래에 HTML로 삽입됩니다. 법적 고지, 연락처 링크, 비즈니스 정보 등을 모든 페이지에 포함하려는 경우 유용할 수 있습니다.
+##### “custom_footer” `[string]`
+- 모든 “업로드 거부” 페이지의 맨 아래에 HTML로 삽입됩니다. 법적 고지, 연락처 링크, 비즈니스 정보 등을 모든 페이지에 포함하려는 경우 유용할 수 있습니다.
 
-#### "phpmailer" (카테고리)
+#### “phpmailer” (카테고리)
 PHPMailer 설정 (2단계 인증 및 이메일 알림에 사용됩니다).
 
-##### "event_log" `[string]`
+##### “event_log” `[string]`
 - PHPMailer와 관련된 모든 이벤트를 기록하는 파일입니다. 파일 이름을 지정하거나, 비활성화하려면 비워 두십시오.
 
 유용한 팁: 시간 형식 자리 표시자를 사용하여 로그 파일 이름에 날짜/시간 정보를 붙일 수 있습니다. 사용할 수 있는 시간 형식 자리 표시자는 <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>에 표시되어 있습니다.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - 이 지시문은 프론트엔드 계정에 2FA를 사용할지 여부를 결정합니다.
 
-##### "enable_notifications" `[string]`
+##### “enable_notifications” `[string]`
 - 업로드가 차단될 때 이메일로 알림을 받으려면, 여기에서 수신자 이메일 주소를 지정하십시오.
 
-##### "skip_auth_process" `[bool]`
+##### “skip_auth_process” `[bool]`
 - 이 지시문을 `true`로 설정하면 PHPMailer가 SMTP를 통해 이메일을 보낼 때 일반적으로 수행되는 인증 프로세스를 건너뛰도록 지시합니다. 이 프로세스를 건너뛰면 아웃바운드 이메일이 MITM 공격에 노출될 수 있으므로 피해야 하지만, 이 프로세스 때문에 PHPMailer가 SMTP 서버에 연결할 수 없는 경우에는 필요할 수 있습니다.
 
-##### "host" `[string]`
+##### “host” `[string]`
 - 아웃바운드 이메일에 사용할 SMTP 호스트입니다.
 
-##### "port" `[int]`
+##### “port” `[int]`
 - 아웃바운드 이메일에 사용할 포트 번호입니다. Default (기본 설정) = 587.
 
-##### "smtp_secure" `[string]`
+##### “smtp_secure” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 프로토콜 (TLS 또는 SSL).
 
 ```
@@ -1326,25 +1326,25 @@ smtp_secure
 └─ssl ("SSL")
 ```
 
-##### "smtp_auth" `[bool]`
+##### “smtp_auth” `[bool]`
 - 이 지시문은 SMTP 세션을 인증할지 여부를 결정합니다 (보통 변경할 필요가 없습니다).
 
-##### "username" `[string]`
+##### “username” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 사용자 이름입니다.
 
-##### "password" `[string]`
+##### “password” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 비밀번호입니다.
 
-##### "set_from_address" `[string]`
+##### “set_from_address” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 발신자 주소입니다.
 
-##### "set_from_name" `[string]`
+##### “set_from_name” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 발신자 이름입니다.
 
-##### "add_reply_to_address" `[string]`
+##### “add_reply_to_address” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 회신 주소입니다.
 
-##### "add_reply_to_name" `[string]`
+##### “add_reply_to_name” `[string]`
 - SMTP를 통해 이메일을 보낼 때 사용할 회신 이름입니다.
 
 ---
@@ -1352,7 +1352,7 @@ smtp_secure
 
 ### 6. <a name="SECTION6"></a>서명 형식
 
-phpMussel 서명 파일의 첫 번째 9바이트 `[x0-x8]`는 `phpMussel`이며, "매직 넘버"(magic number) 역할을 하여 해당 파일이 서명 파일임을 식별합니다(phpMussel이 서명 파일이 아닌 파일을 실수로 사용하지 않도록 하는 데 도움이 됩니다). 다음 바이트 `[x9]`는 서명 파일의 유형을 식별합니다. 서명 파일을 올바르게 해석하려면 이 값을 알아야 합니다. 다음 유형의 서명 파일이 인식됩니다:
+phpMussel 서명 파일의 첫 번째 9바이트 `[x0-x8]`는 `phpMussel`이며, “매직 넘버”(magic number) 역할을 하여 해당 파일이 서명 파일임을 식별합니다(phpMussel이 서명 파일이 아닌 파일을 실수로 사용하지 않도록 하는 데 도움이 됩니다). 다음 바이트 `[x9]`는 서명 파일의 유형을 식별합니다. 서명 파일을 올바르게 해석하려면 이 값을 알아야 합니다. 다음 유형의 서명 파일이 인식됩니다:
 
 유형 | 바이트 | 설명
 ---|---|---
@@ -1403,11 +1403,11 @@ HASH는 PE 파일 섹션의 MD5 해시이고, SIZE는 해당 섹션의 전체 �
 $VAR는 일치시킬 PE 변수의 이름이고, HASH는 해당 변수의 MD5 해시이며, SIZE는 해당 변수의 전체 크기이고, NAME은 그 서명을 가리키는 이름입니다.
 
 #### *복합 확장 서명*
-복합 확장 서명은 phpMussel에서 가능한 다른 유형의 서명과 다소 다릅니다. 일치 대상은 서명 자체에서 지정하며, 여러 기준과 일치할 수 있습니다. 일치 기준은 ";"로 구분하고, 각 기준의 일치 유형과 일치 데이터는 ":"로 구분하므로, 이러한 서명의 형식은 보통 다음과 같습니다:
+복합 확장 서명은 phpMussel에서 가능한 다른 유형의 서명과 다소 다릅니다. 일치 대상은 서명 자체에서 지정하며, 여러 기준과 일치할 수 있습니다. 일치 기준은 “;”로 구분하고, 각 기준의 일치 유형과 일치 데이터는 “:”로 구분하므로, 이러한 서명의 형식은 보통 다음과 같습니다:
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
-사용 가능한 "타입"은 해당 서명들이 처리되는 시점에 스캐너에 노출되는 변수들을 기반으로 합니다.
+사용 가능한 “타입”은 해당 서명들이 처리되는 시점에 스캐너에 노출되는 변수들을 기반으로 합니다.
 
 #### *기타*
 다른 모든 서명은 다음 형식을 따릅니다:
@@ -1434,7 +1434,7 @@ $VAR는 일치시킬 PE 변수의 이름이고, HASH는 해당 변수의 MD5 해
 참고:
 
 - 섹션은 Portable Executable (PE) 파일에만 존재합니다. 파일에 서명이 참조하는 섹션이 없으면, 서명은 모든 데이터에 대해 확인됩니다.
-- `+N` 값 뒤에 숫자가 아닌 것이 오면(예: `SL+0,4000`, 다른 스캐너는 두 번째 숫자를 "최대 이동"으로 사용함), 첫 번째 숫자만 사용되고 나머지는 무시됩니다(서명은 그 시작 위치부터 확인되며 최대 이동은 없습니다).
+- `+N` 값 뒤에 숫자가 아닌 것이 오면(예: `SL+0,4000`, 다른 스캐너는 두 번째 숫자를 “최대 이동”으로 사용함), 첫 번째 숫자만 사용되고 나머지는 무시됩니다(서명은 그 시작 위치부터 확인되며 최대 이동은 없습니다).
 - 섹션 값은 디스크에 있는 파일을 나타내므로, 주로 파일 내용을 직접 다루는 서명 파일에서 의미가 있습니다.
 - 숫자로 읽을 수 없는 다른 것은 모두 0으로 처리됩니다.
 - 정규 표현식을 포함하는 서명의 경우, `A`와 `Z`는 데이터 시작(`\A`)과 데이터 끝(`$`) 앵커로 적용됩니다.
@@ -1442,7 +1442,7 @@ $VAR는 일치시킬 PE 변수의 이름이고, HASH는 해당 변수의 MD5 해
 #### *정규 표현식*
 PHP에서 이해하고 올바르게 처리하는 모든 형태의 정규 표현식은 phpMussel과 그 서명에서도 올바르게 이해되고 처리되어야 합니다. 그러나 정규 표현식 기반의 새 서명을 작성할 때는 각별히 주의하십시오. 무엇을 하는지 완전히 확신하지 못하면 예상치 못한 결과가 나올 수 있습니다. 정규 표현식이 구문 분석되는 맥락을 잘 모르겠다면 phpMussel 소스 코드를 참조하십시오. 또한 모든 패턴(파일 이름, 아카이브 메타데이터, MD5 패턴 제외)은 (패턴 구문 자체를 제외하고) 16진수로 인코딩되어야 한다는 점을 기억하십시오!
 
-패턴은 16진수로 인코딩되므로, "임의의 바이트"의 긴 연속은 임의의 문자 쌍으로 작성됩니다(예: "최소 11060바이트"는 `(?:..){11060,}`). PCRE(PHP가 사용하는 정규 표현식 엔진)는 그룹의 각 반복을 따로 컴파일하고 패턴의 컴파일된 크기를 제한하므로, 그룹을 수천 번 반복하는 패턴은 컴파일에 실패할 수 있습니다("regular expression is too large"). 컴파일할 수 없는 서명은 어떤 것과도 일치할 수 없으며, PHP는 그 사실을 알려주지 않습니다.
+패턴은 16진수로 인코딩되므로, “임의의 바이트”의 긴 연속은 임의의 문자 쌍으로 작성됩니다(예: “최소 11060바이트”는 `(?:..){11060,}`). PCRE(PHP가 사용하는 정규 표현식 엔진)는 그룹의 각 반복을 따로 컴파일하고 패턴의 컴파일된 크기를 제한하므로, 그룹을 수천 번 반복하는 패턴은 컴파일에 실패할 수 있습니다(“regular expression is too large”). 컴파일할 수 없는 서명은 어떤 것과도 일치할 수 없으며, PHP는 그 사실을 알려주지 않습니다.
 
 이를 피하기 위해 phpMussel은 파일 내용, 정규화된 데이터, HTML 정규화된 데이터의 정규 표현식 서명을 로드할 때 이러한 반복을 자동으로 다시 씁니다. `(?:..){N}`, `(?:..){N,}`, 또는 `(?:..){N,M}`으로 정확히 쓰인 반복은 훨씬 작은 크기로 컴파일되는 동등한 형태로 다시 씁니다(예: `(?:..){11060,}`은 `.{22120}(?:..)*`로, `(?:..){400,500}`은 `.{800}(?:..){0,100}`으로). 이는 N이 256 이상일 때마다 적용됩니다. 몇 가지 제한이 있습니다:
 
@@ -1483,7 +1483,7 @@ phpMussel과 일부 안티바이러스 공급 업체 간의 호환성 문제는 
 - [프로젝트에 기여하고 싶습니다; 이렇게 할 수 있습니까?](#user-content-WANT_TO_CONTRIBUTE)
 - [파일을 검사할 때 파일에 대한 특정 세부 정보에 액세스하는 방법은 무엇입니까?](#user-content-SCAN_DEBUGGING)
 - [블랙리스트 – 화이트리스트 – 그레이리스트 – 그들은 무엇이며 어떻게 사용합니까?](#user-content-BLACK_WHITE_GREY)
-- ["PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?](#user-content-HOW_TO_USE_PDO)
+- [“PDO DSN”은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?](#user-content-HOW_TO_USE_PDO)
 - [내 업로드 기능이 비동기입니다 (예를 들어, ajax, ajaj, json 등을 사용합니다). 업로드가 차단되면 특별한 메시지나 경고가 표시되지 않습니다. 어떻게 된 것입니까?](#user-content-AJAX_AJAJ_JSON)
 - [phpMussel이 EICAR를 감지할 수 있습니까?](#user-content-DETECT_EICAR)
 - [phpMussel은 아카이브와 압축 파일을 스캔할 때 어떻게 자신을 보호합니까?](#user-content-ARCHIVE_SAFEGUARDS)
@@ -1528,7 +1528,7 @@ phpMussel과 일부 안티바이러스 공급 업체 간의 호환성 문제는 
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>프로젝트에 기여하고 싶습니다; 이렇게 할 수 있습니까?
 
-예. 프로젝트에 기여를 환영합니다. 자세한 내용은 "CONTRIBUTING.md"를 참조하십시오.
+예. 프로젝트에 기여를 환영합니다. 자세한 내용은 “CONTRIBUTING.md”를 참조하십시오.
 
 #### <a name="SCAN_DEBUGGING"></a>파일을 검사할 때 파일에 대한 특정 세부 정보에 액세스하는 방법은 무엇입니까?
 
@@ -1610,11 +1610,11 @@ $Scanner->destroyScanDebugArray($Foo);
 
 서명 파일 전체를 비활성화하거나 제거하지 않고 특정 서명으로 인한 문제를 해결해야 하는 경우 서명 그레이리스트가 유용합니다.
 
-#### <a name="HOW_TO_USE_PDO"></a>"PDO DSN"은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?
+#### <a name="HOW_TO_USE_PDO"></a>“PDO DSN”은 무엇입니까? phpMussel과 함께 PDO를 사용하려면 어떻게 해야 합니까?
 
-"PDO"는 "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)"의 약어입니다(PHP 데이터 객체). PDO는 PHP가 다양한 PHP 응용 프로그램에서 일반적으로 사용되는 일부 데이터베이스 시스템에 연결할 수 있도록 인터페이스를 제공합니다.
+“PDO”는 “[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)”의 약어입니다(PHP 데이터 객체). PDO는 PHP가 다양한 PHP 응용 프로그램에서 일반적으로 사용되는 일부 데이터베이스 시스템에 연결할 수 있도록 인터페이스를 제공합니다.
 
-"DSN"은 "[data source name](https://en.wikipedia.org/wiki/Data_source_name)"의 약어입니다 (데이터 소스 이름). "PDO DSN"은 PDO가 데이터베이스에 연결하는 방법을 설명합니다.
+“DSN”은 “[data source name](https://en.wikipedia.org/wiki/Data_source_name)”의 약어입니다 (데이터 소스 이름). “PDO DSN”은 PDO가 데이터베이스에 연결하는 방법을 설명합니다.
 
 phpMussel은 캐싱 목적으로 PDO를 활용할 수 있는 옵션을 제공합니다. 이 기능이 제대로 작동하려면, phpMussel을 적절히 구성하고(PDO를 사용하도록 설정), 사용할 phpMussel용 데이터베이스를 새로 만들고(아직 phpMussel용 데이터베이스가 없다면), 아래 설명된 구조에 따라 데이터베이스에 새 테이블을 만드십시오.
 
@@ -1622,7 +1622,7 @@ phpMussel은 캐싱 목적으로 PDO를 활용할 수 있는 옵션을 제공합
 
 물론 이는 phpMussel이 PDO를 사용하도록 하려는 경우에만 적용됩니다. 플랫 파일 캐싱(기본값) 또는 제공된 다른 캐싱 옵션 중 원하는 방식으로 충분하다면 데이터베이스, 테이블 등을 설정할 필요가 없습니다.
 
-아래 설명된 구조는 "phpmussel"을 데이터베이스 이름으로 사용하지만, DSN 구성에 같은 이름이 그대로 사용되는 한 데이터베이스에 원하는 이름을 사용할 수 있습니다.
+아래 설명된 구조는 “phpmussel”을 데이터베이스 이름으로 사용하지만, DSN 구성에 같은 이름이 그대로 사용되는 한 데이터베이스에 원하는 이름을 사용할 수 있습니다.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1752,22 +1752,22 @@ DSN의 특정 부분에 무엇을 사용해야 할지 확실하지 않으면, �
 
 #### <a name="AJAX_AJAJ_JSON"></a>내 업로드 기능이 비동기입니다 (예를 들어, ajax, ajaj, json 등을 사용합니다). 업로드가 차단되면 특별한 메시지나 경고가 표시되지 않습니다. 어떻게 된 것입니까?
 
-이것은 정상입니다. phpMussel의 표준 "업로드 거부" 페이지는 HTML로 제공됩니다. 일반적인 동기 요청에는 충분하지만, 업로드 기능이 다른 것을 기대하는 경우에는 충분하지 않을 수 있습니다. 업로드 기능이 비동기식이거나 업로드 상태가 비동기식으로 제공될 것으로 예상되는 경우, phpMussel이 업로드 기능의 요구를 충족하도록 시도할 수 있는 몇 가지 방법이 있습니다.
+이것은 정상입니다. phpMussel의 표준 “업로드 거부” 페이지는 HTML로 제공됩니다. 일반적인 동기 요청에는 충분하지만, 업로드 기능이 다른 것을 기대하는 경우에는 충분하지 않을 수 있습니다. 업로드 기능이 비동기식이거나 업로드 상태가 비동기식으로 제공될 것으로 예상되는 경우, phpMussel이 업로드 기능의 요구를 충족하도록 시도할 수 있는 몇 가지 방법이 있습니다.
 
 1. HTML 이외의 것을 제공하기 위해 사용자 지정 출력 템플릿 작성.
-2. 표준 "업로드 거부" 페이지를 완전히 무시하고 업로드가 차단될 때 업로드 핸들러가 다른 작업을 수행하도록 사용자 지정 플러그인 작성(이 목적을 위해 업로더 핸들러가 제공하는 플러그인 훅이 있습니다).
+2. 표준 “업로드 거부” 페이지를 완전히 무시하고 업로드가 차단될 때 업로드 핸들러가 다른 작업을 수행하도록 사용자 지정 플러그인 작성(이 목적을 위해 업로더 핸들러가 제공하는 플러그인 훅이 있습니다).
 3. 업로드 핸들러를 완전히 비활성화하고 대신 업로드 기능 내에서 phpMussel API를 호출하십시오.
 
 #### <a name="DETECT_EICAR"></a>phpMussel이 EICAR를 감지할 수 있습니까?
 
-예. EICAR 탐지용 서명은 "phpMussel 표준 정규식 서명 파일"(`phpmussel_regex.db`)에 포함되어 있습니다. 서명 파일이 설치 및 활성화되어 있는 한, phpMussel은 EICAR를 탐지할 수 있어야 합니다. ClamAV 데이터베이스에는 특히 EICAR 탐지용 서명이 다수 포함되어 있으므로 ClamAV는 EICAR를 쉽게 탐지할 수 있지만, phpMussel은 ClamAV가 제공하는 전체 서명 중 일부만 사용하므로 phpMussel만으로 EICAR를 탐지하기에는 충분하지 않을 수 있습니다. EICAR 탐지 기능은 정확한 구성에 따라 달라질 수 있습니다.
+예. EICAR 탐지용 서명은 “phpMussel 표준 정규식 서명 파일”(`phpmussel_regex.db`)에 포함되어 있습니다. 서명 파일이 설치 및 활성화되어 있는 한, phpMussel은 EICAR를 탐지할 수 있어야 합니다. ClamAV 데이터베이스에는 특히 EICAR 탐지용 서명이 다수 포함되어 있으므로 ClamAV는 EICAR를 쉽게 탐지할 수 있지만, phpMussel은 ClamAV가 제공하는 전체 서명 중 일부만 사용하므로 phpMussel만으로 EICAR를 탐지하기에는 충분하지 않을 수 있습니다. EICAR 탐지 기능은 정확한 구성에 따라 달라질 수 있습니다.
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>phpMussel은 아카이브와 압축 파일을 스캔할 때 어떻게 자신을 보호합니까?
 
 아카이브와 압축 파일은 악성 내용을 숨기는 데 사용될 수 있으며, 스캐너 자체를 공격하는 데에도 사용될 수 있습니다(예: 아주 작은 파일이 엄청난 양의 데이터로 확장되는 경우, 아카이브가 말도 안 되게 깊이 아카이브 안에 중첩된 경우, 또는 아카이브가 자신의 복사본을 포함하는 경우). phpMussel은 이에 대해 여러 보호 조치를 적용합니다:
 
-- **재귀 깊이:** 아카이브 안의 아카이브는 `max_recursion`으로 지정된 깊이(기본값은 3)까지만 스캔됩니다. 더 깊이 중첩된 것은 "Recursion depth limit exceeded"로 감지됩니다.
-- **퀸(Quine):** 아카이브의 맥락에서 "quine"은 자신(또는 자신을 포함하는 아카이브)의 정확한 복사본을 포함하는 아카이브 또는 압축 파일입니다. 이 때문에 아카이브를 재귀적으로 푸는 스캐너는 자원이 바닥날 때까지 계속 실행됩니다. 이러한 것은 "Quine"으로 감지되며 더 이상 풀리지 않습니다.
+- **재귀 깊이:** 아카이브 안의 아카이브는 `max_recursion`으로 지정된 깊이(기본값은 3)까지만 스캔됩니다. 더 깊이 중첩된 것은 “Recursion depth limit exceeded”로 감지됩니다.
+- **퀸(Quine):** 아카이브의 맥락에서 “quine”은 자신(또는 자신을 포함하는 아카이브)의 정확한 복사본을 포함하는 아카이브 또는 압축 파일입니다. 이 때문에 아카이브를 재귀적으로 푸는 스캐너는 자원이 바닥날 때까지 계속 실행됩니다. 이러한 것은 “Quine”으로 감지되며 더 이상 풀리지 않습니다.
 - **크기 제한:** `max_decompressed_entry_size` 및 `max_decompressed_total_size` 지시문은 압축이 풀린 내용이 얼마나 커질 수 있는지를 제한합니다. 제한을 넘는 내용은 잘리며(제한 안의 내용은 계속 스캔됨), 스캔은 부분으로 표시됩니다([스캐너 API](#user-content-SECTION3) 참조). PHP에 사용 가능한 메모리가 적으면 제한이 자동으로 낮아집니다.
 - **파일 수:** `max_files_in_archives` 지시문은 하나의 아카이브 안에서 스캔할 파일 수를 제한합니다(기본값은 제한 없음).
 - **레이어와 시간:** 압축된 데이터 안의 압축된 데이터(예: GZ 파일 안에 BZ 파일이 있고 그 안에...)는 최대 16개 레이어까지 풀리며, 압축 파일 풀기에는 시간 예산이 적용됩니다(PHP가 실행 시간을 제한하면 PHP의 `max_execution_time`의 3분의 1, 그렇지 않으면 30초).
@@ -1800,7 +1800,7 @@ DSN의 특정 부분에 무엇을 사용해야 할지 확실하지 않으면, �
 
 이 절은 패키지의 사용 및 구현에 관한 가능한 법적 고려 사항을 설명하고 기본적인 관련 정보를 제공하기 위한 것입니다. 이 정보는 자국에 존재할 수 있는 법적 요구 사항을 준수하는 데 일부 사용자에게 중요할 수 있으며, 일부 사용자는 이 정보에 따라 웹 사이트 정책을 조정해야 할 수도 있습니다.
 
-무엇보다, 저(패키지 저자)는 변호사나 자격을 갖춘 법률 전문가가 아님을 밝힙니다. 따라서 저는 법률 자문을 제공할 자격이 없습니다. 또한 법적 요구 사항은 국가와 관할 구역마다 다를 수 있으며, 이러한 다양한 법적 요구 사항이 서로 충돌할 수도 있습니다(예: [개인 정보 보호 권리와](https://ko.wikipedia.org/wiki/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EB%A7%9D_%EC%9D%B4%EC%9A%A9%EC%B4%89%EC%A7%84_%EB%B0%8F_%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8_%EB%93%B1%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0#%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%9D%98_%EB%B3%B4%ED%98%B8) [잊혀진 권리](https://namu.wiki/w/%EC%9E%8A%ED%9E%90%20%EA%B6%8C%EB%A6%AC)를 선호하는 국가와 확장된 데이터 보존을 선호하는 국가의 경우). 패키지에 대한 액세스는 특정 국가나 관할 지역에만 국한되지 않으므로 패키지 사용자 기반은 지리적으로 다양할 수 있습니다. 이러한 점을 고려할 때, 저는 모든 사용자에게 모든 측면에서 "법적으로 준수하는" 것이 무엇을 의미하는지 단정할 입장이 아닙니다. 그러나 여기에 있는 정보가 패키지 맥락에서 법적으로 준수하기 위해 무엇을 해야 하는지 스스로 결정하는 데 도움이 되기를 바랍니다. 이 정보에 의심스러운 점이 있거나 법률적 관점에서 추가 도움이나 조언이 필요하면 자격을 갖춘 법률 전문가와 상담할 것을 권장합니다.
+무엇보다, 저(패키지 저자)는 변호사나 자격을 갖춘 법률 전문가가 아님을 밝힙니다. 따라서 저는 법률 자문을 제공할 자격이 없습니다. 또한 법적 요구 사항은 국가와 관할 구역마다 다를 수 있으며, 이러한 다양한 법적 요구 사항이 서로 충돌할 수도 있습니다(예: [개인 정보 보호 권리와](https://ko.wikipedia.org/wiki/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EB%A7%9D_%EC%9D%B4%EC%9A%A9%EC%B4%89%EC%A7%84_%EB%B0%8F_%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8_%EB%93%B1%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0#%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%9D%98_%EB%B3%B4%ED%98%B8) [잊혀진 권리](https://namu.wiki/w/%EC%9E%8A%ED%9E%90%20%EA%B6%8C%EB%A6%AC)를 선호하는 국가와 확장된 데이터 보존을 선호하는 국가의 경우). 패키지에 대한 액세스는 특정 국가나 관할 지역에만 국한되지 않으므로 패키지 사용자 기반은 지리적으로 다양할 수 있습니다. 이러한 점을 고려할 때, 저는 모든 사용자에게 모든 측면에서 “법적으로 준수하는” 것이 무엇을 의미하는지 단정할 입장이 아닙니다. 그러나 여기에 있는 정보가 패키지 맥락에서 법적으로 준수하기 위해 무엇을 해야 하는지 스스로 결정하는 데 도움이 되기를 바랍니다. 이 정보에 의심스러운 점이 있거나 법률적 관점에서 추가 도움이나 조언이 필요하면 자격을 갖춘 법률 전문가와 상담할 것을 권장합니다.
 
 #### 9.1 책임
 
@@ -1808,7 +1808,7 @@ DSN의 특정 부분에 무엇을 사용해야 할지 확실하지 않으면, �
 
 #### 9.2 제3자
 
-정확한 구성과 구현에 따라, 패키지는 경우에 따라 제3자와 통신하고 정보를 공유할 수 있습니다. 이 정보는 일부 관할 구역의 일부 상황에서 "[개인 식별 정보](https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4)"(PII)로 정의될 수 있습니다.
+정확한 구성과 구현에 따라, 패키지는 경우에 따라 제3자와 통신하고 정보를 공유할 수 있습니다. 이 정보는 일부 관할 구역의 일부 상황에서 “[개인 식별 정보](https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4)”(PII)로 정의될 수 있습니다.
 
 이 정보가 제3자에 의해 어떻게 사용될 수 있는지는 제3자가 정한 다양한 정책의 적용을 받으며, 이 설명서의 범위를 벗어납니다. 그러나 이러한 모든 경우에 제3자와의 정보 공유를 비활성화할 수 있습니다. 정보 공유를 활성화하기로 선택한 경우, 제3자의 개인 정보, 보안 및 PII 사용과 관련하여 우려되는 사항을 조사하는 것은 귀하의 책임입니다. 의심스러운 점이 있거나 PII와 관련된 제3자의 행위에 만족하지 않는 경우, 해당 제3자와의 모든 정보 공유를 비활성화하는 것이 가장 좋습니다.
 
@@ -1927,15 +1927,15 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - 로그인 했습니다.
 
 ##### 9.3.5 IP 주소 PSEUDONYMISATION
 
-먼저, 이 용어에 익숙하지 않다면 "pseudonymisation"은 보충 정보 없이 특정 "데이터 주체"에게 더 이상 연결할 수 없는 방식으로 개인 데이터를 처리하는 것을 의미합니다. 단, 이러한 보충 정보는 별도로 유지되고 개인 데이터가 어떤 자연인에게도 연결될 수 없도록 기술적 및 조직적 조치가 적용되어야 합니다.
+먼저, 이 용어에 익숙하지 않다면 “pseudonymisation”은 보충 정보 없이 특정 “데이터 주체”에게 더 이상 연결할 수 없는 방식으로 개인 데이터를 처리하는 것을 의미합니다. 단, 이러한 보충 정보는 별도로 유지되고 개인 데이터가 어떤 자연인에게도 연결될 수 없도록 기술적 및 조직적 조치가 적용되어야 합니다.
 
 다음 자료에서 추가 정보를 얻을 수 있습니다.
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
 - [[Wikipedia] 가명정보화](https://ko.wikipedia.org/wiki/%EA%B0%80%EB%AA%85%EC%A0%95%EB%B3%B4%ED%99%94)
 
-어떤 경우에는 수집, 처리 또는 저장되는 "PII"를 익명화하거나 가명처리해야 할 법적 의무가 있을 수 있습니다. 이 개념은 상당 기간 존재해 왔지만, GDPR/DSGVO는 특히 "pseudonymisation"을 언급하고 장려합니다.
+어떤 경우에는 수집, 처리 또는 저장되는 “PII”를 익명화하거나 가명처리해야 할 법적 의무가 있을 수 있습니다. 이 개념은 상당 기간 존재해 왔지만, GDPR/DSGVO는 특히 “pseudonymisation”을 언급하고 장려합니다.
 
-원하는 경우 phpMussel은 IP 주소를 기록할 때 이를 수행할 수 있습니다. 기록할 때 IPv4 주소의 마지막 옥텟과 IPv6 주소의 두 번째 부분 이후의 모든 항목은 "x"로 표시됩니다(사실상 IPv4 주소를 속한 24번째 서브넷의 첫 주소로, IPv6 주소를 속한 32번째 서브넷의 첫 주소로 반올림합니다).
+원하는 경우 phpMussel은 IP 주소를 기록할 때 이를 수행할 수 있습니다. 기록할 때 IPv4 주소의 마지막 옥텟과 IPv6 주소의 두 번째 부분 이후의 모든 항목은 “x”로 표시됩니다(사실상 IPv4 주소를 속한 24번째 서브넷의 첫 주소로, IPv6 주소를 속한 32번째 서브넷의 첫 주소로 반올림합니다).
 
 *관련 구성 지시문:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1961,7 +1961,7 @@ phpMussel은 마케팅이나 광고 목적으로 어떤 정보도 수집하거�
 
 #### 9.6 개인 정보 처리 방침
 
-경우에 따라 웹 사이트의 모든 페이지와 섹션에 개인 정보 처리 방침에 대한 링크를 명확하게 표시해야 할 법적 의무가 있을 수 있습니다. 이는 사용자가 정확한 개인 정보 보호 관행, 수집하는 PII 유형 및 사용 방법을 잘 알 수 있도록 하는 데 중요할 수 있습니다. 이러한 링크를 phpMussel의 "업로드 거부" 페이지에 포함할 수 있도록 개인 정보 처리 방침의 URL을 지정하는 구성 지시문이 제공됩니다.
+경우에 따라 웹 사이트의 모든 페이지와 섹션에 개인 정보 처리 방침에 대한 링크를 명확하게 표시해야 할 법적 의무가 있을 수 있습니다. 이는 사용자가 정확한 개인 정보 보호 관행, 수집하는 PII 유형 및 사용 방법을 잘 알 수 있도록 하는 데 중요할 수 있습니다. 이러한 링크를 phpMussel의 “업로드 거부” 페이지에 포함할 수 있도록 개인 정보 처리 방침의 URL을 지정하는 구성 지시문이 제공됩니다.
 
 *관련 구성 지시문:*
 - `legal` -> `privacy_policy`
@@ -1970,7 +1970,7 @@ phpMussel은 마케팅이나 광고 목적으로 어떤 정보도 수집하거�
 
 일반 데이터 보호 규정(GDPR)은 2018년 5월 25일 발효된 유럽 연합(EU)의 규정입니다. 이 규정의 주요 목표는 EU 시민과 주민에게 자신의 개인 데이터에 대한 통제권을 부여하고, 프라이버시 및 개인 데이터와 관련된 EU 내 규정을 통일하는 것입니다.
 
-이 규정에는 EU 출신 또는 EU 내의 "데이터 주체"(식별된 또는 식별 가능한 자연인)의 "[개인 식별 정보](https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4)"(PII) 처리와 관련된 특정 조항이 포함되어 있습니다. 이 규정을 준수하려면 "기업"(규정에 정의된 대로)과 관련 시스템 및 프로세스는 기본적으로 "디자인에 의한 개인 정보 보호"를 구현해야 하고, 가능한 가장 높은 개인 정보 설정을 사용해야 하며, 저장되거나 처리되는 정보에 필요한 안전 조치를 구현해야 합니다(여기에는 데이터의 가명처리 또는 완전한 익명처리 구현이 포함되지만 이에 국한되지는 않습니다). 또한 수집하는 데이터의 유형, 처리 방법, 처리 이유, 보유 기간, 제3자와의 공유 여부, 제3자와 공유하는 데이터의 유형과 방법 및 이유 등을 명확하고 모호하지 않게 선언해야 합니다.
+이 규정에는 EU 출신 또는 EU 내의 “데이터 주체”(식별된 또는 식별 가능한 자연인)의 “[개인 식별 정보](https://ko.wikipedia.org/wiki/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4)”(PII) 처리와 관련된 특정 조항이 포함되어 있습니다. 이 규정을 준수하려면 “기업”(규정에 정의된 대로)과 관련 시스템 및 프로세스는 기본적으로 “디자인에 의한 개인 정보 보호”를 구현해야 하고, 가능한 가장 높은 개인 정보 설정을 사용해야 하며, 저장되거나 처리되는 정보에 필요한 안전 조치를 구현해야 합니다(여기에는 데이터의 가명처리 또는 완전한 익명처리 구현이 포함되지만 이에 국한되지는 않습니다). 또한 수집하는 데이터의 유형, 처리 방법, 처리 이유, 보유 기간, 제3자와의 공유 여부, 제3자와 공유하는 데이터의 유형과 방법 및 이유 등을 명확하고 모호하지 않게 선언해야 합니다.
 
 규정에 정의된 대로 합법적인 근거가 없는 한 데이터를 처리할 수 없습니다. 일반적으로 이는 법적 의무를 준수하거나, 데이터 주체로부터 명시적이고 정보에 입각한 모호하지 않은 동의를 얻은 후에만 데이터 주체의 데이터를 처리할 수 있음을 의미합니다.
 
@@ -1984,4 +1984,4 @@ phpMussel은 마케팅이나 광고 목적으로 어떤 정보도 수집하거�
 ---
 
 
-최종 업데이트 : 2027년 1월 1일.
+최종 업데이트 : 2027년 1월 2일.

@@ -1198,7 +1198,7 @@ default_algo
 
 ```
 theme
-├─default ("Default")
+├─default ("預設")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1252,7 +1252,7 @@ theme_mode
 
 ```
 theme
-├─default ("Default")
+├─default ("預設")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1971,4 +1971,4 @@ phpMussel 不收集或處理任何用於行銷或廣告目的的資訊，也不�
 ---
 
 
-最後更新：2027 年 1 月 1 日。
+最後更新：2027 年 1 月 2 日。

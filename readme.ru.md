@@ -1215,7 +1215,7 @@ default_algo
 
 ```
 theme
-├─default ("Default")
+├─default ("Стандарт")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1269,7 +1269,7 @@ theme_mode
 
 ```
 theme
-├─default ("Default")
+├─default ("Стандарт")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1991,4 +1991,4 @@ phpMussel не собирает и не обрабатывает какую-ли
 ---
 
 
-Последнее обновление: 1 января 2027 г. (2027.01.01).
+Последнее обновление: 2 января 2027 г. (2027.01.02).

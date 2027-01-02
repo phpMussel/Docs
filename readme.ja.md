@@ -429,7 +429,7 @@ phpMussel は、ターゲットに含まれるすべてをスキャンできな�
 
 - `$Scanner->wasPartial()` は、直近のスキャンでいずれかのターゲットが部分的にしかスキャンできなかった場合に `true` を返します。
 - `$Loader->ScanResultsPartial` は、部分的にしかスキャンされなかったターゲットの配列です。キーはターゲットの名前（スキャン結果で使用されるもの）で、値は理由の配列です: `scannable_threshold`（スキャン可能なデータのサイズ制限）、`decompression_limit`（展開が切り捨てられた）、`archive_limit`（アーカイブの内容が切り捨てられた）、`encrypted`（内容が暗号化されていた）。
-- 問題のないターゲットに対して返される整形テキスト（たとえば CLI モード使用時の出力）は、"No problems found." ではなく "No problems found, but the scan was only partial." と表示します。
+- 問題のないターゲットに対して返される整形テキスト（たとえば CLI モード使用時の出力）は、「No problems found.」 ではなく 「No problems found, but the scan was only partial.」 と表示します。
 
 他の戻り形式（整数、真偽値、および整形されていないテキスト）には影響しません。
 
@@ -606,36 +606,36 @@ v3ボイラープレート・コードの構造は、phpMusselの各v3リポジ�
         add_reply_to_name [string]
 ```
 
-#### "core" （カテゴリ）
+#### 「core」 （カテゴリ）
 一般的な設定（他のカテゴリに属さない設定）。
 
-##### "scan_log" `[string]`
+##### 「scan_log」 `[string]`
 - すべてのスキャン結果を記録するファイルの名前。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "scan_log_serialized" `[string]`
+##### 「scan_log_serialized」 `[string]`
 - すべてのスキャン結果を記録するファイルの名前（シリアライズ形式）。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "error_log" `[string]`
+##### 「error_log」 `[string]`
 - 検出された致命的でないエラーを記録するファイル。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "outbound_request_log" `[string]`
+##### 「outbound_request_log」 `[string]`
 - 送信リクエストの結果を記録するファイル。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "truncate" `[string]`
+##### 「truncate」 `[string]`
 - ログ・ファイルが一定のサイズに達したときに切り詰めますか？値は、ログ・ファイルが切り詰められる前に大きくなれる最大サイズ（B/KB/MB/GB/TB単位）です。デフォルト値の0KBを指定すると、切り詰めは無効になります（ログ・ファイルは無制限に大きくなれます）。注：各ログ・ファイルに個別に適用されます。ログ・ファイルのサイズは合算されません。
 
-##### "log_rotation_limit" `[int]`
+##### 「log_rotation_limit」 `[int]`
 - ログ・ローテーションは、同時に存在するログ・ファイルの数を制限します。新しいログ・ファイルが作成され、ログ・ファイルの総数が指定された制限を超えた場合、指定されたアクションが実行されます。ここでは、その制限を指定できます。値0を指定すると、ログ・ローテーションが無効になります。
 
-##### "log_rotation_action" `[string]`
+##### 「log_rotation_action」 `[string]`
 - ログ・ローテーションは、同時に存在するログ・ファイルの数を制限します。新しいログ・ファイルが作成され、ログ・ファイルの総数が指定された制限を超えた場合、指定されたアクションが実行されます。ここでは、そのアクションを指定できます。
 
 ```
@@ -644,7 +644,7 @@ log_rotation_action
 └─Archive ("まずアーカイブしてから、制限を超えなくなるまで最も古いログ・ファイルを削除する。")
 ```
 
-##### "timezone" `[string]`
+##### 「timezone」 `[string]`
 - 使用するタイムゾーンを指定します（例：Africa/Cairo、America/New_York、Asia/Tokyo、Australia/Perth、Europe/Berlin、Pacific/Guam）。「SYSTEM」を指定すると、PHPが自動的に処理します。
 
 ```
@@ -654,10 +654,10 @@ timezone
 └─…その他
 ```
 
-##### "time_offset" `[int]`
+##### 「time_offset」 `[int]`
 - タイムゾーンのオフセット（分）。
 
-##### "time_format" `[string]`
+##### 「time_format」 `[string]`
 - phpMusselが使用する日付・時刻の表記形式。オプションはリクエストに応じて追加される場合があります。
 
 ```
@@ -754,7 +754,7 @@ __*プレースホルダー – 説明 – 例は2024-04-30T18:27:49+08:00に基
 `{tz}` – タイムゾーン（コロンなし） – 例えば、+0800。<br />
 `{t:z}` – タイムゾーン（コロン付き） – 例えば、+08:00。
 
-##### "ipaddr" `[string]`
+##### 「ipaddr」 `[string]`
 - 接続リクエストのIPアドレスをどこで取得するか（Cloudflareなどのサービスで役立ちます）。デフォルト = REMOTE_ADDR。警告：結果を理解していない限り、変更しないでください。
 
 ```
@@ -774,10 +774,10 @@ ipaddr
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "delete_on_sight" `[bool]`
+##### 「delete_on_sight」 `[bool]`
 - このディレクティブを有効にすると、スクリプトは、シグネチャやその他の検出基準に一致したアップロード・ファイルを直ちに削除しようとします。「クリーン」と判断されたファイルは変更されません。アーカイブの場合は、問題のあるファイルがアーカイブ内の複数のファイルの1つにすぎない場合でも、アーカイブ全体が削除されます。ファイル・アップロードのスキャンでは、通常、このディレクティブを有効にする必要はありません。PHPは通常、実行が終了するとキャッシュの内容を自動的に破棄し、移動・コピー・削除されていない限り、アップロードされたファイルをサーバーに残さないからです。このディレクティブは、PHPの動作が常に期待どおりとは限らない場合の追加の安全対策として用意されています。False = スキャン後、ファイルをそのまま残す（デフォルト）。True = スキャン後、クリーンでなければ直ちに削除する。
 
-##### "lang" `[string]`
+##### 「lang」 `[string]`
 - phpMusselのデフォルト言語を指定します。
 
 ```
@@ -830,22 +830,22 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### 「lang_override」 `[bool]`
 - 可能な限りHTTP_ACCEPT_LANGUAGEに従ってローカライズしますか？True = はい（デフォルト）。False = いいえ。
 
-##### "scan_cache_expiry" `[int]`
+##### 「scan_cache_expiry」 `[int]`
 - phpMusselがスキャン結果をキャッシュする期間。値はキャッシュする秒数です。デフォルトは21600秒（6時間）です。値0を指定すると、スキャン結果をキャッシュしなくなります。
 
-##### "maintenance_mode" `[bool]`
+##### 「maintenance_mode」 `[bool]`
 - メンテナンスモードを有効にしますか？True = はい。False = いいえ（デフォルト）。フロントエンド以外のすべてを無効にします。CMSやフレームワークなどを更新するときに便利です。
 
-##### "statistics" `[bool]`
+##### 「statistics」 `[bool]`
 - phpMusselの使用統計を記録しますか？True = はい。False = いいえ（デフォルト）。
 
-##### "hide_version" `[bool]`
+##### 「hide_version」 `[bool]`
 - ログとページの出力からバージョン情報を隠しますか？True = はい。False = いいえ（デフォルト）。
 
-##### "disabled_channels" `[string]`
+##### 「disabled_channels」 `[string]`
 - リクエストを送信するときに、phpMusselが特定のチャネルを使用しないように設定できます。
 
 ```
@@ -856,182 +856,182 @@ disabled_channels
 └─VirusTotal_HTTP ("VirusTotal (HTTP)")
 ```
 
-##### "request_proxy" `[string]`
+##### 「request_proxy」 `[string]`
 - 送信リクエストをプロキシ経由で送信する場合は、ここにプロキシを指定します。使用しない場合は、空白のままにします。
 
-##### "request_proxyauth" `[string]`
+##### 「request_proxyauth」 `[string]`
 - 送信リクエストをプロキシ経由で送信し、そのプロキシでユーザー名とパスワードが必要な場合は、ここに指定します（例：`user:pass`）。必要ない場合は、空白のままにします。
 
-##### "default_timeout" `[int]`
+##### 「default_timeout」 `[int]`
 - 外部リクエストに使用するデフォルトのタイムアウト。デフォルト = 12秒。
 
-#### "signatures" （カテゴリ）
+#### 「signatures」 （カテゴリ）
 シグネチャやシグネチャ・ファイルなどのコンフィギュレーション。
 
-##### "active" `[string]`
+##### 「active」 `[string]`
 - アクティブなシグネチャ・ファイルのリスト（カンマ区切り）。注：シグネチャ・ファイルは、インストールしてからアクティブにできます。テスト・ファイルが正しく機能するには、シグネチャ・ファイルをインストールしてアクティブにする必要があります。
 
-##### "fail_silently" `[bool]`
+##### 「fail_silently」 `[bool]`
 - シグネチャ・ファイルが存在しないか破損している場合に、phpMusselはそれを報告しますか？`fail_silently` が無効の場合、スキャン時に不足または破損したファイルが報告されます。有効の場合、それらは無視され、スキャンはそれらのファイルに問題がないと報告します。クラッシュなどの問題が発生していない限り、通常はデフォルトのままにしてください。False = 無効。True = 有効（デフォルト）。
 
-##### "fail_extensions_silently" `[bool]`
+##### 「fail_extensions_silently」 `[bool]`
 - 拡張機能が存在しない場合に、phpMusselはそれを報告しますか？`fail_extensions_silently` が無効の場合、スキャン時に不足している拡張機能が報告されます。有効の場合、不足している拡張機能は無視され、スキャンはそれらのファイルに問題がないと報告します。このディレクティブを無効にするとセキュリティが向上する可能性がありますが、誤検知が増える可能性もあります。False = 無効。True = 有効（デフォルト）。
 
-##### "detect_adware" `[bool]`
+##### 「detect_adware」 `[bool]`
 - phpMusselはアドウェアを検出するためのシグネチャを解析しますか？False = いいえ。True = はい（デフォルト）。
 
-##### "detect_joke_hoax" `[bool]`
+##### 「detect_joke_hoax」 `[bool]`
 - phpMusselは悪戯や偽装（ジョーク/ホックス）のマルウェアやウイルスを検出するためのシグネチャを解析しますか？False = いいえ。True = はい（デフォルト）。
 
-##### "detect_pua_pup" `[bool]`
+##### 「detect_pua_pup」 `[bool]`
 - phpMusselはPUA/PUPを検出するためのシグネチャを解析しますか？False = いいえ。True = はい（デフォルト）。
 
-##### "detect_packer_packed" `[bool]`
+##### 「detect_packer_packed」 `[bool]`
 - phpMusselはパッカーやパックされたデータを検出するためのシグネチャを解析しますか？False = いいえ。True = はい（デフォルト）。
 
-##### "detect_shell" `[bool]`
+##### 「detect_shell」 `[bool]`
 - phpMusselはシェルスクリプトを検出するためのシグネチャを解析しますか？False = いいえ。True = はい（デフォルト）。
 
-##### "detect_deface" `[bool]`
+##### 「detect_deface」 `[bool]`
 - phpMusselは改ざん（defacement）や改ざん者を検出するためのシグネチャを解析しますか？False = いいえ。True = はい（デフォルト）。
 
-##### "detect_encryption" `[bool]`
+##### 「detect_encryption」 `[bool]`
 - phpMusselは暗号化されたファイルを検出してブロックしますか？False = いいえ。True = はい（デフォルト）。
 
-##### "heuristic_threshold" `[int]`
+##### 「heuristic_threshold」 `[int]`
 - phpMusselのシグネチャの一部は、ファイル内の疑わしい、潜在的に悪意のある指標を特定するためのもので、それ自体でファイルを悪意があると直接判定するものではありません。この「しきい値」は、ファイルに悪意があるとフラグを付ける前に許容される最大の重みをphpMusselに伝えます。ここでの重みとは、特定された疑わしい、潜在的に悪意のある指標の合計数です。デフォルトでは3に設定されます。値を低くすると一般に誤検知が増えますが、悪意のあるファイルを検出できる数が増えます。値を高くすると一般に誤検知は減りますが、悪意のあるファイルを検出できる数が減ります。関連する問題が発生していない限り、通常はデフォルトのままにするのが最善です。
 
-#### "files" （カテゴリ）
+#### 「files」 （カテゴリ）
 スキャンするときにファイルを処理する方法の詳細を設定します。
 
-##### "filesize_limit" `[string]`
+##### 「filesize_limit」 `[string]`
 - ファイルサイズの上限（KB）。65536 = 64MB（デフォルト）。0 = 制限なし（常にグレーリストとして扱う）。正の数値であれば指定できます。PHPの設定でプロセスが使用できるメモリ量が制限されている場合や、アップロード・ファイルのサイズが制限されている場合に役立ちます。
 
-##### "filesize_response" `[bool]`
+##### 「filesize_response」 `[bool]`
 - ファイルサイズの上限（設定されている場合）を超えるファイルをどう処理しますか？False = ホワイトリスト。True = ブラックリスト（デフォルト）。
 
-##### "filetype_whitelist" `[string]`
+##### 「filetype_whitelist」 `[string]`
 - ホワイトリスト：
 
 __これがどのように機能する。__ システムが特定の種類のファイルのみのアップロードを許可する場合、または特定の種類のファイルを明示的に拒否する場合は、それらのファイルタイプをホワイトリスト、ブラックリスト、グレーリストに指定すると、スクリプトが特定のファイルタイプをスキップできるようになり、スキャンの速度が上がります。形式はCSV（カンマ区切り値）です。
 
 __プロセスの論理的順序。__ ファイルタイプがホワイトリストに含まれている場合は、スキャンもブロックもせず、ブラックリストやグレーリストとの照合も行いません。ファイルタイプがブラックリストに含まれている場合は、スキャンせずにブロックし、グレーリストとの照合は行いません。グレーリストが空の場合、またはグレーリストが空でなくそのファイルタイプがグレーリストに含まれている場合は、通常どおりスキャンし、スキャン結果に基づいてブロックするかどうかを決めます。グレーリストが空でなく、そのファイルタイプがグレーリストに含まれていない場合は、そのファイルをブラックリストと同じように扱い、スキャンせずにブロックします。
 
-##### "filetype_blacklist" `[string]`
+##### 「filetype_blacklist」 `[string]`
 - ブラックリスト：
 
 __これがどのように機能する。__ システムが特定の種類のファイルのみのアップロードを許可する場合、または特定の種類のファイルを明示的に拒否する場合は、それらのファイルタイプをホワイトリスト、ブラックリスト、グレーリストに指定すると、スクリプトが特定のファイルタイプをスキップできるようになり、スキャンの速度が上がります。形式はCSV（カンマ区切り値）です。
 
 __プロセスの論理的順序。__ ファイルタイプがホワイトリストに含まれている場合は、スキャンもブロックもせず、ブラックリストやグレーリストとの照合も行いません。ファイルタイプがブラックリストに含まれている場合は、スキャンせずにブロックし、グレーリストとの照合は行いません。グレーリストが空の場合、またはグレーリストが空でなくそのファイルタイプがグレーリストに含まれている場合は、通常どおりスキャンし、スキャン結果に基づいてブロックするかどうかを決めます。グレーリストが空でなく、そのファイルタイプがグレーリストに含まれていない場合は、そのファイルをブラックリストと同じように扱い、スキャンせずにブロックします。
 
-##### "filetype_greylist" `[string]`
+##### 「filetype_greylist」 `[string]`
 - グレーリスト：
 
 __これがどのように機能する。__ システムが特定の種類のファイルのみのアップロードを許可する場合、または特定の種類のファイルを明示的に拒否する場合は、それらのファイルタイプをホワイトリスト、ブラックリスト、グレーリストに指定すると、スクリプトが特定のファイルタイプをスキップできるようになり、スキャンの速度が上がります。形式はCSV（カンマ区切り値）です。
 
 __プロセスの論理的順序。__ ファイルタイプがホワイトリストに含まれている場合は、スキャンもブロックもせず、ブラックリストやグレーリストとの照合も行いません。ファイルタイプがブラックリストに含まれている場合は、スキャンせずにブロックし、グレーリストとの照合は行いません。グレーリストが空の場合、またはグレーリストが空でなくそのファイルタイプがグレーリストに含まれている場合は、通常どおりスキャンし、スキャン結果に基づいてブロックするかどうかを決めます。グレーリストが空でなく、そのファイルタイプがグレーリストに含まれていない場合は、そのファイルをブラックリストと同じように扱い、スキャンせずにブロックします。
 
-##### "check_archives" `[bool]`
+##### 「check_archives」 `[bool]`
 - アーカイブの内容を確認しますか？False = 確認しない。True = 確認する（デフォルト）。対応形式：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、ISO、JAR、LHA/LZH、LZF、LZMA、PHAR、RAR、TAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、Z、ZIP、ZSTD。
 
-##### "filesize_archives" `[bool]`
+##### 「filesize_archives」 `[bool]`
 - ファイルサイズのブラックリスト/ホワイトリストをアーカイブの内容にも適用しますか？False = いいえ（すべてグレーリストとして扱う）。True = はい（デフォルト）。
 
-##### "filetype_archives" `[bool]`
+##### 「filetype_archives」 `[bool]`
 - ファイルタイプのブラックリスト/ホワイトリストをアーカイブの内容にも適用しますか？False = いいえ（すべてグレーリストとして扱う）（デフォルト）。True = はい。
 
-##### "max_recursion" `[int]`
+##### 「max_recursion」 `[int]`
 - アーカイブの最大再帰深さの上限。デフォルト = 3。
 
-##### "block_encrypted_archives" `[bool]`
+##### 「block_encrypted_archives」 `[bool]`
 - 暗号化されたアーカイブやその他の暗号化されたコンテナ（パスワードで保護されたPDFドキュメントやMicrosoft Officeドキュメントなど）を検出してブロックしますか？phpMusselは暗号化されたアーカイブやコンテナの内容をスキャンできないため、攻撃者がphpMusselやアンチウイルス・スキャナーなどの保護を回避するために暗号化を利用する可能性があります。これらをブロックすると、そのようなリスクを減らすのに役立ちます。ブロックされない場合、スキャンは部分的であったと報告されます。False = いいえ。True = はい（デフォルト）。
 
-##### "max_files_in_archives" `[int]`
+##### 「max_files_in_archives」 `[int]`
 - スキャンを中止する前に、アーカイブ内からスキャンするファイルの最大数。デフォルト = 0（上限なし）。
 
-##### "max_decompressed_entry_size" `[string]`
+##### 「max_decompressed_entry_size」 `[string]`
 - phpMusselが圧縮ファイル（GZ、BZ、XZ、Zstandard、LZMA、Z、LZFなど）、アーカイブ内のファイル（ZIP、RAR、7Z、CAB、ISO、LHA、PHAR、ARなど）、PDFドキュメントやOLE複合ファイル（従来のMicrosoft Officeドキュメントなど）の内容をスキャンするとき、個々のコンテンツを展開またはデコードした結果として許容される最大サイズ。TARアーカイブは内容が圧縮されていないため、影響を受けません。このサイズを超えるコンテンツは、このサイズで切り捨てられます。デフォルト = 32MB。0以下の値を指定すると、デフォルトに戻ります（phpMusselを展開爆弾にさらすことになるため、「制限なし」という設定は意図的にありません）。スキャンには、スキャンするデータの数倍のメモリが必要です。そのため、scannable_thresholdディレクティブと同様に、この値はPHPに割り当てられたメモリのおよそ5分の1を超えないようにしてください（PHPで利用可能なメモリが少ない場合、phpMusselは自動的に上限を下げます）。この値は合計サイズの上限を超えないようにしてください。
 
-##### "max_decompressed_total_size" `[string]`
+##### 「max_decompressed_total_size」 `[string]`
 - phpMusselが単一のアーカイブ（ZIP、RAR、7Z、CAB、ISO、LHA、PHAR、ARなど）、PDFドキュメント、OLE複合ファイル（従来のMicrosoft Officeドキュメントなど）の内容をスキャンするとき、そのファイルから抽出されたすべてのコンテンツを展開またはデコードした結果として許容される合計サイズ。このサイズに達すると、それ以降のコンテンツは抽出されません。デフォルト = 128MB。0以下の値を指定すると、デフォルトに戻ります。このディレクティブは、小さなファイルがデコード時に過大なメモリを使用するのを防ぐためにあります。エントリーのサイズ上限と同様に、PHPで利用可能なメモリが少ない場合、自動的に引き下げられます。
 
-##### "chameleon_from_php" `[bool]`
+##### 「chameleon_from_php」 `[bool]`
 - PHPファイルでも認識されたアーカイブでもないファイルにあるPHPヘッダーを検索します。False = オフ。True = オン。
 
-##### "can_contain_php_file_extensions" `[string]`
+##### 「can_contain_php_file_extensions」 `[string]`
 - PHPコードを含めることが許可されるファイル拡張子のリスト（カンマ区切り）。PHPカメレオン攻撃の検出が有効な場合、PHPコードを含み、このリストにない拡張子を持つファイルは、PHPカメレオン攻撃として検出されます。
 
-##### "chameleon_from_exe" `[bool]`
+##### 「chameleon_from_exe」 `[bool]`
 - 実行ファイルでも認識されたアーカイブでもないファイルにある実行ファイルのヘッダーと、ヘッダーが正しくない実行ファイルを検索します。False = オフ。True = オン。
 
-##### "chameleon_to_archive" `[bool]`
+##### 「chameleon_to_archive」 `[bool]`
 - アーカイブや圧縮ファイルのヘッダーが正しくないものを検出します。対応形式：7Z/7ZIP、AAR、APK、AR/DEB、BZ/BZIP2、CAB、EAR、GZ/GZIP、JAR、LHA/LZH、LZ4、LZIP、RAR、TBZ、TGZ、TXZ、TZST、WAR、XZ、ZIP、ZSTD。False = オフ。True = オン。
 
-##### "chameleon_to_doc" `[bool]`
+##### 「chameleon_to_doc」 `[bool]`
 - ヘッダーが正しくないオフィス・ドキュメントを検索します。対応形式：DOC、DOCM、DOCX、DOT、DOTM、DOTX、ODF、ODG、ODP、ODS、ODT、OTG、OTP、OTS、OTT、POT、POTM、POTX、PPA、PPAM、PPS、PPSM、PPSX、PPT、PPTM、PPTX、SLDM、SLDX、WIZ、XLA、XLAM、XLM、XLS、XLSB、XLSM、XLSX、XLT、XLTM、XLTX、XLW。False = オフ。True = オン。
 
-##### "chameleon_to_img" `[bool]`
+##### 「chameleon_to_img」 `[bool]`
 - ヘッダーが正しくない画像を検索します。対応形式：BMP、DIB、PNG、GIF、JPEG、JPG、XCF、PSD、PDD、WEBP。False = オフ。True = オン。
 
-##### "chameleon_to_pdf" `[bool]`
+##### 「chameleon_to_pdf」 `[bool]`
 - ヘッダーが正しくないPDFファイルを検索します。False = オフ。True = オン。
 
-##### "archive_file_extensions" `[string]`
+##### 「archive_file_extensions」 `[string]`
 - 認識されるアーカイブのファイル拡張子（形式はCSV）。問題が発生した場合にのみ追加または削除してください。不要に削除するとアーカイブ・ファイルで誤検知が発生する可能性があり、不要に追加すると、追加したものを攻撃固有の検出から実質的にホワイトリストに入れることになります。慎重に変更してください。また、これはコンテンツ・レベルのアーカイブ分析に影響しません。デフォルトでは、大多数のシステムやCMSで最も一般的に使用されている形式が含まれていますが、すべてを網羅することは意図されていません。
 
-##### "block_control_characters" `[bool]`
+##### 「block_control_characters」 `[bool]`
 - 制御文字（改行を除く）を含むファイルをブロックしますか？プレーンテキストのみをアップロードする場合は、このオプションを有効にすると、システムに追加の保護を加えられます。ただし、プレーンテキスト以外もアップロードする場合は、有効にすると誤検知の原因になることがあります。False = ブロックしない（デフォルト）。True = ブロックする。
 
-##### "corrupted_exe" `[bool]`
+##### 「corrupted_exe」 `[bool]`
 - 破損したファイルと解析エラー。False = 無視する。True = ブロックする（デフォルト）。破損している可能性があるPE（Portable Executable）ファイルを検出してブロックしますか？PEファイルの一部が破損していたり正しく解析できなかったりする場合、ウイルス感染の兆候であることがよくあります（ただし、常にそうとは限りません）。ほとんどのアンチウイルスプログラムがPEファイル内のウイルスを検出するために使う処理では、PEファイルを特定の方法で解析する必要があり、ウイルスの作者はそれを知っていて、ウイルスが見つからないようにするために意図的に妨げようとすることがあります。
 
-##### "decode_threshold" `[string]`
+##### 「decode_threshold」 `[string]`
 - デコード・コマンドを検出する生データの長さの上限（スキャン中に明らかなパフォーマンス問題がある場合のため）。デフォルト = 512KB。0またはnullを指定すると、上限が無効になります（ファイルサイズに基づく制限がなくなります）。
 
-##### "scannable_threshold" `[string]`
+##### 「scannable_threshold」 `[string]`
 - phpMusselが読み取ってスキャンすることが許可される生データの長さの上限（スキャン中に明らかなパフォーマンス問題がある場合のため）。デフォルト = 32MB。0またはnullを指定すると、上限が無効になります。一般に、この値は、サーバーやウェブサイトで受け取ることを想定しているアップロード・ファイルの平均サイズより小さくせず、filesize_limitディレクティブより大きくせず、また「php.ini」設定ファイルでPHPに割り当てられたメモリの合計のおよそ5分の1を超えないようにしてください。このディレクティブは、phpMusselがメモリを使いすぎるのを防ぐためにあります（使いすぎると、一定のサイズを超えるファイルを正常にスキャンできなくなります）。
 
-##### "allow_leading_trailing_dots" `[bool]`
+##### 「allow_leading_trailing_dots」 `[bool]`
 - ファイル名に先頭と末尾のドットを許可しますか？ファイルを隠したり、一部のシステムを騙してディレクトリ・トラバーサルを許可させたりするために使われることがあります。False = 許可しない（デフォルト）。True = 許可する。
 
-##### "block_macros" `[bool]`
+##### 「block_macros」 `[bool]`
 - マクロを含むファイルをブロックしようとしますか？一部の種類のドキュメントやスプレッドシートには実行可能なマクロが含まれている場合があり、危険なマルウェアのベクトルとなり得ます。False = ブロックしない（デフォルト）。True = ブロックする。
 
-##### "only_allow_images" `[bool]`
+##### 「only_allow_images」 `[bool]`
 - trueに設定すると、スキャナーが出会った画像以外のファイルは、スキャンされずに直ちにフラグが付けられます。スキャンの完了に必要な時間を減らすのに役立つ場合があります。デフォルトではfalseに設定されています。
 
-##### "entropy_limit" `[float]`
+##### 「entropy_limit」 `[float]`
 - 正規化されたデータを使用するシグネチャのエントロピー上限（デフォルトは7.7）。この文脈では、エントロピーはスキャンするファイルの内容のシャノン・エントロピーを指します。エントロピー上限とエントロピー・ファイルサイズ上限の両方を超えた場合、誤検知のリスクを減らすため、正規化されたデータを使用する一部のシグネチャは無視されます。
 
-##### "entropy_filesize_limit" `[string]`
+##### 「entropy_filesize_limit」 `[string]`
 - 正規化されたデータを使用するシグネチャのエントロピー・ファイルサイズ上限（デフォルトは256KB）。エントロピー上限とエントロピー・ファイルサイズ上限の両方を超えた場合、誤検知のリスクを減らすため、正規化されたデータを使用する一部のシグネチャは無視されます。
 
-#### "quarantine" （カテゴリ）
+#### 「quarantine」 （カテゴリ）
 検疫のコンフィギュレーション。
 
-##### "quarantine_key" `[string]`
+##### 「quarantine_key」 `[string]`
 - phpMusselは、必要であれば、ブロックしたファイル・アップロードを検疫できます。ウェブサイトやホスティング環境を保護できれば十分で、フラグが付けられたアップロードの詳しい分析を希望しない一般のphpMusselユーザーは、この機能を無効のままにしてください。フラグが付けられたアップロードをマルウェア研究などの目的でさらに分析したいユーザーは、この機能を有効にしてください。フラグが付けられたアップロードの検疫は、誤検知のデバッグに役立つこともあります。検疫機能を無効にするには、`quarantine_key` ディレクティブを空のままにするか、内容を消去してください。有効にするには、ディレクティブに何らかの値を入力してください。`quarantine_key` は検疫機能の重要なセキュリティ要素で、攻撃者による検疫機能の悪用や、検疫内に保存されたデータの実行を防ぐために必要です。`quarantine_key` はパスワードと同様に扱ってください。長いほど安全で、厳重に管理してください。最大の効果を得るには、`delete_on_sight` と併用してください。
 
-##### "quarantine_max_filesize" `[string]`
+##### 「quarantine_max_filesize」 `[string]`
 - 検疫できるファイルの最大サイズ。指定した値より大きいファイルは検疫されません。このディレクティブは、攻撃者が検疫に不要なデータを送り込んでホスティングサービスのデータ使用量を急増させるのを難しくするために重要です。デフォルト = 2MB。
 
-##### "quarantine_max_usage" `[string]`
+##### 「quarantine_max_usage」 `[string]`
 - 検疫に許可される最大メモリ使用量。検疫が使用する合計メモリがこの値に達した場合、合計メモリ使用量がこの値に達しなくなるまで、最も古い検疫ファイルが削除されます。このディレクティブは、攻撃者が検疫に不要なデータを送り込んでホスティングサービスのデータ使用量を急増させるのを難しくするために重要です。デフォルト = 64MB。
 
-##### "quarantine_max_files" `[int]`
+##### 「quarantine_max_files」 `[int]`
 - 検疫に存在できるファイルの最大数。検疫に新しいファイルが追加されたとき、この数を超えると、残りの数がこの数を超えなくなるまで古いファイルが削除されます。デフォルト = 100。
 
-#### "virustotal" （カテゴリ）
+#### 「virustotal」 （カテゴリ）
 VirusTotal統合のコンフィギュレーション。
 
-##### "vt_public_api_key" `[string]`
+##### 「vt_public_api_key」 `[string]`
 - オプションとして、phpMusselはVirusTotal APIを使用してファイルをスキャンし、ウイルス、トロイの木馬、マルウェア、その他の脅威に対する保護を大幅に強化できます。デフォルトでは、VirusTotal APIを使用したファイルのスキャンは無効です。有効にするには、VirusTotalのAPIキーが必要です。大きな利点があるため、有効にすることを強くお勧めします。ただし、VirusTotal APIを使用するには、VirusTotalのサービス利用規約に同意し、VirusTotalのドキュメントに記載されているすべてのガイドラインに従う必要があります。次の条件を満たさない限り、この統合機能を使用することはできません：VirusTotalとそのAPIのサービス利用規約を読み、同意していること。少なくとも、VirusTotal Public APIドキュメントの前書き（「VirusTotal Public API v2.0」の後、「Contents」の前まで）を読み、理解していること。
 
 参照してください：
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
-##### "vt_suspicion_level" `[int]`
+##### 「vt_suspicion_level」 `[int]`
 - デフォルトでは、phpMusselはVirusTotal APIを使用してスキャンするファイルを、phpMusselが「疑わしい」と判断するファイルに限定します。`vt_suspicion_level` ディレクティブの値を変更すると、この制限を調整できます。
 
 ```
@@ -1043,101 +1043,101 @@ vt_suspicion_level
 └─2 (すべてのファイルをスキャンする。)
 ```
 
-##### "vt_weighting" `[int]`
+##### 「vt_weighting」 `[int]`
 - VirusTotal APIを使用したスキャンの結果を検出として扱いますか、それとも検出の重み付けとして扱いますか？複数のエンジン（VirusTotalのように）を使用してファイルをスキャンすると検出率が高くなります（したがって、より多くの悪意のあるファイルを検出できます）が、誤検知が増える場合もあります。そのため、状況によっては、スキャン結果を確定的な結論ではなく信頼スコアとして使用する方が適切な場合があります。値0を指定すると、結果は検出として適用されます。つまり、VirusTotalが使用するいずれかのエンジンがスキャン対象ファイルに悪意があるとフラグを付けた場合、phpMusselはそのファイルを悪意があると見なします。それ以外の値を指定すると、結果は検出の重み付けとして適用されます。つまり、スキャン対象ファイルに悪意があるとフラグを付けたVirusTotalのエンジンの数が、phpMusselがそのファイルを悪意があると見なすかどうかの信頼スコア（検出の重み付け）になります（指定する値は、悪意があると見なされるために必要な最小の信頼スコアまたは重みを表します）。デフォルトでは0が使用されます。
 
-##### "vt_quota_rate" `[int]`
+##### 「vt_quota_rate」 `[int]`
 - VirusTotal APIのドキュメントによると、「任意の1分間の間に行えるリクエストは、種類を問わず最大4回」に制限されています。ハニークライアント、ハニーポット、その他の自動化を実行してVirusTotalにリソースを提供し、レポートを取得するだけでない場合は、より高いリクエスト・レートの割り当てを受けることができます。デフォルトでは、phpMusselはこの制限に厳密に従いますが、レート割り当てが増える可能性があるため、phpMusselが従う制限を指定できるように、この2つのディレクティブが用意されています。指示がない限り、これらの値を増やすことはお勧めしませんが、レート割り当てに達する問題が発生している場合は、値を減らすと問題の解決に役立つことがあります。レート制限は、「任意の `vt_quota_time` 分間の間に、種類を問わず `vt_quota_rate` 回のリクエスト」として決まります。
 
-##### "vt_quota_time" `[int]`
+##### 「vt_quota_time」 `[int]`
 - （上記の説明を参照してください）。
 
-#### "urlscanner" （カテゴリ）
+#### 「urlscanner」 （カテゴリ）
 URLスキャナーのコンフィギュレーション。
 
-##### "google_api_key" `[string]`
+##### 「google_api_key」 `[string]`
 - 必要なAPIキーが定義されている場合、Google Safe Browsing APIへのAPIルックアップを有効にします。
 
 参照してください：
 - [Google API Console](https://console.developers.google.com/)
 
-##### "maximum_api_lookups" `[int]`
+##### 「maximum_api_lookups」 `[int]`
 - 1回のスキャン反復で実行するAPIルックアップの最大数。APIルックアップのたびにスキャン反復の所要時間が増えるため、スキャン全体を高速化するために上限を設けるとよい場合があります。0を指定すると、上限は適用されません。デフォルトは10です。
 
-##### "maximum_api_lookups_response" `[bool]`
+##### 「maximum_api_lookups_response」 `[bool]`
 - APIルックアップの最大数を超えた場合の処理。False = 何もしない（処理を続行）（デフォルト）。True = ファイルにフラグを付けてブロックする。
 
-##### "cache_time" `[int]`
+##### 「cache_time」 `[int]`
 - APIルックアップの結果をキャッシュする期間（秒）。デフォルトは3600秒（1時間）です。
 
-#### "legal" （カテゴリ）
+#### 「legal」 （カテゴリ）
 法的要件のコンフィギュレーション。
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### 「pseudonymise_ip_addresses」 `[bool]`
 - ログに記録するときにIPアドレスを仮名化しますか？True = はい（デフォルト）。False = いいえ。
 
-##### "privacy_policy" `[string]`
+##### 「privacy_policy」 `[string]`
 - 生成されたページのフッターに表示するプライバシーポリシーのアドレス。URLを指定してください。無効にする場合は空白のままにします。
 
-#### "supplementary_cache_options" （カテゴリ）
+#### 「supplementary_cache_options」 （カテゴリ）
 補足のキャッシュ・オプション。注：これらの値を変更すると、ログアウトされる場合があります。
 
-##### "prefix" `[string]`
+##### 「prefix」 `[string]`
 - ここで指定した値は、すべてのキャッシュ・エントリのキーの先頭に付加されます。デフォルト = 「phpMussel_」。同じサーバーに複数のインストールがある場合、キャッシュを互いに分離しておくのに役立ちます。
 
-##### "enable_apcu" `[bool]`
+##### 「enable_apcu」 `[bool]`
 - キャッシュにAPCuを使用するかどうかを指定します。デフォルト = True。
 
-##### "enable_memcached" `[bool]`
+##### 「enable_memcached」 `[bool]`
 - キャッシュにMemcachedを使用するかどうかを指定します。デフォルト = False。
 
-##### "enable_redis" `[bool]`
+##### 「enable_redis」 `[bool]`
 - キャッシュにRedisを使用するかどうかを指定します。デフォルト = False。
 
-##### "enable_pdo" `[bool]`
+##### 「enable_pdo」 `[bool]`
 - キャッシュにPDOを使用するかどうかを指定します。デフォルト = False。
 
-##### "memcached_host" `[string]`
+##### 「memcached_host」 `[string]`
 - Memcachedのホスト。デフォルト = localhost。
 
-##### "memcached_port" `[int]`
+##### 「memcached_port」 `[int]`
 - Memcachedのポート。デフォルト = 「11211」。
 
-##### "redis_host" `[string]`
+##### 「redis_host」 `[string]`
 - Redisのホスト。デフォルト = localhost。
 
-##### "redis_port" `[int]`
+##### 「redis_port」 `[int]`
 - Redisのポート。デフォルト = 「6379」。
 
-##### "redis_timeout" `[float]`
+##### 「redis_timeout」 `[float]`
 - Redisのタイムアウト。デフォルト = 「2.5」。
 
-##### "redis_database_number" `[int]`
+##### 「redis_database_number」 `[int]`
 - Redisのデータベース番号。デフォルト = 0。注：Redis Clusterでは0以外の値は使用できません。
 
-##### "pdo_dsn" `[string]`
+##### 「pdo_dsn」 `[string]`
 - PDOのDSN。デフォルト = 「mysql:dbname=phpmussel;host=localhost;port=3306」。
 
 __ＦＡＱ。__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.ja.md#user-content-HOW_TO_USE_PDO" hreflang="ja-JP">「PDO DSN」とは何ですか？phpMusselでPDOを使用するにはどうすればよいですか？</a>*
 
-##### "pdo_username" `[string]`
+##### 「pdo_username」 `[string]`
 - PDOのユーザー名。
 
-##### "pdo_password" `[string]`
+##### 「pdo_password」 `[string]`
 - PDOのパスワード。
 
-#### "frontend" （カテゴリ）
+#### 「frontend」 （カテゴリ）
 フロントエンドのコンフィギュレーション。
 
-##### "frontend_log" `[string]`
+##### 「frontend_log」 `[string]`
 - フロントエンドのログイン試行を記録するファイル。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "max_login_attempts" `[int]`
+##### 「max_login_attempts」 `[int]`
 - フロントエンドのログイン試行の最大回数。デフォルト = 5。
 
-##### "numbers" `[string]`
+##### 「numbers」 `[string]`
 - 数字をどのように表示したいですか？最も適切と思われる例を選択してください。
 
 ```
@@ -1188,7 +1188,7 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "default_algo" `[string]`
+##### 「default_algo」 `[string]`
 - 今後のすべてのパスワードとセッションに使用するアルゴリズムを定義します。
 
 ```
@@ -1199,12 +1199,12 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "theme" `[string]`
+##### 「theme」 `[string]`
 - フロントエンドに使用するテーマ。
 
 ```
 theme
-├─default ("Default")
+├─default ("デフォルト")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1215,7 +1215,7 @@ theme
 └─…その他
 ```
 
-##### "theme_mode" `[string]`
+##### 「theme_mode」 `[string]`
 - フロントエンドに使用するテーマのモード。
 
 ```
@@ -1224,41 +1224,41 @@ theme_mode
 └─inverted ("反転")
 ```
 
-##### "magnification" `[float]`
+##### 「magnification」 `[float]`
 - フォントの倍率。デフォルト = 1。
 
-##### "custom_header" `[string]`
+##### 「custom_header」 `[string]`
 - すべてのフロントエンド・ページの最初にHTMLとして挿入されます。ウェブサイトのロゴ、カスタムヘッダー、スクリプトなどをすべてのページに含めたい場合に役立ちます。
 
-##### "custom_footer" `[string]`
+##### 「custom_footer」 `[string]`
 - すべてのフロントエンド・ページの最下部にHTMLとして挿入されます。法的通知、連絡先リンク、ビジネス情報などをすべてのページに含めたい場合に役立ちます。
 
-#### "web" （カテゴリ）
+#### 「web」 （カテゴリ）
 アップロード・ハンドラーの設定。
 
-##### "uploads_log" `[string]`
+##### 「uploads_log」 `[string]`
 - ブロックされたすべてのアップロードを記録するファイル。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "forbid_on_block" `[bool]`
+##### 「forbid_on_block」 `[bool]`
 - アップロード・ファイルがブロックされたメッセージとともに、phpMusselから403ヘッダーを送信すべきか、通常の200でよいか。False = いいえ（200）。True = はい（403）（デフォルト）。
 
-##### "unsupported_media_type_header" `[bool]`
+##### 「unsupported_media_type_header」 `[bool]`
 - ブラックリストに登録されたファイルタイプが原因でアップロードがブロックされた場合、phpMusselは415ヘッダーを送信すべきですか？Trueの場合、この設定は `forbid_on_block` より優先されます。False = いいえ（デフォルト）。True = はい。
 
-##### "max_uploads" `[int]`
+##### 「max_uploads」 `[int]`
 - 一度にスキャンできるアップロード・ファイルの最大数。この数を超えるとスキャンが中断され、ユーザーに通知されます。システムやCMSがDoS攻撃を受け、phpMusselが過負荷になってPHPプロセスに支障をきたすのを防ぐための保護として機能します。推奨値は10です。ハードウェアの速度によっては、この値を増減するとよい場合があります。この数にはアーカイブの内容は含まれないことに注意してください。
 
-##### "ignore_upload_errors" `[bool]`
+##### 「ignore_upload_errors」 `[bool]`
 - このディレクティブは、お使いのシステムでphpMusselを正しく機能させるために必要な場合を除き、通常は無効のままにしてください。無効の場合、phpMusselが `$_FILES` 配列に要素があることを検出すると、その要素が表すファイルのスキャンを開始しようとします。要素が空白または空の場合、phpMusselはエラー・メッセージを返します。これはphpMusselの本来の動作です。ただし、一部のCMSでは、そのCMSの通常の動作として `$_FILES` に空の要素が発生したり、ファイルがないのにエラーが報告されたりすることがあり、その場合、phpMusselの通常の動作がそのCMSの通常の動作を妨げます。そのような状況が発生する場合は、このオプションを有効にすると、phpMusselはそのような空の要素のスキャンを開始せず、見つけても無視し、関連するエラー・メッセージも返さなくなるため、ページのリクエストを続行できます。False = オフ。True = オン。
 
-##### "theme" `[string]`
+##### 「theme」 `[string]`
 - ブロック・イベントに使用するテーマ。
 
 ```
 theme
-├─default ("Default")
+├─default ("デフォルト")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1269,7 +1269,7 @@ theme
 └─…その他
 ```
 
-##### "theme_mode" `[string]`
+##### 「theme_mode」 `[string]`
 - ブロック・イベントに使用するテーマのモード。
 
 ```
@@ -1278,39 +1278,39 @@ theme_mode
 └─inverted ("反転")
 ```
 
-##### "magnification" `[float]`
+##### 「magnification」 `[float]`
 - フォントの倍率。デフォルト = 1。
 
-##### "custom_header" `[string]`
+##### 「custom_header」 `[string]`
 - すべての「アップロード拒否」ページの最初にHTMLとして挿入されます。ウェブサイトのロゴ、カスタムヘッダー、スクリプトなどを含めたい場合に役立ちます。
 
-##### "custom_footer" `[string]`
+##### 「custom_footer」 `[string]`
 - すべての「アップロード拒否」ページの最下部にHTMLとして挿入されます。法的通知、連絡先リンク、ビジネス情報などを含めたい場合に役立ちます。
 
-#### "phpmailer" （カテゴリ）
+#### 「phpmailer」 （カテゴリ）
 PHPMailerの設定（二要素認証とメール通知に使用されます）。
 
-##### "event_log" `[string]`
+##### 「event_log」 `[string]`
 - PHPMailerに関連するすべてのイベントを記録するファイル。ファイル名を指定してください。無効にする場合は空白のままにします。
 
 役に立つヒント：時刻形式のプレースホルダーを使用すると、ログ・ファイルの名前に日付・時刻情報を付けられます。使用可能な時刻形式のプレースホルダーは <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a> に表示されます。
 
-##### "enable_two_factor" `[bool]`
+##### 「enable_two_factor」 `[bool]`
 - このディレクティブは、フロントエンドのアカウントで2FAを使用するかどうかを決定します。
 
-##### "enable_notifications" `[string]`
+##### 「enable_notifications」 `[string]`
 - アップロードがブロックされたときにメールで通知を受け取りたい場合は、通知の受信者のメールアドレスをここに指定します。
 
-##### "skip_auth_process" `[bool]`
+##### 「skip_auth_process」 `[bool]`
 - このディレクティブを `true` に設定すると、PHPMailerはSMTP経由でメールを送信するときに通常発生する認証プロセスをスキップします。このプロセスをスキップすると、送信メールが中間者攻撃（MITM）にさらされる可能性があるため、避けるべきです。ただし、PHPMailerがSMTPサーバーに接続できない場合は、このプロセスが必要なことがあります。
 
-##### "host" `[string]`
+##### 「host」 `[string]`
 - 送信メールに使用するSMTPホスト。
 
-##### "port" `[int]`
+##### 「port」 `[int]`
 - 送信メールに使用するポート番号。デフォルト = 587。
 
-##### "smtp_secure" `[string]`
+##### 「smtp_secure」 `[string]`
 - SMTP経由でメールを送信するときに使用するプロトコル（TLSまたはSSL）。
 
 ```
@@ -1320,25 +1320,25 @@ smtp_secure
 └─ssl ("SSL")
 ```
 
-##### "smtp_auth" `[bool]`
+##### 「smtp_auth」 `[bool]`
 - このディレクティブは、SMTPセッションを認証するかどうかを決定します（通常はそのままにしてください）。
 
-##### "username" `[string]`
+##### 「username」 `[string]`
 - SMTP経由でメールを送信するときに使用するユーザー名。
 
-##### "password" `[string]`
+##### 「password」 `[string]`
 - SMTP経由でメールを送信するときに使用するパスワード。
 
-##### "set_from_address" `[string]`
+##### 「set_from_address」 `[string]`
 - SMTP経由でメールを送信するときに使用する送信者アドレス。
 
-##### "set_from_name" `[string]`
+##### 「set_from_name」 `[string]`
 - SMTP経由でメールを送信するときに使用する送信者名。
 
-##### "add_reply_to_address" `[string]`
+##### 「add_reply_to_address」 `[string]`
 - SMTP経由でメールを送信するときに使用する返信先アドレス。
 
-##### "add_reply_to_name" `[string]`
+##### 「add_reply_to_name」 `[string]`
 - SMTP経由でメールを送信するときに使用する返信先の名前。
 
 ---
@@ -1436,7 +1436,7 @@ $VARは照合するPE変数の名前、HASHはその変数のMD5ハッシュ、S
 #### *正規表現*
 PHPが正規表現として正しく理解し処理する形式であれば、phpMusselとそのシグネチャも正しく処理するはずです。ただし、新しい正規表現ベースのシグネチャを作成するときは、細心の注意を払うことをお勧めします。十分に理解せずに書くと、予期しない結果になる可能性があるためです。正規表現が解析される文脈がわからない場合は、phpMusselのソースコードを参照してください。また、すべてのパターン（ファイル名、アーカイブ・メタデータ、MD5パターンは除く）は16進数でエンコードする必要がある点に注意してください（パターン構文自体を除く）。
 
-パターンは 16 進法でエンコードされているため、「任意のバイト」の長い連続は任意の文字のペアとして書かれます（たとえば「少なくとも 11060 バイト」は `(?:..){11060,}`）。PCRE（PHP が使う正規表現エンジン）はグループの各繰り返しを個別にコンパイルし、パターンのコンパイル後のサイズを制限するため、グループを数千回繰り返すパターンはコンパイルに失敗することがあります（"regular expression is too large"）。コンパイルできないシグネチャは何にも一致することができず、PHP はそのことを知らせてくれません。
+パターンは 16 進法でエンコードされているため、「任意のバイト」の長い連続は任意の文字のペアとして書かれます（たとえば「少なくとも 11060 バイト」は `(?:..){11060,}`）。PCRE（PHP が使う正規表現エンジン）はグループの各繰り返しを個別にコンパイルし、パターンのコンパイル後のサイズを制限するため、グループを数千回繰り返すパターンはコンパイルに失敗することがあります（「regular expression is too large」）。コンパイルできないシグネチャは何にも一致することができず、PHP はそのことを知らせてくれません。
 
 これを避けるため、phpMussel はファイルの内容、正規化されたデータ、HTML 正規化されたデータの正規表現シグネチャを読み込むときに、そのような繰り返しを自動的に書き換えます。`(?:..){N}`、`(?:..){N,}`、または `(?:..){N,M}` と正確に書かれた繰り返しは、ずっと小さいサイズにコンパイルされる等価な形に書き換えられます（たとえば `(?:..){11060,}` は `.{22120}(?:..)*` に、`(?:..){400,500}` は `.{800}(?:..){0,100}` になります）。これは N が 256 以上の場合に限ります。いくつかの制限があります:
 
@@ -1760,8 +1760,8 @@ DSNの特定の部分に何を指定すべきかわからない場合は、ま�
 
 アーカイブや圧縮ファイルは、悪意のある内容を隠すために使われることがあり、またスキャナー自体を攻撃するために使われることもあります（たとえば、非常に小さなファイルが膨大な量のデータに展開する、アーカイブがアーカイブの中に荒唐無稽な深さまで入れ子になっている、またはアーカイブが自分自身のコピーを含んでいる、など）。phpMusselはこれらに対して複数の保護措置を講じています：
 
-- **再帰の深さ:** アーカイブ内のアーカイブは、`max_recursion` で指定された深さ（デフォルトは 3）までしかスキャンされません。それより深く入れ子になっているものは "Recursion depth limit exceeded" として検出されます。
-- **Quine（クワイン）:** アーカイブの文脈では、「quine」とは自分自身（または自分を含む任意のアーカイブ）の完全なコピーを含むアーカイブまたは圧縮ファイルです。これがあると、アーカイブを再帰的に展開するスキャナーはリソースを使い果たすまで動き続けます。これらは "Quine" として検出され、それ以上展開されません。
+- **再帰の深さ:** アーカイブ内のアーカイブは、`max_recursion` で指定された深さ（デフォルトは 3）までしかスキャンされません。それより深く入れ子になっているものは 「Recursion depth limit exceeded」 として検出されます。
+- **Quine（クワイン）:** アーカイブの文脈では、「quine」とは自分自身（または自分を含む任意のアーカイブ）の完全なコピーを含むアーカイブまたは圧縮ファイルです。これがあると、アーカイブを再帰的に展開するスキャナーはリソースを使い果たすまで動き続けます。これらは 「Quine」 として検出され、それ以上展開されません。
 - **サイズ制限:** `max_decompressed_entry_size` と `max_decompressed_total_size` ディレクティブは、展開された内容がどこまで大きくなれるかを制限します。制限を超えた内容は切り捨てられます（制限内のものは引き続きスキャンされます）。スキャンは部分的として記録されます（[スキャナー API](#user-content-SECTION3) を参照してください）。PHP で利用可能なメモリが少ない場合、制限は自動的に引き下げられます。
 - **ファイル数:** `max_files_in_archives` ディレクティブは、1 つのアーカイブ内からスキャンされるファイル数を制限します（デフォルトでは制限なしです）。
 - **階層と時間:** 圧縮データの中の圧縮データ（たとえば、GZ ファイルの中に BZ ファイルがあり、その中に…）は、最大 16 階層まで展開され、圧縮ファイルの展開には時間の予算が適用されます（PHP が実行時間を制限している場合は PHP の `max_execution_time` の 3 分の 1、それ以外は 30 秒）。

@@ -1208,7 +1208,7 @@ default_algo
 
 ```
 theme
-├─default ("Default")
+├─default ("Standardeinstellung")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1262,7 +1262,7 @@ Nützlicher Tipp: Sie können den Namen der Protokolldateien Datums-/Uhrzeitinfo
 
 ```
 theme
-├─default ("Default")
+├─default ("Standardeinstellung")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1401,7 +1401,7 @@ Alle PE-Erweitert-Signaturen besitzen folgendes Format:
 Dabei ist $VAR der Name der PE-Variable, die geprüft werden soll, HASH ist der MD5-Hash dieser Variable, SIZE ist die gesamte Größe dieser Variable und NAME ist der Name für diese Signatur.
 
 #### *KOMPLEX-ERWEITERT-SIGNATUREN*
-Komplex-Erweitert-Signaturen unterscheiden sich ziemlich von den anderen möglichen Signaturarten für phpMussel, denn was sie abgleichen, geben die Signaturen selbst an, und sie können mehrere Kriterien abgleichen. Die Abgleichkriterien werden durch ";" getrennt, und der Abgleichtyp und die Abgleichdaten jedes Kriteriums werden durch ":" getrennt, sodass das Format dieser Signaturen etwa so aussieht:
+Komplex-Erweitert-Signaturen unterscheiden sich ziemlich von den anderen möglichen Signaturarten für phpMussel, denn was sie abgleichen, geben die Signaturen selbst an, und sie können mehrere Kriterien abgleichen. Die Abgleichkriterien werden durch „;“ getrennt, und der Abgleichtyp und die Abgleichdaten jedes Kriteriums werden durch „:“ getrennt, sodass das Format dieser Signaturen etwa so aussieht:
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
@@ -1610,9 +1610,9 @@ Die Signatur-Greylist ist nützlich, wenn Sie Probleme beheben müssen, die von 
 
 #### <a name="HOW_TO_USE_PDO"></a>Was ist ein „PDO DSN“? Wie kann ich PDO mit phpMussel verwenden?
 
-„PDO“ ist ein Akronym für "[PHP Data Objects](https://www.php.net/manual/de/intro.pdo.php)". Es bietet eine Schnittstelle zum Verbinden von PHP mit einigen Datenbanksystemen, die häufig von verschiedenen PHP-Anwendungen verwendet werden.
+„PDO“ ist ein Akronym für „[PHP Data Objects](https://www.php.net/manual/de/intro.pdo.php)“. Es bietet eine Schnittstelle zum Verbinden von PHP mit einigen Datenbanksystemen, die häufig von verschiedenen PHP-Anwendungen verwendet werden.
 
-„DSN“ ist ein Akronym für "[data source name](https://de.wikipedia.org/wiki/Data_Source_Name)". Der „PDO DSN“ beschreibt, wie sich PDO mit einer Datenbank verbindet.
+„DSN“ ist ein Akronym für „[data source name](https://de.wikipedia.org/wiki/Data_Source_Name)“. Der „PDO DSN“ beschreibt, wie sich PDO mit einer Datenbank verbindet.
 
 phpMussel bietet die Option, PDO für Caching-Zwecke zu verwenden. Damit dies ordnungsgemäß funktioniert, müssen Sie phpMussel entsprechend konfigurieren, PDO aktivieren, eine neue Datenbank für phpMussel erstellen (falls Sie noch keine Datenbank für phpMussel in Betracht gezogen haben) und in Ihrer Datenbank eine neue Tabelle gemäß der unten beschriebenen Struktur zu erstellen.
 

@@ -429,7 +429,7 @@ Parfois, phpMussel ne peut pas analyser tout ce que contient une cible. Cela peu
 
 - `$Scanner->wasPartial()` renvoie `true` lorsqu'une cible quelconque de l'analyse la plus récente n'a pu être analysée que partiellement.
 - `$Loader->ScanResultsPartial` est un tableau des cibles qui n'ont été analysées que partiellement. Ses clés sont les noms des cibles (tels qu'utilisés dans les résultats d'analyse), et ses valeurs sont des tableaux des raisons : `scannable_threshold` (la limite de taille pour les données analysables), `decompression_limit` (la décompression a été coupée), `archive_limit` (le contenu d'une archive a été coupé) ou `encrypted` (le contenu était chiffré).
-- Le texte formaté renvoyé pour les cibles sans problème (par exemple, la sortie en mode CLI) indique « No problems found, but the scan was only partial. » au lieu de « No problems found. »
+- Le texte formaté renvoyé pour les cibles sans problème (par exemple, la sortie en mode CLI) indique « No problems found, but the scan was only partial. » au lieu de « No problems found. »
 
 Les autres formats de retour (entiers, booléens et texte sans formatage) ne sont pas affectés.
 
@@ -1211,7 +1211,7 @@ default_algo
 
 ```
 theme
-├─default ("Default")
+├─default ("Défaut")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1265,7 +1265,7 @@ Conseil utile : vous pouvez joindre des informations de date et d'heure aux nom
 
 ```
 theme
-├─default ("Default")
+├─default ("Défaut")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1435,7 +1435,7 @@ Valeur | Valide pour | Description
 Remarques :
 
 - Les sections n'existent que pour les fichiers Portable Executable (PE). Lorsque le fichier n'a pas la section à laquelle la signature fait référence, la signature est vérifiée par rapport à toutes les données.
-- Lorsqu'une valeur `+N` est suivie d'autre chose qu'un nombre (par exemple, `SL+0,4000`, où d'autres scanners utiliseraient le second nombre comme « décalage maximal »), seul le premier nombre est utilisé et le reste est ignoré (la signature est vérifiée à partir de cette position de départ, sans décalage maximal).
+- Lorsqu'une valeur `+N` est suivie d'autre chose qu'un nombre (par exemple, `SL+0,4000`, où d'autres scanners utiliseraient le second nombre comme « décalage maximal »), seul le premier nombre est utilisé et le reste est ignoré (la signature est vérifiée à partir de cette position de départ, sans décalage maximal).
 - Les valeurs de section se réfèrent au fichier tel qu'il est sur le disque, elles n'ont donc de sens principalement dans les fichiers de signature qui travaillent directement avec le contenu du fichier.
 - Tout autre élément qui ne peut pas être lu comme un nombre est traité comme zéro.
 - Pour les signatures qui contiennent des expressions régulières, `A` et `Z` sont appliqués comme ancres de début de données (`\A`) et de fin de données (`$`).
@@ -2000,4 +2000,4 @@ Sinon, un bref aperçu (non officiel) du GDPR/DSGVO est disponible sur Wikipedia
 ---
 
 
-Dernière mise à jour : 1 janvier 2027 (2027.01.01).
+Dernière mise à jour : 2 janvier 2027 (2027.01.02).

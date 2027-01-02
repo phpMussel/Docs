@@ -77,16 +77,16 @@ ZIP siap pakai mencakup semua dependensi yang disebutkan di atas, serta semua fi
 
 Tanda tangan dibutuhkan oleh phpMussel untuk mendeteksi ancaman tertentu. Ada 2 metode utama untuk menginstal tanda tangan:
 
-1. Buat tanda tangan menggunakan "SigTool" dan instal secara manual.
-2. Unduh tanda tangan dari "phpMussel/Signatures" atau "phpMussel/Examples" dan instal secara manual.
+1. Buat tanda tangan menggunakan “SigTool” dan instal secara manual.
+2. Unduh tanda tangan dari “phpMussel/Signatures” atau “phpMussel/Examples” dan instal secara manual.
 
-##### 2.1.0 Buat tanda tangan menggunakan "SigTool" dan instal secara manual
+##### 2.1.0 Buat tanda tangan menggunakan “SigTool” dan instal secara manual
 
 *Lihat: [Dokumentasi SigTool](https://github.com/phpMussel/SigTool#documentation).*
 
 *Catatan: SigTool hanya memproses tanda tangan dari ClamAV. Untuk mendapatkan tanda tangan dari sumber lain, seperti yang ditulis khusus untuk phpMussel (termasuk tanda tangan yang diperlukan untuk mendeteksi sampel uji phpMussel), metode ini perlu dilengkapi dengan salah satu metode lain yang disebutkan di sini.*
 
-##### 2.1.1 Unduh tanda tangan dari "phpMussel/Signatures" atau "phpMussel/Examples" dan instal secara manual
+##### 2.1.1 Unduh tanda tangan dari “phpMussel/Signatures” atau “phpMussel/Examples” dan instal secara manual
 
 Pertama, buka [phpMussel/Signatures](https://github.com/phpMussel/Signatures). Repositori ini berisi berbagai file tanda tangan yang dikompresi dengan GZ. Unduh file yang Anda perlukan, dekompresi, lalu salin ke direktori tanda tangan instalasi Anda.
 
@@ -105,7 +105,7 @@ Jika Anda puas dengan konfigurasi default phpMussel dan tidak ingin mengubah apa
 
 Jika Anda ingin menggunakan front-end phpMussel, Anda dapat mengonfigurasi semuanya dari halaman konfigurasi front-end. Namun, sejak v3, informasi login front-end disimpan dalam file konfigurasi Anda, jadi untuk masuk ke front-end, Anda setidaknya harus mengonfigurasi satu akun untuk login, dan setelah itu, Anda dapat masuk dan menggunakan halaman konfigurasi front-end untuk mengonfigurasi hal-hal lainnya.
 
-Kutipan di bawah ini akan menambahkan akun baru ke front-end dengan nama pengguna "admin" dan kata sandi "password".
+Kutipan di bawah ini akan menambahkan akun baru ke front-end dengan nama pengguna “admin” dan kata sandi “password”.
 
 Untuk file INI:
 
@@ -425,11 +425,11 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### Pemindaian parsial
 
-Terkadang, phpMussel tidak dapat memindai semua yang ada di dalam suatu target. Ini dapat terjadi ketika target lebih besar dari `scannable_threshold`, ketika isi file terkompresi atau arsip dipotong pada salah satu batas yang diterapkan saat membongkarnya (seperti `max_decompressed_entry_size` dan `max_decompressed_total_size`), atau ketika arsip atau dokumen terenkripsi dan `block_encrypted_archives` dinonaktifkan. Dalam kasus seperti itu, target tidak diblokir, dan apa yang dapat dipindai dilaporkan tanpa masalah. Untuk membedakan antara "tidak ditemukan masalah" dan "tidak ditemukan masalah, tetapi tidak semuanya dapat diperiksa", pemindai mencatat target seperti itu:
+Terkadang, phpMussel tidak dapat memindai semua yang ada di dalam suatu target. Ini dapat terjadi ketika target lebih besar dari `scannable_threshold`, ketika isi file terkompresi atau arsip dipotong pada salah satu batas yang diterapkan saat membongkarnya (seperti `max_decompressed_entry_size` dan `max_decompressed_total_size`), atau ketika arsip atau dokumen terenkripsi dan `block_encrypted_archives` dinonaktifkan. Dalam kasus seperti itu, target tidak diblokir, dan apa yang dapat dipindai dilaporkan tanpa masalah. Untuk membedakan antara “tidak ditemukan masalah” dan “tidak ditemukan masalah, tetapi tidak semuanya dapat diperiksa”, pemindai mencatat target seperti itu:
 
 - `$Scanner->wasPartial()` mengembalikan `true` ketika ada target dalam pemindaian terakhir yang hanya dapat dipindai sebagian.
 - `$Loader->ScanResultsPartial` adalah array target yang hanya dipindai sebagian. Kuncinya adalah nama target (seperti yang digunakan dalam hasil pemindaian), dan nilainya adalah array alasan: `scannable_threshold` (batas ukuran untuk data yang dapat dipindai), `decompression_limit` (dekompresi terpotong), `archive_limit` (isi arsip terpotong) atau `encrypted` (konten terenkripsi).
-- Teks terformat yang dikembalikan untuk target tanpa masalah (misalnya, output saat menggunakan mode CLI) berbunyi "No problems found, but the scan was only partial." alih-alih "No problems found."
+- Teks terformat yang dikembalikan untuk target tanpa masalah (misalnya, output saat menggunakan mode CLI) berbunyi “No problems found, but the scan was only partial.” alih-alih “No problems found.”
 
 Format hasil lainnya (bilangan bulat, boolean, dan teks tanpa pemformatan) tidak terpengaruh.
 
@@ -437,7 +437,7 @@ Format hasil lainnya (bilangan bulat, boolean, dan teks tanpa pemformatan) tidak
 
 #### 3.6 AUTENTIKASI DUA FAKTOR
 
-Anda dapat membuat front-end lebih aman dengan mengaktifkan autentikasi dua faktor ("2FA"). Saat masuk ke akun yang mengaktifkan 2FA, email dikirim ke alamat email yang terkait dengan akun tersebut. Email ini berisi "kode 2FA", yang kemudian harus dimasukkan oleh pengguna, selain nama pengguna dan kata sandi, agar dapat masuk menggunakan akun tersebut. Ini berarti bahwa mendapatkan kata sandi akun tidak cukup bagi penyerang untuk masuk ke akun tersebut, karena mereka juga harus memiliki akses ke alamat email yang terkait dengan akun tersebut agar dapat menerima dan menggunakan kode 2FA yang terkait dengan sesi tersebut.
+Anda dapat membuat front-end lebih aman dengan mengaktifkan autentikasi dua faktor (“2FA”). Saat masuk ke akun yang mengaktifkan 2FA, email dikirim ke alamat email yang terkait dengan akun tersebut. Email ini berisi “kode 2FA”, yang kemudian harus dimasukkan oleh pengguna, selain nama pengguna dan kata sandi, agar dapat masuk menggunakan akun tersebut. Ini berarti bahwa mendapatkan kata sandi akun tidak cukup bagi penyerang untuk masuk ke akun tersebut, karena mereka juga harus memiliki akses ke alamat email yang terkait dengan akun tersebut agar dapat menerima dan menggunakan kode 2FA yang terkait dengan sesi tersebut.
 
 Setelah menginstal PHPMailer, Anda harus mengisi direktif konfigurasi untuk PHPMailer melalui halaman konfigurasi phpMussel atau file konfigurasi. Informasi lebih lanjut tentang direktif konfigurasi ini ada di bagian konfigurasi dokumen ini. Setelah Anda mengisi direktif konfigurasi PHPMailer, atur `enable_two_factor` ke `true`. Autentikasi dua faktor sekarang harus aktif.
 
@@ -606,36 +606,36 @@ Konfigurasi (v3)
         add_reply_to_name [string]
 ```
 
-#### "core" (Kategori)
+#### “core” (Kategori)
 Konfigurasi umum (konfigurasi inti apa pun yang bukan milik kategori lain).
 
-##### "scan_log" `[string]`
+##### “scan_log” `[string]`
 - Nama file untuk mencatat semua hasil pemindaian. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "scan_log_serialized" `[string]`
+##### “scan_log_serialized” `[string]`
 - Nama file untuk mencatat semua hasil pemindaian (menggunakan format serial). Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "error_log" `[string]`
+##### “error_log” `[string]`
 - File untuk mencatat kesalahan tidak fatal yang terdeteksi. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "outbound_request_log" `[string]`
+##### “outbound_request_log” `[string]`
 - File untuk mencatat hasil semua permintaan keluar. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "truncate" `[string]`
+##### “truncate” `[string]`
 - Potong file log ketika mencapai ukuran tertentu? Nilai adalah ukuran maksimum dalam B/KB/MB/GB/TB yang dapat dicapai file log sebelum dipotong. Nilai default 0KB menonaktifkan pemotongan (file log dapat tumbuh tanpa batas). Catatan: Berlaku untuk file log individual! Ukuran file log tidak dihitung secara kolektif.
 
-##### "log_rotation_limit" `[int]`
+##### “log_rotation_limit” `[int]`
 - Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan batas yang diinginkan di sini. Nilai 0 akan menonaktifkan rotasi log.
 
-##### "log_rotation_action" `[string]`
+##### “log_rotation_action” `[string]`
 - Rotasi log membatasi jumlah file log yang seharusnya ada pada satu waktu. Ketika file log baru dibuat, jika jumlah total file log melebihi batas yang ditentukan, tindakan yang ditentukan akan dilakukan. Anda dapat menentukan tindakan yang diinginkan di sini.
 
 ```
@@ -644,8 +644,8 @@ log_rotation_action
 └─Archive ("Arsipkan file log tertua terlebih dahulu, lalu hapus, hingga batasnya tidak lagi terlampaui.")
 ```
 
-##### "timezone" `[string]`
-- Ini digunakan untuk menentukan zona waktu yang akan digunakan (misalnya, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Tentukan "SYSTEM" agar PHP menanganinya secara otomatis untuk Anda.
+##### “timezone” `[string]`
+- Ini digunakan untuk menentukan zona waktu yang akan digunakan (misalnya, Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam). Tentukan “SYSTEM” agar PHP menanganinya secara otomatis untuk Anda.
 
 ```
 timezone
@@ -654,10 +654,10 @@ timezone
 └─…Lainnya
 ```
 
-##### "time_offset" `[int]`
+##### “time_offset” `[int]`
 - Offset zona waktu dalam menit.
 
-##### "time_format" `[string]`
+##### “time_format” `[string]`
 - Format notasi tanggal/waktu yang digunakan oleh phpMussel. Opsi tambahan dapat ditambahkan atas permintaan.
 
 ```
@@ -754,7 +754,7 @@ __*Placeholder – Penjelasan – Contoh berdasarkan 2024-04-30T18:27:49+08:00.*
 `{tz}` – Zona waktu (tanpa titik dua) – Misalnya, +0800.<br />
 `{t:z}` – Zona waktu (dengan titik dua) – Misalnya, +08:00.
 
-##### "ipaddr" `[string]`
+##### “ipaddr” `[string]`
 - Di mana alamat IP permintaan yang terhubung dapat ditemukan? Berguna untuk layanan seperti Cloudflare. Default = REMOTE_ADDR. PERINGATAN: Jangan ubah ini kecuali Anda memahami konsekuensinya.
 
 ```
@@ -774,10 +774,10 @@ Lihat juga:
 - [Squid forwarded_for configuration directive](https://www.squid-cache.org/Doc/config/forwarded_for/)
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
-##### "delete_on_sight" `[bool]`
-- Mengaktifkan direktif ini akan menginstruksikan skrip untuk segera mencoba menghapus setiap percobaan unggahan file yang dipindai dan cocok dengan kriteria deteksi apa pun, baik melalui tanda tangan maupun cara lain. File yang dinyatakan "bersih" tidak akan disentuh. Untuk arsip, seluruh arsip akan dihapus, terlepas dari apakah file yang bermasalah hanya salah satu dari beberapa file di dalam arsip tersebut. Untuk pemindaian unggahan file, biasanya tidak perlu mengaktifkan direktif ini, karena PHP biasanya menghapus isi cache-nya secara otomatis saat eksekusi selesai, sehingga file apa pun yang diunggah melalui PHP ke server akan dihapus kecuali sudah dipindahkan, disalin, atau dihapus. Direktif ini disertakan di sini sebagai langkah keamanan tambahan bagi salinan PHP yang mungkin tidak selalu berperilaku seperti yang diharapkan. False = Setelah pemindaian, biarkan file [Default]; True = Setelah pemindaian, jika tidak bersih, hapus segera.
+##### “delete_on_sight” `[bool]`
+- Mengaktifkan direktif ini akan menginstruksikan skrip untuk segera mencoba menghapus setiap percobaan unggahan file yang dipindai dan cocok dengan kriteria deteksi apa pun, baik melalui tanda tangan maupun cara lain. File yang dinyatakan “bersih” tidak akan disentuh. Untuk arsip, seluruh arsip akan dihapus, terlepas dari apakah file yang bermasalah hanya salah satu dari beberapa file di dalam arsip tersebut. Untuk pemindaian unggahan file, biasanya tidak perlu mengaktifkan direktif ini, karena PHP biasanya menghapus isi cache-nya secara otomatis saat eksekusi selesai, sehingga file apa pun yang diunggah melalui PHP ke server akan dihapus kecuali sudah dipindahkan, disalin, atau dihapus. Direktif ini disertakan di sini sebagai langkah keamanan tambahan bagi salinan PHP yang mungkin tidak selalu berperilaku seperti yang diharapkan. False = Setelah pemindaian, biarkan file [Default]; True = Setelah pemindaian, jika tidak bersih, hapus segera.
 
-##### "lang" `[string]`
+##### “lang” `[string]`
 - Tentukan bahasa default untuk phpMussel.
 
 ```
@@ -830,22 +830,22 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### "lang_override" `[bool]`
+##### “lang_override” `[bool]`
 - Lokalisasi sesuai HTTP_ACCEPT_LANGUAGE jika memungkinkan? True = Ya [Default]; False = Tidak.
 
-##### "scan_cache_expiry" `[int]`
+##### “scan_cache_expiry” `[int]`
 - Berapa lama phpMussel harus meng-cache hasil pemindaian? Nilai adalah jumlah detik hasil pemindaian di-cache. Default adalah 21600 detik (6 jam); nilai 0 akan menonaktifkan caching hasil pemindaian.
 
-##### "maintenance_mode" `[bool]`
+##### “maintenance_mode” `[bool]`
 - Aktifkan mode perawatan? True = Ya; False = Tidak [Default]. Menonaktifkan semua hal selain front-end. Terkadang berguna saat memperbarui CMS, kerangka kerja, dan lain-lain.
 
-##### "statistics" `[bool]`
+##### “statistics” `[bool]`
 - Lacak statistik penggunaan phpMussel? True = Ya; False = Tidak [Default].
 
-##### "hide_version" `[bool]`
+##### “hide_version” `[bool]`
 - Sembunyikan informasi versi dari log dan output halaman? True = Ya; False = Tidak [Default].
 
-##### "disabled_channels" `[string]`
+##### “disabled_channels” `[string]`
 - Ini dapat digunakan untuk mencegah phpMussel menggunakan saluran tertentu saat mengirim permintaan.
 
 ```
@@ -856,183 +856,183 @@ disabled_channels
 └─VirusTotal_HTTP ("VirusTotal (HTTP)")
 ```
 
-##### "request_proxy" `[string]`
+##### “request_proxy” `[string]`
 - Jika Anda ingin permintaan keluar dikirim melalui proksi, tentukan proksi tersebut di sini. Jika tidak, biarkan kosong.
 
-##### "request_proxyauth" `[string]`
+##### “request_proxyauth” `[string]`
 - Jika mengirim permintaan keluar melalui proksi dan proksi tersebut memerlukan nama pengguna dan kata sandi, tentukan nama pengguna dan kata sandi tersebut di sini (misalnya, `user:pass`). Jika tidak, biarkan kosong.
 
-##### "default_timeout" `[int]`
+##### “default_timeout” `[int]`
 - Batas waktu default yang digunakan untuk permintaan eksternal? Default = 12 detik.
 
-#### "signatures" (Kategori)
+#### “signatures” (Kategori)
 Konfigurasi untuk tanda tangan, file tanda tangan, dan lain-lain.
 
-##### "active" `[string]`
+##### “active” `[string]`
 - Daftar file tanda tangan yang aktif, dipisahkan oleh koma. Catatan: File tanda tangan harus diinstal sebelum Anda dapat mengaktifkannya. Agar file uji berfungsi dengan benar, file tanda tangan harus diinstal dan diaktifkan.
 
-##### "fail_silently" `[bool]`
+##### “fail_silently” `[bool]`
 - Haruskah phpMussel melaporkan ketika file tanda tangan tidak ada atau rusak? Jika `fail_silently` dinonaktifkan, file yang tidak ada dan rusak akan dilaporkan saat pemindaian, dan jika `fail_silently` diaktifkan, file yang tidak ada dan rusak akan diabaikan, dengan pemindaian melaporkan tidak ada masalah untuk file-file tersebut. Ini umumnya sebaiknya dibiarkan apa adanya kecuali jika Anda mengalami crash atau masalah serupa. False = Dinonaktifkan; True = Diaktifkan [Default].
 
-##### "fail_extensions_silently" `[bool]`
+##### “fail_extensions_silently” `[bool]`
 - Haruskah phpMussel melaporkan ketika ekstensi tidak ada? Jika `fail_extensions_silently` dinonaktifkan, ekstensi yang tidak ada akan dilaporkan saat pemindaian, dan jika `fail_extensions_silently` diaktifkan, ekstensi yang tidak ada akan diabaikan, dengan pemindaian melaporkan tidak ada masalah untuk file-file tersebut. Menonaktifkan direktif ini berpotensi meningkatkan keamanan Anda, tetapi juga dapat menyebabkan peningkatan positif palsu. False = Dinonaktifkan; True = Diaktifkan [Default].
 
-##### "detect_adware" `[bool]`
+##### “detect_adware” `[bool]`
 - Haruskah phpMussel memproses tanda tangan untuk mendeteksi adware? False = Tidak; True = Ya [Default].
 
-##### "detect_joke_hoax" `[bool]`
+##### “detect_joke_hoax” `[bool]`
 - Haruskah phpMussel memproses tanda tangan untuk mendeteksi malware/virus lelucon/penipuan? False = Tidak; True = Ya [Default].
 
-##### "detect_pua_pup" `[bool]`
+##### “detect_pua_pup” `[bool]`
 - Haruskah phpMussel memproses tanda tangan untuk mendeteksi PUA/PUP? False = Tidak; True = Ya [Default].
 
-##### "detect_packer_packed" `[bool]`
+##### “detect_packer_packed” `[bool]`
 - Haruskah phpMussel memproses tanda tangan untuk mendeteksi packer dan data yang dikemas? False = Tidak; True = Ya [Default].
 
-##### "detect_shell" `[bool]`
+##### “detect_shell” `[bool]`
 - Haruskah phpMussel memproses tanda tangan untuk mendeteksi skrip shell? False = Tidak; True = Ya [Default].
 
-##### "detect_deface" `[bool]`
+##### “detect_deface” `[bool]`
 - Haruskah phpMussel memproses tanda tangan untuk mendeteksi perusakan dan pelaku perusakan? False = Tidak; True = Ya [Default].
 
-##### "detect_encryption" `[bool]`
+##### “detect_encryption” `[bool]`
 - Haruskah phpMussel mendeteksi dan memblokir file terenkripsi? False = Tidak; True = Ya [Default].
 
-##### "heuristic_threshold" `[int]`
-- Beberapa tanda tangan phpMussel dimaksudkan untuk mengidentifikasi indikator yang mencurigakan dan berpotensi berbahaya dalam file, tanpa dengan sendirinya mengidentifikasi file tersebut sebagai berbahaya secara langsung. Nilai "ambang batas" ini memberi tahu phpMussel bobot maksimum yang diizinkan sebelum menandai file tersebut sebagai berbahaya. Definisi bobot dalam konteks ini adalah jumlah total indikator mencurigakan dan berpotensi berbahaya yang teridentifikasi. Secara default, nilai ini diatur ke 3. Nilai yang lebih rendah umumnya menghasilkan lebih banyak positif palsu tetapi lebih banyak file berbahaya yang ditandai, sedangkan nilai yang lebih tinggi umumnya menghasilkan lebih sedikit positif palsu tetapi lebih sedikit file berbahaya yang ditandai. Umumnya, sebaiknya biarkan nilai ini pada default-nya kecuali jika Anda mengalami masalah terkait nilai ini.
+##### “heuristic_threshold” `[int]`
+- Beberapa tanda tangan phpMussel dimaksudkan untuk mengidentifikasi indikator yang mencurigakan dan berpotensi berbahaya dalam file, tanpa dengan sendirinya mengidentifikasi file tersebut sebagai berbahaya secara langsung. Nilai “ambang batas” ini memberi tahu phpMussel bobot maksimum yang diizinkan sebelum menandai file tersebut sebagai berbahaya. Definisi bobot dalam konteks ini adalah jumlah total indikator mencurigakan dan berpotensi berbahaya yang teridentifikasi. Secara default, nilai ini diatur ke 3. Nilai yang lebih rendah umumnya menghasilkan lebih banyak positif palsu tetapi lebih banyak file berbahaya yang ditandai, sedangkan nilai yang lebih tinggi umumnya menghasilkan lebih sedikit positif palsu tetapi lebih sedikit file berbahaya yang ditandai. Umumnya, sebaiknya biarkan nilai ini pada default-nya kecuali jika Anda mengalami masalah terkait nilai ini.
 
-#### "files" (Kategori)
+#### “files” (Kategori)
 Rincian cara menangani file saat memindai.
 
-##### "filesize_limit" `[string]`
+##### “filesize_limit” `[string]`
 - Batas ukuran file dalam KB. 65536 = 64MB [Default]; 0 = Tanpa batas (selalu masuk daftar abu-abu). Nilai angka positif apa pun diterima. Ini dapat berguna ketika konfigurasi PHP Anda membatasi jumlah memori yang dapat ditampung suatu proses, atau jika konfigurasi PHP Anda membatasi ukuran unggahan.
 
-##### "filesize_response" `[bool]`
+##### “filesize_response” `[bool]`
 - Apa yang harus dilakukan dengan file yang melebihi batas ukuran (jika ada)? False = Daftar putih; True = Daftar hitam [Default].
 
-##### "filetype_whitelist" `[string]`
+##### “filetype_whitelist” `[string]`
 - Daftar putih:
 
 __Bagaimana ini bekerja.__ Jika sistem Anda hanya mengizinkan jenis file tertentu untuk diunggah, atau jika sistem Anda secara eksplisit menolak jenis file tertentu, menentukan jenis file dalam daftar putih, daftar hitam, dan daftar abu-abu dapat mempercepat pemindaian dengan mengizinkan skrip mengabaikan jenis file tertentu. Formatnya adalah CSV (nilai yang dipisahkan koma).
 
 __Urutan pemrosesan logis.__ Jika jenis file ada dalam daftar putih, jangan pindai dan jangan blokir file, dan jangan periksa file terhadap daftar hitam atau daftar abu-abu. Jika jenis file ada dalam daftar hitam, jangan pindai file tetapi blokir bagaimanapun, dan jangan periksa file terhadap daftar abu-abu. Jika daftar abu-abu kosong, atau jika daftar abu-abu tidak kosong dan jenis file ada dalam daftar abu-abu, pindai file seperti biasa dan tentukan apakah akan memblokirnya berdasarkan hasil pemindaian; tetapi jika daftar abu-abu tidak kosong dan jenis file tidak ada dalam daftar abu-abu, perlakukan seolah-olah ada dalam daftar hitam, sehingga jangan pindai tetapi blokir bagaimanapun juga.
 
-##### "filetype_blacklist" `[string]`
+##### “filetype_blacklist” `[string]`
 - Daftar hitam:
 
 __Bagaimana ini bekerja.__ Jika sistem Anda hanya mengizinkan jenis file tertentu untuk diunggah, atau jika sistem Anda secara eksplisit menolak jenis file tertentu, menentukan jenis file dalam daftar putih, daftar hitam, dan daftar abu-abu dapat mempercepat pemindaian dengan mengizinkan skrip mengabaikan jenis file tertentu. Formatnya adalah CSV (nilai yang dipisahkan koma).
 
 __Urutan pemrosesan logis.__ Jika jenis file ada dalam daftar putih, jangan pindai dan jangan blokir file, dan jangan periksa file terhadap daftar hitam atau daftar abu-abu. Jika jenis file ada dalam daftar hitam, jangan pindai file tetapi blokir bagaimanapun, dan jangan periksa file terhadap daftar abu-abu. Jika daftar abu-abu kosong, atau jika daftar abu-abu tidak kosong dan jenis file ada dalam daftar abu-abu, pindai file seperti biasa dan tentukan apakah akan memblokirnya berdasarkan hasil pemindaian; tetapi jika daftar abu-abu tidak kosong dan jenis file tidak ada dalam daftar abu-abu, perlakukan seolah-olah ada dalam daftar hitam, sehingga jangan pindai tetapi blokir bagaimanapun juga.
 
-##### "filetype_greylist" `[string]`
+##### “filetype_greylist” `[string]`
 - Daftar abu-abu:
 
 __Bagaimana ini bekerja.__ Jika sistem Anda hanya mengizinkan jenis file tertentu untuk diunggah, atau jika sistem Anda secara eksplisit menolak jenis file tertentu, menentukan jenis file dalam daftar putih, daftar hitam, dan daftar abu-abu dapat mempercepat pemindaian dengan mengizinkan skrip mengabaikan jenis file tertentu. Formatnya adalah CSV (nilai yang dipisahkan koma).
 
 __Urutan pemrosesan logis.__ Jika jenis file ada dalam daftar putih, jangan pindai dan jangan blokir file, dan jangan periksa file terhadap daftar hitam atau daftar abu-abu. Jika jenis file ada dalam daftar hitam, jangan pindai file tetapi blokir bagaimanapun, dan jangan periksa file terhadap daftar abu-abu. Jika daftar abu-abu kosong, atau jika daftar abu-abu tidak kosong dan jenis file ada dalam daftar abu-abu, pindai file seperti biasa dan tentukan apakah akan memblokirnya berdasarkan hasil pemindaian; tetapi jika daftar abu-abu tidak kosong dan jenis file tidak ada dalam daftar abu-abu, perlakukan seolah-olah ada dalam daftar hitam, sehingga jangan pindai tetapi blokir bagaimanapun juga.
 
-##### "check_archives" `[bool]`
+##### “check_archives” `[bool]`
 - Coba periksa isi arsip? False = Tidak (jangan periksa); True = Ya (periksa) [Default]. Didukung: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
-##### "filesize_archives" `[bool]`
+##### “filesize_archives” `[bool]`
 - Terapkan daftar hitam/putih ukuran file ke isi arsip? False = Tidak (daftar abu-abu semuanya); True = Ya [Default].
 
-##### "filetype_archives" `[bool]`
+##### “filetype_archives” `[bool]`
 - Terapkan daftar hitam/putih jenis file ke isi arsip? False = Tidak (daftar abu-abu semuanya) [Default]; True = Ya.
 
-##### "max_recursion" `[int]`
+##### “max_recursion” `[int]`
 - Batas kedalaman rekursi maksimum untuk arsip. Default = 3.
 
-##### "block_encrypted_archives" `[bool]`
+##### “block_encrypted_archives” `[bool]`
 - Deteksi dan blokir arsip terenkripsi serta kontainer terenkripsi lainnya (seperti dokumen PDF dan dokumen Microsoft Office yang dilindungi kata sandi)? Karena phpMussel tidak dapat memindai isi arsip dan kontainer terenkripsi, penyerang mungkin menggunakan enkripsi untuk mencoba melewati phpMussel, pemindai anti-virus, dan perlindungan lain semacamnya. Memblokir hal-hal ini dapat membantu mengurangi risiko tersebut. Jika tidak diblokir, pemindaian dilaporkan hanya bersifat parsial. False = Tidak; True = Ya [Default].
 
-##### "max_files_in_archives" `[int]`
+##### “max_files_in_archives” `[int]`
 - Jumlah maksimum file yang akan dipindai dari dalam arsip sebelum membatalkan pemindaian. Default = 0 (tanpa maksimum).
 
-##### "max_decompressed_entry_size" `[string]`
-- Ukuran maksimum yang dapat dicapai oleh setiap bagian konten setelah didekompresi atau didekode saat phpMussel memindai file terkompresi (seperti GZ, BZ, XZ, Zstandard, LZMA, Z, dan LZF), file di dalam arsip (seperti ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, dan AR), serta isi dokumen PDF dan file gabungan OLE (seperti dokumen Microsoft Office versi lama). Arsip TAR tidak terpengaruh, karena isinya tidak dikompresi. Konten yang melebihi ukuran ini dipotong pada ukuran tersebut. Default = 32MB. Nilai nol atau kurang mengembalikan nilai default (sengaja tidak disediakan pengaturan "tanpa batas", karena hal itu akan membuat phpMussel rentan terhadap bom dekompresi). Pemindaian membutuhkan memori beberapa kali lebih besar daripada data yang dipindai, jadi, seperti direktif scannable_threshold, nilai ini sebaiknya tidak melebihi kira-kira seperlima dari memori yang dialokasikan untuk PHP (phpMussel akan mengurangi batas tersebut sendiri saat PHP memiliki memori yang sedikit tersedia). Nilai ini tidak boleh melebihi batas ukuran total.
+##### “max_decompressed_entry_size” `[string]`
+- Ukuran maksimum yang dapat dicapai oleh setiap bagian konten setelah didekompresi atau didekode saat phpMussel memindai file terkompresi (seperti GZ, BZ, XZ, Zstandard, LZMA, Z, dan LZF), file di dalam arsip (seperti ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, dan AR), serta isi dokumen PDF dan file gabungan OLE (seperti dokumen Microsoft Office versi lama). Arsip TAR tidak terpengaruh, karena isinya tidak dikompresi. Konten yang melebihi ukuran ini dipotong pada ukuran tersebut. Default = 32MB. Nilai nol atau kurang mengembalikan nilai default (sengaja tidak disediakan pengaturan “tanpa batas”, karena hal itu akan membuat phpMussel rentan terhadap bom dekompresi). Pemindaian membutuhkan memori beberapa kali lebih besar daripada data yang dipindai, jadi, seperti direktif scannable_threshold, nilai ini sebaiknya tidak melebihi kira-kira seperlima dari memori yang dialokasikan untuk PHP (phpMussel akan mengurangi batas tersebut sendiri saat PHP memiliki memori yang sedikit tersedia). Nilai ini tidak boleh melebihi batas ukuran total.
 
-##### "max_decompressed_total_size" `[string]`
+##### “max_decompressed_total_size” `[string]`
 - Ukuran gabungan maksimum yang dapat dicapai oleh seluruh konten yang diekstrak dari satu arsip (seperti ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR, atau AR), dokumen PDF, atau file gabungan OLE (seperti dokumen Microsoft Office versi lama) setelah didekompresi atau didekode saat phpMussel memindai isi file tersebut. Setelah ukuran ini tercapai, konten selanjutnya tidak lagi diekstrak. Default = 128MB. Nilai nol atau kurang mengembalikan nilai default. Direktif ini ada untuk mencegah file kecil menghabiskan memori secara berlebihan saat didekode. Seperti halnya batas ukuran entri, nilai ini dikurangi secara otomatis saat PHP memiliki memori yang sedikit tersedia.
 
-##### "chameleon_from_php" `[bool]`
+##### “chameleon_from_php” `[bool]`
 - Cari header PHP di dalam file yang bukan file PHP maupun arsip yang dikenali. False = Nonaktif; True = Aktif.
 
-##### "can_contain_php_file_extensions" `[string]`
+##### “can_contain_php_file_extensions” `[string]`
 - Daftar ekstensi file yang diizinkan berisi kode PHP, dipisahkan oleh koma. Jika deteksi serangan PHP chameleon diaktifkan, file yang berisi kode PHP dengan ekstensi yang tidak ada dalam daftar ini akan terdeteksi sebagai serangan PHP chameleon.
 
-##### "chameleon_from_exe" `[bool]`
+##### “chameleon_from_exe” `[bool]`
 - Cari header yang dapat dieksekusi di dalam file yang bukan file yang dapat dieksekusi maupun arsip yang dikenali, dan pada file yang dapat dieksekusi yang headernya tidak benar. False = Nonaktif; True = Aktif.
 
-##### "chameleon_to_archive" `[bool]`
+##### “chameleon_to_archive” `[bool]`
 - Deteksi header yang salah dalam arsip dan file terkompresi. Didukung: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Nonaktif; True = Aktif.
 
-##### "chameleon_to_doc" `[bool]`
+##### “chameleon_to_doc” `[bool]`
 - Cari dokumen office yang header-nya tidak benar. Didukung: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Nonaktif; True = Aktif.
 
-##### "chameleon_to_img" `[bool]`
+##### “chameleon_to_img” `[bool]`
 - Cari gambar yang header-nya tidak benar. Didukung: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Nonaktif; True = Aktif.
 
-##### "chameleon_to_pdf" `[bool]`
+##### “chameleon_to_pdf” `[bool]`
 - Cari file PDF yang header-nya tidak benar. False = Nonaktif; True = Aktif.
 
-##### "archive_file_extensions" `[string]`
+##### “archive_file_extensions” `[string]`
 - Ekstensi file arsip yang dikenali (formatnya CSV; sebaiknya hanya ditambah atau dihapus ketika masalah terjadi; penghapusan yang tidak perlu dapat menyebabkan positif palsu untuk file arsip, sedangkan penambahan yang tidak perlu pada dasarnya akan memasukkan ekstensi yang ditambahkan ke daftar putih dari deteksi khusus serangan; ubah dengan hati-hati; perhatikan juga bahwa ini tidak memengaruhi arsip mana yang dapat dan tidak dapat dianalisis pada tingkat konten). Secara default, daftar berisi format yang paling umum digunakan di sebagian besar sistem dan CMS, tetapi tidak dimaksudkan untuk mencakup semuanya.
 
-##### "block_control_characters" `[bool]`
+##### “block_control_characters” `[bool]`
 - Blokir file apa pun yang berisi karakter pengendali (selain baris baru)? Jika Anda __*HANYA*__ mengunggah teks biasa, Anda dapat mengaktifkan opsi ini untuk memberikan perlindungan tambahan bagi sistem Anda. Namun, jika Anda mengunggah apa pun selain teks biasa, mengaktifkan opsi ini dapat menyebabkan positif palsu. False = Jangan blokir [Default]; True = Blokir.
 
-##### "corrupted_exe" `[bool]`
+##### “corrupted_exe” `[bool]`
 - File rusak dan kesalahan penguraian. False = Abaikan; True = Blokir [Default]. Deteksi dan blokir file PE (Portable Executable) yang berpotensi rusak? Sering (tetapi tidak selalu), ketika aspek tertentu dari file PE rusak atau tidak dapat diuraikan dengan benar, hal itu dapat menjadi indikasi infeksi virus. Proses yang digunakan sebagian besar program anti-virus untuk mendeteksi virus dalam file PE memerlukan penguraian file dengan cara tertentu; programmer virus mungkin mengetahui hal ini dan secara khusus berusaha mencegahnya agar virus mereka tetap tidak terdeteksi.
 
-##### "decode_threshold" `[string]`
+##### “decode_threshold” `[string]`
 - Ambang batas panjang data mentah yang di dalamnya perintah decode harus terdeteksi (untuk kasus ada masalah kinerja yang terlihat saat pemindaian). Default = 512KB. Nol atau null menonaktifkan ambang batas (menghapus batasan berbasis ukuran file apa pun).
 
-##### "scannable_threshold" `[string]`
-- Ambang batas panjang data mentah yang diizinkan untuk dibaca dan dipindai oleh phpMussel (untuk kasus ada masalah kinerja yang terlihat saat pemindaian). Default = 32MB. Nol atau nilai null menonaktifkan ambang batas. Umumnya, nilai ini tidak boleh kurang dari ukuran file rata-rata unggahan file yang ingin dan harapkan Anda terima di server atau situs web Anda, tidak boleh lebih dari direktif filesize_limit, dan tidak boleh lebih dari sekitar seperlima dari total alokasi memori yang diizinkan untuk PHP melalui file konfigurasi "php.ini". Direktif ini ada untuk mencegah phpMussel menggunakan terlalu banyak memori (yang akan mencegahnya berhasil memindai file di atas ukuran file tertentu).
+##### “scannable_threshold” `[string]`
+- Ambang batas panjang data mentah yang diizinkan untuk dibaca dan dipindai oleh phpMussel (untuk kasus ada masalah kinerja yang terlihat saat pemindaian). Default = 32MB. Nol atau nilai null menonaktifkan ambang batas. Umumnya, nilai ini tidak boleh kurang dari ukuran file rata-rata unggahan file yang ingin dan harapkan Anda terima di server atau situs web Anda, tidak boleh lebih dari direktif filesize_limit, dan tidak boleh lebih dari sekitar seperlima dari total alokasi memori yang diizinkan untuk PHP melalui file konfigurasi “php.ini”. Direktif ini ada untuk mencegah phpMussel menggunakan terlalu banyak memori (yang akan mencegahnya berhasil memindai file di atas ukuran file tertentu).
 
-##### "allow_leading_trailing_dots" `[bool]`
+##### “allow_leading_trailing_dots” `[bool]`
 - Izinkan titik di awal dan akhir nama file? Ini terkadang dapat digunakan untuk menyembunyikan file, atau untuk mengelabui beberapa sistem agar mengizinkan directory traversal. False = Jangan izinkan [Default]. True = Izinkan.
 
-##### "block_macros" `[bool]`
+##### “block_macros” `[bool]`
 - Coba blokir file apa pun yang berisi makro? Beberapa jenis dokumen dan spreadsheet mungkin berisi makro yang dapat dijalankan, sehingga menjadi vektor perangkat perusak yang berbahaya. False = Jangan blokir [Default]; True = Blokir.
 
-##### "only_allow_images" `[bool]`
+##### “only_allow_images” `[bool]`
 - Jika diatur ke true, file apa pun yang ditemui pemindai yang bukan gambar akan segera ditandai, tanpa dipindai. Ini dapat membantu mengurangi waktu yang dibutuhkan untuk menyelesaikan pemindaian dalam beberapa kasus. Diatur ke false secara default.
 
-##### "entropy_limit" `[float]`
+##### “entropy_limit” `[float]`
 - Batas entropi untuk tanda tangan yang menggunakan data yang dinormalisasi (default 7.7). Dalam konteks ini, entropi didefinisikan sebagai entropi Shannon dari konten file yang sedang dipindai. Ketika batas entropi dan batas ukuran file entropi terlampaui, untuk mengurangi risiko positif palsu, beberapa tanda tangan yang menggunakan data yang dinormalisasi akan diabaikan.
 
-##### "entropy_filesize_limit" `[string]`
+##### “entropy_filesize_limit” `[string]`
 - Batas ukuran file entropi untuk tanda tangan yang menggunakan data yang dinormalisasi (default 256KB). Ketika batas entropi dan batas ukuran file entropi terlampaui, untuk mengurangi risiko positif palsu, beberapa tanda tangan yang menggunakan data yang dinormalisasi akan diabaikan.
 
-#### "quarantine" (Kategori)
+#### “quarantine” (Kategori)
 Konfigurasi untuk karantina.
 
-##### "quarantine_key" `[string]`
+##### “quarantine_key” `[string]`
 - phpMussel dapat mengarantina unggahan file yang diblokir, jika ini adalah sesuatu yang Anda ingin lakukan. Pengguna biasa phpMussel yang hanya ingin melindungi situs web atau lingkungan hosting mereka tanpa minat dalam menganalisis percobaan unggahan file yang ditandai secara mendalam sebaiknya membiarkan fungsi ini dinonaktifkan, tetapi pengguna yang tertarik untuk menganalisis lebih lanjut percobaan unggahan file yang ditandai untuk penelitian perangkat perusak atau keperluan serupa harus mengaktifkan fungsi ini. Mengarantina percobaan unggahan file yang ditandai terkadang juga dapat membantu dalam men-debug positif palsu, jika hal ini sering terjadi bagi Anda. Untuk menonaktifkan fungsi karantina, biarkan direktif `quarantine_key` kosong, atau hapus isi direktif tersebut jika belum kosong. Untuk mengaktifkan fungsi karantina, masukkan suatu nilai ke dalam direktif tersebut. `quarantine_key` adalah fitur keamanan penting dari fungsi karantina yang diperlukan untuk mencegah fungsi karantina dieksploitasi oleh calon penyerang dan untuk mencegah potensi eksekusi data yang disimpan di dalam karantina. `quarantine_key` harus diperlakukan dengan cara yang sama seperti kata sandi Anda: semakin panjang semakin baik, dan jaga dengan ketat. Untuk hasil terbaik, gunakan bersama `delete_on_sight`.
 
-##### "quarantine_max_filesize" `[string]`
+##### “quarantine_max_filesize” `[string]`
 - Ukuran file maksimum yang diizinkan untuk file yang akan dikarantina. File yang lebih besar dari nilai yang ditentukan TIDAK akan dikarantina. Direktif ini penting sebagai sarana untuk mempersulit calon penyerang membanjiri karantina Anda dengan data yang tidak diinginkan, yang berpotensi menyebabkan penggunaan data yang berlebihan pada layanan hosting Anda. Default = 2MB.
 
-##### "quarantine_max_usage" `[string]`
+##### “quarantine_max_usage” `[string]`
 - Penggunaan memori maksimum yang diizinkan untuk karantina. Jika total memori yang digunakan karantina mencapai nilai ini, file karantina tertua akan dihapus hingga total memori yang digunakan tidak lagi mencapai nilai ini. Direktif ini penting sebagai sarana untuk mempersulit calon penyerang membanjiri karantina Anda dengan data yang tidak diinginkan, yang berpotensi menyebabkan penggunaan data yang berlebihan pada layanan hosting Anda. Default = 64MB.
 
-##### "quarantine_max_files" `[int]`
+##### “quarantine_max_files” `[int]`
 - Jumlah maksimum file yang dapat ada di karantina. Ketika file baru ditambahkan ke karantina, jika jumlah ini terlampaui, file lama akan dihapus hingga sisanya tidak lagi melebihi jumlah ini. Default = 100.
 
-#### "virustotal" (Kategori)
+#### “virustotal” (Kategori)
 Konfigurasi untuk integrasi Virus Total.
 
-##### "vt_public_api_key" `[string]`
-- Secara opsional, phpMussel dapat memindai file menggunakan API Virus Total sebagai cara untuk memberikan tingkat perlindungan yang jauh lebih tinggi terhadap virus, trojan, perangkat perusak, dan ancaman lainnya. Secara default, pemindaian file menggunakan API Virus Total dinonaktifkan. Untuk mengaktifkannya, diperlukan kunci API dari Virus Total. Karena manfaat signifikan yang dapat diberikannya kepada Anda, saya sangat menyarankan untuk mengaktifkannya. Namun, perlu diketahui bahwa untuk menggunakan API Virus Total, Anda __*HARUS*__ menyetujui Ketentuan Layanan mereka dan Anda __*HARUS*__ mematuhi semua pedoman sebagaimana dijelaskan oleh dokumentasi Virus Total! Anda TIDAK diizinkan menggunakan fitur integrasi ini KECUALI: Anda telah membaca dan menyetujui Ketentuan Layanan Virus Total dan API-nya. Anda telah membaca dan memahami, setidaknya, mukadimah dokumentasi Virus Total Public API (semua yang ada setelah "VirusTotal Public API v2.0" tetapi sebelum "Contents").
+##### “vt_public_api_key” `[string]`
+- Secara opsional, phpMussel dapat memindai file menggunakan API Virus Total sebagai cara untuk memberikan tingkat perlindungan yang jauh lebih tinggi terhadap virus, trojan, perangkat perusak, dan ancaman lainnya. Secara default, pemindaian file menggunakan API Virus Total dinonaktifkan. Untuk mengaktifkannya, diperlukan kunci API dari Virus Total. Karena manfaat signifikan yang dapat diberikannya kepada Anda, saya sangat menyarankan untuk mengaktifkannya. Namun, perlu diketahui bahwa untuk menggunakan API Virus Total, Anda __*HARUS*__ menyetujui Ketentuan Layanan mereka dan Anda __*HARUS*__ mematuhi semua pedoman sebagaimana dijelaskan oleh dokumentasi Virus Total! Anda TIDAK diizinkan menggunakan fitur integrasi ini KECUALI: Anda telah membaca dan menyetujui Ketentuan Layanan Virus Total dan API-nya. Anda telah membaca dan memahami, setidaknya, mukadimah dokumentasi Virus Total Public API (semua yang ada setelah “VirusTotal Public API v2.0” tetapi sebelum “Contents”).
 
 Lihat juga:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
-##### "vt_suspicion_level" `[int]`
-- Secara default, phpMussel akan membatasi file yang dipindainya menggunakan API Virus Total hanya pada file yang dianggapnya "mencurigakan". Anda dapat menyesuaikan pembatasan ini dengan mengubah nilai direktif `vt_suspicion_level`.
+##### “vt_suspicion_level” `[int]`
+- Secara default, phpMussel akan membatasi file yang dipindainya menggunakan API Virus Total hanya pada file yang dianggapnya “mencurigakan”. Anda dapat menyesuaikan pembatasan ini dengan mengubah nilai direktif `vt_suspicion_level`.
 
 ```
 vt_suspicion_level
@@ -1048,101 +1048,101 @@ vt_suspicion_level
 └─2 (Pindai semua file.)
 ```
 
-##### "vt_weighting" `[int]`
+##### “vt_weighting” `[int]`
 - Haruskah phpMussel menerapkan hasil pemindaian menggunakan API Virus Total sebagai deteksi atau sebagai pembobotan deteksi? Direktif ini ada karena, meskipun memindai file menggunakan beberapa mesin (seperti yang dilakukan Virus Total) seharusnya menghasilkan tingkat deteksi yang lebih tinggi (dan karena itu lebih banyak file berbahaya yang tertangkap), hal itu juga dapat menghasilkan lebih banyak positif palsu, dan karena itu, dalam beberapa keadaan, mungkin lebih baik menggunakan hasil pemindaian sebagai skor keyakinan daripada sebagai kesimpulan definitif. Jika nilai 0 digunakan, hasil pemindaian menggunakan API Virus Total akan diterapkan sebagai deteksi, dan karena itu, jika mesin apa pun yang digunakan Virus Total menandai file yang dipindai sebagai berbahaya, phpMussel akan menganggap file tersebut berbahaya. Jika nilai lain digunakan, hasil pemindaian menggunakan API Virus Total akan diterapkan sebagai pembobotan deteksi, dan karena itu, jumlah mesin yang digunakan Virus Total yang menandai file yang dipindai sebagai berbahaya akan berfungsi sebagai skor keyakinan (atau pembobotan deteksi) untuk menentukan apakah file yang dipindai harus dianggap berbahaya oleh phpMussel (nilai yang digunakan mewakili skor keyakinan minimum atau bobot minimum yang diperlukan agar dianggap berbahaya). Nilai 0 digunakan secara default.
 
-##### "vt_quota_rate" `[int]`
-- Menurut dokumentasi API Virus Total, "permintaan dibatasi paling banyak 4 permintaan dalam bentuk apa pun dalam jangka waktu 1 menit tertentu. Jika Anda menjalankan honeyclient, honeypot, atau otomatisasi lain yang akan menyediakan sumber daya untuk VirusTotal dan tidak hanya mengambil laporan, Anda berhak atas kuota laju permintaan yang lebih tinggi". Secara default, phpMussel akan mematuhi batasan ini secara ketat, tetapi karena kemungkinan kuota laju ini dapat ditingkatkan, dua direktif ini disediakan sebagai sarana bagi Anda untuk memberi tahu phpMussel batas mana yang harus dipatuhinya. Kecuali Anda telah diminta untuk melakukannya, meningkatkan nilai ini tidak disarankan, tetapi jika Anda mengalami masalah terkait pencapaian kuota laju Anda, menurunkan nilai ini __*DAPAT*__ terkadang membantu Anda dalam menangani masalah tersebut. Batas laju Anda ditentukan sebagai `vt_quota_rate` permintaan dalam bentuk apa pun dalam jangka waktu `vt_quota_time` menit tertentu.
+##### “vt_quota_rate” `[int]`
+- Menurut dokumentasi API Virus Total, “permintaan dibatasi paling banyak 4 permintaan dalam bentuk apa pun dalam jangka waktu 1 menit tertentu. Jika Anda menjalankan honeyclient, honeypot, atau otomatisasi lain yang akan menyediakan sumber daya untuk VirusTotal dan tidak hanya mengambil laporan, Anda berhak atas kuota laju permintaan yang lebih tinggi”. Secara default, phpMussel akan mematuhi batasan ini secara ketat, tetapi karena kemungkinan kuota laju ini dapat ditingkatkan, dua direktif ini disediakan sebagai sarana bagi Anda untuk memberi tahu phpMussel batas mana yang harus dipatuhinya. Kecuali Anda telah diminta untuk melakukannya, meningkatkan nilai ini tidak disarankan, tetapi jika Anda mengalami masalah terkait pencapaian kuota laju Anda, menurunkan nilai ini __*DAPAT*__ terkadang membantu Anda dalam menangani masalah tersebut. Batas laju Anda ditentukan sebagai `vt_quota_rate` permintaan dalam bentuk apa pun dalam jangka waktu `vt_quota_time` menit tertentu.
 
-##### "vt_quota_time" `[int]`
+##### “vt_quota_time” `[int]`
 - (Lihat uraian di atas).
 
-#### "urlscanner" (Kategori)
+#### “urlscanner” (Kategori)
 Konfigurasi untuk pemindai URL.
 
-##### "google_api_key" `[string]`
+##### “google_api_key” `[string]`
 - Mengaktifkan pencarian API ke Google Safe Browsing API ketika kunci API yang diperlukan telah ditentukan.
 
 Lihat juga:
 - [Google API Console](https://console.developers.google.com/)
 
-##### "maximum_api_lookups" `[int]`
+##### “maximum_api_lookups” `[int]`
 - Jumlah maksimum pencarian API yang diizinkan per iterasi pemindaian individu. Karena setiap pencarian API tambahan akan menambah total waktu yang dibutuhkan untuk menyelesaikan setiap iterasi pemindaian, Anda mungkin ingin menetapkan batas untuk mempercepat proses pemindaian secara keseluruhan. Jika diatur ke 0, tidak ada jumlah maksimum yang diterapkan. Default = 10.
 
-##### "maximum_api_lookups_response" `[bool]`
+##### “maximum_api_lookups_response” `[bool]`
 - Apa yang harus dilakukan jika jumlah maksimum pencarian API yang diizinkan terlampaui? False = Tidak melakukan apa pun (melanjutkan pemrosesan) [Default]; True = Tandai/blokir file.
 
-##### "cache_time" `[int]`
+##### “cache_time” `[int]`
 - Berapa lama (dalam detik) hasil pencarian API harus di-cache? Default adalah 3600 detik (1 jam).
 
-#### "legal" (Kategori)
+#### “legal” (Kategori)
 Konfigurasi untuk persyaratan hukum.
 
-##### "pseudonymise_ip_addresses" `[bool]`
+##### “pseudonymise_ip_addresses” `[bool]`
 - Pseudonimkan alamat IP saat pencatatan? True = Ya [Default]; False = Tidak.
 
-##### "privacy_policy" `[string]`
+##### “privacy_policy” `[string]`
 - Alamat kebijakan privasi yang relevan untuk ditampilkan di footer setiap halaman yang dihasilkan. Tentukan URL, atau biarkan kosong untuk menonaktifkan.
 
-#### "supplementary_cache_options" (Kategori)
+#### “supplementary_cache_options” (Kategori)
 Opsi cache tambahan. Catatan: Mengubah nilai ini berpotensi mengeluarkan Anda dari sesi.
 
-##### "prefix" `[string]`
-- Nilai yang ditentukan di sini akan ditambahkan di awal semua kunci entri cache. Default = "phpMussel_". Ketika ada beberapa instalasi di server yang sama, ini dapat berguna untuk menjaga cache mereka agar terpisah satu sama lain.
+##### “prefix” `[string]`
+- Nilai yang ditentukan di sini akan ditambahkan di awal semua kunci entri cache. Default = “phpMussel_”. Ketika ada beberapa instalasi di server yang sama, ini dapat berguna untuk menjaga cache mereka agar terpisah satu sama lain.
 
-##### "enable_apcu" `[bool]`
+##### “enable_apcu” `[bool]`
 - Menentukan apakah akan mencoba menggunakan APCu untuk caching. Default = True.
 
-##### "enable_memcached" `[bool]`
+##### “enable_memcached” `[bool]`
 - Menentukan apakah akan mencoba menggunakan Memcached untuk caching. Default = False.
 
-##### "enable_redis" `[bool]`
+##### “enable_redis” `[bool]`
 - Menentukan apakah akan mencoba menggunakan Redis untuk caching. Default = False.
 
-##### "enable_pdo" `[bool]`
+##### “enable_pdo” `[bool]`
 - Menentukan apakah akan mencoba menggunakan PDO untuk caching. Default = False.
 
-##### "memcached_host" `[string]`
+##### “memcached_host” `[string]`
 - Nilai host Memcached. Default = localhost.
 
-##### "memcached_port" `[int]`
-- Nilai port Memcached. Default = "11211".
+##### “memcached_port” `[int]`
+- Nilai port Memcached. Default = “11211”.
 
-##### "redis_host" `[string]`
+##### “redis_host” `[string]`
 - Nilai host Redis. Default = localhost.
 
-##### "redis_port" `[int]`
-- Nilai port Redis. Default = "6379".
+##### “redis_port” `[int]`
+- Nilai port Redis. Default = “6379”.
 
-##### "redis_timeout" `[float]`
-- Nilai batas waktu Redis. Default = "2.5".
+##### “redis_timeout” `[float]`
+- Nilai batas waktu Redis. Default = “2.5”.
 
-##### "redis_database_number" `[int]`
+##### “redis_database_number” `[int]`
 - Nomor basis data Redis. Default = 0. Catatan: Tidak dapat menggunakan nilai selain 0 dengan Redis Cluster.
 
-##### "pdo_dsn" `[string]`
-- Nilai DSN PDO. Default = "mysql:dbname=phpmussel;host=localhost;port=3306".
+##### “pdo_dsn” `[string]`
+- Nilai DSN PDO. Default = “mysql:dbname=phpmussel;host=localhost;port=3306”.
 
-__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.id.md#user-content-HOW_TO_USE_PDO" hreflang="id-ID">Apa itu "PDO DSN"? Bagaimana saya bisa menggunakan PDO dengan phpMussel?</a>*
+__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.id.md#user-content-HOW_TO_USE_PDO" hreflang="id-ID">Apa itu “PDO DSN”? Bagaimana saya bisa menggunakan PDO dengan phpMussel?</a>*
 
-##### "pdo_username" `[string]`
+##### “pdo_username” `[string]`
 - Nama pengguna PDO.
 
-##### "pdo_password" `[string]`
+##### “pdo_password” `[string]`
 - Kata sandi PDO.
 
-#### "frontend" (Kategori)
+#### “frontend” (Kategori)
 Konfigurasi untuk front-end.
 
-##### "frontend_log" `[string]`
+##### “frontend_log” `[string]`
 - File untuk mencatat upaya masuk front-end. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "max_login_attempts" `[int]`
+##### “max_login_attempts” `[int]`
 - Jumlah maksimum upaya masuk ke front-end. Default = 5.
 
-##### "numbers" `[string]`
+##### “numbers” `[string]`
 - Bagaimana Anda lebih suka angka ditampilkan? Pilih contoh yang menurut Anda paling benar.
 
 ```
@@ -1193,7 +1193,7 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### "default_algo" `[string]`
+##### “default_algo” `[string]`
 - Menentukan algoritma yang akan digunakan untuk semua kata sandi dan sesi di masa depan.
 
 ```
@@ -1204,7 +1204,7 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Tema yang akan digunakan untuk front-end.
 
 ```
@@ -1220,7 +1220,7 @@ theme
 └─…Lainnya
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - Mode untuk tema yang akan digunakan untuk front-end.
 
 ```
@@ -1229,36 +1229,36 @@ theme_mode
 └─inverted ("Terbalik")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Perbesaran font. Default = 1.
 
-##### "custom_header" `[string]`
+##### “custom_header” `[string]`
 - Disisipkan sebagai HTML di bagian paling awal semua halaman front-end. Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang disesuaikan, skrip, atau hal serupa di semua halaman tersebut.
 
-##### "custom_footer" `[string]`
+##### “custom_footer” `[string]`
 - Disisipkan sebagai HTML di bagian paling bawah semua halaman front-end. Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau hal serupa di semua halaman tersebut.
 
-#### "web" (Kategori)
+#### “web” (Kategori)
 Konfigurasi untuk penangan unggahan.
 
-##### "uploads_log" `[string]`
+##### “uploads_log” `[string]`
 - Tempat semua unggahan yang diblokir harus dicatat. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "forbid_on_block" `[bool]`
+##### “forbid_on_block” `[bool]`
 - Haruskah phpMussel mengirimkan header 403 dengan pesan unggahan file yang diblokir, atau menggunakan 200 OK seperti biasa? False = Tidak (200); True = Ya (403) [Default].
 
-##### "unsupported_media_type_header" `[bool]`
+##### “unsupported_media_type_header” `[bool]`
 - Haruskah phpMussel mengirimkan header 415 saat unggahan diblokir karena jenis file ada dalam daftar hitam? Jika true, pengaturan ini menggantikan `forbid_on_block`. False = Tidak [Default]; True = Ya.
 
-##### "max_uploads" `[int]`
+##### “max_uploads” `[int]`
 - Jumlah maksimum file yang diizinkan untuk dipindai phpMussel saat memindai unggahan sebelum membatalkan pemindaian dan memberi tahu pengguna bahwa mereka mengunggah terlalu banyak sekaligus. Memberikan perlindungan terhadap serangan teoretis di mana penyerang mencoba melakukan DDoS pada sistem atau CMS Anda dengan membebani phpMussel sehingga proses PHP melambat hingga berhenti. Direkomendasikan: 10. Anda mungkin ingin menaikkan atau menurunkan angka ini tergantung pada kecepatan perangkat keras Anda. Perhatikan bahwa angka ini tidak menghitung maupun menyertakan isi arsip.
 
-##### "ignore_upload_errors" `[bool]`
+##### “ignore_upload_errors” `[bool]`
 - Direktif ini umumnya sebaiknya dinonaktifkan kecuali diperlukan agar phpMussel berfungsi dengan benar pada sistem khusus Anda. Biasanya, saat dinonaktifkan, ketika phpMussel mendeteksi adanya elemen dalam array `$_FILES`, phpMussel akan mencoba memulai pemindaian file yang diwakili elemen tersebut, dan jika elemen tersebut kosong, phpMussel akan mengembalikan pesan kesalahan. Ini adalah perilaku yang tepat untuk phpMussel. Namun, pada beberapa CMS, elemen kosong dalam `$_FILES` dapat muncul akibat perilaku alami CMS tersebut, atau kesalahan dapat dilaporkan padahal tidak ada, dan dalam kasus seperti itu, perilaku normal phpMussel akan mengganggu perilaku normal CMS tersebut. Jika situasi seperti itu terjadi pada Anda, mengaktifkan opsi ini akan menginstruksikan phpMussel untuk tidak mencoba memulai pemindaian untuk elemen kosong tersebut, mengabaikannya saat ditemukan, dan tidak mengembalikan pesan kesalahan terkait, sehingga permintaan halaman dapat dilanjutkan. False = NONAKTIF; True = AKTIF.
 
-##### "theme" `[string]`
+##### “theme” `[string]`
 - Tema yang akan digunakan untuk peristiwa pemblokiran.
 
 ```
@@ -1274,7 +1274,7 @@ theme
 └─…Lainnya
 ```
 
-##### "theme_mode" `[string]`
+##### “theme_mode” `[string]`
 - Mode untuk tema yang akan digunakan untuk peristiwa pemblokiran.
 
 ```
@@ -1283,39 +1283,39 @@ theme_mode
 └─inverted ("Terbalik")
 ```
 
-##### "magnification" `[float]`
+##### “magnification” `[float]`
 - Perbesaran font. Default = 1.
 
-##### "custom_header" `[string]`
-- Disisipkan sebagai HTML di bagian paling awal semua halaman "upload ditolak". Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang disesuaikan, skrip, atau hal serupa di semua halaman tersebut.
+##### “custom_header” `[string]`
+- Disisipkan sebagai HTML di bagian paling awal semua halaman “upload ditolak”. Ini dapat berguna jika Anda ingin menyertakan logo situs web, header yang disesuaikan, skrip, atau hal serupa di semua halaman tersebut.
 
-##### "custom_footer" `[string]`
-- Disisipkan sebagai HTML di bagian paling bawah semua halaman "upload ditolak". Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau hal serupa di semua halaman tersebut.
+##### “custom_footer” `[string]`
+- Disisipkan sebagai HTML di bagian paling bawah semua halaman “upload ditolak”. Ini dapat berguna jika Anda ingin menyertakan pemberitahuan hukum, tautan kontak, informasi bisnis, atau hal serupa di semua halaman tersebut.
 
-#### "phpmailer" (Kategori)
+#### “phpmailer” (Kategori)
 Konfigurasi untuk PHPMailer (digunakan untuk autentikasi dua faktor dan untuk pemberitahuan email).
 
-##### "event_log" `[string]`
+##### “event_log” `[string]`
 - File untuk mencatat semua peristiwa yang terkait dengan PHPMailer. Tentukan nama file, atau biarkan kosong untuk menonaktifkan.
 
 Kiat yang berguna: Anda dapat melampirkan informasi tanggal/waktu ke nama file log dengan menggunakan placeholder format waktu. Placeholder format waktu yang tersedia ditampilkan di <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
-##### "enable_two_factor" `[bool]`
+##### “enable_two_factor” `[bool]`
 - Direktif ini menentukan apakah akan menggunakan 2FA untuk akun front-end.
 
-##### "enable_notifications" `[string]`
+##### “enable_notifications” `[string]`
 - Jika Anda ingin diberi tahu melalui email saat unggahan diblokir, tentukan alamat email penerima di sini.
 
-##### "skip_auth_process" `[bool]`
+##### “skip_auth_process” `[bool]`
 - Mengatur direktif ini ke `true` menginstruksikan PHPMailer untuk melewati proses autentikasi yang biasanya terjadi saat mengirim email melalui SMTP. Ini sebaiknya dihindari, karena melewati proses ini dapat mengekspos email keluar ke serangan MITM, tetapi mungkin diperlukan dalam kasus di mana proses ini mencegah PHPMailer terhubung ke server SMTP.
 
-##### "host" `[string]`
+##### “host” `[string]`
 - Host SMTP yang digunakan untuk email keluar.
 
-##### "port" `[int]`
+##### “port” `[int]`
 - Nomor port yang digunakan untuk email keluar. Default = 587.
 
-##### "smtp_secure" `[string]`
+##### “smtp_secure” `[string]`
 - Protokol yang digunakan saat mengirim email melalui SMTP (TLS atau SSL).
 
 ```
@@ -1325,25 +1325,25 @@ smtp_secure
 └─ssl ("SSL")
 ```
 
-##### "smtp_auth" `[bool]`
+##### “smtp_auth” `[bool]`
 - Direktif ini menentukan apakah akan mengautentikasi sesi SMTP (biasanya sebaiknya dibiarkan apa adanya).
 
-##### "username" `[string]`
+##### “username” `[string]`
 - Nama pengguna yang digunakan saat mengirim email melalui SMTP.
 
-##### "password" `[string]`
+##### “password” `[string]`
 - Kata sandi yang digunakan saat mengirim email melalui SMTP.
 
-##### "set_from_address" `[string]`
+##### “set_from_address” `[string]`
 - Alamat pengirim yang dicantumkan saat mengirim email melalui SMTP.
 
-##### "set_from_name" `[string]`
+##### “set_from_name” `[string]`
 - Nama pengirim yang dicantumkan saat mengirim email melalui SMTP.
 
-##### "add_reply_to_address" `[string]`
+##### “add_reply_to_address” `[string]`
 - Alamat balasan yang dicantumkan saat mengirim email melalui SMTP.
 
-##### "add_reply_to_name" `[string]`
+##### “add_reply_to_name” `[string]`
 - Nama balasan yang dicantumkan saat mengirim email melalui SMTP.
 
 ---
@@ -1351,7 +1351,7 @@ smtp_secure
 
 ### 6. <a name="SECTION6"></a>FORMAT TANDA TANGAN
 
-9 byte pertama `[x0-x8]` dari file tanda tangan phpMussel adalah `phpMussel`, dan berfungsi sebagai "nomor ajaib" (magic number) untuk mengidentifikasi file tersebut sebagai file tanda tangan (ini membantu mencegah phpMussel secara tidak sengaja mencoba menggunakan file yang bukan file tanda tangan). Byte berikutnya `[x9]` mengidentifikasi jenis file tanda tangan, yang harus diketahui oleh phpMussel agar dapat menafsirkan file tanda tangan dengan benar. Jenis file tanda tangan berikut dikenali:
+9 byte pertama `[x0-x8]` dari file tanda tangan phpMussel adalah `phpMussel`, dan berfungsi sebagai “nomor ajaib” (magic number) untuk mengidentifikasi file tersebut sebagai file tanda tangan (ini membantu mencegah phpMussel secara tidak sengaja mencoba menggunakan file yang bukan file tanda tangan). Byte berikutnya `[x9]` mengidentifikasi jenis file tanda tangan, yang harus diketahui oleh phpMussel agar dapat menafsirkan file tanda tangan dengan benar. Jenis file tanda tangan berikut dikenali:
 
 Tipe | Byte | Deskripsi
 ---|---|---
@@ -1402,11 +1402,11 @@ Semua tanda tangan PE yang diperluas mengikuti format ini:
 Di mana $VAR adalah nama variabel PE untuk dicocokkan, HASH adalah MD5 dari variabel tersebut, UKURAN adalah ukuran total variabel tersebut, dan NAMA adalah nama untuk mengutip tanda tangan tersebut.
 
 #### *TANDA TANGAN DIPERPANJANG KOMPLEKS*
-Tanda tangan kompleks yang diperluas cukup berbeda dari jenis tanda tangan lain yang dimungkinkan dengan phpMussel, karena apa yang dicocokkannya ditentukan oleh tanda tangan itu sendiri, dan tanda tangan tersebut dapat dicocokkan dengan beberapa kriteria. Kriteria pencocokan dipisahkan oleh ";", dan jenis pencocokan serta data pencocokan untuk setiap kriteria dipisahkan oleh ":", sehingga format tanda tangan ini cenderung terlihat seperti:
+Tanda tangan kompleks yang diperluas cukup berbeda dari jenis tanda tangan lain yang dimungkinkan dengan phpMussel, karena apa yang dicocokkannya ditentukan oleh tanda tangan itu sendiri, dan tanda tangan tersebut dapat dicocokkan dengan beberapa kriteria. Kriteria pencocokan dipisahkan oleh “;”, dan jenis pencocokan serta data pencocokan untuk setiap kriteria dipisahkan oleh “:”, sehingga format tanda tangan ini cenderung terlihat seperti:
 
 `$variabel1:DATA;$variabel:DATA;NamaTandaTangan`
 
-"Jenis pencocokan" yang tersedia didasarkan pada variabel yang diekspos ke pemindai pada saat tanda tangan tersebut diproses.
+“Jenis pencocokan” yang tersedia didasarkan pada variabel yang diekspos ke pemindai pada saat tanda tangan tersebut diproses.
 
 #### *YANG LAIN*
 Semua tanda tangan yang lain mengikuti format ini:
@@ -1433,7 +1433,7 @@ Nilai | Berlaku untuk | Deskripsi
 Catatan:
 
 - Bagian hanya ada untuk file Portable Executable (PE). Ketika file tidak memiliki bagian yang dirujuk oleh tanda tangan, tanda tangan diperiksa terhadap semua data.
-- Ketika nilai `+N` diikuti oleh sesuatu selain angka (misalnya, `SL+0,4000`, di mana pemindai lain akan menggunakan angka kedua sebagai "pergeseran maksimum"), hanya angka pertama yang digunakan, dan sisanya diabaikan (tanda tangan diperiksa dari posisi awal itu dan seterusnya, tanpa pergeseran maksimum).
+- Ketika nilai `+N` diikuti oleh sesuatu selain angka (misalnya, `SL+0,4000`, di mana pemindai lain akan menggunakan angka kedua sebagai “pergeseran maksimum”), hanya angka pertama yang digunakan, dan sisanya diabaikan (tanda tangan diperiksa dari posisi awal itu dan seterusnya, tanpa pergeseran maksimum).
 - Nilai bagian merujuk ke file sebagaimana adanya di disk, jadi nilai tersebut terutama bermakna pada file tanda tangan yang bekerja langsung dengan konten file.
 - Apa pun yang tidak dapat dibaca sebagai angka dianggap nol.
 - Untuk tanda tangan yang berisi ekspresi reguler, `A` dan `Z` diterapkan sebagai jangkar awal data (`\A`) dan akhir data (`$`).
@@ -1441,7 +1441,7 @@ Catatan:
 #### *REGEX (REGULAR EXPRESSIONS)*
 Setiap bentuk regex yang dipahami dan diproses dengan benar oleh PHP juga harus dipahami dan diproses dengan benar oleh phpMussel dan tanda tangannya. Namun, saya menyarankan kehati-hatian ekstra saat menulis tanda tangan berbasis regex baru, karena jika Anda tidak sepenuhnya yakin dengan apa yang Anda lakukan, hasilnya bisa tidak terduga. Lihat kode sumber phpMussel jika Anda tidak yakin tentang konteks bagaimana ekspresi reguler diurai. Ingat juga bahwa semua pola (kecuali pola nama file, metadata arsip, dan MD5) harus dikodekan dalam heksadesimal (tentu saja tidak termasuk sintaksis polanya)!
 
-Karena pola dikodekan dalam heksadesimal, deretan panjang "byte apa saja" ditulis sebagai pasangan karakter apa saja, misalnya, `(?:..){11060,}` untuk "setidaknya 11060 byte". PCRE (mesin ekspresi reguler yang digunakan oleh PHP) mengompilasi setiap pengulangan grup secara terpisah dan membatasi ukuran hasil kompilasi suatu pola, sehingga pola yang mengulangi grup ribuan kali dapat gagal dikompilasi ("regular expression is too large"). Tanda tangan yang tidak dapat dikompilasi tidak akan pernah cocok dengan apa pun, dan hal ini terjadi tanpa pesan.
+Karena pola dikodekan dalam heksadesimal, deretan panjang “byte apa saja” ditulis sebagai pasangan karakter apa saja, misalnya, `(?:..){11060,}` untuk “setidaknya 11060 byte”. PCRE (mesin ekspresi reguler yang digunakan oleh PHP) mengompilasi setiap pengulangan grup secara terpisah dan membatasi ukuran hasil kompilasi suatu pola, sehingga pola yang mengulangi grup ribuan kali dapat gagal dikompilasi (“regular expression is too large”). Tanda tangan yang tidak dapat dikompilasi tidak akan pernah cocok dengan apa pun, dan hal ini terjadi tanpa pesan.
 
 Untuk menghindarinya, phpMussel secara otomatis menulis ulang pengulangan semacam itu saat memuat tanda tangan ekspresi reguler untuk konten file, data normalisasi, dan data normalisasi HTML. Pengulangan yang ditulis persis sebagai `(?:..){N}`, `(?:..){N,}` atau `(?:..){N,M}` ditulis ulang menjadi bentuk setara yang dikompilasi menjadi ukuran yang jauh lebih kecil (misalnya, `(?:..){11060,}` menjadi `.{22120}(?:..)*`, dan `(?:..){400,500}` menjadi `.{800}(?:..){0,100}`), setiap kali N adalah 256 atau lebih. Beberapa batasan berlaku:
 
@@ -1482,7 +1482,7 @@ Saya tidak memeriksa file tanda tangan, dokumentasi, atau konten periferal lainn
 - [Saya ingin berkontribusi pada proyek ini. Dapatkah saya melakukannya?](#user-content-WANT_TO_CONTRIBUTE)
 - [Bagaimana cara mengakses rincian spesifik tentang file saat dipindai?](#user-content-SCAN_DEBUGGING)
 - [Daftar hitam – Daftar putih – Daftar abu-abu – Apa itu mereka, dan bagaimana cara menggunakannya?](#user-content-BLACK_WHITE_GREY)
-- [Apa itu "PDO DSN"? Bagaimana saya bisa menggunakan PDO dengan phpMussel?](#user-content-HOW_TO_USE_PDO)
+- [Apa itu “PDO DSN”? Bagaimana saya bisa menggunakan PDO dengan phpMussel?](#user-content-HOW_TO_USE_PDO)
 - [Fasilitas unggah saya asinkron (misalnya, menggunakan ajax, ajaj, json, dan lain-lain). Saya tidak melihat pesan atau peringatan khusus saat unggahan diblokir. Apa yang sedang terjadi?](#user-content-AJAX_AJAJ_JSON)
 - [Bisakah phpMussel mendeteksi EICAR?](#user-content-DETECT_EICAR)
 - [Bagaimana phpMussel melindungi diri saat memindai arsip dan file terkompresi?](#user-content-ARCHIVE_SAFEGUARDS)
@@ -1527,7 +1527,7 @@ Ya. Lisensi kami tidak melarang hal ini.
 
 #### <a name="WANT_TO_CONTRIBUTE"></a>Saya ingin berkontribusi pada proyek ini. Dapatkah saya melakukannya?
 
-Ya. Kontribusi untuk proyek ini sangat disambut baik. Silakan lihat "CONTRIBUTING.md" untuk informasi lebih lanjut.
+Ya. Kontribusi untuk proyek ini sangat disambut baik. Silakan lihat “CONTRIBUTING.md” untuk informasi lebih lanjut.
 
 #### <a name="SCAN_DEBUGGING"></a>Bagaimana cara mengakses rincian spesifik tentang file saat dipindai?
 
@@ -1609,11 +1609,11 @@ Daftar abu-abu tanda tangan adalah daftar tanda tangan yang pada dasarnya harus 
 
 Daftar abu-abu tanda tangan berguna jika Anda perlu menyelesaikan masalah yang disebabkan oleh tanda tangan tertentu tanpa menonaktifkan atau menghapus seluruh file tanda tangan.
 
-#### <a name="HOW_TO_USE_PDO"></a>Apa itu "PDO DSN"? Bagaimana saya bisa menggunakan PDO dengan phpMussel?
+#### <a name="HOW_TO_USE_PDO"></a>Apa itu “PDO DSN”? Bagaimana saya bisa menggunakan PDO dengan phpMussel?
 
-"PDO" adalah akronim dari "[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)". Ini menyediakan antarmuka bagi PHP untuk dapat terhubung ke beberapa sistem basis data yang umum digunakan oleh berbagai aplikasi PHP.
+“PDO” adalah akronim dari “[PHP Data Objects](https://www.php.net/manual/en/intro.pdo.php)”. Ini menyediakan antarmuka bagi PHP untuk dapat terhubung ke beberapa sistem basis data yang umum digunakan oleh berbagai aplikasi PHP.
 
-"DSN" adalah akronim dari "[data source name](https://en.wikipedia.org/wiki/Data_source_name)" (nama sumber data). "PDO DSN" menjelaskan kepada PDO bagaimana cara terhubung ke basis data.
+“DSN” adalah akronim dari “[data source name](https://en.wikipedia.org/wiki/Data_source_name)” (nama sumber data). “PDO DSN” menjelaskan kepada PDO bagaimana cara terhubung ke basis data.
 
 phpMussel menyediakan opsi untuk menggunakan PDO sebagai cache. Agar ini berfungsi dengan benar, Anda harus mengonfigurasi phpMussel dengan sesuai (mengaktifkan PDO), membuat basis data baru untuk digunakan phpMussel (jika Anda belum memilikinya), dan membuat tabel baru di basis data Anda sesuai dengan struktur yang dijelaskan di bawah.
 
@@ -1621,7 +1621,7 @@ Ketika koneksi basis data berhasil, tetapi tabel yang diperlukan tidak ada, phpM
 
 Ini, tentu saja, hanya berlaku jika Anda memang ingin phpMussel menggunakan PDO. Jika Anda puas dengan phpMussel yang menggunakan cache flatfile (bawaannya), atau salah satu opsi cache lain yang disediakan, Anda tidak perlu mengatur basis data, tabel, dan sebagainya.
 
-Struktur yang dijelaskan di bawah menggunakan "phpmussel" sebagai nama basis datanya, tetapi Anda dapat menggunakan nama apa pun untuk basis data Anda, asalkan nama yang sama digunakan juga dalam konfigurasi DSN Anda.
+Struktur yang dijelaskan di bawah menggunakan “phpmussel” sebagai nama basis datanya, tetapi Anda dapat menggunakan nama apa pun untuk basis data Anda, asalkan nama yang sama digunakan juga dalam konfigurasi DSN Anda.
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1758,22 +1758,22 @@ Perhatikan bahwa `pdo_username` dan `pdo_password` harus sama dengan nama penggu
 
 #### <a name="AJAX_AJAJ_JSON"></a>Fasilitas unggah saya asinkron (misalnya, menggunakan ajax, ajaj, json, dan lain-lain). Saya tidak melihat pesan atau peringatan khusus saat unggahan diblokir. Apa yang sedang terjadi?
 
-Ini normal. Halaman "Upload Ditolak" standar phpMussel disajikan sebagai HTML, yang seharusnya cukup untuk permintaan sinkron biasa, tetapi mungkin tidak cukup jika fasilitas unggah Anda mengharapkan sesuatu yang lain. Jika fasilitas unggah Anda asinkron, atau mengharapkan status unggahan disajikan secara asinkron, ada beberapa hal yang dapat Anda coba agar phpMussel dapat memenuhi kebutuhan fasilitas unggah Anda.
+Ini normal. Halaman “Upload Ditolak” standar phpMussel disajikan sebagai HTML, yang seharusnya cukup untuk permintaan sinkron biasa, tetapi mungkin tidak cukup jika fasilitas unggah Anda mengharapkan sesuatu yang lain. Jika fasilitas unggah Anda asinkron, atau mengharapkan status unggahan disajikan secara asinkron, ada beberapa hal yang dapat Anda coba agar phpMussel dapat memenuhi kebutuhan fasilitas unggah Anda.
 
 1. Membuat templat keluaran khusus untuk menyajikan sesuatu selain HTML.
-2. Membuat plugin khusus untuk melewati halaman "Upload Ditolak" standar sepenuhnya dan membuat penangan unggahan melakukan hal lain saat unggahan diblokir (penangan unggahan menyediakan beberapa kait plugin yang dapat membantu untuk ini).
+2. Membuat plugin khusus untuk melewati halaman “Upload Ditolak” standar sepenuhnya dan membuat penangan unggahan melakukan hal lain saat unggahan diblokir (penangan unggahan menyediakan beberapa kait plugin yang dapat membantu untuk ini).
 3. Menonaktifkan penangan unggahan sepenuhnya dan sebagai gantinya hanya memanggil API phpMussel dari dalam fasilitas unggah Anda.
 
 #### <a name="DETECT_EICAR"></a>Bisakah phpMussel mendeteksi EICAR?
 
-Ya. Tanda tangan untuk mendeteksi EICAR disertakan dalam "file tanda tangan ekspresi reguler standar phpMussel" (`phpmussel_regex.db`). Selama file tanda tangan tersebut diinstal dan diaktifkan, phpMussel seharusnya dapat mendeteksi EICAR. Karena basis data ClamAV juga menyertakan banyak tanda tangan khusus untuk mendeteksi EICAR, ClamAV dapat dengan mudah mendeteksi EICAR, tetapi karena phpMussel hanya menggunakan sebagian kecil dari total tanda tangan yang disediakan oleh ClamAV, tanda tangan tersebut mungkin saja tidak cukup untuk membuat phpMussel dapat mendeteksi EICAR. Kemampuan untuk mendeteksinya juga mungkin bergantung pada konfigurasi Anda.
+Ya. Tanda tangan untuk mendeteksi EICAR disertakan dalam “file tanda tangan ekspresi reguler standar phpMussel” (`phpmussel_regex.db`). Selama file tanda tangan tersebut diinstal dan diaktifkan, phpMussel seharusnya dapat mendeteksi EICAR. Karena basis data ClamAV juga menyertakan banyak tanda tangan khusus untuk mendeteksi EICAR, ClamAV dapat dengan mudah mendeteksi EICAR, tetapi karena phpMussel hanya menggunakan sebagian kecil dari total tanda tangan yang disediakan oleh ClamAV, tanda tangan tersebut mungkin saja tidak cukup untuk membuat phpMussel dapat mendeteksi EICAR. Kemampuan untuk mendeteksinya juga mungkin bergantung pada konfigurasi Anda.
 
 #### <a name="ARCHIVE_SAFEGUARDS"></a>Bagaimana phpMussel melindungi diri saat memindai arsip dan file terkompresi?
 
 Arsip dan file terkompresi dapat digunakan untuk menyembunyikan konten berbahaya, dan juga dapat digunakan untuk menyerang pemindai itu sendiri (misalnya, file yang sangat kecil yang mengembang menjadi jumlah data yang sangat besar, arsip yang bersarang di dalam arsip hingga kedalaman yang berlebihan, atau arsip yang berisi salinan dirinya sendiri). phpMussel menerapkan beberapa pengaman terhadap hal tersebut:
 
-- **Kedalaman rekursi:** Arsip di dalam arsip hanya dipindai hingga kedalaman yang ditentukan oleh `max_recursion` (bawaannya adalah 3). Apa pun yang bersarang lebih dalam terdeteksi sebagai "Recursion depth limit exceeded".
-- **Quine:** Dalam konteks arsip, "quine" adalah arsip atau file terkompresi yang berisi salinan persis dirinya sendiri (atau dari arsip lain yang memuatnya), yang akan membuat pemindai yang membongkar arsip secara rekursif terus berjalan sampai kehabisan sumber daya. Quine terdeteksi sebagai "Quine", dan tidak dibongkar lebih lanjut.
+- **Kedalaman rekursi:** Arsip di dalam arsip hanya dipindai hingga kedalaman yang ditentukan oleh `max_recursion` (bawaannya adalah 3). Apa pun yang bersarang lebih dalam terdeteksi sebagai “Recursion depth limit exceeded”.
+- **Quine:** Dalam konteks arsip, “quine” adalah arsip atau file terkompresi yang berisi salinan persis dirinya sendiri (atau dari arsip lain yang memuatnya), yang akan membuat pemindai yang membongkar arsip secara rekursif terus berjalan sampai kehabisan sumber daya. Quine terdeteksi sebagai “Quine”, dan tidak dibongkar lebih lanjut.
 - **Batas ukuran:** Direktif `max_decompressed_entry_size` dan `max_decompressed_total_size` membatasi seberapa besar konten yang dibongkar. Konten di luar batas dipotong (apa yang ada dalam batas tetap dipindai), dan pemindaian ditandai sebagai parsial (lihat [API pemindai](#user-content-SECTION3)). Batas tersebut dikurangi secara otomatis saat PHP memiliki memori yang sedikit tersedia.
 - **Jumlah file:** Direktif `max_files_in_archives` membatasi jumlah file yang akan dipindai dari dalam satu arsip (bawaannya tanpa batas).
 - **Lapisan dan waktu:** Data terkompresi di dalam data terkompresi (misalnya, file GZ yang berisi file BZ yang berisi...) dibongkar hingga maksimum 16 lapisan, dan pembongkaran file terkompresi tunduk pada anggaran waktu (sepertiga dari `max_execution_time` PHP jika PHP membatasi waktu eksekusi, jika tidak 30 detik).
@@ -1806,7 +1806,7 @@ Batas yang sama berlaku seperti untuk arsip: direktif `max_decompressed_entry_si
 
 Bagian dokumentasi ini dimaksudkan untuk menjelaskan kemungkinan pertimbangan hukum mengenai penggunaan dan implementasi paket, dan untuk memberikan beberapa informasi dasar terkait. Ini mungkin penting bagi beberapa pengguna sebagai sarana untuk memastikan kepatuhan dengan persyaratan hukum yang mungkin ada di negara tempat mereka beroperasi, dan beberapa pengguna mungkin perlu menyesuaikan kebijakan situs web mereka sesuai dengan informasi ini.
 
-Harap perhatikan bahwa saya (penulis paket) bukan seorang pengacara, maupun profesional hukum yang berkualifikasi dalam bentuk apa pun. Oleh karena itu, saya tidak memenuhi syarat secara hukum untuk memberikan nasihat hukum. Juga, dalam beberapa kasus, persyaratan hukum yang tepat dapat berbeda antara negara dan yurisdiksi yang berbeda, dan persyaratan hukum yang berbeda ini terkadang dapat saling bertentangan (seperti, misalnya, dalam kasus negara yang mendukung [hak atas privasi](https://id.wikipedia.org/wiki/Hak_atas_privasi) dan [hak untuk dilupakan](https://id.wikipedia.org/wiki/Hak_untuk_dilupakan), versus negara yang mendukung [retensi data](https://en.wikipedia.org/wiki/Data_retention) yang diperpanjang). Pertimbangkan juga bahwa akses ke paket tidak terbatas pada negara atau yurisdiksi tertentu, dan oleh karena itu, basis pengguna paket kemungkinan besar beragam secara geografis. Dengan mempertimbangkan hal-hal ini, saya tidak dalam posisi untuk menyatakan apa artinya "mematuhi hukum" untuk semua pengguna, dalam semua hal. Namun, saya berharap informasi di sini akan membantu Anda mengambil keputusan sendiri mengenai apa yang harus Anda lakukan agar tetap mematuhi hukum dalam konteks paket. Jika Anda memiliki keraguan atau kekhawatiran mengenai informasi di sini, atau jika Anda membutuhkan bantuan dan saran tambahan dari perspektif hukum, saya menyarankan untuk berkonsultasi dengan profesional hukum yang berkualifikasi.
+Harap perhatikan bahwa saya (penulis paket) bukan seorang pengacara, maupun profesional hukum yang berkualifikasi dalam bentuk apa pun. Oleh karena itu, saya tidak memenuhi syarat secara hukum untuk memberikan nasihat hukum. Juga, dalam beberapa kasus, persyaratan hukum yang tepat dapat berbeda antara negara dan yurisdiksi yang berbeda, dan persyaratan hukum yang berbeda ini terkadang dapat saling bertentangan (seperti, misalnya, dalam kasus negara yang mendukung [hak atas privasi](https://id.wikipedia.org/wiki/Hak_atas_privasi) dan [hak untuk dilupakan](https://id.wikipedia.org/wiki/Hak_untuk_dilupakan), versus negara yang mendukung [retensi data](https://en.wikipedia.org/wiki/Data_retention) yang diperpanjang). Pertimbangkan juga bahwa akses ke paket tidak terbatas pada negara atau yurisdiksi tertentu, dan oleh karena itu, basis pengguna paket kemungkinan besar beragam secara geografis. Dengan mempertimbangkan hal-hal ini, saya tidak dalam posisi untuk menyatakan apa artinya “mematuhi hukum” untuk semua pengguna, dalam semua hal. Namun, saya berharap informasi di sini akan membantu Anda mengambil keputusan sendiri mengenai apa yang harus Anda lakukan agar tetap mematuhi hukum dalam konteks paket. Jika Anda memiliki keraguan atau kekhawatiran mengenai informasi di sini, atau jika Anda membutuhkan bantuan dan saran tambahan dari perspektif hukum, saya menyarankan untuk berkonsultasi dengan profesional hukum yang berkualifikasi.
 
 #### 9.1 TANGGUNG JAWAB DAN KEWAJIBAN HUKUM
 
@@ -1814,7 +1814,7 @@ Seperti yang telah dinyatakan oleh lisensi paket, paket ini disediakan tanpa jam
 
 #### 9.2 PIHAK KETIGA
 
-Tergantung pada konfigurasi dan implementasi tepatnya, paket dapat berkomunikasi dan berbagi informasi dengan pihak ketiga dalam beberapa kasus. Informasi ini dapat didefinisikan sebagai "[informasi pribadi yang dapat diidentifikasi](https://id.wikipedia.org/wiki/Data_pribadi)" (PII) dalam beberapa konteks, oleh beberapa yurisdiksi.
+Tergantung pada konfigurasi dan implementasi tepatnya, paket dapat berkomunikasi dan berbagi informasi dengan pihak ketiga dalam beberapa kasus. Informasi ini dapat didefinisikan sebagai “[informasi pribadi yang dapat diidentifikasi](https://id.wikipedia.org/wiki/Data_pribadi)” (PII) dalam beberapa konteks, oleh beberapa yurisdiksi.
 
 Cara informasi ini dapat digunakan oleh pihak ketiga tunduk pada berbagai kebijakan yang ditetapkan oleh pihak ketiga tersebut, dan berada di luar ruang lingkup dokumentasi ini. Namun, dalam semua kasus tersebut, berbagi informasi dengan pihak ketiga ini dapat dinonaktifkan. Dalam semua kasus tersebut, jika Anda memilih untuk mengaktifkannya, menjadi tanggung jawab Anda untuk memeriksa kekhawatiran apa pun yang mungkin Anda miliki mengenai privasi, keamanan, dan penggunaan PII oleh pihak ketiga ini. Jika ada keraguan, atau jika Anda tidak puas dengan perilaku pihak ketiga ini terkait PII, mungkin yang terbaik adalah menonaktifkan semua pembagian informasi dengan pihak ketiga ini.
 
@@ -1933,16 +1933,16 @@ Anda juga dapat memotong file log individual ketika melebihi ukuran tertentu, ji
 
 ##### 9.3.5 PSEUDONIMISASI ALAMAT IP
 
-Pertama, jika Anda belum familiar dengan istilah ini, "pseudonimisasi" mengacu pada pemrosesan data pribadi sedemikian rupa sehingga data tersebut tidak dapat lagi dikaitkan dengan subjek data tertentu tanpa informasi tambahan, dan dengan ketentuan bahwa informasi tambahan tersebut disimpan secara terpisah dan tunduk pada tindakan teknis dan organisasi untuk memastikan bahwa data pribadi tidak dapat dikaitkan dengan orang alami mana pun.
+Pertama, jika Anda belum familiar dengan istilah ini, “pseudonimisasi” mengacu pada pemrosesan data pribadi sedemikian rupa sehingga data tersebut tidak dapat lagi dikaitkan dengan subjek data tertentu tanpa informasi tambahan, dan dengan ketentuan bahwa informasi tambahan tersebut disimpan secara terpisah dan tunduk pada tindakan teknis dan organisasi untuk memastikan bahwa data pribadi tidak dapat dikaitkan dengan orang alami mana pun.
 
 Sumber berikut dapat membantu menjelaskan hal ini lebih rinci:
 - [[trust-hub.com] What is pseudonymisation?](https://www.trust-hub.com/news/what-is-pseudonymisation/)
 - [[dataprotection.ie] Anonymisation and pseudonymisation](https://www.dataprotection.ie/docs/Anonymisation-and-pseudonymisation/1594.htm)
 - [[Wikipedia] Pseudonim](https://id.wikipedia.org/wiki/Pseudonim)
 
-Dalam beberapa keadaan, Anda mungkin diwajibkan secara hukum untuk menganonimkan atau mempseudonimkan setiap PII yang dikumpulkan, diproses, atau disimpan. Meskipun konsep ini sudah ada sejak beberapa waktu, GDPR/DSGVO secara khusus menyebutkan, dan secara spesifik mendorong "pseudonimisasi".
+Dalam beberapa keadaan, Anda mungkin diwajibkan secara hukum untuk menganonimkan atau mempseudonimkan setiap PII yang dikumpulkan, diproses, atau disimpan. Meskipun konsep ini sudah ada sejak beberapa waktu, GDPR/DSGVO secara khusus menyebutkan, dan secara spesifik mendorong “pseudonimisasi”.
 
-phpMussel dapat mempseudonimkan alamat IP saat melakukan pencatatan, jika ini adalah sesuatu yang Anda perlukan atau ingin lakukan. Ketika phpMussel mempseudonimkan alamat IP yang dicatat, oktet terakhir alamat IPv4, dan semua yang ada setelah bagian kedua alamat IPv6, diwakili oleh "x" (secara efektif membulatkan alamat IPv4 ke alamat awal subnet ke-24 tempat alamat tersebut berada, dan alamat IPv6 ke alamat awal subnet ke-32 tempat alamat tersebut berada).
+phpMussel dapat mempseudonimkan alamat IP saat melakukan pencatatan, jika ini adalah sesuatu yang Anda perlukan atau ingin lakukan. Ketika phpMussel mempseudonimkan alamat IP yang dicatat, oktet terakhir alamat IPv4, dan semua yang ada setelah bagian kedua alamat IPv6, diwakili oleh “x” (secara efektif membulatkan alamat IPv4 ke alamat awal subnet ke-24 tempat alamat tersebut berada, dan alamat IPv6 ke alamat awal subnet ke-32 tempat alamat tersebut berada).
 
 *Direktif konfigurasi yang relevan:*
 - `legal` -> `pseudonymise_ip_addresses`
@@ -1968,7 +1968,7 @@ phpMussel tidak mengumpulkan atau memproses informasi apa pun untuk tujuan pemas
 
 #### 9.6 KEBIJAKAN PRIVASI
 
-Dalam beberapa keadaan, Anda mungkin diwajibkan secara hukum untuk menampilkan tautan ke kebijakan privasi Anda dengan jelas di semua halaman dan bagian situs web Anda. Ini mungkin penting sebagai sarana untuk memastikan bahwa pengguna mendapat informasi yang jelas tentang praktik privasi Anda, jenis PII yang Anda kumpulkan, dan bagaimana Anda bermaksud menggunakannya. Agar dapat menyertakan tautan tersebut di halaman "Upload Ditolak" phpMussel, disediakan direktif konfigurasi untuk menentukan URL kebijakan privasi Anda.
+Dalam beberapa keadaan, Anda mungkin diwajibkan secara hukum untuk menampilkan tautan ke kebijakan privasi Anda dengan jelas di semua halaman dan bagian situs web Anda. Ini mungkin penting sebagai sarana untuk memastikan bahwa pengguna mendapat informasi yang jelas tentang praktik privasi Anda, jenis PII yang Anda kumpulkan, dan bagaimana Anda bermaksud menggunakannya. Agar dapat menyertakan tautan tersebut di halaman “Upload Ditolak” phpMussel, disediakan direktif konfigurasi untuk menentukan URL kebijakan privasi Anda.
 
 *Direktif konfigurasi yang relevan:*
 - `legal` -> `privacy_policy`
@@ -1977,7 +1977,7 @@ Dalam beberapa keadaan, Anda mungkin diwajibkan secara hukum untuk menampilkan t
 
 Peraturan Perlindungan Data Umum (General Data Protection Regulation, GDPR) adalah peraturan dari Uni Eropa yang mulai berlaku pada 25 Mei 2018. Tujuan utama peraturan ini adalah memberikan kendali kepada warga dan penduduk Uni Eropa atas data pribadi mereka sendiri, dan menyatukan peraturan di Uni Eropa mengenai privasi dan data pribadi.
 
-Peraturan ini berisi ketentuan khusus yang berkaitan dengan pemrosesan "[informasi pribadi yang dapat diidentifikasi](https://id.wikipedia.org/wiki/Data_pribadi)" (PII) dari setiap "subjek data" (orang alami mana pun yang teridentifikasi atau dapat diidentifikasi) yang berasal dari atau berada di dalam Uni Eropa. Untuk mematuhi peraturan ini, "perusahaan" (sebagaimana didefinisikan oleh peraturan), serta sistem dan proses yang relevan, harus menerapkan "[privasi sejak desain](https://en.wikipedia.org/wiki/Privacy_by_design)" secara default, harus menggunakan pengaturan privasi setinggi mungkin, harus menerapkan pengamanan yang diperlukan untuk setiap informasi yang disimpan atau diproses (termasuk, tetapi tidak terbatas pada, penerapan pseudonimisasi atau anonimisasi penuh atas data), serta harus menyatakan secara jelas dan tidak ambigu jenis data yang mereka kumpulkan, bagaimana mereka memprosesnya, untuk alasan apa, berapa lama mereka menyimpannya, dan apakah mereka membagikan data ini kepada pihak ketiga, jenis data yang dibagikan kepada pihak ketiga, bagaimana, mengapa, dan sebagainya.
+Peraturan ini berisi ketentuan khusus yang berkaitan dengan pemrosesan “[informasi pribadi yang dapat diidentifikasi](https://id.wikipedia.org/wiki/Data_pribadi)” (PII) dari setiap “subjek data” (orang alami mana pun yang teridentifikasi atau dapat diidentifikasi) yang berasal dari atau berada di dalam Uni Eropa. Untuk mematuhi peraturan ini, “perusahaan” (sebagaimana didefinisikan oleh peraturan), serta sistem dan proses yang relevan, harus menerapkan “[privasi sejak desain](https://en.wikipedia.org/wiki/Privacy_by_design)” secara default, harus menggunakan pengaturan privasi setinggi mungkin, harus menerapkan pengamanan yang diperlukan untuk setiap informasi yang disimpan atau diproses (termasuk, tetapi tidak terbatas pada, penerapan pseudonimisasi atau anonimisasi penuh atas data), serta harus menyatakan secara jelas dan tidak ambigu jenis data yang mereka kumpulkan, bagaimana mereka memprosesnya, untuk alasan apa, berapa lama mereka menyimpannya, dan apakah mereka membagikan data ini kepada pihak ketiga, jenis data yang dibagikan kepada pihak ketiga, bagaimana, mengapa, dan sebagainya.
 
 Data tidak boleh diproses kecuali ada dasar hukum untuk melakukannya, sebagaimana didefinisikan oleh peraturan. Umumnya, ini berarti bahwa untuk memproses data subjek data atas dasar hukum, pemrosesan tersebut harus dilakukan sesuai dengan kewajiban hukum, atau hanya dilakukan setelah persetujuan yang eksplisit, terinformasi dengan baik, dan tidak ambigu diperoleh dari subjek data.
 

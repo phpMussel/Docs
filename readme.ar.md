@@ -24,7 +24,7 @@
 
 <div dir="rtl">حقوق النشر محفوظة ل <a dir="ltr" href="https://phpmussel.github.io/">PHPMUSSEL</a> لعام ٢٠١٣ وما بعده تحت رخصة GNU/GPLv2 للمبرمج <a dir="ltr" href="https://github.com/Maikuolan">Caleb M (Maikuolan)</a>.<br /><br /></div>
 
-<div dir="rtl">هذا السكربت برنامج حر؛ يمكنك إعادة توزيعه و/أو تعديله وفقًا لشروط رخصة GNU العامة كما نشرتها مؤسسة البرمجيات الحرة؛ إما الإصدار 2 من الرخصة، أو (حسب اختيارك) أي إصدار لاحق. يُوزَّع هذا السكربت على أمل أن يكون مفيدًا، ولكن دون أي ضمان؛ بما في ذلك دون الضمان الضمني للقابلية للتسويق أو الملاءمة لغرض معين. راجع رخصة GNU العامة للمزيد من التفاصيل، وهي موجودة في الملف "LICENSE.txt" ومتاحة أيضًا عبر:</div>
+<div dir="rtl">هذا السكربت برنامج حر؛ يمكنك إعادة توزيعه و/أو تعديله وفقًا لشروط رخصة GNU العامة كما نشرتها مؤسسة البرمجيات الحرة؛ إما الإصدار 2 من الرخصة، أو (حسب اختيارك) أي إصدار لاحق. يُوزَّع هذا السكربت على أمل أن يكون مفيدًا، ولكن دون أي ضمان؛ بما في ذلك دون الضمان الضمني للقابلية للتسويق أو الملاءمة لغرض معين. راجع رخصة GNU العامة للمزيد من التفاصيل، وهي موجودة في الملف «LICENSE.txt» ومتاحة أيضًا عبر:</div>
 
 - <https://www.gnu.org/licenses/>.
 - <https://opensource.org/licenses/>.
@@ -81,17 +81,17 @@ https://github.com/phpMussel/Examples
 <div dir="rtl">التوقيعات مطلوبة من قبل phpMussel للكشف عن تهديدات محددة. هناك 2 طرق رئيسية لتثبيت التوقيعات:<br /><br /></div>
 
 <div dir="rtl"><ul>
- <li>١. توليد التوقيعات باستخدام "SigTool" وتثبيت يدويًا.</li>
- <li>٢. تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا.</li>
+ <li>١. توليد التوقيعات باستخدام «SigTool» وتثبيت يدويًا.</li>
+ <li>٢. تحميل التوقيعات من <code dir="ltr">«phpMussel/Signatures»</code>أو <code dir="ltr">«phpMussel/Examples»</code> وتثبيت يدويًا.</li>
 </ul></div>
 
-##### <div dir="rtl">٢.١.٠ توليد التوقيعات باستخدام "SigTool" وتثبيت يدويًا</div>
+##### <div dir="rtl">٢.١.٠ توليد التوقيعات باستخدام «SigTool» وتثبيت يدويًا</div>
 
 <div dir="rtl">انظر: <a href="https://github.com/phpMussel/SigTool#documentation">وثائق SigTool</a>.<br /><br /></div>
 
 <div dir="rtl">لاحظ أيضًا: يعالج SigTool التوقيعات من ClamAV فقط. من أجل الحصول على التوقيع من مصادر أخرى، مثل تلك المكتوبة خصيصًا لـ phpMussel، والتي تتضمن التوقيعات اللازمة للكشف عن عينات اختبار phpMussel، يجب استكمال هذه الطريقة بإحدى الطرق الأخرى المذكورة هنا.<br /><br /></div>
 
-##### <div dir="rtl">٢.١.١ تحميل التوقيعات من <code dir="ltr">"phpMussel/Signatures"</code>أو <code dir="ltr">"phpMussel/Examples"</code> وتثبيت يدويًا</div>
+##### <div dir="rtl">٢.١.١ تحميل التوقيعات من <code dir="ltr">«phpMussel/Signatures»</code>أو <code dir="ltr">«phpMussel/Examples»</code> وتثبيت يدويًا</div>
 
 <div dir="rtl">أولًا، اذهب إلى <a dir="ltr" href="https://github.com/phpMussel/Signatures">phpMussel/Signatures</a>. يحتوي المستودع على عدة ملفات توقيع مضغوطة بصيغة GZ. نزّل الملفات التي تحتاج إليها، ثم فك ضغطها، ثم انسخها إلى دليل التوقيعات في تثبيتك.<br /><br /></div>
 
@@ -110,7 +110,7 @@ https://github.com/phpMussel/Examples
 
 <div dir="rtl">إذا كنت تريد استخدام الواجهة الأمامية phpMussel، فيمكنك تكوين كل شيء من صفحة تكوين الواجهة الأمامية. ولكن، نظرًا لأن الإصدار v3 فصاعدًا، يتم تخزين معلومات تسجيل الدخول للواجهة الأمامية في ملف التكوين، لذلك لتسجيل الدخول إلى الواجهة الأمامية، ستحتاج على الأقل إلى تكوين حساب لاستخدامه لتسجيل الدخول، وبعد ذلك، من هناك، ستتمكن من تسجيل الدخول واستخدام صفحة تكوين الواجهة الأمامية لتكوين كل شيء آخر.<br /><br /></div>
 
-<div dir="rtl">ستضيف المقتطفات أدناه حسابًا جديدًا للواجهة الأمامية باسم المستخدم "admin" وكلمة المرور "password".<br /><br /></div>
+<div dir="rtl">ستضيف المقتطفات أدناه حسابًا جديدًا للواجهة الأمامية باسم المستخدم «admin» وكلمة المرور «password».<br /><br /></div>
 
 <div dir="rtl">لملفات INI:<br /><br /></div>
 
@@ -430,12 +430,12 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### <div dir="rtl">فحوصات جزئية</div>
 
-<div dir="rtl">في بعض الأحيان، لا يستطيع phpMussel فحص كل ما يحتويه الهدف. يمكن أن يحدث هذا عندما يكون الهدف أكبر من <code dir="ltr">scannable_threshold</code>، أو عندما يتم قطع محتوى ملف مضغوط أو أرشيف عند أحد الحدود المطبقة أثناء فكّه (مثل <code dir="ltr">max_decompressed_entry_size</code> و <code dir="ltr">max_decompressed_total_size</code>)، أو عندما يكون الأرشيف أو المستند مشفرًا و<code dir="ltr">block_encrypted_archives</code> معطلًا. في مثل هذه الحالات، لا يتم حظر الهدف، وما أمكن فحصه يُبلّغ عنه على أنه بلا مشاكل. للتمييز بين "لم يتم العثور على مشاكل" و"لم يتم العثور على مشاكل، ولكن لم يكن ممكنًا التحقق من كل شيء"، يحتفظ الماسح بسجل لمثل هذه الأهداف:<br /><br /></div>
+<div dir="rtl">في بعض الأحيان، لا يستطيع phpMussel فحص كل ما يحتويه الهدف. يمكن أن يحدث هذا عندما يكون الهدف أكبر من <code dir="ltr">scannable_threshold</code>، أو عندما يتم قطع محتوى ملف مضغوط أو أرشيف عند أحد الحدود المطبقة أثناء فكّه (مثل <code dir="ltr">max_decompressed_entry_size</code> و <code dir="ltr">max_decompressed_total_size</code>)، أو عندما يكون الأرشيف أو المستند مشفرًا و<code dir="ltr">block_encrypted_archives</code> معطلًا. في مثل هذه الحالات، لا يتم حظر الهدف، وما أمكن فحصه يُبلّغ عنه على أنه بلا مشاكل. للتمييز بين «لم يتم العثور على مشاكل» و«لم يتم العثور على مشاكل، ولكن لم يكن ممكنًا التحقق من كل شيء»، يحتفظ الماسح بسجل لمثل هذه الأهداف:<br /><br /></div>
 
 <div dir="rtl"><ul>
  <li><code dir="ltr">$Scanner->wasPartial()</code> يعيد <code dir="ltr">true</code> عندما يكون أي هدف في آخر عملية فحص قد تم فحصه جزئيًا فقط.</li>
  <li><code dir="ltr">$Loader->ScanResultsPartial</code> هو مصفوفة للأهداف التي تم فحصها جزئيًا فقط. مفاتيحه هي أسماء الأهداف (كما تُستخدم في نتائج الفحص)، وقيمه عبارة عن مصفوفات للأسباب: <code dir="ltr">scannable_threshold</code> (حد الحجم للبيانات القابلة للفحص)، <code dir="ltr">decompression_limit</code> (تم قطع فك الضغط)، <code dir="ltr">archive_limit</code> (تم قطع محتوى الأرشيف) أو <code dir="ltr">encrypted</code> (كان المحتوى مشفرًا).</li>
- <li>النص المنسق الذي يُعاد للأهداف التي لا توجد بها مشاكل (مثل الإخراج عند استخدام وضع CLI) يقول "No problems found, but the scan was only partial." بدلاً من "No problems found."</li>
+ <li>النص المنسق الذي يُعاد للأهداف التي لا توجد بها مشاكل (مثل الإخراج عند استخدام وضع CLI) يقول «No problems found, but the scan was only partial.» بدلاً من «No problems found.»</li>
 </ul></div>
 
 <div dir="rtl">لا تتأثر تنسيقات الإرجاع الأخرى (الأعداد الصحيحة والقيم المنطقية والنص بدون تنسيق).<br /><br /></div>
@@ -444,7 +444,7 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 #### <div dir="rtl">٣.٦ 2FA<br /><br /></div>
 
-<div dir="rtl">من الممكن جعل الواجهة الأمامية أكثر أمانًا عن طريق تمكين التحقق بخطوتين (2FA). عند تسجيل الدخول إلى حساب مفعَّل عليه 2FA، يُرسَل بريد إلكتروني إلى عنوان البريد الإلكتروني المرتبط بذلك الحساب. تحتوي هذه الرسالة على "رمز 2FA"، ويجب على المستخدم إدخاله إلى جانب اسم المستخدم وكلمة المرور ليتمكن من تسجيل الدخول باستخدام ذلك الحساب. وهذا يعني أن الحصول على كلمة مرور الحساب لن يكون كافيًا لأي مهاجم محتمل لتسجيل الدخول إلى ذلك الحساب، لأنه سيحتاج أيضًا إلى الوصول إلى عنوان البريد الإلكتروني المرتبط بذلك الحساب لتلقي رمز 2FA المرتبط بالجلسة واستخدامه.<br /><br /></div>
+<div dir="rtl">من الممكن جعل الواجهة الأمامية أكثر أمانًا عن طريق تمكين التحقق بخطوتين (2FA). عند تسجيل الدخول إلى حساب مفعَّل عليه 2FA، يُرسَل بريد إلكتروني إلى عنوان البريد الإلكتروني المرتبط بذلك الحساب. تحتوي هذه الرسالة على «رمز 2FA»، ويجب على المستخدم إدخاله إلى جانب اسم المستخدم وكلمة المرور ليتمكن من تسجيل الدخول باستخدام ذلك الحساب. وهذا يعني أن الحصول على كلمة مرور الحساب لن يكون كافيًا لأي مهاجم محتمل لتسجيل الدخول إلى ذلك الحساب، لأنه سيحتاج أيضًا إلى الوصول إلى عنوان البريد الإلكتروني المرتبط بذلك الحساب لتلقي رمز 2FA المرتبط بالجلسة واستخدامه.<br /><br /></div>
 
 <div dir="rtl">بعد تثبيت PHPMailer، ستحتاج إلى تعبئة توجيهات التكوين الخاصة بـ PHPMailer عبر صفحة تكوين phpMussel أو ملف التكوين. تتوفر معلومات إضافية حول توجيهات التكوين هذه في قسم التكوين من هذا المستند. بعد تعبئة توجيهات تكوين PHPMailer، اضبط <code dir="ltr">enable_two_factor</code> على <code dir="ltr">true</code>. بذلك يكون التحقق بخطوتين (2FA) ممكّنًا الآن.<br /><br /></div>
 
@@ -613,36 +613,36 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
         add_reply_to_name [string]
 ```
 
-#### <div dir="rtl">"core" (التصنيف)<br /></div>
+#### <div dir="rtl">«core» (التصنيف)<br /></div>
 <div dir="rtl">التكوين العام (أي توجيهات النواة التي لا تنتمي إلى فئات أخرى).<br /><br /></div>
 
-##### <div dir="rtl">"scan_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«scan_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم الملف الذي تُسجَّل فيه جميع نتائج الفحص. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"scan_log_serialized" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«scan_log_serialized» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم الملف الذي تُسجَّل فيه جميع نتائج الفحص (بصيغة متسلسلة). حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"error_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«error_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف لتسجيل أي أخطاء غير فادحة يتم اكتشافها. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"outbound_request_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«outbound_request_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف لتسجيل نتائج أي طلبات صادرة. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"truncate" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«truncate» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اقتطاع ملفات السجل عند بلوغها حجمًا معينًا؟ القيمة هي الحجم الأقصى بالبايت/كيلوبايت/ميغابايت/غيغابايت/تيرابايت الذي قد ينمو إليه ملف السجل قبل اقتطاعه. القيمة الافتراضية 0KB تعطّل الاقتطاع (يمكن لملفات السجل أن تنمو بلا حدود). ملاحظة: ينطبق على ملفات السجل الفردية! لا يُعتبر حجمها جماعيًا.</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«log_rotation_limit» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>يحدّد تدوير السجل عدد ملفات السجل التي يجب أن توجد في أي وقت. عند إنشاء ملفات سجل جديدة، إذا تجاوز العدد الإجمالي لملفات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الحد المرغوب هنا. القيمة 0 ستعطّل تدوير السجل.</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_action" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«log_rotation_action» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يحدّد تدوير السجل عدد ملفات السجل التي يجب أن توجد في أي وقت. عند إنشاء ملفات سجل جديدة، إذا تجاوز العدد الإجمالي لملفات السجل الحد المحدد، فسيتم تنفيذ الإجراء المحدد. يمكنك تحديد الإجراء المطلوب هنا.</li></ul></div>
 
 ```
@@ -651,8 +651,8 @@ log_rotation_action
 └─Archive ("أرشِف أولًا، ثم احذف أقدم ملفات السجل، حتى لا يُتجاوز الحد.")
 ```
 
-##### <div dir="rtl">"timezone" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>يُستخدم هذا لتحديد المنطقة الزمنية المطلوبة (على سبيل المثال، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam). حدّد "SYSTEM" لتدع PHP يتعامل مع هذا تلقائيًا.</li></ul></div>
+##### <div dir="rtl">«timezone» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>يُستخدم هذا لتحديد المنطقة الزمنية المطلوبة (على سبيل المثال، Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam). حدّد «SYSTEM» لتدع PHP يتعامل مع هذا تلقائيًا.</li></ul></div>
 
 ```
 timezone
@@ -661,10 +661,10 @@ timezone
 └─…آخر
 ```
 
-##### <div dir="rtl">"time_offset" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«time_offset» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>إزاحة المنطقة الزمنية بالدقائق.</li></ul></div>
 
-##### <div dir="rtl">"time_format" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«time_format» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تنسيق التاريخ/الوقت المستخدم من قبل phpMussel. يمكن إضافة خيارات إضافية عند الطلب.</li></ul></div>
 
 ```
@@ -761,7 +761,7 @@ time_format
 <strong><code dir="ltr">{tz}</code></strong> – المنطقة الزمنية (بدون نقطتين) – مثال: <span dir="ltr">+0800</span>.<br />
 <strong><code dir="ltr">{t:z}</code></strong> – المنطقة الزمنية (مع نقطتين) – مثال: <span dir="ltr">+08:00</span>.
 
-##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«ipaddr» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>أين يمكن العثور على عنوان IP للطلبات الواردة؟ مفيد للخدمات مثل Cloudflare. الافتراضي = REMOTE_ADDR. تحذير: لا تغيّر هذا إلا إذا كنت تفهم العواقب.</li></ul></div>
 
 ```
@@ -782,10 +782,10 @@ ipaddr
 <li><a dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded">Forwarded - HTTP \| MDN</a></li>
 </ul></div>
 
-##### <div dir="rtl">"delete_on_sight" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>تفعيل هذا التوجيه يجعل السكربت يحاول فورًا حذف أي ملف محمَّل تم فحصه وطابق أي معيار من معايير الكشف، سواء عبر التوقيعات أو غيرها. الملفات التي تُعد "نظيفة" لن تُمس. في حالة الأرشيفات، سيُحذف الأرشيف كاملًا، بغض النظر عما إذا كان الملف المخالف واحدًا فقط من عدة ملفات داخل الأرشيف. في حالة فحص تحميلات الملفات، لا يلزم عادةً تفعيل هذا التوجيه، لأن PHP عادةً يمحو محتويات ذاكرته المؤقتة تلقائيًا عند انتهاء التنفيذ، فيحذف أي ملفات حُمّلت عبره إلى الخادم ما لم تكن قد نُقلت أو نُسخت أو حُذفت مسبقًا. هذا التوجيه مُضاف هنا كإجراء أمني إضافي لمن قد لا تتصرّف نسخ PHP لديهم كما يُتوقع دائمًا. زائفة/False = بعد الفحص، اترك الملف كما هو [افتراضي]؛ صحيح/True = بعد الفحص، إذا لم يكن نظيفًا، احذفه فورًا.</li></ul></div>
+##### <div dir="rtl">«delete_on_sight» <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>تفعيل هذا التوجيه يجعل السكربت يحاول فورًا حذف أي ملف محمَّل تم فحصه وطابق أي معيار من معايير الكشف، سواء عبر التوقيعات أو غيرها. الملفات التي تُعد «نظيفة» لن تُمس. في حالة الأرشيفات، سيُحذف الأرشيف كاملًا، بغض النظر عما إذا كان الملف المخالف واحدًا فقط من عدة ملفات داخل الأرشيف. في حالة فحص تحميلات الملفات، لا يلزم عادةً تفعيل هذا التوجيه، لأن PHP عادةً يمحو محتويات ذاكرته المؤقتة تلقائيًا عند انتهاء التنفيذ، فيحذف أي ملفات حُمّلت عبره إلى الخادم ما لم تكن قد نُقلت أو نُسخت أو حُذفت مسبقًا. هذا التوجيه مُضاف هنا كإجراء أمني إضافي لمن قد لا تتصرّف نسخ PHP لديهم كما يُتوقع دائمًا. زائفة/False = بعد الفحص، اترك الملف كما هو [افتراضي]؛ صحيح/True = بعد الفحص، إذا لم يكن نظيفًا، احذفه فورًا.</li></ul></div>
 
-##### <div dir="rtl">"lang" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«lang» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>حدّد اللغة الافتراضية لـ phpMussel.</li></ul></div>
 
 ```
@@ -838,22 +838,22 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### <div dir="rtl">"lang_override" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«lang_override» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>التوطين وفقًا لـ HTTP_ACCEPT_LANGUAGE كلما أمكن؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
-##### <div dir="rtl">"scan_cache_expiry" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«scan_cache_expiry» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>إلى متى يجب أن يحتفظ phpMussel بنتائج الفحص في الذاكرة المؤقتة؟ القيمة هي عدد الثواني التي تُحفظ فيها نتائج الفحص مؤقتًا. الافتراضي هو 21600 ثانية (6 ساعات)؛ القيمة 0 ستعطّل التخزين المؤقت لنتائج الفحص.</li></ul></div>
 
-##### <div dir="rtl">"maintenance_mode" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«maintenance_mode» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>تمكين وضع الصيانة؟ صحيح/True = نعم؛ زائفة/False = لا [افتراضي]. يعطّل كل شيء بخلاف الواجهة الأمامية. مفيد أحيانًا عند تحديث نظام إدارة المحتوى (CMS) أو الأطر وما إلى ذلك.</li></ul></div>
 
-##### <div dir="rtl">"statistics" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«statistics» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>تتبّع إحصاءات استخدام phpMussel؟ صحيح/True = نعم؛ زائفة/False = لا [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"hide_version" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«hide_version» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>إخفاء معلومات الإصدار من السجلات ومخرجات الصفحة؟ صحيح/True = نعم؛ زائفة/False = لا [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"disabled_channels" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«disabled_channels» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يمكن استخدام هذا لمنع phpMussel من استخدام قنوات معينة عند إرسال الطلبات.</li></ul></div>
 
 ```
@@ -864,184 +864,184 @@ disabled_channels
 └─VirusTotal_HTTP ("VirusTotal (HTTP)")
 ```
 
-##### <div dir="rtl">"request_proxy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«request_proxy» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا أردت إرسال الطلبات الصادرة عبر وكيل (proxy)، فحدّد ذلك الوكيل هنا. وإلا، فاترك هذا فارغًا.</li></ul></div>
 
-##### <div dir="rtl">"request_proxyauth" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«request_proxyauth» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا كنت ترسل طلبات صادرة عبر وكيل يتطلب اسم مستخدم وكلمة مرور، فحدّد اسم المستخدم وكلمة المرور هنا (على سبيل المثال، <code dir="ltr">user:pass</code>). وإلا، فاترك هذا فارغًا.</li></ul></div>
 
-##### <div dir="rtl">"default_timeout" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«default_timeout» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>المهلة الافتراضية المستخدمة للطلبات الخارجية؟ الافتراضي = 12 ثانية.</li></ul></div>
 
-#### <div dir="rtl">"signatures" (التصنيف)<br /></div>
+#### <div dir="rtl">«signatures» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بالتوقيعات وملفات التوقيع وما إلى ذلك.<br /><br /></div>
 
-##### <div dir="rtl">"active" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«active» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قائمة بملفات التوقيع النشطة، مفصولة بفواصل. ملاحظة: يجب تثبيت ملفات التوقيع قبل أن تتمكن من تنشيطها. لكي تعمل ملفات الاختبار بشكل صحيح، يجب تثبيت ملفات التوقيع وتنشيطها.</li></ul></div>
 
-##### <div dir="rtl">"fail_silently" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«fail_silently» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel الإبلاغ عند فقد ملفات التوقيع أو تلفها؟ إذا كان <code dir="ltr">fail_silently</code> معطّلًا، فسيُبلَغ عن الملفات المفقودة والتالفة عند الفحص، وإذا كان <code dir="ltr">fail_silently</code> مُمكَّنًا، فستُتجاهل الملفات المفقودة والتالفة، ويُبلِغ الفحص عن عدم وجود مشكلات في تلك الملفات. يُفضَّل عمومًا ترك هذا دون تغيير ما لم تكن تواجه أعطالًا أو مشكلات مماثلة. زائفة/False = معطّل؛ صحيح/True = مُمكَّن [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"fail_extensions_silently" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«fail_extensions_silently» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel الإبلاغ عند فقد الامتدادات؟ إذا كان <code dir="ltr">fail_extensions_silently</code> معطّلًا، فسيُبلَغ عن الامتدادات المفقودة عند الفحص، وإذا كان <code dir="ltr">fail_extensions_silently</code> مُمكَّنًا، فستُتجاهل الامتدادات المفقودة، ويُبلِغ الفحص عن عدم وجود مشكلات في تلك الملفات. قد يؤدي تعطيل هذا التوجيه إلى زيادة أمانك، لكنه قد يؤدي أيضًا إلى زيادة الإيجابيات الكاذبة. زائفة/False = معطّل؛ صحيح/True = مُمكَّن [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_adware" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_adware» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel تحليل التوقيعات لاكتشاف البرامج الإعلانية؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_joke_hoax" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_joke_hoax» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel تحليل التوقيعات لاكتشاف البرامج الضارة/الفيروسات المزحة أو الخادعة؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_pua_pup" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_pua_pup» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel تحليل التوقيعات لاكتشاف PUAs/PUPs؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_packer_packed" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_packer_packed» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel تحليل التوقيعات لاكتشاف أدوات التعبئة والبيانات المعبأة؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_shell" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_shell» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel تحليل التوقيعات لاكتشاف سكربتات شل؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_deface" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_deface» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel تحليل التوقيعات لاكتشاف التشويه ومشوّهي المواقع؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"detect_encryption" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«detect_encryption» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel اكتشاف الملفات المشفّرة وحظرها؟ زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"heuristic_threshold" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>بعض توقيعات phpMussel تهدف إلى تحديد مؤشرات مشبوهة وربما ضارة في الملفات، دون أن تحدد تلك الملفات نفسها بأنها ضارة مباشرة. تخبر قيمة "الحد" هذه phpMussel بالحد الأقصى للوزن المسموح قبل وضع علامة على تلك الملفات بأنها ضارة. تعريف الوزن في هذا السياق هو العدد الإجمالي للمؤشرات المشبوهة وربما الضارة المحددة. افتراضيًا، ستُضبط هذه القيمة على 3. عادةً ما تؤدي القيمة الأقل إلى تكرار أعلى للإيجابيات الكاذبة لكن إلى عدد أكبر من الملفات الضارة التي تُوسم، بينما تؤدي القيمة الأعلى عادةً إلى تكرار أقل للإيجابيات الكاذبة لكن إلى عدد أقل من الملفات الضارة التي تُوسم. من الأفضل عمومًا ترك هذه القيمة على افتراضيها ما لم تكن تواجه مشكلات متعلقة بها.</li></ul></div>
+##### <div dir="rtl">«heuristic_threshold» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>بعض توقيعات phpMussel تهدف إلى تحديد مؤشرات مشبوهة وربما ضارة في الملفات، دون أن تحدد تلك الملفات نفسها بأنها ضارة مباشرة. تخبر قيمة «الحد» هذه phpMussel بالحد الأقصى للوزن المسموح قبل وضع علامة على تلك الملفات بأنها ضارة. تعريف الوزن في هذا السياق هو العدد الإجمالي للمؤشرات المشبوهة وربما الضارة المحددة. افتراضيًا، ستُضبط هذه القيمة على 3. عادةً ما تؤدي القيمة الأقل إلى تكرار أعلى للإيجابيات الكاذبة لكن إلى عدد أكبر من الملفات الضارة التي تُوسم، بينما تؤدي القيمة الأعلى عادةً إلى تكرار أقل للإيجابيات الكاذبة لكن إلى عدد أقل من الملفات الضارة التي تُوسم. من الأفضل عمومًا ترك هذه القيمة على افتراضيها ما لم تكن تواجه مشكلات متعلقة بها.</li></ul></div>
 
-#### <div dir="rtl">"files" (التصنيف)<br /></div>
+#### <div dir="rtl">«files» (التصنيف)<br /></div>
 <div dir="rtl">تفاصيل كيفية التعامل مع الملفات أثناء الفحص.<br /><br /></div>
 
-##### <div dir="rtl">"filesize_limit" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«filesize_limit» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>حد حجم الملف بالكيلوبايت. 65536 = 64MB [افتراضي]؛ 0 = بلا حد (دائمًا في القائمة الرمادية). تُقبل أي قيمة رقمية (موجبة). قد يكون هذا مفيدًا عندما يقيّد تكوين PHP مقدار الذاكرة المتاحة للعملية أو عندما يقيّد تكوين PHP حجم الملفات المرفوعة.</li></ul></div>
 
-##### <div dir="rtl">"filesize_response" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«filesize_response» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ما الذي يجب فعله بالملفات التي تتجاوز حد حجم الملف (إن وُجد)؟ زائفة/False = القائمة البيضاء؛ صحيح/True = القائمة السوداء [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"filetype_whitelist" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«filetype_whitelist» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>القائمة البيضاء:</li></ul></div>
 
 __كيف يعمل هذا.__ إذا كان نظامك يسمح فقط بأنواع معينة من الملفات للرفع، أو إذا كان يمنع صراحة أنواعًا معينة من الملفات، فإن تحديد تلك الأنواع في القوائم البيضاء والسوداء والرمادية يمكن أن يزيد سرعة الفحص من خلال السماح للسكربت بتخطي أنواع معينة من الملفات. الصيغة هي CSV (قيم مفصولة بفواصل).
 
 __الترتيب المنطقي للمعالجة.__ إذا كان نوع الملف في القائمة البيضاء، فلا تفحص الملف ولا تحظره، ولا تتحقق منه مقابل القائمة السوداء أو القائمة الرمادية. إذا كان نوع الملف في القائمة السوداء، فلا تفحص الملف لكن احظره على أي حال، ولا تتحقق منه مقابل القائمة الرمادية. إذا كانت القائمة الرمادية فارغة، أو إذا لم تكن فارغة وكان نوع الملف في القائمة الرمادية، فافحص الملف كالمعتاد وحدّد ما إذا كنت ستحظره بناءً على نتائج الفحص. أما إذا لم تكن القائمة الرمادية فارغة وكان نوع الملف ليس في القائمة الرمادية، فتعامل مع الملف كما لو كان في القائمة السوداء، أي لا تفحصه لكن احظره على أي حال.
 
-##### <div dir="rtl">"filetype_blacklist" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«filetype_blacklist» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>القائمة السوداء:</li></ul></div>
 
 __كيف يعمل هذا.__ إذا كان نظامك يسمح فقط بأنواع معينة من الملفات للرفع، أو إذا كان يمنع صراحة أنواعًا معينة من الملفات، فإن تحديد تلك الأنواع في القوائم البيضاء والسوداء والرمادية يمكن أن يزيد سرعة الفحص من خلال السماح للسكربت بتخطي أنواع معينة من الملفات. الصيغة هي CSV (قيم مفصولة بفواصل).
 
 __الترتيب المنطقي للمعالجة.__ إذا كان نوع الملف في القائمة البيضاء، فلا تفحص الملف ولا تحظره، ولا تتحقق منه مقابل القائمة السوداء أو القائمة الرمادية. إذا كان نوع الملف في القائمة السوداء، فلا تفحص الملف لكن احظره على أي حال، ولا تتحقق منه مقابل القائمة الرمادية. إذا كانت القائمة الرمادية فارغة، أو إذا لم تكن فارغة وكان نوع الملف في القائمة الرمادية، فافحص الملف كالمعتاد وحدّد ما إذا كنت ستحظره بناءً على نتائج الفحص. أما إذا لم تكن القائمة الرمادية فارغة وكان نوع الملف ليس في القائمة الرمادية، فتعامل مع الملف كما لو كان في القائمة السوداء، أي لا تفحصه لكن احظره على أي حال.
 
-##### <div dir="rtl">"filetype_greylist" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«filetype_greylist» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>القائمة الرمادية:</li></ul></div>
 
 __كيف يعمل هذا.__ إذا كان نظامك يسمح فقط بأنواع معينة من الملفات للرفع، أو إذا كان يمنع صراحة أنواعًا معينة من الملفات، فإن تحديد تلك الأنواع في القوائم البيضاء والسوداء والرمادية يمكن أن يزيد سرعة الفحص من خلال السماح للسكربت بتخطي أنواع معينة من الملفات. الصيغة هي CSV (قيم مفصولة بفواصل).
 
 __الترتيب المنطقي للمعالجة.__ إذا كان نوع الملف في القائمة البيضاء، فلا تفحص الملف ولا تحظره، ولا تتحقق منه مقابل القائمة السوداء أو القائمة الرمادية. إذا كان نوع الملف في القائمة السوداء، فلا تفحص الملف لكن احظره على أي حال، ولا تتحقق منه مقابل القائمة الرمادية. إذا كانت القائمة الرمادية فارغة، أو إذا لم تكن فارغة وكان نوع الملف في القائمة الرمادية، فافحص الملف كالمعتاد وحدّد ما إذا كنت ستحظره بناءً على نتائج الفحص. أما إذا لم تكن القائمة الرمادية فارغة وكان نوع الملف ليس في القائمة الرمادية، فتعامل مع الملف كما لو كان في القائمة السوداء، أي لا تفحصه لكن احظره على أي حال.
 
-##### <div dir="rtl">"check_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«check_archives» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>محاولة التحقق من محتويات الأرشيفات؟ زائفة/False = لا تتحقق؛ صحيح/True = تحقق [افتراضي]. المدعومة: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، ISO، JAR، LHA/LZH، LZF، LZMA، PHAR، RAR، TAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، Z، ZIP، ZSTD.</li></ul></div>
 
-##### <div dir="rtl">"filesize_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«filesize_archives» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>نقل تطبيق القائمة السوداء/البيضاء لأحجام الملفات إلى محتويات الأرشيفات؟ زائفة/False = لا (فقط ضع كل شيء في القائمة الرمادية)؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"filetype_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«filetype_archives» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>نقل تطبيق القائمة السوداء/البيضاء لأنواع الملفات إلى محتويات الأرشيفات؟ زائفة/False = لا (فقط ضع كل شيء في القائمة الرمادية) [افتراضي]؛ صحيح/True = نعم.</li></ul></div>
 
-##### <div dir="rtl">"max_recursion" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«max_recursion» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعمق التكرار في الأرشيفات. الافتراضي = 3.</li></ul></div>
 
-##### <div dir="rtl">"block_encrypted_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«block_encrypted_archives» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اكتشاف وحظر الأرشيفات المشفّرة والحاويات المشفّرة الأخرى (مثل مستندات PDF ومستندات Microsoft Office المحمية بكلمة مرور)؟ لأن phpMussel غير قادر على فحص محتويات الأرشيفات والحاويات المشفّرة، فقد يستخدم مهاجم التشفير وسيلةً لمحاولة تجاوز phpMussel وماسحات مكافحة الفيروسات وغيرها من وسائل الحماية المماثلة. قد يساعد حظر هذه العناصر في تقليل هذه المخاطر. عندما لا تكون محظورة، يُبلَغ عن الفحص بأنه جزئي فقط. زائفة/False = لا؛ صحيح/True = نعم [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"max_files_in_archives" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«max_files_in_archives» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد الملفات المطلوب فحصها من داخل الأرشيف قبل إيقاف الفحص. الافتراضي = 0 (بلا حد أقصى).</li></ul></div>
 
-##### <div dir="rtl">"max_decompressed_entry_size" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>الحد الأقصى للحجم الذي يمكن أن يصل إليه أي عنصر من المحتوى بعد فك ضغطه أو فك ترميزه، وذلك عند قيام phpMussel بفحص الملفات المضغوطة (مثل GZ وBZ وXZ وZstandard وLZMA وZ وLZF)، الملفات الموجودة داخل الأرشيفات (مثل ZIP وRAR و7Z وCAB وISO وLHA وPHAR وAR)، أو محتويات مستندات PDF، أو ملفات OLE المركبة (مثل مستندات Microsoft Office القديمة). لا تتأثر ملفات الأرشيف من نوع TAR، وذلك لأن محتوياتها غير مضغوطة. المحتوى الذي يتجاوز هذا الحجم يتم قصّه عند هذا الحد. افتراضي = 32MB. تؤدي القيمة صفر أو أقل إلى استعادة الإعداد الافتراضي (وقد تم تعمداً عدم توفير خيار "بلا حد"؛ لأن ذلك سيجعل phpMussel عرضةً لهجمات "قنابل فك الضغط"). تتطلب عملية الفحص ذاكرة أكبر بعدة أضعاف من حجم البيانات المراد فحصها؛ لذا، وعلى غرار توجيه scannable_threshold، ينبغي ألا تتجاوز هذه القيمة خُمس الذاكرة المخصصة لـ PHP تقريبًا (يقوم برنامج phpMussel بخفض هذا الحد تلقائيًا في حال كانت الذاكرة المتاحة لـ PHP محدودة). يجب ألا تتجاوز هذه القيمة الحد الأقصى للحجم الإجمالي.</li></ul></div>
+##### <div dir="rtl">«max_decompressed_entry_size» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>الحد الأقصى للحجم الذي يمكن أن يصل إليه أي عنصر من المحتوى بعد فك ضغطه أو فك ترميزه، وذلك عند قيام phpMussel بفحص الملفات المضغوطة (مثل GZ وBZ وXZ وZstandard وLZMA وZ وLZF)، الملفات الموجودة داخل الأرشيفات (مثل ZIP وRAR و7Z وCAB وISO وLHA وPHAR وAR)، أو محتويات مستندات PDF، أو ملفات OLE المركبة (مثل مستندات Microsoft Office القديمة). لا تتأثر ملفات الأرشيف من نوع TAR، وذلك لأن محتوياتها غير مضغوطة. المحتوى الذي يتجاوز هذا الحجم يتم قصّه عند هذا الحد. افتراضي = 32MB. تؤدي القيمة صفر أو أقل إلى استعادة الإعداد الافتراضي (وقد تم تعمداً عدم توفير خيار «بلا حد»؛ لأن ذلك سيجعل phpMussel عرضةً لهجمات «قنابل فك الضغط»). تتطلب عملية الفحص ذاكرة أكبر بعدة أضعاف من حجم البيانات المراد فحصها؛ لذا، وعلى غرار توجيه scannable_threshold، ينبغي ألا تتجاوز هذه القيمة خُمس الذاكرة المخصصة لـ PHP تقريبًا (يقوم برنامج phpMussel بخفض هذا الحد تلقائيًا في حال كانت الذاكرة المتاحة لـ PHP محدودة). يجب ألا تتجاوز هذه القيمة الحد الأقصى للحجم الإجمالي.</li></ul></div>
 
-##### <div dir="rtl">"max_decompressed_total_size" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«max_decompressed_total_size» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى للحجم الإجمالي الذي قد يصل إليه المحتوى المستخرج من ملف أرشيف (مثل ZIP أو RAR أو 7Z أو CAB أو ISO أو LHA أو PHAR أو AR)، مستند PDF واحد أو ملف مركب من نوع OLE (مثل مستندات Microsoft Office القديمة) بعد فك ضغطه أو فك ترميزه، وذلك عند قيام phpMussel بفحص محتويات ذلك الملف. بمجرد الوصول إلى هذا الحجم، لا يتم استخراج أي محتوى إضافي. افتراضي = 128MB. تؤدي القيمة صفر أو أقل إلى استعادة الإعداد الافتراضي. على غرار حد حجم الإدخال، يتم تقليل هذا الحد تلقائيًا عندما تتوفر لدى PHP ذاكرة محدودة.</li></ul></div>
 
-##### <div dir="rtl">"chameleon_from_php" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«chameleon_from_php» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن رؤوس PHP في الملفات التي ليست ملفات PHP ولا أرشيفات معترفًا بها. زائفة/False = إيقاف؛ صحيح/True = تشغيل.</li></ul></div>
 
-##### <div dir="rtl">"can_contain_php_file_extensions" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«can_contain_php_file_extensions» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قائمة بامتدادات الملفات المسموح لها باحتواء شفرة PHP، مفصولة بفواصل. إذا تم تمكين اكتشاف هجمات حرباء PHP، فستُكتشف الملفات التي تحتوي على شفرة PHP ولها امتدادات ليست في هذه القائمة بوصفها هجمات حرباء PHP.</li></ul></div>
 
-##### <div dir="rtl">"chameleon_from_exe" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«chameleon_from_exe» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن رؤوس قابلة للتنفيذ في الملفات التي ليست ملفات تنفيذية ولا أرشيفات معترفًا بها، وفي الملفات التنفيذية التي رؤوسها غير صحيحة. زائفة/False = إيقاف؛ صحيح/True = تشغيل.</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_archive" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«chameleon_to_archive» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اكتشاف رؤوس غير صحيحة في الأرشيفات والملفات المضغوطة. المدعومة: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، JAR، LHA/LZH، LZ4، LZIP، RAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، ZIP، ZSTD. زائفة/False = إيقاف؛ صحيح/True = تشغيل.</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_doc" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«chameleon_to_doc» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن مستندات Office التي رؤوسها غير صحيحة. المدعومة: DOC، DOCM، DOCX، DOT، DOTM، DOTX، ODF، ODG، ODP، ODS، ODT، OTG، OTP، OTS، OTT، POT، POTM، POTX، PPA، PPAM، PPS، PPSM، PPSX، PPT، PPTM، PPTX، SLDM، SLDX، WIZ، XLA، XLAM، XLM، XLS، XLSB، XLSM، XLSX، XLT، XLTM، XLTX، XLW. زائفة/False = إيقاف؛ صحيح/True = تشغيل.</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_img" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«chameleon_to_img» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن الصور التي رؤوسها غير صحيحة. المدعومة: BMP، DIB، PNG، GIF، JPEG، JPG، XCF، PSD، PDD، WEBP. زائفة/False = إيقاف؛ صحيح/True = تشغيل.</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_pdf" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«chameleon_to_pdf» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>البحث عن ملفات PDF التي رؤوسها غير صحيحة. زائفة/False = إيقاف؛ صحيح/True = تشغيل.</li></ul></div>
 
-##### <div dir="rtl">"archive_file_extensions" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«archive_file_extensions» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>امتدادات ملفات الأرشيف المعترف بها (الصيغة CSV؛ يجب الإضافة أو الإزالة فقط عند حدوث مشكلات؛ الإزالة بلا داعٍ قد تسبب ظهور إيجابيات كاذبة لملفات الأرشيف، أما الإضافة بلا داعٍ فستضع أساسًا ما تضيفه في القائمة البيضاء من الكشف الخاص بالهجمات؛ عدّل بحذر؛ لاحظ أيضًا أن هذا لا يؤثر على الأرشيفات التي يمكن تحليلها على مستوى المحتوى والتي لا يمكن). تحتوي القائمة افتراضيًا على الصيغ الأكثر شيوعًا لدى غالبية الأنظمة وأنظمة إدارة المحتوى، لكنها ليست مقصودة لتكون شاملة.</li></ul></div>
 
-##### <div dir="rtl">"block_control_characters" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«block_control_characters» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>حظر أي ملفات تحتوي على أحرف تحكم (غير أسطر الإفصال)؟ إذا كنت <strong><em>ترفع فقط</em></strong> نصوصًا عادية، فيمكنك تفعيل هذا الخيار لتوفير حماية إضافية لنظامك. لكن، إذا رفعت أي شيء غير النصوص العادية، فقد يؤدي تفعيله إلى إيجابيات كاذبة. زائفة/False = لا تحظر [افتراضي]؛ صحيح/True = احظر.</li></ul></div>
 
-##### <div dir="rtl">"corrupted_exe" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«corrupted_exe» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>الملفات التالفة وأخطاء التحليل. زائفة/False = تجاهل؛ صحيح/True = احظر [افتراضي]. اكتشاف وحظر ملفات PE (Portable Executable) التالفة محتملًا؟ في كثير من الأحيان (وليس دائمًا)، قد يكون تلف جوانب معينة من ملف PE أو تعذّر تحليلها بشكل صحيح مؤشرًا على إصابة فيروسية. تعتمد الأساليب التي تستخدمها معظم برامج مكافحة الفيروسات لاكتشاف الفيروسات في ملفات PE على تحليل تلك الملفات بطرق معينة، قد يكون مبرمج الفيروس على دراية بها، وقد يحاول منعها تحديدًا لإبقاء فيروسه غير مكتشف.</li></ul></div>
 
-##### <div dir="rtl">"decode_threshold" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«decode_threshold» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لطول البيانات الخام الذي تُكتشف ضمنه أوامر فك الترميز (في حال وجود أي مشكلات أداء ملحوظة أثناء الفحص). الافتراضي = 512KB. القيمة صفر أو الفارغة تعطّل الحد (تزيل هذا القيد المرتبط بحجم الملف).</li></ul></div>
 
-##### <div dir="rtl">"scannable_threshold" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>الحد الأقصى لطول البيانات الخام المسموح لـ phpMussel بقراءتها وفحصها (في حال وجود أي مشكلات أداء ملحوظة أثناء الفحص). الافتراضي = 32MB. القيمة صفر أو الفارغة تعطّل الحد. عمومًا، يجب ألا تقل هذه القيمة عن متوسط حجم الملفات المرفوعة التي تريدها وتتوقع استقبالها على خادمك أو موقعك، وألا تتجاوز توجيه filesize_limit، وألا تتجاوز نحو خُمس إجمالي الذاكرة المسموح بها لـ PHP عبر ملف التكوين "php.ini". يوجد هذا التوجيه لمحاولة منع phpMussel من استهلاك ذاكرة كبيرة جدًا (ما كان سيمنعه من فحص الملفات التي تتجاوز حجمًا معينًا بنجاح).</li></ul></div>
+##### <div dir="rtl">«scannable_threshold» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>الحد الأقصى لطول البيانات الخام المسموح لـ phpMussel بقراءتها وفحصها (في حال وجود أي مشكلات أداء ملحوظة أثناء الفحص). الافتراضي = 32MB. القيمة صفر أو الفارغة تعطّل الحد. عمومًا، يجب ألا تقل هذه القيمة عن متوسط حجم الملفات المرفوعة التي تريدها وتتوقع استقبالها على خادمك أو موقعك، وألا تتجاوز توجيه filesize_limit، وألا تتجاوز نحو خُمس إجمالي الذاكرة المسموح بها لـ PHP عبر ملف التكوين «php.ini». يوجد هذا التوجيه لمحاولة منع phpMussel من استهلاك ذاكرة كبيرة جدًا (ما كان سيمنعه من فحص الملفات التي تتجاوز حجمًا معينًا بنجاح).</li></ul></div>
 
-##### <div dir="rtl">"allow_leading_trailing_dots" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«allow_leading_trailing_dots» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>السماح بالنقاط البادئة واللاحقة في أسماء الملفات؟ يمكن استخدام هذا أحيانًا لإخفاء الملفات أو لخداع بعض الأنظمة للسماح بالوصول إلى الأدلة. زائفة/False = لا تسمح [افتراضي]؛ صحيح/True = اسمح.</li></ul></div>
 
-##### <div dir="rtl">"block_macros" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«block_macros» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>محاولة حظر أي ملفات تحتوي على وحدات ماكرو؟ قد تحتوي بعض أنواع المستندات وجداول البيانات على وحدات ماكرو قابلة للتنفيذ، مما يوفر ناقلًا محتملًا خطيرًا للبرامج الضارة. زائفة/False = لا تحظر [افتراضي]؛ صحيح/True = احظر.</li></ul></div>
 
-##### <div dir="rtl">"only_allow_images" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«only_allow_images» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>عند الضبط على true، ستُوسم فورًا أي ملفات ليست صورًا يواجهها الماسح، دون فحصها. قد يساعد هذا في تقليل الوقت اللازم لإكمال الفحص في بعض الحالات. مضبوط على false افتراضيًا.</li></ul></div>
 
-##### <div dir="rtl">"entropy_limit" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">«entropy_limit» <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>حد الإنتروبيا للتوقيعات التي تستخدم بيانات مطبَّعة (الافتراضي 7.7). في هذا السياق، تُعرَّف الإنتروبيا بأنها إنتروبيا شانون لمحتوى الملف المفحوص. عند تجاوز كل من حد الإنتروبيا وحد حجم ملف الإنتروبيا، سيتم تجاهل بعض التوقيعات التي تستخدم بيانات مطبَّعة، لتقليل خطر الإيجابيات الكاذبة.</li></ul></div>
 
-##### <div dir="rtl">"entropy_filesize_limit" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«entropy_filesize_limit» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>حد حجم ملف الإنتروبيا للتوقيعات التي تستخدم بيانات مطبَّعة (الافتراضي 256KB). عند تجاوز كل من حد الإنتروبيا وحد حجم ملف الإنتروبيا، سيتم تجاهل بعض التوقيعات التي تستخدم بيانات مطبَّعة، لتقليل خطر الإيجابيات الكاذبة.</li></ul></div>
 
-#### <div dir="rtl">"quarantine" (التصنيف)<br /></div>
+#### <div dir="rtl">«quarantine» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بوحدة العزل.<br /><br /></div>
 
-##### <div dir="rtl">"quarantine_key" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«quarantine_key» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يستطيع phpMussel عزل تحميلات الملفات المحظورة، إذا أردت ذلك. المستخدمون العاديون من phpMussel الذين يريدون ببساطة حماية مواقعهم أو بيئة الاستضافة الخاصة بهم دون أي اهتمام بتحليل معمّق لتحميلات الملفات الموسومة يجب أن يتركوا هذه الوظيفة معطّلة، لكن أي مستخدم مهتم بتحليل إضافي لتحميلات الملفات الموسومة لأغراض بحث البرامج الضارة أو ما شابه يجب أن يمكّن هذه الوظيفة. عزل تحميلات الملفات الموسومة قد يساعد أحيانًا أيضًا في تصحيح الإيجابيات الكاذبة، إذا كان ذلك يحدث لك كثيرًا. لتعطيل وظيفة العزل، اترك التوجيه <code dir="ltr">quarantine_key</code> فارغًا ببساطة، أو امسح محتويات ذلك التوجيه إذا لم يكن فارغًا بالفعل. لتمكين وظيفة العزل، أدخل قيمة في التوجيه. تُعد <code dir="ltr">quarantine_key</code> ميزة أمنية مهمة في وظيفة العزل، مطلوبة كوسيلة لمنع استغلال وظيفة العزل من قبل مهاجمين محتملين، وكوسيلة لمنع أي تنفيذ محتمل للبيانات المخزنة داخل العزل. يجب التعامل مع <code dir="ltr">quarantine_key</code> بالطريقة نفسها التي تتعامل بها مع كلمات مرورك: كلما كانت أطول كان ذلك أفضل، واحرسها جيدًا. لأفضل تأثير، استخدمه مع <code dir="ltr">delete_on_sight</code>.</li></ul></div>
 
-##### <div dir="rtl">"quarantine_max_filesize" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«quarantine_max_filesize» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لحجم الملف المسموح به للملفات التي تُعزل. لن تُعزل الملفات الأكبر من القيمة المحددة. هذا التوجيه مهم كوسيلة لجعل إغراق وحدة العزل بالبيانات غير المرغوب فيها أكثر صعوبة على أي مهاجمين محتملين، مما قد يسبب استهلاكًا مفرطًا للبيانات على خدمة الاستضافة الخاصة بك. الافتراضي = 2MB.</li></ul></div>
 
-##### <div dir="rtl">"quarantine_max_usage" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«quarantine_max_usage» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لاستخدام الذاكرة المسموح به لوحدة العزل. إذا بلغ إجمالي الذاكرة المستخدمة من قبل وحدة العزل هذه القيمة، فستُحذف أقدم الملفات المعزولة حتى لا يبلغ إجمالي الذاكرة المستخدمة هذه القيمة بعد ذلك. هذا التوجيه مهم كوسيلة لجعل إغراق وحدة العزل بالبيانات غير المرغوب فيها أكثر صعوبة على أي مهاجمين محتملين، مما قد يسبب استهلاكًا مفرطًا للبيانات على خدمة الاستضافة الخاصة بك. الافتراضي = 64MB.</li></ul></div>
 
-##### <div dir="rtl">"quarantine_max_files" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«quarantine_max_files» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد الملفات التي يمكن أن توجد في وحدة العزل. عند إضافة ملفات جديدة إلى وحدة العزل، إذا تجاوز العدد هذا الحد، فستُحذف الملفات القديمة حتى لا يتجاوز ما تبقى هذا العدد. الافتراضي = 100.</li></ul></div>
 
-#### <div dir="rtl">"virustotal" (التصنيف)<br /></div>
+#### <div dir="rtl">«virustotal» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بتكامل VirusTotal.<br /><br /></div>
 
-##### <div dir="rtl">"vt_public_api_key" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>اختياريًا، يمكن لـ phpMussel فحص الملفات باستخدام VirusTotal API لتوفير مستوى معزز جدًا من الحماية ضد الفيروسات وأحصنة طروادة والبرامج الضارة والتهديدات الأخرى. افتراضيًا، فحص الملفات باستخدام VirusTotal API معطّل. لتمكينه، يلزم مفتاح API من VirusTotal. نظرًا للفائدة الكبيرة التي قد يوفرها لك هذا، فهو أمر أوصي بشدة بتمكينه. يُرجى العلم، مع ذلك، أنه لاستخدام VirusTotal API، <strong><em>يجب</em></strong> أن توافق على شروط الخدمة الخاصة به و<strong><em>يجب</em></strong> أن تلتزم بجميع الإرشادات كما تصفها وثائق VirusTotal! لا يُسمح لك باستخدام ميزة التكامل هذه <strong><em>إلا</em></strong> إذا: قرأت ووافقت على شروط الخدمة الخاصة بـ VirusTotal وواجهة API الخاصة به. وقرأت وفهمت، على الأقل، المقدمة في وثائق VirusTotal Public API (كل شيء بعد "VirusTotal Public API v2.0" وقبل "Contents").</li></ul></div>
+##### <div dir="rtl">«vt_public_api_key» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>اختياريًا، يمكن لـ phpMussel فحص الملفات باستخدام VirusTotal API لتوفير مستوى معزز جدًا من الحماية ضد الفيروسات وأحصنة طروادة والبرامج الضارة والتهديدات الأخرى. افتراضيًا، فحص الملفات باستخدام VirusTotal API معطّل. لتمكينه، يلزم مفتاح API من VirusTotal. نظرًا للفائدة الكبيرة التي قد يوفرها لك هذا، فهو أمر أوصي بشدة بتمكينه. يُرجى العلم، مع ذلك، أنه لاستخدام VirusTotal API، <strong><em>يجب</em></strong> أن توافق على شروط الخدمة الخاصة به و<strong><em>يجب</em></strong> أن تلتزم بجميع الإرشادات كما تصفها وثائق VirusTotal! لا يُسمح لك باستخدام ميزة التكامل هذه <strong><em>إلا</em></strong> إذا: قرأت ووافقت على شروط الخدمة الخاصة بـ VirusTotal وواجهة API الخاصة به. وقرأت وفهمت، على الأقل، المقدمة في وثائق VirusTotal Public API (كل شيء بعد «VirusTotal Public API v2.0» وقبل «Contents»).</li></ul></div>
 
 <div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://www.virustotal.com/en/about/terms-of-service/">Terms of Service</a></li>
 <li><a dir="ltr" href="https://developers.virustotal.com/reference">Getting started</a></li>
 </ul></div>
 
-##### <div dir="rtl">"vt_suspicion_level" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>افتراضيًا، سيقتصر phpMussel في الملفات التي يفحصها باستخدام VirusTotal API على الملفات التي يعتبرها "مشبوهة". يمكنك اختياريًا تعديل هذا القيد بتغيير قيمة التوجيه <code dir="ltr">vt_suspicion_level</code>.</li></ul></div>
+##### <div dir="rtl">«vt_suspicion_level» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>افتراضيًا، سيقتصر phpMussel في الملفات التي يفحصها باستخدام VirusTotal API على الملفات التي يعتبرها «مشبوهة». يمكنك اختياريًا تعديل هذا القيد بتغيير قيمة التوجيه <code dir="ltr">vt_suspicion_level</code>.</li></ul></div>
 
 ```
 vt_suspicion_level
@@ -1059,102 +1059,102 @@ vt_suspicion_level
 └─2 (افحص جميع الملفات.)
 ```
 
-##### <div dir="rtl">"vt_weighting" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«vt_weighting» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>هل يُطبّق phpMussel نتائج الفحص باستخدام VirusTotal API بوصفها عمليات كشف أم أوزانًا للكشف؟ يوجد هذا التوجيه لأنه على الرغم من أن فحص ملف باستخدام محركات متعددة (كما يفعل VirusTotal) ينبغي أن يؤدي إلى معدل كشف أعلى (وبالتالي إلى عدد أكبر من الملفات الضارة التي تُكتشف)، فإنه قد يؤدي أيضًا إلى عدد أكبر من الإيجابيات الكاذبة، ولذلك، في بعض الظروف، قد يكون من الأفضل استخدام نتائج الفحص بوصفها درجة ثقة بدلًا من استنتاج قاطع. إذا استُخدمت القيمة 0، فستُطبَّق نتائج الفحص باستخدام VirusTotal API بوصفها عمليات كشف، وبالتالي، إذا وضع أي محرك يستخدمه VirusTotal علامة على الملف المفحوص بأنه ضار، فسيعتبر phpMussel الملف ضارًا. إذا استُخدمت أي قيمة أخرى، فستُطبَّق نتائج الفحص باستخدام VirusTotal API بوصفها أوزانًا للكشف، وبالتالي سيكون عدد المحركات التي يستخدمها VirusTotal التي تضع علامة على الملف المفحوص بأنه ضار بمثابة درجة ثقة (أو وزن كشف) لتحديد ما إذا كان ينبغي أن يعتبر phpMussel الملف المفحوص ضارًا (ستمثّل القيمة المستخدمة الحد الأدنى لدرجة الثقة أو الوزن اللازم لاعتباره ضارًا). تُستخدم القيمة 0 افتراضيًا.</li></ul></div>
 
-##### <div dir="rtl">"vt_quota_rate" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>وفقًا لوثائق VirusTotal API، "يُقتصر على 4 طلبات كحد أقصى من أي نوع خلال أي إطار زمني مدته دقيقة واحدة. إذا كنت تشغّل honeyclient أو honeypot أو أي أتمتة أخرى ستوفر موارد لـ VirusTotal ولا تسترجع التقارير فقط، فأنت تستحق حصة معدل طلبات أعلى". افتراضيًا، سيلتزم phpMussel بهذه القيود بصرامة، ولكن نظرًا لإمكانية زيادة حصص المعدل هذه، يُقدَّم هذان التوجيهان كوسيلة لتوجيه phpMussel بشأن الحد الذي يجب أن يلتزم به. ما لم يُطلب منك ذلك، لا يُوصى بزيادة هذه القيم، لكن إذا واجهت مشكلات تتعلق بالوصول إلى حصة المعدل الخاصة بك، فقد <strong><em>يساعدك</em></strong> خفض هذه القيم أحيانًا في التعامل مع تلك المشكلات. يُحدَّد حد المعدل الخاص بك على أنه <code dir="ltr">vt_quota_rate</code> طلبًا من أي نوع خلال أي إطار زمني مدته <code dir="ltr">vt_quota_time</code> دقيقة.</li></ul></div>
+##### <div dir="rtl">«vt_quota_rate» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>وفقًا لوثائق VirusTotal API، «يُقتصر على 4 طلبات كحد أقصى من أي نوع خلال أي إطار زمني مدته دقيقة واحدة. إذا كنت تشغّل honeyclient أو honeypot أو أي أتمتة أخرى ستوفر موارد لـ VirusTotal ولا تسترجع التقارير فقط، فأنت تستحق حصة معدل طلبات أعلى». افتراضيًا، سيلتزم phpMussel بهذه القيود بصرامة، ولكن نظرًا لإمكانية زيادة حصص المعدل هذه، يُقدَّم هذان التوجيهان كوسيلة لتوجيه phpMussel بشأن الحد الذي يجب أن يلتزم به. ما لم يُطلب منك ذلك، لا يُوصى بزيادة هذه القيم، لكن إذا واجهت مشكلات تتعلق بالوصول إلى حصة المعدل الخاصة بك، فقد <strong><em>يساعدك</em></strong> خفض هذه القيم أحيانًا في التعامل مع تلك المشكلات. يُحدَّد حد المعدل الخاص بك على أنه <code dir="ltr">vt_quota_rate</code> طلبًا من أي نوع خلال أي إطار زمني مدته <code dir="ltr">vt_quota_time</code> دقيقة.</li></ul></div>
 
-##### <div dir="rtl">"vt_quota_time" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«vt_quota_time» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>(انظر الوصف أعلاه).</li></ul></div>
 
-#### <div dir="rtl">"urlscanner" (التصنيف)<br /></div>
+#### <div dir="rtl">«urlscanner» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بماسح عناوين URL.<br /><br /></div>
 
-##### <div dir="rtl">"google_api_key" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«google_api_key» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يتيح عمليات البحث عبر Google Safe Browsing API عند تحديد مفتاح API اللازم.</li></ul></div>
 
 <div dir="rtl">انظر أيضًا:<ul dir="rtl">
 <li><a dir="ltr" href="https://console.developers.google.com/">Google API Console</a></li>
 </ul></div>
 
-##### <div dir="rtl">"maximum_api_lookups" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«maximum_api_lookups» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى المسموح به من عمليات البحث عبر API التي تُجرى في كل تكرار فحص فردي. لأن كل عملية بحث إضافية عبر API ستضيف إلى الوقت الإجمالي اللازم لإكمال كل تكرار فحص، قد ترغب في وضع حد لتسريع عملية الفحص الإجمالية. عند الضبط على 0، لن يُطبَّق أي حد أقصى من هذا النوع. مضبوط على 10 افتراضيًا.</li></ul></div>
 
-##### <div dir="rtl">"maximum_api_lookups_response" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«maximum_api_lookups_response» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ما الذي يجب فعله إذا تجاوزنا الحد الأقصى المسموح به من عمليات البحث عبر API؟ زائفة/False = لا تفعل شيئًا (تابع المعالجة) [افتراضي]؛ صحيح/True = ضع علامة على الملف/احظره.</li></ul></div>
 
-##### <div dir="rtl">"cache_time" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«cache_time» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>إلى متى (بالثواني) يجب تخزين نتائج عمليات البحث عبر API مؤقتًا؟ الافتراضي هو 3600 ثانية (ساعة واحدة).</li></ul></div>
 
-#### <div dir="rtl">"legal" (التصنيف)<br /></div>
+#### <div dir="rtl">«legal» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بالمتطلبات القانونية.<br /><br /></div>
 
-##### <div dir="rtl">"pseudonymise_ip_addresses" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«pseudonymise_ip_addresses» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>إخفاء هوية عناوين IP عند التسجيل؟ صحيح/True = نعم [افتراضي]؛ زائفة/False = لا.</li></ul></div>
 
-##### <div dir="rtl">"privacy_policy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«privacy_policy» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عنوان سياسة الخصوصية ذات الصلة التي ستُعرض في تذييل أي صفحات مُنشأة. حدّد عنوان URL، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
-#### <div dir="rtl">"supplementary_cache_options" (التصنيف)<br /></div>
+#### <div dir="rtl">«supplementary_cache_options» (التصنيف)<br /></div>
 <div dir="rtl">خيارات التخزين المؤقت التكميلية. ملاحظة: قد يؤدي تغيير هذه القيم إلى تسجيل خروجك.<br /><br /></div>
 
-##### <div dir="rtl">"prefix" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>تُضاف القيمة المحددة هنا إلى بداية جميع مفاتيح إدخالات التخزين المؤقت. الافتراضي = "phpMussel_". عندما توجد عدة عمليات تثبيت على الخادم نفسه، يمكن أن يكون هذا مفيدًا لإبقاء ذاكراتها المؤقتة منفصلة عن بعضها.</li></ul></div>
+##### <div dir="rtl">«prefix» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>تُضاف القيمة المحددة هنا إلى بداية جميع مفاتيح إدخالات التخزين المؤقت. الافتراضي = «phpMussel_». عندما توجد عدة عمليات تثبيت على الخادم نفسه، يمكن أن يكون هذا مفيدًا لإبقاء ذاكراتها المؤقتة منفصلة عن بعضها.</li></ul></div>
 
-##### <div dir="rtl">"enable_apcu" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«enable_apcu» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام APCu للتخزين المؤقت. الافتراضي = True (صحيح).</li></ul></div>
 
-##### <div dir="rtl">"enable_memcached" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«enable_memcached» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام Memcached للتخزين المؤقت. الافتراضي = False (زائفة).</li></ul></div>
 
-##### <div dir="rtl">"enable_redis" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«enable_redis» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام Redis للتخزين المؤقت. الافتراضي = False (زائفة).</li></ul></div>
 
-##### <div dir="rtl">"enable_pdo" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«enable_pdo» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد ما إذا كنت تريد محاولة استخدام PDO للتخزين المؤقت. الافتراضي = False (زائفة).</li></ul></div>
 
-##### <div dir="rtl">"memcached_host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«memcached_host» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قيمة مضيف Memcached. الافتراضي = localhost.</li></ul></div>
 
-##### <div dir="rtl">"memcached_port" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة منفذ Memcached. الافتراضي = "11211".</li></ul></div>
+##### <div dir="rtl">«memcached_port» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة منفذ Memcached. الافتراضي = «11211».</li></ul></div>
 
-##### <div dir="rtl">"redis_host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«redis_host» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قيمة مضيف Redis. الافتراضي = localhost.</li></ul></div>
 
-##### <div dir="rtl">"redis_port" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة منفذ Redis. الافتراضي = "6379".</li></ul></div>
+##### <div dir="rtl">«redis_port» <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة منفذ Redis. الافتراضي = «6379».</li></ul></div>
 
-##### <div dir="rtl">"redis_timeout" <code dir="ltr">[float]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة مهلة Redis. الافتراضي = "2.5".</li></ul></div>
+##### <div dir="rtl">«redis_timeout» <code dir="ltr">[float]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة مهلة Redis. الافتراضي = «2.5».</li></ul></div>
 
-##### <div dir="rtl">"redis_database_number" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«redis_database_number» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>رقم قاعدة بيانات Redis. الافتراضي = 0. ملاحظة: لا يمكن استخدام قيم غير 0 مع Redis Cluster.</li></ul></div>
 
-##### <div dir="rtl">"pdo_dsn" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>قيمة PDO DSN. الافتراضي = "mysql:dbname=phpmussel;host=localhost;port=3306".</li></ul></div>
+##### <div dir="rtl">«pdo_dsn» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>قيمة PDO DSN. الافتراضي = «mysql:dbname=phpmussel;host=localhost;port=3306».</li></ul></div>
 
-__FAQ.__ <em><a href="https://github.com/phpMussel/Docs/blob/master/readme.ar.md#user-content-HOW_TO_USE_PDO" hreflang="ar">ما هو "PDO DSN"؟ وكيف أستخدم PDO مع phpMussel؟</a></em>
+__FAQ.__ <em><a href="https://github.com/phpMussel/Docs/blob/master/readme.ar.md#user-content-HOW_TO_USE_PDO" hreflang="ar">ما هو «PDO DSN»؟ وكيف أستخدم PDO مع phpMussel؟</a></em>
 
-##### <div dir="rtl">"pdo_username" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«pdo_username» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم مستخدم PDO.</li></ul></div>
 
-##### <div dir="rtl">"pdo_password" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«pdo_password» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>كلمة مرور PDO.</li></ul></div>
 
-#### <div dir="rtl">"frontend" (التصنيف)<br /></div>
+#### <div dir="rtl">«frontend» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بالواجهة الأمامية.<br /><br /></div>
 
-##### <div dir="rtl">"frontend_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«frontend_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف لتسجيل محاولات تسجيل الدخول إلى الواجهة الأمامية. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"max_login_attempts" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«max_login_attempts» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد محاولات تسجيل الدخول إلى الواجهة الأمامية. الافتراضي = 5.</li></ul></div>
 
-##### <div dir="rtl">"numbers" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«numbers» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>كيف تفضل عرض الأرقام؟ اختر المثال الذي يبدو الأصح بالنسبة لك.</li></ul></div>
 
 ```
@@ -1205,7 +1205,7 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### <div dir="rtl">"default_algo" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«default_algo» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يحدّد الخوارزمية المستخدمة لجميع كلمات المرور والجلسات المستقبلية.</li></ul></div>
 
 ```
@@ -1216,12 +1216,12 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>السمة المستخدمة للواجهة الأمامية.</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("الافتراضي")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1232,7 +1232,7 @@ theme
 └─…آخر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme_mode» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>نمط السمة المستخدم للواجهة الأمامية.</li></ul></div>
 
 ```
@@ -1241,41 +1241,41 @@ theme_mode
 └─inverted ("معكوس")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">«magnification» <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>تكبير الخط. الافتراضي = 1.</li></ul></div>
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«custom_header» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يُدرج بصيغة HTML في بداية جميع صفحات الواجهة الأمامية. قد يكون هذا مفيدًا إذا أردت تضمين شعار موقع أو رأس مخصص أو سكربتات أو ما شابه في كل هذه الصفحات.</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«custom_footer» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>يُدرج بصيغة HTML في أسفل جميع صفحات الواجهة الأمامية. قد يكون هذا مفيدًا إذا أردت تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه في كل هذه الصفحات.</li></ul></div>
 
-#### <div dir="rtl">"web" (التصنيف)<br /></div>
+#### <div dir="rtl">«web» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بمعالج التحميل.<br /><br /></div>
 
-##### <div dir="rtl">"uploads_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«uploads_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>مكان تسجيل جميع التحميلات المحظورة. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"forbid_on_block" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«forbid_on_block» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يرسل phpMussel ترويسات 403 مع رسالة حظر تحميل الملف، أم يبقي 200 OK المعتادة؟ زائفة/False = لا (200)؛ صحيح/True = نعم (403) [افتراضي].</li></ul></div>
 
-##### <div dir="rtl">"unsupported_media_type_header" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«unsupported_media_type_header» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>هل يجب على phpMussel إرسال ترويسة 415 عندما تُحظر التحميلات بسبب أنواع ملفات مدرجة في القائمة السوداء؟ عند الضبط على true، يحل هذا الإعداد محل <code dir="ltr">forbid_on_block</code>. زائفة/False = لا [افتراضي]؛ صحيح/True = نعم.</li></ul></div>
 
-##### <div dir="rtl">"max_uploads" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«max_uploads» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>الحد الأقصى لعدد الملفات المسموح بفحصها أثناء فحص تحميلات الملفات قبل إيقاف عملية الفحص وإعلام المستخدم بأنه حمّل ملفات كثيرة جدًا في وقت واحد! يوفر هذا حماية ضد هجوم نظري يحاول فيه مهاجم إرهاق نظامك أو نظام إدارة المحتوى لديك عن طريق تحميل ملفات كثيرة إلى phpMussel لإبطاء PHP وإيقاف المعالجة. الموصى به: 10. قد ترغب في رفع هذا الرقم أو خفضه اعتمادًا على سرعة جهازك. لاحظ أن هذا الرقم لا يأخذ في الحسبان محتويات الأرشيفات ولا يتضمنها.</li></ul></div>
 
-##### <div dir="rtl">"ignore_upload_errors" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«ignore_upload_errors» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يُفضَّل عمومًا تعطيل هذا التوجيه ما لم يصبح لازمًا للحصول على الوظائف الصحيحة لـ phpMussel على نظامك المحدد. عادةً، عندما يكون معطّلًا، وعندما يكتشف phpMussel عناصر في مصفوفة <code dir="ltr">$_FILES</code>، فإنه سيحاول بدء فحص الملفات التي تمثلها تلك العناصر، وإذا كانت تلك العناصر فارغة، فسيعيد phpMussel رسالة خطأ. هذا هو السلوك الصحيح لـ phpMussel. لكن، في بعض أنظمة إدارة المحتوى (CMS)، يمكن أن تظهر عناصر فارغة في <code dir="ltr">$_FILES</code> نتيجة لسلوك طبيعي لتلك الأنظمة، أو قد تُبلَّغ أخطاء حيث لا توجد أي أخطاء؛ في هذه الحالة، سيتعارض السلوك الطبيعي لـ phpMussel مع السلوك الطبيعي لتلك الأنظمة. إذا حدثت لك حالة كهذه، فإن تمكين هذا الخيار سيجعل phpMussel لا يحاول بدء فحص تلك العناصر الفارغة، ويتجاهلها عند العثور عليها ولا يعيد أي رسائل خطأ ذات صلة، مما يسمح لطلب الصفحة بالاستمرار. زائفة/False = معطّل؛ صحيح/True = مُمكَّن.</li></ul></div>
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>السمة المستخدمة لصفحات رفض التحميل.</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("الافتراضي")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1286,7 +1286,7 @@ theme
 └─…آخر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«theme_mode» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>نمط السمة المستخدم لصفحات رفض التحميل.</li></ul></div>
 
 ```
@@ -1295,39 +1295,39 @@ theme_mode
 └─inverted ("معكوس")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">«magnification» <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>تكبير الخط. الافتراضي = 1.</li></ul></div>
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>يُدرج بصيغة HTML في بداية جميع صفحات "رفض التحميل". قد يكون هذا مفيدًا إذا أردت تضمين شعار موقع أو رأس مخصص أو سكربتات أو ما شابه في كل هذه الصفحات.</li></ul></div>
+##### <div dir="rtl">«custom_header» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>يُدرج بصيغة HTML في بداية جميع صفحات «رفض التحميل». قد يكون هذا مفيدًا إذا أردت تضمين شعار موقع أو رأس مخصص أو سكربتات أو ما شابه في كل هذه الصفحات.</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>يُدرج بصيغة HTML في أسفل جميع صفحات "رفض التحميل". قد يكون هذا مفيدًا إذا أردت تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه في كل هذه الصفحات.</li></ul></div>
+##### <div dir="rtl">«custom_footer» <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>يُدرج بصيغة HTML في أسفل جميع صفحات «رفض التحميل». قد يكون هذا مفيدًا إذا أردت تضمين إشعار قانوني أو رابط اتصال أو معلومات تجارية أو ما شابه في كل هذه الصفحات.</li></ul></div>
 
-#### <div dir="rtl">"phpmailer" (التصنيف)<br /></div>
+#### <div dir="rtl">«phpmailer» (التصنيف)<br /></div>
 <div dir="rtl">التكوين الخاص بـ PHPMailer (يُستخدم للمصادقة الثنائية وإشعارات البريد الإلكتروني).<br /><br /></div>
 
-##### <div dir="rtl">"event_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«event_log» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ملف لتسجيل جميع الأحداث المتعلقة بـ PHPMailer. حدّد اسم ملف، أو اتركه فارغًا للتعطيل.</li></ul></div>
 
 نصيحة مفيدة: يمكنك إرفاق معلومات التاريخ/الوقت بأسماء ملفات السجل باستخدام عناصر تنسيق الوقت النائبة. تُعرض عناصر تنسيق الوقت النائبة المتاحة عند <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a>.
 
-##### <div dir="rtl">"enable_two_factor" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«enable_two_factor» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد هذا التوجيه ما إذا كان سيتم استخدام 2FA لحسابات الواجهة الأمامية أم لا.</li></ul></div>
 
-##### <div dir="rtl">"enable_notifications" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«enable_notifications» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>إذا أردت أن تُبلَّغ عبر البريد الإلكتروني عند حظر تحميل، فحدّد عنوان البريد الإلكتروني للمستلم هنا.</li></ul></div>
 
-##### <div dir="rtl">"skip_auth_process" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«skip_auth_process» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ضبط هذا التوجيه على <code dir="ltr">true</code> يوجّه PHPMailer إلى تخطي عملية المصادقة التي تحدث عادةً عند إرسال البريد الإلكتروني عبر SMTP. يجب تجنّب هذا، لأن تخطي هذه العملية قد يعرّض البريد الإلكتروني الصادر لهجمات MITM، لكنه قد يكون ضروريًا في الحالات التي تمنع فيها هذه العملية PHPMailer من الاتصال بخادم SMTP.</li></ul></div>
 
-##### <div dir="rtl">"host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«host» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>مضيف SMTP المستخدم للبريد الإلكتروني الصادر.</li></ul></div>
 
-##### <div dir="rtl">"port" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">«port» <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>رقم المنفذ المستخدم للبريد الإلكتروني الصادر. الافتراضي = 587.</li></ul></div>
 
-##### <div dir="rtl">"smtp_secure" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«smtp_secure» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>البروتوكول المستخدم عند إرسال البريد الإلكتروني عبر SMTP (TLS أو SSL).</li></ul></div>
 
 ```
@@ -1337,25 +1337,25 @@ smtp_secure
 └─ssl ("SSL")
 ```
 
-##### <div dir="rtl">"smtp_auth" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">«smtp_auth» <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>يحدد هذا التوجيه ما إذا كنت تريد مصادقة جلسات SMTP (لا ينبغي عادةً تغيير هذا).</li></ul></div>
 
-##### <div dir="rtl">"username" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«username» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم المستخدم المستخدم عند إرسال البريد الإلكتروني عبر SMTP.</li></ul></div>
 
-##### <div dir="rtl">"password" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«password» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>كلمة المرور المستخدمة عند إرسال البريد الإلكتروني عبر SMTP.</li></ul></div>
 
-##### <div dir="rtl">"set_from_address" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«set_from_address» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عنوان المرسل (From) المستخدم عند إرسال البريد الإلكتروني عبر SMTP.</li></ul></div>
 
-##### <div dir="rtl">"set_from_name" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«set_from_name» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم المرسل (From) المستخدم عند إرسال البريد الإلكتروني عبر SMTP.</li></ul></div>
 
-##### <div dir="rtl">"add_reply_to_address" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«add_reply_to_address» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عنوان الرد (Reply-To) المستخدم عند إرسال البريد الإلكتروني عبر SMTP.</li></ul></div>
 
-##### <div dir="rtl">"add_reply_to_name" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">«add_reply_to_name» <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اسم الرد (Reply-To) المستخدم عند إرسال البريد الإلكتروني عبر SMTP.</li></ul></div>
 
 ---
@@ -1363,7 +1363,7 @@ smtp_secure
 
 ### <div dir="rtl">٦. <a name="SECTION6"></a>شكل/تنسيق التوقيع</div>
 
-<div dir="rtl">أول 9 بايتات <code dir="ltr">[x0-x8]</code> من ملف توقيع phpMussel هي <code dir="ltr">phpMussel</code>، وتعمل بمثابة "رقم سحري" (magic number) للتعرف عليها بوصفها ملفات توقيع (وهذا يساعد على منع phpMussel من محاولة استخدام ملفات ليست ملفات توقيع عن طريق الخطأ). البايت التالي <code dir="ltr">[x9]</code> يحدد نوع ملف التوقيع، وهو ما يجب أن تعرفه phpMussel لتتمكن من تفسير ملف التوقيع تفسيرًا صحيحًا. يتم التعرف على أنواع ملفات التوقيع التالية:<br /><br /></div>
+<div dir="rtl">أول 9 بايتات <code dir="ltr">[x0-x8]</code> من ملف توقيع phpMussel هي <code dir="ltr">phpMussel</code>، وتعمل بمثابة «رقم سحري» (magic number) للتعرف عليها بوصفها ملفات توقيع (وهذا يساعد على منع phpMussel من محاولة استخدام ملفات ليست ملفات توقيع عن طريق الخطأ). البايت التالي <code dir="ltr">[x9]</code> يحدد نوع ملف التوقيع، وهو ما يجب أن تعرفه phpMussel لتتمكن من تفسير ملف التوقيع تفسيرًا صحيحًا. يتم التعرف على أنواع ملفات التوقيع التالية:<br /><br /></div>
 
 &nbsp; <div dir="rtl" style="display:inline">نوع</div> | <div dir="rtl">بايت</div> | <div dir="rtl">وصف</div>
 ---|---|---
@@ -1390,35 +1390,35 @@ smtp_secure
 
 `NAME:FNRX`
 
-<div dir="rtl">حيث "NAME" هو الاسم المذكور في التوقيع، و"FNRX" هو نمط التعبير النمطي الذي يجب أن تطابقه الأسماء (غير المُرمَّزة).<br /><br /></div>
+<div dir="rtl">حيث «NAME» هو الاسم المذكور في التوقيع، و«FNRX» هو نمط التعبير النمطي الذي يجب أن تطابقه الأسماء (غير المُرمَّزة).<br /><br /></div>
 
 #### *<div dir="rtl">توقيعات تجزئة</div>*
 <div dir="rtl">جميع توقيعات التجزئة تتبع التنسيق:<br /><br /></div>
 
 `HASH:FILESIZE:NAME`
 
-<div dir="rtl">حيث "HASH" هي تجزئة الملف كله (عادةً MD5 أو SHA1 أو SHA256)، و"FILESIZE" هو الحجم الإجمالي لذلك الملف، و"NAME" هو الاسم المذكور في التوقيع.<br /><br /></div>
+<div dir="rtl">حيث «HASH» هي تجزئة الملف كله (عادةً MD5 أو SHA1 أو SHA256)، و«FILESIZE» هو الحجم الإجمالي لذلك الملف، و«NAME» هو الاسم المذكور في التوقيع.<br /><br /></div>
 
 #### *<div dir="rtl">توقيعات PE القطعية</div>*
 <div dir="rtl">جميع توقيعات PE القطعية تتبع التنسيق:<br /><br /></div>
 
 `SIZE:HASH:NAME`
 
-<div dir="rtl">حيث "HASH" هي تجزئة MD5 لجزء من ملف PE، و"SIZE" هو الحجم الكلي لهذا القسم، و"NAME" هو الاسم المذكور في التوقيع.<br /><br /></div>
+<div dir="rtl">حيث «HASH» هي تجزئة MD5 لجزء من ملف PE، و«SIZE» هو الحجم الكلي لهذا القسم، و«NAME» هو الاسم المذكور في التوقيع.<br /><br /></div>
 
 #### *<div dir="rtl">توقيعات PE الموسعة</div>*
 <div dir="rtl">جميع توقيعات PE الموسعة تتبع التنسيق:<br /><br /></div>
 
 `$VAR:HASH:SIZE:NAME`
 
-<div dir="rtl">حيث <code dir="ltr">$VAR</code> هو اسم المتغير في PE المطلوب مطابقته، و"HASH" هي تجزئة MD5 لهذا المتغير، و"SIZE" هو الحجم الكلي لهذا المتغير، و"NAME" هو الاسم المذكور في التوقيع.<br /><br /></div>
+<div dir="rtl">حيث <code dir="ltr">$VAR</code> هو اسم المتغير في PE المطلوب مطابقته، و«HASH» هي تجزئة MD5 لهذا المتغير، و«SIZE» هو الحجم الكلي لهذا المتغير، و«NAME» هو الاسم المذكور في التوقيع.<br /><br /></div>
 
 #### *<div dir="rtl">التوقيعات المركبة الموسعة</div>*
-<div dir="rtl">تختلف التوقيعات المركبة الموسعة عن أنواع التوقيعات الأخرى الممكنة في phpMussel في أنها تطابق ما تعلنه التوقيعات نفسها، ويمكنها المطابقة وفق معايير متعددة. تُفصل معايير المطابقة بالرمز ";"، ويُفصل نوع المطابقة وبيانات المطابقة وكل معيار مطابقة بالرمز ":"، لذلك يميل شكل هذه التوقيعات إلى أن يكون كالتالي:<br /><br /></div>
+<div dir="rtl">تختلف التوقيعات المركبة الموسعة عن أنواع التوقيعات الأخرى الممكنة في phpMussel في أنها تطابق ما تعلنه التوقيعات نفسها، ويمكنها المطابقة وفق معايير متعددة. تُفصل معايير المطابقة بالرمز «;»، ويُفصل نوع المطابقة وبيانات المطابقة وكل معيار مطابقة بالرمز «:»، لذلك يميل شكل هذه التوقيعات إلى أن يكون كالتالي:<br /><br /></div>
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
-<div dir="rtl">تعتمد "أنواع المطابقة" المتاحة على المتغيرات المتاحة للماسح عند نقطة معالجة هذه التوقيعات.<br /><br /></div>
+<div dir="rtl">تعتمد «أنواع المطابقة» المتاحة على المتغيرات المتاحة للماسح عند نقطة معالجة هذه التوقيعات.<br /><br /></div>
 
 #### *<div dir="rtl">كل شيء آخر</div>*
 <div dir="rtl">جميع التوقيعات الأخرى تتبع التنسيق:<br /><br /></div>
@@ -1446,7 +1446,7 @@ smtp_secure
 
 <div dir="rtl"><ul>
  <li>الأقسام موجودة فقط لملفات Portable Executable (PE). عندما لا يحتوي الملف على القسم الذي يشير إليه التوقيع، يتم التحقق من التوقيع مقابل جميع البيانات.</li>
-<li>عندما تتبع قيمة <code dir="ltr">+N</code> شيئًا آخر غير رقم (مثل <code dir="ltr">SL+0,4000</code>، حيث تستخدم الماسحات الأخرى الرقم الثاني على أنه "أقصى إزاحة")، يُستخدم الرقم الأول فقط، ويُتجاهل الباقي (يتم التحقق من التوقيع بدءًا من موضع البداية المذكور فصاعدًا، ودون حد أقصى للإزاحة).</li>
+<li>عندما تتبع قيمة <code dir="ltr">+N</code> شيئًا آخر غير رقم (مثل <code dir="ltr">SL+0,4000</code>، حيث تستخدم الماسحات الأخرى الرقم الثاني على أنه «أقصى إزاحة»)، يُستخدم الرقم الأول فقط، ويُتجاهل الباقي (يتم التحقق من التوقيع بدءًا من موضع البداية المذكور فصاعدًا، ودون حد أقصى للإزاحة).</li>
  <li>تشير قيم الأقسام إلى الملف كما هو على القرص، لذا فهي ذات معنى بشكل رئيسي في ملفات التوقيع التي تعمل مباشرة مع محتوى الملف.</li>
  <li>أي شيء آخر لا يمكن قراءته على أنه رقم يُعامل على أنه صفر.</li>
  <li>بالنسبة للتوقيعات التي تحتوي على تعبيرات نمطية (regex)، يُطبّق <code dir="ltr">A</code> و<code dir="ltr">Z</code> كمرساة لبداية البيانات (<code dir="ltr">\A</code>) ونهاية البيانات (<code dir="ltr">$</code>).</li>
@@ -1455,7 +1455,7 @@ smtp_secure
 #### *<div dir="rtl">التعبيرات النمطية</div>*
 <div dir="rtl">يجب أن تكون PHP قادرة على فهم أي تعبير نمطي ومعالجته بشكل صحيح، ويجب أيضًا أن تفهمه phpMussel وتوقيعاتها وتعالجه بشكل صحيح. مع ذلك، أنصح بتوخي الحذر الشديد عند كتابة توقيعات جديدة للتعبيرات النمطية، لأنه إذا لم تكن متأكدًا تمامًا مما تفعله، فقد يحدث خلل كبير و/أو نتائج غير متوقعة. ألقِ نظرة على الشيفرة المصدرية لـ phpMussel إذا لم تكن متأكدًا تمامًا من السياق الذي تُحلَّل فيه البيانات باستخدام التعبيرات النمطية. تذكر أيضًا أن جميع الأنماط (باستثناء أنماط اسم الملف والبيانات الوصفية للأرشيف وMD5) يجب أن تتبع الترميز السادس عشري (عند تركيب نمط ما، بالتأكيد)!<br /><br /></div>
 
-<div dir="rtl">نظرًا لأن الأنماط مشفرة بنظام سادس عشري، تُكتب التتابعات الطويلة من "أي بايت" كأزواج من أي حرفين، مثل <code dir="ltr">(?:..){11060,}</code> لـ "11060 بايت على الأقل". يقوم PCRE (محرك التعبيرات النمطية الذي يستخدمه PHP) بترجمة كل تكرار لمجموعة على حدة ويحد من الحجم المُترجَم للنمط، لذلك قد يفشل نمط يكرر مجموعة آلاف المرات في الترجمة ("regular expression is too large"). التوقيع الذي لا يمكن ترجمته لا يمكنه أبدًا مطابقة أي شيء، ولن يخبرك PHP بذلك.<br /><br /></div>
+<div dir="rtl">نظرًا لأن الأنماط مشفرة بنظام سادس عشري، تُكتب التتابعات الطويلة من «أي بايت» كأزواج من أي حرفين، مثل <code dir="ltr">(?:..){11060,}</code> لـ «11060 بايت على الأقل». يقوم PCRE (محرك التعبيرات النمطية الذي يستخدمه PHP) بترجمة كل تكرار لمجموعة على حدة ويحد من الحجم المُترجَم للنمط، لذلك قد يفشل نمط يكرر مجموعة آلاف المرات في الترجمة («regular expression is too large»). التوقيع الذي لا يمكن ترجمته لا يمكنه أبدًا مطابقة أي شيء، ولن يخبرك PHP بذلك.<br /><br /></div>
 
 <div dir="rtl">لتجنب ذلك، يعيد phpMussel كتابة هذه التكرارات تلقائيًا عند تحميل توقيعات التعبيرات النمطية لمحتوى الملف والبيانات المُطبَّعة وبيانات HTML المُطبَّعة. التكرارات المكتوبة تمامًا كـ <code dir="ltr">(?:..){N}</code> أو <code dir="ltr">(?:..){N,}</code> أو <code dir="ltr">(?:..){N,M}</code> تُعاد كتابتها إلى صيغ مكافئة تُترجم إلى حجم أصغر بكثير (مثل <code dir="ltr">(?:..){11060,}</code> تصبح <code dir="ltr">.{22120}(?:..)*</code>، و<code dir="ltr">(?:..){400,500}</code> تصبح <code dir="ltr">.{800}(?:..){0,100}</code>)، كلما كان N يساوي 256 أو أكثر. تنطبق بعض القيود:<br /><br /></div>
 
@@ -1499,7 +1499,7 @@ smtp_secure
  <li><a href="#user-content-WANT_TO_CONTRIBUTE">أريد المساهمة في المشروع. هل يمكنني ذلك؟</a></li>
  <li><a href="#user-content-SCAN_DEBUGGING">كيف يمكنني الوصول إلى تفاصيل محددة حول الملفات عند فحصها؟</a></li>
  <li><a href="#user-content-BLACK_WHITE_GREY">القوائم السوداء – القوائم البيضاء – القوائم الرمادية – ما هي، وكيف أستخدمها؟</a></li>
- <li><a href="#user-content-HOW_TO_USE_PDO">ما هو "PDO DSN"؟ كيف يمكنني استخدام PDO مع phpMussel؟</a></li>
+ <li><a href="#user-content-HOW_TO_USE_PDO">ما هو «PDO DSN»؟ كيف يمكنني استخدام PDO مع phpMussel؟</a></li>
  <li><a href="#user-content-AJAX_AJAJ_JSON">وسيلة التحميل لدي غير متزامنة (على سبيل المثال: تستخدم ajax أو ajaj أو json وما إلى ذلك). لا أرى أي رسالة أو تحذير خاص عند حظر التحميل. ما الأمر؟</a></li>
  <li><a href="#user-content-DETECT_EICAR">هل يستطيع phpMussel اكتشاف EICAR؟</a></li>
  <li><a href="#user-content-ARCHIVE_SAFEGUARDS">كيف يحمي phpMussel نفسه عند فحص الأرشيفات والملفات المضغوطة؟</a></li>
@@ -1512,7 +1512,7 @@ smtp_secure
 
 #### <div dir="rtl"><a name="ENCOUNTERED_PROBLEM_WHAT_TO_DO"></a>لقد واجهت مشكلة أثناء استخدام phpMussel ولا أعرف ماذا أفعل بشأنها! الرجاء المساعدة!</div>
 <div dir="rtl"><ul>
- <li>هل تستخدم أحدث إصدار من البرنامج؟ وهل تستخدم أحدث إصدارات ملفات التوقيع لديك؟ إذا كانت الإجابة على أي من هذين السؤالين "لا"، فحاول تحديث كل شيء أولًا، ثم تحقق مما إذا كانت المشكلة ما زالت موجودة. إذا استمرت، فواصل القراءة.</li>
+ <li>هل تستخدم أحدث إصدار من البرنامج؟ وهل تستخدم أحدث إصدارات ملفات التوقيع لديك؟ إذا كانت الإجابة على أي من هذين السؤالين «لا»، فحاول تحديث كل شيء أولًا، ثم تحقق مما إذا كانت المشكلة ما زالت موجودة. إذا استمرت، فواصل القراءة.</li>
  <li>هل راجعت جميع الوثائق؟ إذا لم تفعل، فيرجى فعل ذلك. إذا لم يكن بالإمكان حل المشكلة باستخدام الوثائق، فواصل القراءة.</li>
  <li>هل راجعت <strong><a href="https://github.com/phpMussel/phpMussel/issues">صفحة المشكلات</a></strong> لمعرفة ما إذا كانت المشكلة قد ذُكرت من قبل؟ إذا ذُكرت من قبل، فتحقق مما إذا كانت أي اقتراحات أو أفكار و/أو حلول قد قُدِّمت، واتبعها حسب الحاجة لمحاولة حل المشكلة.</li>
  <li>إذا استمرت المشكلة، فيرجى طلب المساعدة بشأنها عبر إنشاء مشكلة جديدة في صفحة المشكلات.</li>
@@ -1546,7 +1546,7 @@ smtp_secure
 
 #### <div dir="rtl"><a name="WANT_TO_CONTRIBUTE"></a>أريد المساهمة في المشروع. هل يمكنني ذلك؟<br /><br /></div>
 
-<div dir="rtl">نعم. نرحب بالمساهمات في المشروع ترحيبًا كبيرًا. يرجى الاطلاع على "CONTRIBUTING.md" للمزيد من المعلومات.<br /><br /></div>
+<div dir="rtl">نعم. نرحب بالمساهمات في المشروع ترحيبًا كبيرًا. يرجى الاطلاع على «CONTRIBUTING.md» للمزيد من المعلومات.<br /><br /></div>
 
 #### <div dir="rtl"><a name="SCAN_DEBUGGING"></a>كيف يمكنني الوصول إلى تفاصيل محددة حول الملفات عند فحصها؟<br /><br /></div>
 
@@ -1628,11 +1628,11 @@ $Scanner->destroyScanDebugArray($Foo);
 
 <div dir="rtl">يكون توقيع القائمة الرمادية مفيدًا إذا كنت بحاجة إلى حل المشكلات التي يسببها توقيع معين دون تعطيل أو إلغاء تثبيت ملف التوقيع بأكمله.<br /><br /></div>
 
-#### <div dir="rtl"><a name="HOW_TO_USE_PDO"></a>ما هو "PDO DSN"؟ كيف يمكنني استخدام PDO مع phpMussel؟<br /><br /></div>
+#### <div dir="rtl"><a name="HOW_TO_USE_PDO"></a>ما هو «PDO DSN»؟ كيف يمكنني استخدام PDO مع phpMussel؟<br /><br /></div>
 
-<div dir="rtl">"PDO" هو اختصار لـ "<a dir="ltr" href="https://www.php.net/manual/en/intro.pdo.php">PHP Data Objects</a>" (كائنات بيانات PHP). وهو يوفر واجهة تتيح لـ PHP الاتصال ببعض أنظمة قواعد البيانات الشائعة الاستخدام في تطبيقات PHP المختلفة.<br /><br /></div>
+<div dir="rtl">«PDO» هو اختصار لـ «<a dir="ltr" href="https://www.php.net/manual/en/intro.pdo.php">PHP Data Objects</a>» (كائنات بيانات PHP). وهو يوفر واجهة تتيح لـ PHP الاتصال ببعض أنظمة قواعد البيانات الشائعة الاستخدام في تطبيقات PHP المختلفة.<br /><br /></div>
 
-<div dir="rtl">"DSN" هو اختصار لـ "<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_source_name">data source name</a>" (اسم مصدر البيانات). ويصف "PDO DSN" لـ PDO كيفية الاتصال بقاعدة البيانات.<br /><br /></div>
+<div dir="rtl">«DSN» هو اختصار لـ «<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_source_name">data source name</a>» (اسم مصدر البيانات). ويصف «PDO DSN» لـ PDO كيفية الاتصال بقاعدة البيانات.<br /><br /></div>
 
 <div dir="rtl">يوفر phpMussel خيار استخدام PDO لأغراض التخزين المؤقت. ولكي يعمل هذا بشكل صحيح، ستحتاج إلى تكوين phpMussel وفقًا لذلك (مع تمكين PDO)، وإنشاء قاعدة بيانات جديدة لاستخدامها مع phpMussel (إذا لم تكن لديك قاعدة بيانات مخصصة لذلك بالفعل)، وإنشاء جدول جديد في قاعدة بياناتك وفقًا للبنية الموصوفة أدناه.<br /><br /></div>
 
@@ -1640,7 +1640,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 <div dir="rtl">ينطبق هذا، بالطبع، فقط إذا كنت تريد فعلًا أن يستخدم phpMussel نظام PDO. إذا كنت راضيًا عن استخدام التخزين المؤقت في الملفات (وهو الوضع الافتراضي في phpMussel)، أو أي من خيارات التخزين المؤقت الأخرى المتوفرة، فلن تحتاج إلى عناء إعداد قواعد البيانات والجداول.<br /><br /></div>
 
-<div dir="rtl">تستخدم البنية الموصوفة أدناه "phpmussel" اسمًا لقاعدة البيانات، ولكن يمكنك استخدام أي اسم لقاعدة بياناتك، طالما كُرِّر الاسم نفسه في تكوين DSN الخاص بك.<br /><br /></div>
+<div dir="rtl">تستخدم البنية الموصوفة أدناه «phpmussel» اسمًا لقاعدة البيانات، ولكن يمكنك استخدام أي اسم لقاعدة بياناتك، طالما كُرِّر الاسم نفسه في تكوين DSN الخاص بك.<br /><br /></div>
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1770,25 +1770,25 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <div dir="rtl"><a name="AJAX_AJAJ_JSON"></a>وسيلة التحميل لدي غير متزامنة (على سبيل المثال: تستخدم ajax أو ajaj أو json وما إلى ذلك). لا أرى أي رسالة أو تحذير خاص عند حظر التحميل. ما الأمر؟<br /><br /></div>
 
-<div dir="rtl">هذا أمر طبيعي. تُقدَّم صفحة phpMussel القياسية "رفض التحميل" بصيغة HTML، والتي يجب أن تكون كافية للطلبات المتزامنة المعتادة، ولكنها على الأرجح لن تكون كافية إذا كانت وسيلة التحميل لديك تتوقع شيئًا آخر. إذا كانت وسيلة التحميل لديك غير متزامنة، أو تتوقع تقديم حالة التحميل بشكل غير متزامن، فهناك بعض الأمور التي يمكنك تجربتها لتلبي phpMussel احتياجات وسيلة التحميل لديك.<br /><br /></div>
+<div dir="rtl">هذا أمر طبيعي. تُقدَّم صفحة phpMussel القياسية «رفض التحميل» بصيغة HTML، والتي يجب أن تكون كافية للطلبات المتزامنة المعتادة، ولكنها على الأرجح لن تكون كافية إذا كانت وسيلة التحميل لديك تتوقع شيئًا آخر. إذا كانت وسيلة التحميل لديك غير متزامنة، أو تتوقع تقديم حالة التحميل بشكل غير متزامن، فهناك بعض الأمور التي يمكنك تجربتها لتلبي phpMussel احتياجات وسيلة التحميل لديك.<br /><br /></div>
 
 <div dir="rtl"><ul>
  <li>١. إنشاء قالب إخراج مخصص لتقديم شيء آخر غير HTML.</li>
- <li>٢. إنشاء مكوّن إضافي مخصص لتجاوز صفحة "رفض التحميل" القياسية بالكامل، وجعل معالج التحميل يفعل شيئًا آخر عند حظر التحميل (هناك بعض خطافات المكوّنات الإضافية التي يوفرها معالج التحميل والتي قد تكون مفيدة لهذا الغرض).</li>
+ <li>٢. إنشاء مكوّن إضافي مخصص لتجاوز صفحة «رفض التحميل» القياسية بالكامل، وجعل معالج التحميل يفعل شيئًا آخر عند حظر التحميل (هناك بعض خطافات المكوّنات الإضافية التي يوفرها معالج التحميل والتي قد تكون مفيدة لهذا الغرض).</li>
  <li>٣. تعطيل معالج التحميل بالكامل، والاكتفاء باستدعاء واجهة برمجة تطبيقات phpMussel من داخل وسيلة التحميل لديك.</li>
 </ul></div>
 
 #### <div dir="rtl"><a name="DETECT_EICAR"></a>هل يستطيع phpMussel اكتشاف EICAR؟<br /><br /></div>
 
-<div dir="rtl">نعم. يوجد توقيع للكشف عن EICAR في "ملف توقيع التعبيرات النمطية القياسي لـ phpMussel" (<code dir="ltr">phpmussel_regex.db</code>). وطالما كان ملف التوقيع هذا مثبتًا ومفعّلًا، يجب أن يكون phpMussel قادرًا على اكتشاف EICAR. ونظرًا لأن قاعدة بيانات ClamAV تتضمن أيضًا العديد من التوقيعات المخصصة لاكتشاف EICAR، فيمكن لـ ClamAV اكتشاف EICAR بسهولة، ولكن نظرًا لأن phpMussel لا يستخدم سوى مجموعة فرعية صغيرة من إجمالي التوقيعات التي يوفرها ClamAV، فقد لا تكون كافية بحد ذاتها لتمكين phpMussel من اكتشاف EICAR. وقد تعتمد القدرة على اكتشافه أيضًا على التكوين الدقيق الخاص بك.<br /><br /></div>
+<div dir="rtl">نعم. يوجد توقيع للكشف عن EICAR في «ملف توقيع التعبيرات النمطية القياسي لـ phpMussel» (<code dir="ltr">phpmussel_regex.db</code>). وطالما كان ملف التوقيع هذا مثبتًا ومفعّلًا، يجب أن يكون phpMussel قادرًا على اكتشاف EICAR. ونظرًا لأن قاعدة بيانات ClamAV تتضمن أيضًا العديد من التوقيعات المخصصة لاكتشاف EICAR، فيمكن لـ ClamAV اكتشاف EICAR بسهولة، ولكن نظرًا لأن phpMussel لا يستخدم سوى مجموعة فرعية صغيرة من إجمالي التوقيعات التي يوفرها ClamAV، فقد لا تكون كافية بحد ذاتها لتمكين phpMussel من اكتشاف EICAR. وقد تعتمد القدرة على اكتشافه أيضًا على التكوين الدقيق الخاص بك.<br /><br /></div>
 
 #### <div dir="rtl"><a name="ARCHIVE_SAFEGUARDS"></a>كيف يحمي phpMussel نفسه عند فحص الأرشيفات والملفات المضغوطة؟<br /><br /></div>
 
 <div dir="rtl">يمكن استخدام الأرشيفات والملفات المضغوطة لإخفاء محتوى خبيث، ويمكن أيضًا استخدامها لمهاجمة الماسح نفسه (على سبيل المثال، بواسطة ملف صغير جدًا يتضخم إلى كمية هائلة من البيانات، أو بواسطة أرشيفات متداخلة داخل أرشيفات إلى عمق سخيف، أو بواسطة أرشيف يحتوي على نسخة من نفسه). يطبّق phpMussel عدة ضمانات ضد ذلك:<br /><br /></div>
 
 <div dir="rtl"><ul>
- <li><strong>عمق التكرار:</strong> لا يتم فحص الأرشيفات الموجودة داخل الأرشيفات إلا حتى العمق المحدد بواسطة <code dir="ltr">max_recursion</code> (الافتراضي هو 3). أي شيء متداخل بعمق أكبر يُكتشف على أنه "Recursion depth limit exceeded".</li>
- <li><strong>Quines:</strong> في سياق الأرشيفات، "quine" هو أرشيف أو ملف مضغوط يحتوي على نسخة مطابقة من نفسه (أو من أي أرشيف يحتوي عليه)، مما يجعل الماسح الذي يفكّ الأرشيفات بشكل متكرر يعمل حتى نفاد الموارد. تُكتشف هذه على أنها "Quine"، ولا يتم فكّها أكثر.</li>
+ <li><strong>عمق التكرار:</strong> لا يتم فحص الأرشيفات الموجودة داخل الأرشيفات إلا حتى العمق المحدد بواسطة <code dir="ltr">max_recursion</code> (الافتراضي هو 3). أي شيء متداخل بعمق أكبر يُكتشف على أنه «Recursion depth limit exceeded».</li>
+ <li><strong>Quines:</strong> في سياق الأرشيفات، «quine» هو أرشيف أو ملف مضغوط يحتوي على نسخة مطابقة من نفسه (أو من أي أرشيف يحتوي عليه)، مما يجعل الماسح الذي يفكّ الأرشيفات بشكل متكرر يعمل حتى نفاد الموارد. تُكتشف هذه على أنها «Quine»، ولا يتم فكّها أكثر.</li>
  <li><strong>حدود الحجم:</strong> تحدّد التوجيهات <code dir="ltr">max_decompressed_entry_size</code> و <code dir="ltr">max_decompressed_total_size</code> مدى كبر المحتوى المفكوك. يتم قطع المحتوى الذي يتجاوز الحدود (وما هو داخل الحدود فلا يزال يُفحص)، وتُعلَّم عملية الفحص على أنها جزئية (انظر <a href="#user-content-SECTION3">واجهة برمجة تطبيقات الماسح</a>). تُخفَّض الحدود تلقائيًا عندما يكون لدى PHP ذاكرة قليلة متاحة.</li>
  <li><strong>عدد الملفات:</strong> يحدّد التوجيه <code dir="ltr">max_files_in_archives</code> عدد الملفات التي سيتم فحصها من داخل أرشيف واحد (الافتراضي هو بلا حد).</li>
  <li><strong>الطبقات والوقت:</strong> يتم فكّ البيانات المضغوطة داخل بيانات مضغوطة (مثل ملف GZ يحتوي على ملف BZ يحتوي على...) حتى 16 طبقة كحد أقصى، ويخضع فكّ الملفات المضغوطة لميزانية زمنية (ثلث <code dir="ltr">max_execution_time</code> الخاص بـ PHP عندما يحدّ PHP وقت التنفيذ، وإلا 30 ثانية).</li>
@@ -1830,7 +1830,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 <div dir="rtl">يهدف هذا القسم من الوثائق إلى وصف الاعتبارات القانونية المحتملة المتعلقة باستخدام الحزمة وتطبيقها، وتقديم بعض المعلومات الأساسية ذات الصلة. قد يكون هذا مهمًا لبعض المستخدمين وسيلةً لضمان الامتثال لأي متطلبات قانونية قد تكون سارية في البلدان التي يعملون فيها، وقد يحتاج بعض المستخدمين إلى تعديل سياسات مواقعهم الإلكترونية وفقًا لهذه المعلومات.<br /><br /></div>
 
-<div dir="rtl">أولًا، يرجى العلم أنني (مؤلف الحزمة) لست محاميًا ولا أي نوع من المهنيين القانونيين المؤهلين، ولذلك لست مؤهلًا قانونيًا لتقديم المشورة القانونية. كذلك، قد تختلف المتطلبات القانونية الفعلية في بعض الحالات بين البلدان والاختصاصات المختلفة، وقد تتعارض هذه المتطلبات المتفاوتة أحيانًا (على سبيل المثال، في حالة البلدان التي تفضّل "<a href="https://ar.wikipedia.org/wiki/%D8%AD%D9%82_%D9%81%D9%8A_%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9">حقوق الخصوصية</a>" و"<a href="https://ar.wikipedia.org/wiki/%D8%AD%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D8%A1_%D8%A3%D9%86_%D9%8A%D9%86%D8%B3%D9%89">الحق في أن تنسى</a>"، مقابل البلدان التي تفضّل "الاحتفاظ بالبيانات"). ضع في اعتبارك أيضًا أن الوصول إلى الحزمة لا يقتصر على بلدان أو ولايات قضائية محددة، وبالتالي فمن المرجح أن يكون مستخدمو الحزمة متنوعين جغرافيًا. وبالنظر إلى هذه النقاط، فأنا لست في وضع يسمح لي بتحديد ما يعنيه أن يكون المستخدم "ملتزمًا قانونًا" في جميع الجوانب ولجميع المستخدمين. ومع ذلك، آمل أن تساعدك هذه المعلومات على أن تقرر بنفسك ما يجب عليك فعله للبقاء ملتزمًا قانونًا في سياق الحزمة. إذا كانت لديك أي شكوك أو مخاوف بخصوص هذه المعلومات، أو إذا كنت بحاجة إلى مساعدة ومشورة إضافية من منظور قانوني، فإنني أوصيك باستشارة متخصص قانوني مؤهل.<br /><br /></div>
+<div dir="rtl">أولًا، يرجى العلم أنني (مؤلف الحزمة) لست محاميًا ولا أي نوع من المهنيين القانونيين المؤهلين، ولذلك لست مؤهلًا قانونيًا لتقديم المشورة القانونية. كذلك، قد تختلف المتطلبات القانونية الفعلية في بعض الحالات بين البلدان والاختصاصات المختلفة، وقد تتعارض هذه المتطلبات المتفاوتة أحيانًا (على سبيل المثال، في حالة البلدان التي تفضّل «<a href="https://ar.wikipedia.org/wiki/%D8%AD%D9%82_%D9%81%D9%8A_%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9">حقوق الخصوصية</a>» و«<a href="https://ar.wikipedia.org/wiki/%D8%AD%D9%82_%D8%A7%D9%84%D9%85%D8%B1%D8%A1_%D8%A3%D9%86_%D9%8A%D9%86%D8%B3%D9%89">الحق في أن تنسى</a>»، مقابل البلدان التي تفضّل «الاحتفاظ بالبيانات»). ضع في اعتبارك أيضًا أن الوصول إلى الحزمة لا يقتصر على بلدان أو ولايات قضائية محددة، وبالتالي فمن المرجح أن يكون مستخدمو الحزمة متنوعين جغرافيًا. وبالنظر إلى هذه النقاط، فأنا لست في وضع يسمح لي بتحديد ما يعنيه أن يكون المستخدم «ملتزمًا قانونًا» في جميع الجوانب ولجميع المستخدمين. ومع ذلك، آمل أن تساعدك هذه المعلومات على أن تقرر بنفسك ما يجب عليك فعله للبقاء ملتزمًا قانونًا في سياق الحزمة. إذا كانت لديك أي شكوك أو مخاوف بخصوص هذه المعلومات، أو إذا كنت بحاجة إلى مساعدة ومشورة إضافية من منظور قانوني، فإنني أوصيك باستشارة متخصص قانوني مؤهل.<br /><br /></div>
 
 #### <div dir="rtl">٩.١ المسؤولية<br /><br /></div>
 
@@ -1838,7 +1838,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <div dir="rtl">٩.٢ الأطراف الثالثة<br /><br /></div>
 
-<div dir="rtl">اعتمادًا على التكوين الدقيق والتطبيق، قد تتواصل الحزمة وتتبادل المعلومات مع أطراف ثالثة في بعض الحالات. وقد يُعرَّف ذلك في بعض السياقات، لدى بعض الاختصاصات القضائية، على أنه "<a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9">معلومات تعريف شخصية</a>".<br /><br /></div>
+<div dir="rtl">اعتمادًا على التكوين الدقيق والتطبيق، قد تتواصل الحزمة وتتبادل المعلومات مع أطراف ثالثة في بعض الحالات. وقد يُعرَّف ذلك في بعض السياقات، لدى بعض الاختصاصات القضائية، على أنه «<a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9">معلومات تعريف شخصية</a>».<br /><br /></div>
 
 <div dir="rtl">إن كيفية استخدام هذه الجهات الخارجية لهذه المعلومات تخضع للسياسات المختلفة التي تضعها هذه الأطراف الثالثة، وهي خارج نطاق هذه الوثائق. ومع ذلك، يمكن في جميع هذه الحالات تعطيل مشاركة المعلومات مع هذه الأطراف الثالثة. وفي جميع هذه الحالات، إذا اخترت تمكينها، فأنت مسؤول عن البحث في أي مخاوف قد تكون لديك بشأن الخصوصية والأمان واستخدام معلومات التعريف الشخصية من قِبل هذه الأطراف الثالثة. إذا كان لديك أي شكوك، أو إذا كنت غير راضٍ عن سلوك هذه الأطراف الثالثة فيما يتعلق بمعلومات التعريف الشخصية، فقد يكون من الأفضل تعطيل كل مشاركة للمعلومات معها.<br /><br /></div>
 
@@ -1919,7 +1919,7 @@ Sun, 19 Jul 2020 13:33:31 +0800 انتهى.
 اكتُشف <code dir="ltr">phpMussel-Testfile.ASCII.Standard
 == إعادة بناء التوقيعات التجزئة ==
 <code dir="ltr">dcacac499064454218823fbabff7e09b5b011c0c877ee6f215f35bffb195b6e9:654:ascii_standard_testfile.txt</code>
-تم عزله باسم "<code dir="ltr">1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu</code>".
+تم عزله باسم «<code dir="ltr">1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu</code>».
 </pre>
 
 <div dir="rtl">عادةً ما تتضمن إدخالات السجل هذه المعلومات التالية:<br /></div>
@@ -1977,7 +1977,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - تم تسجيل الدخو
 
 ##### <div dir="rtl">٩.٣.٥ إخفاء هوية عناوين IP (PSEUDONYMISATION)<br /><br /></div>
 
-<div dir="rtl">أولًا، إذا لم تكن على دراية بهذا المصطلح، فإن "pseudonymisation" (إخفاء الهوية) يشير إلى معالجة البيانات الشخصية على نحو لم يعد معه ممكنًا إرجاعها إلى أي صاحب بيانات محدد دون معلومات تكميلية، بشرط أن تُحفظ هذه المعلومات التكميلية بشكل منفصل وتخضع لتدابير تقنية وتنظيمية تضمن عدم إمكانية إرجاع البيانات الشخصية إلى أي شخص طبيعي.<br /><br /></div>
+<div dir="rtl">أولًا، إذا لم تكن على دراية بهذا المصطلح، فإن «pseudonymisation» (إخفاء الهوية) يشير إلى معالجة البيانات الشخصية على نحو لم يعد معه ممكنًا إرجاعها إلى أي صاحب بيانات محدد دون معلومات تكميلية، بشرط أن تُحفظ هذه المعلومات التكميلية بشكل منفصل وتخضع لتدابير تقنية وتنظيمية تضمن عدم إمكانية إرجاع البيانات الشخصية إلى أي شخص طبيعي.<br /><br /></div>
 
 <div dir="rtl">يمكن أن تساعد الموارد التالية في شرح ذلك بمزيد من التفاصيل:</div>
 <div dir="rtl"><ul>
@@ -1985,9 +1985,9 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - تم تسجيل الدخو
  <li><a dir="ltr" href="https://en.wikipedia.org/wiki/Pseudonymization">[Wikipedia] Pseudonymization</a></li>
 </ul></div>
 
-<div dir="rtl">في بعض الحالات، قد يُطلب منك قانونًا إجراء "إخفاء الهوية" (anonymisation) أو "إخفاء الهوية الجزئي" (pseudonymisation) على أي معلومات تعريف شخصية (PII) جُمعت أو عولجت أو خُزّنت. وعلى الرغم من أن هذا المفهوم موجود منذ فترة طويلة، فإن GDPR/DSGVO يذكر "pseudonymisation" بشكل ملحوظ ويشجعه تحديدًا.<br /><br /></div>
+<div dir="rtl">في بعض الحالات، قد يُطلب منك قانونًا إجراء «إخفاء الهوية» (anonymisation) أو «إخفاء الهوية الجزئي» (pseudonymisation) على أي معلومات تعريف شخصية (PII) جُمعت أو عولجت أو خُزّنت. وعلى الرغم من أن هذا المفهوم موجود منذ فترة طويلة، فإن GDPR/DSGVO يذكر «pseudonymisation» بشكل ملحوظ ويشجعه تحديدًا.<br /><br /></div>
 
-<div dir="rtl">يمكن لـ phpMussel، إذا أردت، إخفاء هوية عناوين IP عند تسجيلها. فعند التسجيل، تُمثَّل الثمانية الأخيرة من عناوين IPv4 وكل ما يأتي بعد الجزء الثاني من عناوين IPv6 بالرمز "x" (أي تقريب عناوين IPv4 إلى العنوان الأولي للشبكة الفرعية /24 التي تنتمي إليها، وعناوين IPv6 إلى العنوان الأولي للشبكة الفرعية /32 التي تنتمي إليها).<br /><br /></div>
+<div dir="rtl">يمكن لـ phpMussel، إذا أردت، إخفاء هوية عناوين IP عند تسجيلها. فعند التسجيل، تُمثَّل الثمانية الأخيرة من عناوين IPv4 وكل ما يأتي بعد الجزء الثاني من عناوين IPv6 بالرمز «x» (أي تقريب عناوين IPv4 إلى العنوان الأولي للشبكة الفرعية /24 التي تنتمي إليها، وعناوين IPv6 إلى العنوان الأولي للشبكة الفرعية /32 التي تنتمي إليها).<br /><br /></div>
 
 <div dir="rtl">خيارات التكوين ذات الصلة:<br /></div>
 <div dir="rtl"><ul>
@@ -2017,7 +2017,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - تم تسجيل الدخو
 
 #### <div dir="rtl">٩.٦ سياسة الخصوصية<br /><br /></div>
 
-<div dir="rtl">قد يُطلب منك قانونًا في بعض الحالات عرض رابط لسياسة الخصوصية بوضوح في جميع صفحات موقعك وأقسامه. وقد يكون ذلك مهمًا لضمان إلمام المستخدمين إلمامًا جيدًا بممارسات الخصوصية الفعلية لديك، وأنواع معلومات التعريف الشخصية التي تجمعها، وكيف تنوي استخدامها. وليتمكن phpMussel من تضمين رابط كهذا في صفحة "رفض التحميل" الخاصة به، يتوفر توجيه تكوين لتحديد عنوان URL لسياسة الخصوصية الخاصة بك.<br /><br /></div>
+<div dir="rtl">قد يُطلب منك قانونًا في بعض الحالات عرض رابط لسياسة الخصوصية بوضوح في جميع صفحات موقعك وأقسامه. وقد يكون ذلك مهمًا لضمان إلمام المستخدمين إلمامًا جيدًا بممارسات الخصوصية الفعلية لديك، وأنواع معلومات التعريف الشخصية التي تجمعها، وكيف تنوي استخدامها. وليتمكن phpMussel من تضمين رابط كهذا في صفحة «رفض التحميل» الخاصة به، يتوفر توجيه تكوين لتحديد عنوان URL لسياسة الخصوصية الخاصة بك.<br /><br /></div>
 
 <div dir="rtl">خيارات التكوين ذات الصلة:<br /></div>
 <div dir="rtl"><ul>
@@ -2028,7 +2028,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - تم تسجيل الدخو
 
 <div dir="rtl">اللائحة العامة لحماية البيانات (GDPR) هي لائحة تابعة للاتحاد الأوروبي بدأت تُطبَّق في 25 مايو 2018. والهدف الأساسي من اللائحة هو منح مواطني الاتحاد الأوروبي والمقيمين فيه السيطرة على بياناتهم الشخصية، وتوحيد الأنظمة داخل الاتحاد الأوروبي فيما يتعلق بالخصوصية والبيانات الشخصية.<br /><br /></div>
 
-<div dir="rtl">تتضمن اللائحة أحكامًا محددة تتعلق بمعالجة "<a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9">معلومات التعريف الشخصية</a>" (PII) لأي "أصحاب بيانات" (أي شخص طبيعي محدد أو قابل للتحديد) من داخل الاتحاد الأوروبي أو فيه. وللامتثال للائحة، يجب على "المؤسسات" (كما تعرّفها اللائحة) وأي أنظمة وعمليات ذات صلة تنفيذ مبدأ "الخصوصية حسب التصميم" بشكل افتراضي، واستخدام أعلى إعدادات الخصوصية الممكنة، وتطبيق الضمانات اللازمة لأي معلومات مخزَّنة أو معالَجة (بما في ذلك، على سبيل المثال لا الحصر، تنفيذ إخفاء الهوية الجزئي أو الكامل للبيانات)، وأن تعلن بوضوح ودون لبس أنواع البيانات التي تجمعها، وكيفية معالجتها، ولأي أسباب، ومدة الاحتفاظ بها، وما إذا كانت تشارك هذه البيانات مع أي أطراف ثالثة، وأنواع البيانات المشتركة مع الأطراف الثالثة، وكيف، ولماذا، وما إلى ذلك.<br /><br /></div>
+<div dir="rtl">تتضمن اللائحة أحكامًا محددة تتعلق بمعالجة «<a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9">معلومات التعريف الشخصية</a>» (PII) لأي «أصحاب بيانات» (أي شخص طبيعي محدد أو قابل للتحديد) من داخل الاتحاد الأوروبي أو فيه. وللامتثال للائحة، يجب على «المؤسسات» (كما تعرّفها اللائحة) وأي أنظمة وعمليات ذات صلة تنفيذ مبدأ «الخصوصية حسب التصميم» بشكل افتراضي، واستخدام أعلى إعدادات الخصوصية الممكنة، وتطبيق الضمانات اللازمة لأي معلومات مخزَّنة أو معالَجة (بما في ذلك، على سبيل المثال لا الحصر، تنفيذ إخفاء الهوية الجزئي أو الكامل للبيانات)، وأن تعلن بوضوح ودون لبس أنواع البيانات التي تجمعها، وكيفية معالجتها، ولأي أسباب، ومدة الاحتفاظ بها، وما إذا كانت تشارك هذه البيانات مع أي أطراف ثالثة، وأنواع البيانات المشتركة مع الأطراف الثالثة، وكيف، ولماذا، وما إلى ذلك.<br /><br /></div>
 
 <div dir="rtl">لا يجوز معالجة البيانات ما لم يوجد أساس قانوني للقيام بذلك، كما هو محدد في اللائحة. وبشكل عام، يعني هذا أنه لكي تُعالَج بيانات صاحب البيانات على أساس قانوني، يجب أن يتم ذلك وفقًا لالتزامات قانونية، أو ألا يتم إلا بعد الحصول على موافقة صريحة ومستنيرة وغير ملتبسة من صاحب البيانات.<br /><br /></div>
 

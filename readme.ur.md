@@ -81,17 +81,17 @@ https://github.com/phpMussel/Examples
 <div dir="rtl">phpMussel کو مخصوص خطرات کی نشاندہی کرنے کے لیے دستخط درکار ہیں۔ دستخط انسٹال کرنے کے 2 بنیادی طریقے ہیں:<br /><br /></div>
 
 <div dir="rtl"><ul>
- <li>۱. "SigTool" کا استعمال کرتے ہوئے دستخط پیدا کریں اور دستی طور پر انسٹال کریں.</li>
- <li>۲. <code dir="ltr">"phpMussel/Signatures"</code> یا <code dir="ltr">"phpMussel/Examples"</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں.</li>
+ <li>۱. ”SigTool“ کا استعمال کرتے ہوئے دستخط پیدا کریں اور دستی طور پر انسٹال کریں.</li>
+ <li>۲. <code dir="ltr">”phpMussel/Signatures“</code> یا <code dir="ltr">”phpMussel/Examples“</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں.</li>
 </ul></div>
 
-##### <div dir="rtl">۲.۱.۰ "SigTool" کا استعمال کرتے ہوئے دستخط پیدا کریں اور دستی طور پر انسٹال کریں</div>
+##### <div dir="rtl">۲.۱.۰ ”SigTool“ کا استعمال کرتے ہوئے دستخط پیدا کریں اور دستی طور پر انسٹال کریں</div>
 
 <div dir="rtl">دیکھیں: <a href="https://github.com/phpMussel/SigTool#documentation">SigTool دستاویزات</a>.<br /><br /></div>
 
 <div dir="rtl">یہ بھی نوٹ کریں: SigTool صرف ClamAV کے دستخطوں پر کارروائی کرتا ہے۔ دوسرے ذرائع سے دستخط حاصل کرنے کے لیے (مثلاً وہ جو خاص طور پر phpMussel کے لیے لکھے گئے ہیں، یا وہ جو phpMussel کی جانچ کی فائلوں کی نشاندہی کے لیے درکار ہیں)، اس طریقے کو یہاں بیان کردہ دیگر طریقوں میں سے کسی ایک کے ذریعے مکمل کرنا ہوگا۔<br /><br /></div>
 
-##### <div dir="rtl">۲.۱.۱ <code dir="ltr">"phpMussel/Signatures"</code> یا <code dir="ltr">"phpMussel/Examples"</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں</div>
+##### <div dir="rtl">۲.۱.۱ <code dir="ltr">”phpMussel/Signatures“</code> یا <code dir="ltr">”phpMussel/Examples“</code> سے دستخط ڈاؤن لوڈ کریں اور دستی طور پر انسٹال کریں</div>
 
 <div dir="rtl">سب سے پہلے، <a dir="ltr" href="https://github.com/phpMussel/Signatures">phpMussel/Signatures</a> پر جائیں۔ یہ ذخیرہ مختلف GZ کمپریسڈ دستخط فائلوں پر مشتمل ہے۔ مطلوبہ فائلیں ڈاؤن لوڈ کریں، انہیں کھولیں، اور انہیں اپنی تنصیب کی دستخط ڈائریکٹری میں کاپی کریں۔<br /><br /></div>
 
@@ -110,7 +110,7 @@ https://github.com/phpMussel/Examples
 
 <div dir="rtl">اگر آپ phpMussel کا فرنٹ اینڈ استعمال کرنا چاہتے ہیں تو آپ فرنٹ اینڈ کے کنفیگریشن صفحے سے سب کچھ کنفیگر کر سکتے ہیں۔ تاہم، v3 سے، فرنٹ اینڈ کے لاگ ان کی تفصیلات آپ کی کنفیگریشن فائل میں محفوظ ہوتی ہیں، اس لیے فرنٹ اینڈ میں لاگ ان کرنے کے لیے کم از کم آپ کو لاگ ان کرنے کے لیے ایک اکاؤنٹ کنفیگر کرنا ہوگا، اور پھر وہاں سے آپ لاگ ان کر کے باقی سب کچھ کنفیگر کرنے کے لیے فرنٹ اینڈ کا کنفیگریشن صفحہ استعمال کر سکیں گے۔<br /><br /></div>
 
-<div dir="rtl">نیچے دیے گئے اقتباسات فرنٹ اینڈ میں ایک نیا اکاؤنٹ شامل کریں گے، جس کا صارف نام "admin" اور پاس ورڈ "password" ہوگا۔<br /><br /></div>
+<div dir="rtl">نیچے دیے گئے اقتباسات فرنٹ اینڈ میں ایک نیا اکاؤنٹ شامل کریں گے، جس کا صارف نام ”admin“ اور پاس ورڈ ”password“ ہوگا۔<br /><br /></div>
 
 <div dir="rtl">INI فائلوں کے لیے:<br /><br /></div>
 
@@ -430,12 +430,12 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 ##### <div dir="rtl">جزوی اسکین</div>
 
-<div dir="rtl">بعض اوقات، phpMussel وہ سب کچھ اسکین نہیں کر سکتا جو ایک ہدف میں شامل ہے۔ یہ اس وقت ہو سکتا ہے جب ہدف <code dir="ltr">scannable_threshold</code> سے بڑا ہو، جب کسی کمپریسڈ فائل یا آرکائیو کا مواد ان حدود میں سے کسی ایک پر کاٹ دیا جائے جو اسے کھولتے وقت لاگو ہوتی ہیں (جیسے <code dir="ltr">max_decompressed_entry_size</code> اور <code dir="ltr">max_decompressed_total_size</code>)، یا جب کوئی آرکائیو یا دستاویز خفیہ کردہ ہو اور <code dir="ltr">block_encrypted_archives</code> غیر فعال ہو۔ ایسے معاملات میں، ہدف مسدود نہیں کیا جاتا، اور جو کچھ اسکین ہو سکا اسے بلا مسئلہ بتایا جاتا ہے۔ "کوئی مسئلہ نہیں ملا" اور "کوئی مسئلہ نہیں ملا، لیکن ہر چیز کی جانچ نہیں ہو سکی" کے درمیان فرق بتانے کے لیے، اسکینر ایسے اہداف کا ریکارڈ رکھتا ہے:<br /><br /></div>
+<div dir="rtl">بعض اوقات، phpMussel وہ سب کچھ اسکین نہیں کر سکتا جو ایک ہدف میں شامل ہے۔ یہ اس وقت ہو سکتا ہے جب ہدف <code dir="ltr">scannable_threshold</code> سے بڑا ہو، جب کسی کمپریسڈ فائل یا آرکائیو کا مواد ان حدود میں سے کسی ایک پر کاٹ دیا جائے جو اسے کھولتے وقت لاگو ہوتی ہیں (جیسے <code dir="ltr">max_decompressed_entry_size</code> اور <code dir="ltr">max_decompressed_total_size</code>)، یا جب کوئی آرکائیو یا دستاویز خفیہ کردہ ہو اور <code dir="ltr">block_encrypted_archives</code> غیر فعال ہو۔ ایسے معاملات میں، ہدف مسدود نہیں کیا جاتا، اور جو کچھ اسکین ہو سکا اسے بلا مسئلہ بتایا جاتا ہے۔ ”کوئی مسئلہ نہیں ملا“ اور ”کوئی مسئلہ نہیں ملا، لیکن ہر چیز کی جانچ نہیں ہو سکی“ کے درمیان فرق بتانے کے لیے، اسکینر ایسے اہداف کا ریکارڈ رکھتا ہے:<br /><br /></div>
 
 <div dir="rtl"><ul>
  <li><code dir="ltr">$Scanner->wasPartial()</code> اس وقت <code dir="ltr">true</code> واپس کرتا ہے جب حالیہ اسکین میں کوئی بھی ہدف صرف جزوی طور پر اسکین ہو سکا ہو۔</li>
  <li><code dir="ltr">$Loader->ScanResultsPartial</code> ان اہداف کی ایک صف ہے جو صرف جزوی طور پر اسکین کیے گئے۔ اس کی کنجیاں اہداف کے نام ہیں (جیسا کہ اسکین نتائج میں استعمال ہوتے ہیں)، اور اس کی اقدار وجوہات کی صفیں ہیں: <code dir="ltr">scannable_threshold</code> (اسکین کے قابل ڈیٹا کی حدِ حجم)، <code dir="ltr">decompression_limit</code> (ڈی کمپریشن کاٹ دی گئی)، <code dir="ltr">archive_limit</code> (آرکائیو کا مواد کاٹ دیا گیا) یا <code dir="ltr">encrypted</code> (مواد خفیہ کردہ تھا)۔</li>
- <li>بلا مسئلہ اہداف کے لیے واپس کیا گیا فارمیٹ شدہ متن (مثلاً CLI موڈ استعمال کرتے وقت آؤٹ پٹ) "No problems found." کے بجائے "No problems found, but the scan was only partial." کہتا ہے۔</li>
+ <li>بلا مسئلہ اہداف کے لیے واپس کیا گیا فارمیٹ شدہ متن (مثلاً CLI موڈ استعمال کرتے وقت آؤٹ پٹ) ”No problems found.“ کے بجائے ”No problems found, but the scan was only partial.“ کہتا ہے۔</li>
 </ul></div>
 
 <div dir="rtl">دیگر واپسی فارمیٹس (عددیں، بولین اقدار، اور بغیر فارمیٹنگ کا متن) متاثر نہیں ہوتے۔<br /><br /></div>
@@ -444,7 +444,7 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
 
 #### <div dir="rtl">۳.۶ 2FA (دو عنصر کی تصدیق)<br /><br /></div>
 
-<div dir="rtl">دو عنصر کی تصدیق ("2FA") کو فعال کرنا فرنٹ اینڈ کو مزید محفوظ بنا سکتا ہے۔ جب کسی ایسے اکاؤنٹ میں لاگ ان کیا جاتا ہے جس میں 2FA فعال ہو تو اس اکاؤنٹ سے منسلک ای میل پتے پر ایک ای میل بھیجی جاتی ہے۔ اس ای میل میں "2FA کوڈ" ہوتا ہے، جسے صارف کو اس اکاؤنٹ سے لاگ ان کرنے کے لیے اپنے صارف نام اور پاس ورڈ کے علاوہ درج کرنا ہوگا۔ اس کا مطلب یہ ہے کہ اکاؤنٹ کا پاس ورڈ حاصل کر لینا کسی ہیکر یا ممکنہ حملہ آور کے لیے اس اکاؤنٹ میں لاگ ان کرنے کے لیے کافی نہیں ہوگا، کیونکہ انہیں سیشن سے منسلک 2FA کوڈ وصول کرنے اور استعمال کرنے کے لیے اس اکاؤنٹ سے منسلک ای میل پتے تک بھی رسائی درکار ہوگی۔ اس طرح فرنٹ اینڈ مزید محفوظ ہو جاتا ہے۔<br /><br /></div>
+<div dir="rtl">دو عنصر کی تصدیق (”2FA“) کو فعال کرنا فرنٹ اینڈ کو مزید محفوظ بنا سکتا ہے۔ جب کسی ایسے اکاؤنٹ میں لاگ ان کیا جاتا ہے جس میں 2FA فعال ہو تو اس اکاؤنٹ سے منسلک ای میل پتے پر ایک ای میل بھیجی جاتی ہے۔ اس ای میل میں ”2FA کوڈ“ ہوتا ہے، جسے صارف کو اس اکاؤنٹ سے لاگ ان کرنے کے لیے اپنے صارف نام اور پاس ورڈ کے علاوہ درج کرنا ہوگا۔ اس کا مطلب یہ ہے کہ اکاؤنٹ کا پاس ورڈ حاصل کر لینا کسی ہیکر یا ممکنہ حملہ آور کے لیے اس اکاؤنٹ میں لاگ ان کرنے کے لیے کافی نہیں ہوگا، کیونکہ انہیں سیشن سے منسلک 2FA کوڈ وصول کرنے اور استعمال کرنے کے لیے اس اکاؤنٹ سے منسلک ای میل پتے تک بھی رسائی درکار ہوگی۔ اس طرح فرنٹ اینڈ مزید محفوظ ہو جاتا ہے۔<br /><br /></div>
 
 <div dir="rtl">PHPMailer انسٹال کرنے کے بعد، آپ کو phpMussel کے کنفیگریشن صفحے یا کنفیگریشن فائل کے ذریعے PHPMailer کی کنفیگریشن ہدایات بھرنی ہوں گی۔ ان کنفیگریشن ہدایات کے بارے میں مزید معلومات اس دستاویز کے کنفیگریشن والے حصے میں شامل ہیں۔ PHPMailer کی کنفیگریشن ہدایات بھرنے کے بعد، <code dir="ltr">enable_two_factor</code> کو <code dir="ltr">true</code> پر سیٹ کریں۔ اب دو عنصر کی تصدیق فعال ہو جائے گی۔<br /><br /></div>
 
@@ -613,36 +613,36 @@ Fri, 17 Jul 2020 18:50:50 +0800 Finished.
         add_reply_to_name [string]
 ```
 
-#### <div dir="rtl">"core" (قسم)<br /></div>
+#### <div dir="rtl">”core“ (قسم)<br /></div>
 <div dir="rtl">عام کنفیگریشن (کسی بھی اور قسم سے تعلق نہ رکھنے والی بنیادی کنفیگریشن)۔<br /><br /></div>
 
-##### <div dir="rtl">"scan_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”scan_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام اسکیننگ نتائج کو لاگ کرنے کے لیے فائل کا نام۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"scan_log_serialized" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”scan_log_serialized“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام اسکیننگ نتائج کو (سیریلائزڈ فارمیٹ میں) لاگ کرنے کے لیے فائل کا نام۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"error_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”error_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی غیر مہلک غلطی کو لاگ کرنے کے لیے ایک فائل۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"outbound_request_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”outbound_request_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی آؤٹ باؤنڈ درخواست کے نتائج کو لاگ کرنے کے لیے ایک فائل۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"truncate" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”truncate“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ فائلیں ایک خاص حجم پر پہنچنے پر کاٹی جائیں؟ قدر B/KB/MB/GB/TB میں زیادہ سے زیادہ حجم ہے جس تک لاگ فائل کاٹے جانے سے پہلے بڑھ سکتی ہے۔ 0KB کی ڈیفالٹ قدر کٹائی کو غیر فعال رکھتی ہے (لاگ فائلیں غیر معینہ مدت تک بڑھ سکتی ہیں)۔ نوٹ: یہ انفرادی لاگ فائلوں پر لاگو ہوتا ہے! لاگ فائلوں کے مجموعی حجم پر غور نہیں کیا جاتا۔</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_limit" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”log_rotation_limit“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ روٹیشن ایک وقت میں موجود لاگ فائلوں کی تعداد کو محدود کرتی ہے۔ جب نئی لاگ فائلیں بنتی ہیں اور لاگ فائلوں کی کل تعداد مقررہ حد سے بڑھ جائے تو مقررہ کارروائی کی جاتی ہے۔ آپ یہاں مطلوبہ حد بتا سکتے ہیں۔ 0 کی قدر لاگ روٹیشن کو غیر فعال کر دے گی۔</li></ul></div>
 
-##### <div dir="rtl">"log_rotation_action" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”log_rotation_action“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ روٹیشن ایک وقت میں موجود لاگ فائلوں کی تعداد کو محدود کرتی ہے۔ جب نئی لاگ فائلیں بنتی ہیں اور لاگ فائلوں کی کل تعداد مقررہ حد سے بڑھ جائے تو مقررہ کارروائی کی جاتی ہے۔ آپ یہاں مطلوبہ کارروائی بتا سکتے ہیں۔</li></ul></div>
 
 ```
@@ -651,8 +651,8 @@ log_rotation_action
 └─Archive ("پہلے آرکائیو کریں، پھر سب سے پرانی لاگ فائلیں حذف کریں، جب تک حد سے تجاوز ختم نہ ہو جائے۔")
 ```
 
-##### <div dir="rtl">"timezone" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>استعمال کرنے کے لیے ٹائم زون بتاتا ہے (مثلاً Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam)۔ "SYSTEM" بتائیں تاکہ PHP اسے آپ کے لیے خود بخود سنبھال لے۔</li></ul></div>
+##### <div dir="rtl">”timezone“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>استعمال کرنے کے لیے ٹائم زون بتاتا ہے (مثلاً Africa/Cairo، America/New_York، Asia/Tokyo، Australia/Perth، Europe/Berlin، Pacific/Guam)۔ ”SYSTEM“ بتائیں تاکہ PHP اسے آپ کے لیے خود بخود سنبھال لے۔</li></ul></div>
 
 ```
 timezone
@@ -661,10 +661,10 @@ timezone
 └─…دیگر
 ```
 
-##### <div dir="rtl">"time_offset" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”time_offset“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>ٹائم زون کا آفسیٹ منٹوں میں۔</li></ul></div>
 
-##### <div dir="rtl">"time_format" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”time_format“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel کی طرف سے استعمال ہونے والا تاریخ/وقت کا فارمیٹ۔ درخواست پر اضافی اختیارات شامل کیے جا سکتے ہیں۔</li></ul></div>
 
 ```
@@ -761,7 +761,7 @@ time_format
 <strong><code dir="ltr">{tz}</code></strong> – ٹائم زون (بغیر رابطہ کے) – جیسے، <span dir="ltr">+0800</span>.<br />
 <strong><code dir="ltr">{t:z}</code></strong> – ٹائم زون (رابطہ کے ساتھ) – جیسے، <span dir="ltr">+08:00</span>.
 
-##### <div dir="rtl">"ipaddr" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”ipaddr“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>درخواست بھیجنے والوں کا IP پتہ کہاں تلاش کریں؟ Cloudflare جیسی خدمات کے لیے مفید۔ ڈیفالٹ = REMOTE_ADDR۔ انتباہ: نتائج کو نہ سمجھتے ہوں تو اسے تبدیل نہ کریں۔</li></ul></div>
 
 ```
@@ -782,10 +782,10 @@ ipaddr
 <li><a dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded">Forwarded - HTTP \| MDN</a></li>
 </ul></div>
 
-##### <div dir="rtl">"delete_on_sight" <code dir="ltr">[bool]</code><br /></div>
-<div dir="rtl"><ul><li>اس ہدایت کو فعال کرنے سے اسکرپٹ کو ہدایت ملے گی کہ وہ کسی بھی اسکین شدہ اپ لوڈ کی کوشش کی گئی فائل کو، جو کسی بھی نشاندہی کے معیار سے میل کھائے (خواہ دستخط کے ذریعے ہو یا کسی اور طرح)، فوراً حذف کرنے کی کوشش کرے۔ جن فائلوں کو "صاف" قرار دیا گیا ہو، انہیں نہیں چھیڑا جائے گا۔ آرکائیوز کے معاملے میں پورا آرکائیو حذف کر دیا جائے گا، خواہ مسئلہ پیدا کرنے والی فائل آرکائیو کے اندر موجود کئی فائلوں میں سے صرف ایک ہو۔ فائل اپ لوڈ اسکیننگ کے لیے عام طور پر اس ہدایت کو فعال کرنے کی ضرورت نہیں ہوتی، کیونکہ PHP عام طور پر عمل درآمد ختم ہونے پر اپنے کیش کا مواد خود بخود صاف کر دیتا ہے اور اس کے ذریعے سرور پر اپ لوڈ کی گئی فائلوں کو حذف کر دیتا ہے، الا یہ کہ انہیں پہلے ہی منتقل، کاپی یا حذف کیا جا چکا ہو۔ یہ ہدایت ان صارفین کے لیے حفاظت کے ایک اضافی اقدام کے طور پر یہاں شامل کی گئی ہے جن کی PHP کاپیاں ہمیشہ توقع کے مطابق کام نہ کریں۔ False = اسکین کے بعد فائل کو ویسا ہی چھوڑ دیں [ڈیفالٹ]؛ True = اسکین کے بعد، اگر فائل صاف نہ ہو تو فوراً حذف کریں۔</li></ul></div>
+##### <div dir="rtl">”delete_on_sight“ <code dir="ltr">[bool]</code><br /></div>
+<div dir="rtl"><ul><li>اس ہدایت کو فعال کرنے سے اسکرپٹ کو ہدایت ملے گی کہ وہ کسی بھی اسکین شدہ اپ لوڈ کی کوشش کی گئی فائل کو، جو کسی بھی نشاندہی کے معیار سے میل کھائے (خواہ دستخط کے ذریعے ہو یا کسی اور طرح)، فوراً حذف کرنے کی کوشش کرے۔ جن فائلوں کو ”صاف“ قرار دیا گیا ہو، انہیں نہیں چھیڑا جائے گا۔ آرکائیوز کے معاملے میں پورا آرکائیو حذف کر دیا جائے گا، خواہ مسئلہ پیدا کرنے والی فائل آرکائیو کے اندر موجود کئی فائلوں میں سے صرف ایک ہو۔ فائل اپ لوڈ اسکیننگ کے لیے عام طور پر اس ہدایت کو فعال کرنے کی ضرورت نہیں ہوتی، کیونکہ PHP عام طور پر عمل درآمد ختم ہونے پر اپنے کیش کا مواد خود بخود صاف کر دیتا ہے اور اس کے ذریعے سرور پر اپ لوڈ کی گئی فائلوں کو حذف کر دیتا ہے، الا یہ کہ انہیں پہلے ہی منتقل، کاپی یا حذف کیا جا چکا ہو۔ یہ ہدایت ان صارفین کے لیے حفاظت کے ایک اضافی اقدام کے طور پر یہاں شامل کی گئی ہے جن کی PHP کاپیاں ہمیشہ توقع کے مطابق کام نہ کریں۔ False = اسکین کے بعد فائل کو ویسا ہی چھوڑ دیں [ڈیفالٹ]؛ True = اسکین کے بعد، اگر فائل صاف نہ ہو تو فوراً حذف کریں۔</li></ul></div>
 
-##### <div dir="rtl">"lang" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”lang“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel کے لیے ڈیفالٹ زبان بتائیں۔</li></ul></div>
 
 ```
@@ -838,22 +838,22 @@ lang
 └─zh-Hant ("中文（傳統）")
 ```
 
-##### <div dir="rtl">"lang_override" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”lang_override“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>جب بھی ممکن ہو HTTP_ACCEPT_LANGUAGE کے مطابق لوکلائز کریں؟ True = جی ہاں [ڈیفالٹ]؛ False = نہیں۔</li></ul></div>
 
-##### <div dir="rtl">"scan_cache_expiry" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”scan_cache_expiry“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel اسکیننگ کے نتائج کو کتنی دیر تک کیش کرے؟ قدر سیکنڈوں میں ہے۔ ڈیفالٹ 21600 سیکنڈ (6 گھنٹے) ہے؛ 0 کی قدر اسکیننگ کے نتائج کی کیشنگ کو غیر فعال کر دے گی۔</li></ul></div>
 
-##### <div dir="rtl">"maintenance_mode" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”maintenance_mode“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>بحالی کا موڈ فعال کریں؟ True = جی ہاں؛ False = نہیں [ڈیفالٹ]۔ فرنٹ اینڈ کے علاوہ ہر چیز غیر فعال کر دیتا ہے۔ اپنے CMS، فریم ورک وغیرہ کو اپ ڈیٹ کرتے وقت کبھی مفید ہوتا ہے۔</li></ul></div>
 
-##### <div dir="rtl">"statistics" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”statistics“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel استعمال کے اعداد و شمار کا سراغ رکھیں؟ True = جی ہاں؛ False = نہیں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"hide_version" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”hide_version“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>لاگز اور صفحے کے آؤٹ پٹ سے ورژن کی معلومات چھپائیں؟ True = جی ہاں؛ False = نہیں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"disabled_channels" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”disabled_channels“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>یہ phpMussel کو درخواستیں بھیجتے وقت مخصوص چینلز استعمال کرنے سے روکنے کے لیے استعمال کیا جا سکتا ہے۔</li></ul></div>
 
 ```
@@ -864,184 +864,184 @@ disabled_channels
 └─VirusTotal_HTTP ("VirusTotal (HTTP)")
 ```
 
-##### <div dir="rtl">"request_proxy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”request_proxy“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ چاہتے ہیں کہ آؤٹ باؤنڈ درخواستیں کسی پراکسی کے ذریعے بھیجی جائیں تو وہ پراکسی یہاں بتائیں۔ اگر نہیں، تو خالی چھوڑ دیں۔</li></ul></div>
 
-##### <div dir="rtl">"request_proxyauth" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”request_proxyauth“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آؤٹ باؤنڈ درخواستیں پراکسی کے ذریعے بھیج رہے ہیں اور اس پراکسی کو صارف نام اور پاس ورڈ درکار ہیں تو وہ یہاں بتائیں (مثلاً <code dir="ltr">user:pass</code>)۔ اگر نہیں، تو خالی چھوڑ دیں۔</li></ul></div>
 
-##### <div dir="rtl">"default_timeout" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”default_timeout“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>بیرونی درخواستوں کے لیے ڈیفالٹ ٹائم آؤٹ؟ ڈیفالٹ = 12 سیکنڈ۔</li></ul></div>
 
-#### <div dir="rtl">"signatures" (قسم)<br /></div>
+#### <div dir="rtl">”signatures“ (قسم)<br /></div>
 <div dir="rtl">دستخطوں، دستخط فائلوں وغیرہ کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"active" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”active“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فعال دستخط فائلوں کی فہرست، کوما سے الگ کی گئی۔ نوٹ: دستخط فائلوں کو فعال کرنے سے پہلے انہیں انسٹال کرنا ضروری ہے۔ ٹیسٹ فائلوں کے درست کام کرنے کے لیے دستخط فائلوں کا انسٹال اور فعال ہونا ضروری ہے۔</li></ul></div>
 
-##### <div dir="rtl">"fail_silently" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”fail_silently“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>دستخط فائلیں غائب یا خراب ہونے کی صورت میں phpMussel رپورٹ کرے؟ اگر <code dir="ltr">fail_silently</code> غیر فعال ہو تو اسکیننگ پر غائب اور خراب فائلوں کی اطلاع دی جائے گی، اور اگر <code dir="ltr">fail_silently</code> فعال ہو تو انہیں نظر انداز کر دیا جائے گا اور اسکیننگ ان فائلوں کے لیے کوئی مسئلہ رپورٹ نہیں کرے گی۔ جب تک آپ کو کریش یا ایسے مسائل کا سامنا نہ ہو، اسے عام طور پر ویسا ہی چھوڑ دینا چاہیے۔ False = غیر فعال؛ True = فعال [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"fail_extensions_silently" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”fail_extensions_silently“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ایکسٹینشنز غائب ہونے کی صورت میں phpMussel رپورٹ کرے؟ اگر <code dir="ltr">fail_extensions_silently</code> غیر فعال ہو تو اسکیننگ کے دوران غائب ایکسٹینشنز کی اطلاع دی جائے گی، اور اگر <code dir="ltr">fail_extensions_silently</code> فعال ہو تو غائب ایکسٹینشنز نظر انداز کر دی جائیں گی اور اسکیننگ ان فائلوں کے لیے کوئی مسئلہ رپورٹ نہیں کرے گی۔ اس ہدایت کو غیر فعال کرنا آپ کی سلامتی بڑھا سکتا ہے، لیکن غلط مثبت بھی بڑھا سکتا ہے۔ False = غیر فعال؛ True = فعال [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_adware" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_adware“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel ایڈویئر (adware) کی نشاندہی کے لیے دستخطوں کا تجزیہ کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_joke_hoax" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_joke_hoax“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel مذاق/دھوکے والے میلویئر/وائرس کی نشاندہی کے لیے دستخطوں کا تجزیہ کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_pua_pup" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_pua_pup“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel PUA/PUP (ممکنہ طور پر ناپسندیدہ پروگرام) کی نشاندہی کے لیے دستخطوں کا تجزیہ کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_packer_packed" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_packer_packed“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel پیکرز اور پیک شدہ ڈیٹا کی نشاندہی کے لیے دستخطوں کا تجزیہ کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_shell" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_shell“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel شیل اسکرپٹس کی نشاندہی کے لیے دستخطوں کا تجزیہ کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_deface" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_deface“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel ویب سائٹ کی تحریف (defacement) اور تحریف کاروں کی نشاندہی کے لیے دستخطوں کا تجزیہ کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"detect_encryption" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”detect_encryption“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel مرموز (encrypted) فائلوں کی نشاندہی کرے اور انہیں مسدود کرے؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"heuristic_threshold" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>phpMussel کے بعض دستخط فائلوں میں ایسے اشارے تلاش کرنے کے لیے بنائے گئے ہیں جو مشکوک اور ممکنہ طور پر بدنیتی پر مبنی ہوں، بغیر خود ان فائلوں کو براہ راست بدنیتی پر مبنی قرار دیے۔ یہ "حد" قدر phpMussel کو بتاتی ہے کہ ان فائلوں کو بدنیتی پر مبنی کے طور پر نشان زد کرنے سے پہلے زیادہ سے زیادہ کتنا وزن قابلِ اجازت ہے۔ اس سیاق و سباق میں وزن کا مطلب شناخت شدہ مشکوک اور ممکنہ طور پر بدنیتی پر مبنی اشاروں کی کل تعداد ہے۔ ڈیفالٹ میں یہ قدر 3 مقرر ہے۔ کم قدر عموماً غلط مثبت کے زیادہ واقعات کا سبب بنتی ہے لیکن بدنیتی پر مبنی فائلوں کی زیادہ تعداد نشان زد ہوتی ہے، جبکہ زیادہ قدر عموماً غلط مثبت کم کرتی ہے لیکن بدنیتی پر مبنی فائلوں کی کم تعداد نشان زد ہوتی ہے۔ جب تک آپ کو اس سے متعلق مسائل کا سامنا نہ ہو، اس قدر کو اس کے ڈیفالٹ پر چھوڑ دینا عموماً بہتر ہے۔</li></ul></div>
+##### <div dir="rtl">”heuristic_threshold“ <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>phpMussel کے بعض دستخط فائلوں میں ایسے اشارے تلاش کرنے کے لیے بنائے گئے ہیں جو مشکوک اور ممکنہ طور پر بدنیتی پر مبنی ہوں، بغیر خود ان فائلوں کو براہ راست بدنیتی پر مبنی قرار دیے۔ یہ ”حد“ قدر phpMussel کو بتاتی ہے کہ ان فائلوں کو بدنیتی پر مبنی کے طور پر نشان زد کرنے سے پہلے زیادہ سے زیادہ کتنا وزن قابلِ اجازت ہے۔ اس سیاق و سباق میں وزن کا مطلب شناخت شدہ مشکوک اور ممکنہ طور پر بدنیتی پر مبنی اشاروں کی کل تعداد ہے۔ ڈیفالٹ میں یہ قدر 3 مقرر ہے۔ کم قدر عموماً غلط مثبت کے زیادہ واقعات کا سبب بنتی ہے لیکن بدنیتی پر مبنی فائلوں کی زیادہ تعداد نشان زد ہوتی ہے، جبکہ زیادہ قدر عموماً غلط مثبت کم کرتی ہے لیکن بدنیتی پر مبنی فائلوں کی کم تعداد نشان زد ہوتی ہے۔ جب تک آپ کو اس سے متعلق مسائل کا سامنا نہ ہو، اس قدر کو اس کے ڈیفالٹ پر چھوڑ دینا عموماً بہتر ہے۔</li></ul></div>
 
-#### <div dir="rtl">"files" (قسم)<br /></div>
+#### <div dir="rtl">”files“ (قسم)<br /></div>
 <div dir="rtl">اسکیننگ کے دوران فائلوں کو سنبھالنے کی تفصیلات۔<br /><br /></div>
 
-##### <div dir="rtl">"filesize_limit" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”filesize_limit“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فائل کے حجم کی حد KB میں۔ 65536 = 64MB [ڈیفالٹ]؛ 0 = کوئی حد نہیں (ہمیشہ گرے لسٹ)۔ کوئی بھی (مثبت) عددی قدر قبول ہے۔ یہ اس وقت مفید ہو سکتا ہے جب آپ کی PHP کنفیگریشن کسی عمل کے لیے میموری کی مقدار یا اپ لوڈز کا حجم محدود کرتی ہو۔</li></ul></div>
 
-##### <div dir="rtl">"filesize_response" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”filesize_response“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>حد سے تجاوز کرنے والی فائلوں (اگر کوئی حد ہو) کے ساتھ کیا کیا جائے۔ False = وائٹ لسٹ؛ True = بلیک لسٹ [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"filetype_whitelist" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”filetype_whitelist“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>وائٹ لسٹ:</li></ul></div>
 
 __یہ کیسے کام کرتا ہے.__ اگر آپ کا سسٹم صرف مخصوص قسم کی فائلوں کو اپ لوڈ کرنے دیتا ہے، یا اگر آپ کا سسٹم بعض قسم کی فائلوں کو واضح طور پر مسترد کرتا ہے، تو وائٹ لسٹ، بلیک لسٹ اور گرے لسٹ میں ان فائل ٹائپس کو بتا کر اسکیننگ کی رفتار بڑھائی جا سکتی ہے، کیونکہ اسکرپٹ بعض فائل ٹائپس کو نظر انداز کر سکتا ہے۔ فارمیٹ CSV (کوما سے الگ اقدار) ہے۔
 
 __منطقی ترتیب.__ اگر فائل ٹائپ وائٹ لسٹ میں ہو تو فائل اسکین نہ کریں، اسے مسدود نہ کریں، اور اسے بلیک لسٹ یا گرے لسٹ سے نہ ملائیں۔ اگر فائل ٹائپ بلیک لسٹ میں ہو تو فائل اسکین نہ کریں لیکن اسے مسدود کریں، اور اسے گرے لسٹ سے نہ ملائیں۔ اگر گرے لسٹ خالی ہو، یا گرے لسٹ خالی نہ ہو اور فائل ٹائپ گرے لسٹ میں ہو، تو فائل کو معمول کے مطابق اسکین کریں اور اسکین کے نتائج کی بنیاد پر فیصلہ کریں کہ اسے مسدود کرنا ہے یا نہیں؛ لیکن اگر گرے لسٹ خالی نہ ہو اور فائل ٹائپ گرے لسٹ میں نہ ہو تو فائل کو بلیک لسٹ شدہ سمجھیں، یعنی اسے اسکین نہ کریں بلکہ مسدود کریں۔
 
-##### <div dir="rtl">"filetype_blacklist" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”filetype_blacklist“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلیک لسٹ:</li></ul></div>
 
 __یہ کیسے کام کرتا ہے.__ اگر آپ کا سسٹم صرف مخصوص قسم کی فائلوں کو اپ لوڈ کرنے دیتا ہے، یا اگر آپ کا سسٹم بعض قسم کی فائلوں کو واضح طور پر مسترد کرتا ہے، تو وائٹ لسٹ، بلیک لسٹ اور گرے لسٹ میں ان فائل ٹائپس کو بتا کر اسکیننگ کی رفتار بڑھائی جا سکتی ہے، کیونکہ اسکرپٹ بعض فائل ٹائپس کو نظر انداز کر سکتا ہے۔ فارمیٹ CSV (کوما سے الگ اقدار) ہے۔
 
 __منطقی ترتیب.__ اگر فائل ٹائپ وائٹ لسٹ میں ہو تو فائل اسکین نہ کریں، اسے مسدود نہ کریں، اور اسے بلیک لسٹ یا گرے لسٹ سے نہ ملائیں۔ اگر فائل ٹائپ بلیک لسٹ میں ہو تو فائل اسکین نہ کریں لیکن اسے مسدود کریں، اور اسے گرے لسٹ سے نہ ملائیں۔ اگر گرے لسٹ خالی ہو، یا گرے لسٹ خالی نہ ہو اور فائل ٹائپ گرے لسٹ میں ہو، تو فائل کو معمول کے مطابق اسکین کریں اور اسکین کے نتائج کی بنیاد پر فیصلہ کریں کہ اسے مسدود کرنا ہے یا نہیں؛ لیکن اگر گرے لسٹ خالی نہ ہو اور فائل ٹائپ گرے لسٹ میں نہ ہو تو فائل کو بلیک لسٹ شدہ سمجھیں، یعنی اسے اسکین نہ کریں بلکہ مسدود کریں۔
 
-##### <div dir="rtl">"filetype_greylist" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”filetype_greylist“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>گرے لسٹ:</li></ul></div>
 
 __یہ کیسے کام کرتا ہے.__ اگر آپ کا سسٹم صرف مخصوص قسم کی فائلوں کو اپ لوڈ کرنے دیتا ہے، یا اگر آپ کا سسٹم بعض قسم کی فائلوں کو واضح طور پر مسترد کرتا ہے، تو وائٹ لسٹ، بلیک لسٹ اور گرے لسٹ میں ان فائل ٹائپس کو بتا کر اسکیننگ کی رفتار بڑھائی جا سکتی ہے، کیونکہ اسکرپٹ بعض فائل ٹائپس کو نظر انداز کر سکتا ہے۔ فارمیٹ CSV (کوما سے الگ اقدار) ہے۔
 
 __منطقی ترتیب.__ اگر فائل ٹائپ وائٹ لسٹ میں ہو تو فائل اسکین نہ کریں، اسے مسدود نہ کریں، اور اسے بلیک لسٹ یا گرے لسٹ سے نہ ملائیں۔ اگر فائل ٹائپ بلیک لسٹ میں ہو تو فائل اسکین نہ کریں لیکن اسے مسدود کریں، اور اسے گرے لسٹ سے نہ ملائیں۔ اگر گرے لسٹ خالی ہو، یا گرے لسٹ خالی نہ ہو اور فائل ٹائپ گرے لسٹ میں ہو، تو فائل کو معمول کے مطابق اسکین کریں اور اسکین کے نتائج کی بنیاد پر فیصلہ کریں کہ اسے مسدود کرنا ہے یا نہیں؛ لیکن اگر گرے لسٹ خالی نہ ہو اور فائل ٹائپ گرے لسٹ میں نہ ہو تو فائل کو بلیک لسٹ شدہ سمجھیں، یعنی اسے اسکین نہ کریں بلکہ مسدود کریں۔
 
-##### <div dir="rtl">"check_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”check_archives“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>آرکائیوز کا مواد جانچنے کی کوشش کریں؟ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔ معاون: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، ISO، JAR، LHA/LZH، LZF، LZMA، PHAR، RAR، TAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، Z، ZIP، ZSTD۔</li></ul></div>
 
-##### <div dir="rtl">"filesize_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”filesize_archives“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>فائل کے حجم کی بلیک لسٹنگ/وائٹ لسٹنگ آرکائیوز کے مواد پر بھی لاگو کریں؟ False = نہیں (سب کچھ صرف گرے لسٹ)؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"filetype_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”filetype_archives“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>فائل کی قسم کی بلیک لسٹنگ/وائٹ لسٹنگ آرکائیوز کے مواد پر بھی لاگو کریں؟ False = نہیں (سب کچھ صرف گرے لسٹ) [ڈیفالٹ]؛ True = جی ہاں۔</li></ul></div>
 
-##### <div dir="rtl">"max_recursion" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”max_recursion“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>آرکائیوز کے لیے زیادہ سے زیادہ تکرار (recursion) کی گہرائی کی حد۔ ڈیفالٹ = 3۔</li></ul></div>
 
-##### <div dir="rtl">"block_encrypted_archives" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”block_encrypted_archives“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>انکرپٹڈ آرکائیوز اور دیگر انکرپٹڈ کنٹینرز (جیسے پاس ورڈ سے محفوظ PDF دستاویزات اور Microsoft Office دستاویزات) کی نشاندہی کریں اور انہیں مسدود کریں؟ چونکہ phpMussel انکرپٹڈ آرکائیوز اور کنٹینرز کا مواد اسکین نہیں کر سکتا، یہ ممکن ہے کہ کوئی حملہ آور انکرپشن استعمال کر کے phpMussel، اینٹی وائرس اسکینرز اور دیگر ایسے تحفظات کو نظر انداز کرنے کی کوشش کرے۔ انہیں مسدود کرنے سے ایسے خطرات کم ہو سکتے ہیں۔ جب انہیں مسدود نہیں کیا جاتا تو اسکین کو صرف جزوی قرار دیا جاتا ہے۔ False = نہیں؛ True = جی ہاں [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"max_files_in_archives" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”max_files_in_archives“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>آرکائیوز کے اندر سے اسکین کرنے کے لیے فائلوں کی زیادہ سے زیادہ تعداد، جس کے بعد اسکین روک دیا جائے۔ ڈیفالٹ = 0 (کوئی حد نہیں)۔</li></ul></div>
 
-##### <div dir="rtl">"max_decompressed_entry_size" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>زیادہ سے زیادہ حجم جس تک کسی بھی مواد کا کوئی ایک ٹکڑا ڈی کمپریس یا ڈیکوڈ کیا جا سکتا ہے، جب phpMussel کمپریسڈ فائلیں (جیسے GZ، BZ، XZ، Zstandard، LZMA، Z اور LZF)، آرکائیوز کے اندر موجود فائلیں (جیسے ZIP، RAR، 7Z، CAB، ISO، LHA، PHAR اور AR)، اور PDF دستاویزات اور OLE کمپاؤنڈ فائلوں (جیسے پرانی Microsoft Office دستاویزات) کا مواد اسکین کرتا ہے۔ TAR آرکائیوز متاثر نہیں ہوتے، کیونکہ ان کا مواد کمپریسڈ نہیں ہوتا۔ جو مواد اس حجم سے بڑھ جائے گا اسے اسی حجم پر کاٹ دیا جائے گا۔ ڈیفالٹ = 32MB۔ صفر یا کم قدر ڈیفالٹ بحال کر دیتی ہے ("کوئی حد نہیں" کے لیے جان بوجھ کر کوئی ترتیب نہیں ہے، کیونکہ اس سے phpMussel ڈیکمپریشن بموں کا شکار ہو سکتا ہے)۔ اسکیننگ کے لیے اسکین ہونے والے ڈیٹا سے کئی گنا زیادہ میموری درکار ہوتی ہے، اس لیے scannable_threshold ہدایت کی طرح یہ قدر بھی PHP کو مختص کردہ میموری کے تقریباً پانچویں حصے سے زیادہ نہیں ہونی چاہیے (جب PHP کے پاس میموری کم ہو تو phpMussel خود بخود اس حد کو کم کر دیتا ہے)۔ یہ قدر کل سائز کی حد سے زیادہ نہیں ہونی چاہیے۔</li></ul></div>
+##### <div dir="rtl">”max_decompressed_entry_size“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>زیادہ سے زیادہ حجم جس تک کسی بھی مواد کا کوئی ایک ٹکڑا ڈی کمپریس یا ڈیکوڈ کیا جا سکتا ہے، جب phpMussel کمپریسڈ فائلیں (جیسے GZ، BZ، XZ، Zstandard، LZMA، Z اور LZF)، آرکائیوز کے اندر موجود فائلیں (جیسے ZIP، RAR، 7Z، CAB، ISO، LHA، PHAR اور AR)، اور PDF دستاویزات اور OLE کمپاؤنڈ فائلوں (جیسے پرانی Microsoft Office دستاویزات) کا مواد اسکین کرتا ہے۔ TAR آرکائیوز متاثر نہیں ہوتے، کیونکہ ان کا مواد کمپریسڈ نہیں ہوتا۔ جو مواد اس حجم سے بڑھ جائے گا اسے اسی حجم پر کاٹ دیا جائے گا۔ ڈیفالٹ = 32MB۔ صفر یا کم قدر ڈیفالٹ بحال کر دیتی ہے (”کوئی حد نہیں“ کے لیے جان بوجھ کر کوئی ترتیب نہیں ہے، کیونکہ اس سے phpMussel ڈیکمپریشن بموں کا شکار ہو سکتا ہے)۔ اسکیننگ کے لیے اسکین ہونے والے ڈیٹا سے کئی گنا زیادہ میموری درکار ہوتی ہے، اس لیے scannable_threshold ہدایت کی طرح یہ قدر بھی PHP کو مختص کردہ میموری کے تقریباً پانچویں حصے سے زیادہ نہیں ہونی چاہیے (جب PHP کے پاس میموری کم ہو تو phpMussel خود بخود اس حد کو کم کر دیتا ہے)۔ یہ قدر کل سائز کی حد سے زیادہ نہیں ہونی چاہیے۔</li></ul></div>
 
-##### <div dir="rtl">"max_decompressed_total_size" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”max_decompressed_total_size“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>زیادہ سے زیادہ مجموعی حجم جس تک کسی ایک آرکائیو (جیسے ZIP، RAR، 7Z، CAB، ISO، LHA، PHAR یا AR)، PDF دستاویز یا OLE کمپاؤنڈ فائل (جیسے پرانی Microsoft Office دستاویز) سے نکالا گیا تمام مواد ڈی کمپریس یا ڈیکوڈ کیا جا سکتا ہے، جب phpMussel اس فائل کا مواد اسکین کرتا ہے۔ یہ حجم پہنچنے پر مزید کوئی مواد نہیں نکالا جاتا۔ ڈیفالٹ = 128MB۔ صفر یا کم قدر ڈیفالٹ بحال کر دیتی ہے۔ یہ ہدایت اس لیے موجود ہے تاکہ کوئی چھوٹی فائل ڈیکوڈ ہونے پر ضرورت سے زیادہ میموری استعمال نہ کرے۔ اندراج کی حجم حد کی طرح، جب PHP کے پاس میموری کم ہو تو یہ خود بخود کم ہو جاتی ہے۔</li></ul></div>
 
-##### <div dir="rtl">"chameleon_from_php" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”chameleon_from_php“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ایسی فائلوں میں PHP ہیڈر تلاش کریں جو نہ PHP فائلیں ہوں نہ تسلیم شدہ آرکائیوز۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"can_contain_php_file_extensions" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”can_contain_php_file_extensions“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ان فائل ایکسٹینشنز کی فہرست جن میں PHP کوڈ ہو سکتا ہے، کوما سے الگ کی گئی۔ اگر PHP chameleon حملوں کی نشاندہی فعال ہو تو ایسی فائلیں جن میں PHP کوڈ ہو اور جن کے ایکسٹینشن اس فہرست میں نہ ہوں، PHP chameleon حملوں کے طور پر پہچانی جائیں گی۔</li></ul></div>
 
-##### <div dir="rtl">"chameleon_from_exe" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”chameleon_from_exe“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ایسی فائلوں میں قابلِ عمل ہیڈر تلاش کریں جو نہ قابلِ عمل فائلیں ہوں نہ تسلیم شدہ آرکائیوز، اور ایسی قابلِ عمل فائلوں میں جن کے ہیڈر غلط ہوں۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_archive" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”chameleon_to_archive“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>آرکائیوز اور کمپریسڈ فائلوں میں غلط ہیڈر کی نشاندہی کریں۔ معاون: 7Z/7ZIP، AAR، APK، AR/DEB، BZ/BZIP2، CAB، EAR، GZ/GZIP، JAR، LHA/LZH، LZ4، LZIP، RAR، TBZ، TGZ، TXZ، TZST، WAR، XZ، ZIP، ZSTD۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_doc" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”chameleon_to_doc“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ایسی آفس دستاویزات تلاش کریں جن کے ہیڈر غلط ہوں۔ معاون: DOC، DOCM، DOCX، DOT، DOTM، DOTX، ODF، ODG، ODP، ODS، ODT، OTG، OTP، OTS، OTT، POT، POTM، POTX، PPA، PPAM، PPS، PPSM، PPSX، PPT، PPTM، PPTX، SLDM، SLDX، WIZ، XLA، XLAM، XLM، XLS، XLSB، XLSM، XLSX، XLT، XLTM، XLTX، XLW۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_img" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”chameleon_to_img“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ایسی تصاویر تلاش کریں جن کے ہیڈر غلط ہوں۔ معاون: BMP، DIB، PNG، GIF، JPEG، JPG، XCF، PSD، PDD، WEBP۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"chameleon_to_pdf" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”chameleon_to_pdf“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>ایسی PDF فائلیں تلاش کریں جن کے ہیڈر غلط ہوں۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"archive_file_extensions" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”archive_file_extensions“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تسلیم شدہ آرکائیو فائل ایکسٹینشنز (فارمیٹ CSV ہے؛ صرف اس وقت اضافہ یا حذف کریں جب مسئلہ پیدا ہو؛ بلاوجہ حذف کرنے سے آرکائیو فائلوں کے لیے غلط مثبت پیدا ہو سکتے ہیں، جبکہ بلاوجہ اضافہ کرنا حملے کی مخصوص نشاندہی سے اس چیز کو بنیادی طور پر وائٹ لسٹ کر دے گا؛ احتیاط سے ترمیم کریں؛ یہ بھی نوٹ کریں کہ اس کا اس بات پر کوئی اثر نہیں کہ کن آرکائیوز کا مواد مواد کی سطح پر تجزیہ کیا جا سکتا ہے)۔ ڈیفالٹ میں یہ فہرست ان فارمیٹس پر مشتمل ہے جو زیادہ تر نظاموں اور CMS میں سب سے عام استعمال ہوتے ہیں، لیکن اس کا مقصد جامع ہونا نہیں ہے۔</li></ul></div>
 
-##### <div dir="rtl">"block_control_characters" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”block_control_characters“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی کنٹرول حرف (نئی لائنوں کے علاوہ) پر مشتمل فائلوں کو مسدود کریں؟ اگر آپ <strong><em>صرف</em></strong> سادہ متن اپ لوڈ کرتے ہیں تو یہ اختیار آن کر کے اپنے نظام کو کچھ اضافی تحفظ دے سکتے ہیں۔ تاہم، اگر آپ سادہ متن کے علاوہ کچھ اور اپ لوڈ کرتے ہیں تو اسے آن کرنے سے غلط مثبت پیدا ہو سکتے ہیں۔ False = مسدود نہ کریں [ڈیفالٹ]؛ True = مسدود کریں۔</li></ul></div>
 
-##### <div dir="rtl">"corrupted_exe" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”corrupted_exe“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>خراب فائلیں اور پارس کی غلطیاں۔ False = نظر انداز کریں؛ True = مسدود کریں [ڈیفالٹ]۔ ممکنہ طور پر خراب PE (Portable Executable) فائلوں کی نشاندہی کریں اور انہیں مسدود کریں؟ اکثر (لیکن ہمیشہ نہیں)، جب PE فائل کے بعض پہلو خراب ہوں یا درست طور پر پارس نہ ہو سکیں تو یہ وائرل انفیکشن کا اشارہ ہو سکتا ہے۔ زیادہ تر اینٹی وائرس پروگرام PE فائلوں میں وائرس کی نشاندہی کے لیے ان فائلوں کو خاص طریقوں سے پارس کرتے ہیں، جن سے وائرس کا پروگرامر واقف ہو سکتا ہے اور انہیں روکنے کی خاص کوشش کر سکتا ہے تاکہ اس کا وائرس نہ پکڑا جائے۔</li></ul></div>
 
-##### <div dir="rtl">"decode_threshold" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”decode_threshold“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>خام ڈیٹا کی لمبائی کی حد جس کے اندر ڈیکوڈ کمانڈز کی نشاندہی کی جانی چاہیے (اس صورت میں جب اسکیننگ کے دوران کارکردگی کے نمایاں مسائل ہوں)۔ ڈیفالٹ = 512KB۔ صفر یا null قدر حد کو غیر فعال کر دیتی ہے (فائل کے حجم پر مبنی کوئی بھی ایسی پابندی ہٹا دیتی ہے)۔</li></ul></div>
 
-##### <div dir="rtl">"scannable_threshold" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>خام ڈیٹا کی لمبائی کی حد جسے phpMussel پڑھ اور اسکین کر سکتا ہے (اس صورت میں جب اسکیننگ کے دوران کارکردگی کے نمایاں مسائل ہوں)۔ ڈیفالٹ = 32MB۔ صفر یا null قدر حد کو غیر فعال کر دیتی ہے۔ عام طور پر یہ قدر آپ کے سرور یا ویب سائٹ پر متوقع اپ لوڈ فائلوں کے اوسط حجم سے کم نہیں ہونی چاہیے، filesize_limit ہدایت سے زیادہ نہیں ہونی چاہیے، اور "php.ini" کنفیگریشن فائل کے ذریعے PHP کو دی گئی کل قابلِ اجازت میموری کے تقریباً پانچویں حصے سے زیادہ نہیں ہونی چاہیے۔ یہ ہدایت phpMussel کو بہت زیادہ میموری استعمال کرنے سے روکنے کے لیے ہے (جس کی وجہ سے وہ ایک خاص حجم سے بڑی فائلوں کو کامیابی سے اسکین نہیں کر سکے گا)۔</li></ul></div>
+##### <div dir="rtl">”scannable_threshold“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>خام ڈیٹا کی لمبائی کی حد جسے phpMussel پڑھ اور اسکین کر سکتا ہے (اس صورت میں جب اسکیننگ کے دوران کارکردگی کے نمایاں مسائل ہوں)۔ ڈیفالٹ = 32MB۔ صفر یا null قدر حد کو غیر فعال کر دیتی ہے۔ عام طور پر یہ قدر آپ کے سرور یا ویب سائٹ پر متوقع اپ لوڈ فائلوں کے اوسط حجم سے کم نہیں ہونی چاہیے، filesize_limit ہدایت سے زیادہ نہیں ہونی چاہیے، اور ”php.ini“ کنفیگریشن فائل کے ذریعے PHP کو دی گئی کل قابلِ اجازت میموری کے تقریباً پانچویں حصے سے زیادہ نہیں ہونی چاہیے۔ یہ ہدایت phpMussel کو بہت زیادہ میموری استعمال کرنے سے روکنے کے لیے ہے (جس کی وجہ سے وہ ایک خاص حجم سے بڑی فائلوں کو کامیابی سے اسکین نہیں کر سکے گا)۔</li></ul></div>
 
-##### <div dir="rtl">"allow_leading_trailing_dots" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”allow_leading_trailing_dots“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>فائل ناموں میں شروع اور آخر میں نقطے کی اجازت دیں؟ یہ کبھی فائلیں چھپانے کے لیے، یا بعض نظاموں کو ڈائریکٹری ٹریول کے لیے دھوکہ دینے کے لیے استعمال ہو سکتا ہے۔ False = اجازت نہیں [ڈیفالٹ]؛ True = اجازت ہے۔</li></ul></div>
 
-##### <div dir="rtl">"block_macros" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”block_macros“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>میکرو پر مشتمل فائلوں کو مسدود کرنے کی کوشش کریں؟ بعض دستاویزات اور سپریڈ شیٹس میں قابلِ عمل میکرو ہو سکتے ہیں، جو میلویئر کے لیے ایک خطرناک ممکنہ ویکٹر ہیں۔ False = مسدود نہ کریں [ڈیفالٹ]؛ True = مسدود کریں۔</li></ul></div>
 
-##### <div dir="rtl">"only_allow_images" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”only_allow_images“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>true پر سیٹ کرنے پر، اسکینر کو ملنے والی کوئی بھی فائل جو تصویر نہ ہو، اسکین کیے بغیر فوراً نشان زد ہو جائے گی۔ اس سے بعض صورتوں میں اسکین مکمل کرنے کا وقت کم ہو سکتا ہے۔ ڈیفالٹ false ہے۔</li></ul></div>
 
-##### <div dir="rtl">"entropy_limit" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”entropy_limit“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>عام (نارمل شدہ) ڈیٹا استعمال کرنے والے دستخطوں کے لیے اینٹروپی کی حد (ڈیفالٹ 7.7 ہے)۔ اس سیاق و سباق میں اینٹروپی سے مراد اسکین کی جا رہی فائل کے مواد کی شینن اینٹروپی ہے۔ جب اینٹروپی کی حد اور اینٹروپی فائل سائز کی حد دونوں سے تجاوز ہو جائے تو غلط مثبت کے خطرے کو کم کرنے کے لیے نارمل شدہ ڈیٹا استعمال کرنے والے کچھ دستخطوں کو نظر انداز کر دیا جائے گا۔</li></ul></div>
 
-##### <div dir="rtl">"entropy_filesize_limit" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”entropy_filesize_limit“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>عام (نارمل شدہ) ڈیٹا استعمال کرنے والے دستخطوں کے لیے اینٹروپی فائل سائز کی حد (ڈیفالٹ 256KB ہے)۔ جب اینٹروپی کی حد اور اینٹروپی فائل سائز کی حد دونوں سے تجاوز ہو جائے تو غلط مثبت کے خطرے کو کم کرنے کے لیے نارمل شدہ ڈیٹا استعمال کرنے والے کچھ دستخطوں کو نظر انداز کر دیا جائے گا۔</li></ul></div>
 
-#### <div dir="rtl">"quarantine" (قسم)<br /></div>
+#### <div dir="rtl">”quarantine“ (قسم)<br /></div>
 <div dir="rtl">قرنطینہ کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"quarantine_key" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”quarantine_key“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ چاہیں تو phpMussel مسدود شدہ اپ لوڈز کو قرنطینہ کر سکتا ہے۔ phpMussel کے وہ عام صارفین جو صرف اپنی ویب سائٹ یا ہوسٹنگ ماحول کی حفاظت چاہتے ہیں اور نشان زدہ اپ لوڈز کے گہرے تجزیے میں دلچسپی نہیں رکھتے، انہیں یہ خصوصیت غیر فعال ہی رکھنی چاہیے؛ لیکن میلویئر کی تحقیق یا اس جیسے مقاصد کے لیے نشان زدہ اپ لوڈز کے مزید تجزیے میں دلچسپی رکھنے والے صارفین کو یہ خصوصیت فعال کرنی چاہیے۔ اگر آپ کو اکثر غلط مثبت کا سامنا ہوتا ہے تو قرنطینہ کبھی غلط مثبت کی ڈیبگنگ میں بھی مدد دے سکتا ہے۔ قرنطینہ کو غیر فعال کرنے کے لیے <code dir="ltr">quarantine_key</code> ہدایت کو خالی چھوڑ دیں، یا اگر پہلے سے خالی نہیں تو اس کا مواد مٹا دیں۔ قرنطینہ فعال کرنے کے لیے اس ہدایت میں کوئی قدر درج کریں۔ <code dir="ltr">quarantine_key</code> قرنطینہ کی ایک اہم حفاظتی خصوصیت ہے: یہ ممکنہ حملہ آوروں کی طرف سے قرنطینہ کے غلط استعمال کو روکنے کے لیے، اور قرنطینہ میں محفوظ ڈیٹا کے کسی بھی ممکنہ عمل درآمد کو روکنے کے لیے ضروری ہے۔ <code dir="ltr">quarantine_key</code> کے ساتھ وہی سلوک کریں جو آپ اپنے پاس ورڈز کے ساتھ کرتے ہیں: جتنا لمبا ہو اتنا بہتر، اور اس کی سختی سے حفاظت کریں۔ بہترین نتیجے کے لیے اسے <code dir="ltr">delete_on_sight</code> کے ساتھ استعمال کریں۔</li></ul></div>
 
-##### <div dir="rtl">"quarantine_max_filesize" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”quarantine_max_filesize“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قرنطینہ کی جا سکنے والی فائلوں کا زیادہ سے زیادہ حجم۔ بتائی گئی قدر سے بڑی فائلیں قرنطینہ میں نہیں رکھی جائیں گی۔ یہ ہدایت ممکنہ حملہ آوروں کے لیے آپ کے قرنطینہ کو غیر مطلوب ڈیٹا سے بھر دینا مشکل بنانے کے لیے اہم ہے، جس سے آپ کی ہوسٹنگ سروس پر ڈیٹا کا استعمال بے قابو ہو سکتا ہے۔ ڈیفالٹ = 2MB۔</li></ul></div>
 
-##### <div dir="rtl">"quarantine_max_usage" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”quarantine_max_usage“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>قرنطینہ کے لیے زیادہ سے زیادہ قابلِ اجازت میموری استعمال۔ جب قرنطینہ کا کل استعمال اس قدر تک پہنچ جائے تو سب سے پرانی قرنطینہ فائلیں حذف کر دی جاتی ہیں جب تک کل استعمال اس قدر سے نیچے نہ آ جائے۔ یہ ہدایت ممکنہ حملہ آوروں کے لیے آپ کے قرنطینہ کو غیر مطلوب ڈیٹا سے بھر دینا مشکل بنانے کے لیے اہم ہے، جس سے آپ کی ہوسٹنگ سروس پر ڈیٹا کا استعمال بے قابو ہو سکتا ہے۔ ڈیفالٹ = 64MB۔</li></ul></div>
 
-##### <div dir="rtl">"quarantine_max_files" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”quarantine_max_files“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>قرنطینہ میں موجود فائلوں کی زیادہ سے زیادہ تعداد۔ قرنطینہ میں نئی فائلیں شامل کرتے وقت اگر یہ تعداد بڑھ جائے تو پرانی فائلیں حذف کر دی جاتی ہیں تاکہ باقی تعداد اس حد سے آگے نہ بڑھے۔ ڈیفالٹ = 100۔</li></ul></div>
 
-#### <div dir="rtl">"virustotal" (قسم)<br /></div>
+#### <div dir="rtl">”virustotal“ (قسم)<br /></div>
 <div dir="rtl">Virus Total انضمام کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"vt_public_api_key" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>اختیاری طور پر، phpMussel وائرس، ٹروجن، میلویئر اور دیگر خطرات کے خلاف حفاظت کی بہت بلند سطح فراہم کرنے کے لیے Virus Total API استعمال کرتے ہوئے فائلوں کو اسکین کر سکتا ہے۔ ڈیفالٹ میں Virus Total API کے ساتھ فائلوں کی اسکیننگ غیر فعال ہے۔ اسے فعال کرنے کے لیے Virus Total سے API کلید درکار ہے۔ اس سے آپ کو ملنے والے نمایاں فائدے کی وجہ سے میں اسے فعال کرنے کی سختی سے سفارش کرتا ہوں۔ تاہم، براہ کرم نوٹ کریں کہ Virus Total API استعمال کرنے کے لیے آپ کو ان کی سروس کی شرائط سے متفق ہونا <strong><em>لازمی</em></strong> ہے اور آپ کو Virus Total کی دستاویزات میں بیان کردہ تمام ہدایات کی پیروی <strong><em>لازمی</em></strong> ہے! آپ کو یہ انضمام فیچر استعمال کرنے کی اجازت <strong><em>نہیں</em></strong> ہے الا یہ کہ: آپ نے Virus Total اور اس کے API کی سروس کی شرائط پڑھ لی ہوں اور ان سے متفق ہوں۔ آپ نے کم از کم Virus Total Public API دستاویزات کا تمہیدی حصہ ("VirusTotal Public API v2.0" کے بعد اور "Contents" سے پہلے کا سب کچھ) پڑھ اور سمجھ لیا ہو۔</li></ul></div>
+##### <div dir="rtl">”vt_public_api_key“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>اختیاری طور پر، phpMussel وائرس، ٹروجن، میلویئر اور دیگر خطرات کے خلاف حفاظت کی بہت بلند سطح فراہم کرنے کے لیے Virus Total API استعمال کرتے ہوئے فائلوں کو اسکین کر سکتا ہے۔ ڈیفالٹ میں Virus Total API کے ساتھ فائلوں کی اسکیننگ غیر فعال ہے۔ اسے فعال کرنے کے لیے Virus Total سے API کلید درکار ہے۔ اس سے آپ کو ملنے والے نمایاں فائدے کی وجہ سے میں اسے فعال کرنے کی سختی سے سفارش کرتا ہوں۔ تاہم، براہ کرم نوٹ کریں کہ Virus Total API استعمال کرنے کے لیے آپ کو ان کی سروس کی شرائط سے متفق ہونا <strong><em>لازمی</em></strong> ہے اور آپ کو Virus Total کی دستاویزات میں بیان کردہ تمام ہدایات کی پیروی <strong><em>لازمی</em></strong> ہے! آپ کو یہ انضمام فیچر استعمال کرنے کی اجازت <strong><em>نہیں</em></strong> ہے الا یہ کہ: آپ نے Virus Total اور اس کے API کی سروس کی شرائط پڑھ لی ہوں اور ان سے متفق ہوں۔ آپ نے کم از کم Virus Total Public API دستاویزات کا تمہیدی حصہ (”VirusTotal Public API v2.0“ کے بعد اور ”Contents“ سے پہلے کا سب کچھ) پڑھ اور سمجھ لیا ہو۔</li></ul></div>
 
 <div dir="rtl">یہ بھی دیکھیں:<ul dir="rtl">
 <li><a dir="ltr" href="https://www.virustotal.com/en/about/terms-of-service/">Terms of Service</a></li>
 <li><a dir="ltr" href="https://developers.virustotal.com/reference">Getting started</a></li>
 </ul></div>
 
-##### <div dir="rtl">"vt_suspicion_level" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>ڈیفالٹ میں، phpMussel Virus Total API استعمال کرتے ہوئے صرف انہی فائلوں کو اسکین کرے گا جنہیں وہ "مشکوک" سمجھتا ہے۔ آپ اختیاری طور پر <code dir="ltr">vt_suspicion_level</code> ہدایت کی قدر تبدیل کر کے اس پابندی کو ایڈجسٹ کر سکتے ہیں۔</li></ul></div>
+##### <div dir="rtl">”vt_suspicion_level“ <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>ڈیفالٹ میں، phpMussel Virus Total API استعمال کرتے ہوئے صرف انہی فائلوں کو اسکین کرے گا جنہیں وہ ”مشکوک“ سمجھتا ہے۔ آپ اختیاری طور پر <code dir="ltr">vt_suspicion_level</code> ہدایت کی قدر تبدیل کر کے اس پابندی کو ایڈجسٹ کر سکتے ہیں۔</li></ul></div>
 
 ```
 vt_suspicion_level
@@ -1060,102 +1060,102 @@ vt_suspicion_level
 └─2 (تمام فائلوں کو اسکین کریں۔)
 ```
 
-##### <div dir="rtl">"vt_weighting" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”vt_weighting“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel Virus Total API استعمال کرتے ہوئے اسکیننگ کے نتائج کو نشاندہی کے طور پر لاگو کرے یا نشاندہی کے وزن کے طور پر؟ یہ ہدایت اس لیے موجود ہے کہ اگرچہ متعدد انجن استعمال کرتے ہوئے فائل اسکین کرنا (جیسا Virus Total کرتا ہے) نشاندہی کی شرح بڑھاتا ہے (اور اس لیے بدنیتی پر مبنی فائلوں کی زیادہ تعداد پکڑی جاتی ہے)، یہ غلط مثبت کی تعداد بھی بڑھا سکتا ہے، اس لیے بعض حالات میں اسکین کے نتائج کو حتمی نتیجے کی بجائے اعتماد کے اسکور کے طور پر استعمال کرنا بہتر ہو سکتا ہے۔ اگر 0 کی قدر استعمال ہو تو Virus Total API کے نتائج نشاندہی کے طور پر لاگو ہوں گے، اور اس لیے اگر Virus Total کا کوئی بھی انجن اسکین کی جا رہی فائل کو بدنیتی پر مبنی قرار دے تو phpMussel اسے بدنیتی پر مبنی سمجھے گا۔ اگر کوئی اور قدر استعمال ہو تو نتائج نشاندہی کے وزن کے طور پر لاگو ہوں گے، اور اس لیے Virus Total کے وہ انجن جو فائل کو بدنیتی پر مبنی قرار دیں ان کی تعداد اس بات کے لیے اعتماد کا اسکور (یا نشاندہی کا وزن) ہوگی کہ phpMussel اس فائل کو بدنیتی پر مبنی سمجھے یا نہیں (استعمال شدہ قدر کم از کم درکار اعتماد کا اسکور یا وزن ظاہر کرے گی)۔ ڈیفالٹ میں 0 کی قدر استعمال ہوتی ہے۔</li></ul></div>
 
-##### <div dir="rtl">"vt_quota_rate" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>Virus Total API دستاویزات کے مطابق، "یہ کسی بھی 1 منٹ کے وقفے میں کسی بھی نوعیت کی زیادہ سے زیادہ 4 درخواستوں تک محدود ہے۔ اگر آپ honeyclient، honeypot یا کوئی اور آٹومیشن چلاتے ہیں جو VirusTotal کو وسائل فراہم کرتا ہے اور صرف رپورٹس حاصل نہیں کرتا، تو آپ کو زیادہ درخواست کی شرح کوٹہ کا حق حاصل ہے"۔ ڈیفالٹ میں phpMussel ان حدود کی سختی سے پیروی کرے گا، لیکن ان شرح کوٹہ کے بڑھنے کے امکان کی وجہ سے یہ دو ہدایات اس طور پر فراہم کی گئی ہیں کہ آپ phpMussel کو بتا سکیں کہ اسے کس حد کی پیروی کرنی چاہیے۔ جب تک آپ کو ایسا کرنے کی ہدایت نہ دی گئی ہو، ان اقدار کو بڑھانے کی سفارش نہیں کی جاتی، لیکن اگر آپ کو اپنے شرح کوٹہ تک پہنچنے سے متعلق مسائل کا سامنا ہو تو ان اقدار کو کم کرنا کبھی <strong><em>مددگار ہو سکتا ہے</em></strong>۔ آپ کی شرح کی حد <code dir="ltr">vt_quota_time</code> منٹ کے وقفے میں کسی بھی نوعیت کی <code dir="ltr">vt_quota_rate</code> درخواستوں کے طور پر مقرر ہوتی ہے۔</li></ul></div>
+##### <div dir="rtl">”vt_quota_rate“ <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>Virus Total API دستاویزات کے مطابق، ”یہ کسی بھی 1 منٹ کے وقفے میں کسی بھی نوعیت کی زیادہ سے زیادہ 4 درخواستوں تک محدود ہے۔ اگر آپ honeyclient، honeypot یا کوئی اور آٹومیشن چلاتے ہیں جو VirusTotal کو وسائل فراہم کرتا ہے اور صرف رپورٹس حاصل نہیں کرتا، تو آپ کو زیادہ درخواست کی شرح کوٹہ کا حق حاصل ہے“۔ ڈیفالٹ میں phpMussel ان حدود کی سختی سے پیروی کرے گا، لیکن ان شرح کوٹہ کے بڑھنے کے امکان کی وجہ سے یہ دو ہدایات اس طور پر فراہم کی گئی ہیں کہ آپ phpMussel کو بتا سکیں کہ اسے کس حد کی پیروی کرنی چاہیے۔ جب تک آپ کو ایسا کرنے کی ہدایت نہ دی گئی ہو، ان اقدار کو بڑھانے کی سفارش نہیں کی جاتی، لیکن اگر آپ کو اپنے شرح کوٹہ تک پہنچنے سے متعلق مسائل کا سامنا ہو تو ان اقدار کو کم کرنا کبھی <strong><em>مددگار ہو سکتا ہے</em></strong>۔ آپ کی شرح کی حد <code dir="ltr">vt_quota_time</code> منٹ کے وقفے میں کسی بھی نوعیت کی <code dir="ltr">vt_quota_rate</code> درخواستوں کے طور پر مقرر ہوتی ہے۔</li></ul></div>
 
-##### <div dir="rtl">"vt_quota_time" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”vt_quota_time“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>(اوپر دی گئی وضاحت دیکھیں)۔</li></ul></div>
 
-#### <div dir="rtl">"urlscanner" (قسم)<br /></div>
+#### <div dir="rtl">”urlscanner“ (قسم)<br /></div>
 <div dir="rtl">URL سکینر کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"google_api_key" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”google_api_key“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>ضروری API کلید متعین ہونے پر Google Safe Browsing API کے ساتھ API لک اپ فعال کرتا ہے۔</li></ul></div>
 
 <div dir="rtl">یہ بھی دیکھیں:<ul dir="rtl">
 <li><a dir="ltr" href="https://console.developers.google.com/">Google API Console</a></li>
 </ul></div>
 
-##### <div dir="rtl">"maximum_api_lookups" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”maximum_api_lookups“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>فی اسکین تکرار انجام دینے کے لیے API لک اپ کی زیادہ سے زیادہ قابلِ اجازت تعداد۔ چونکہ ہر اضافی API لک اپ ہر اسکین تکرار کو مکمل کرنے کا کل وقت بڑھاتا ہے، اس لیے آپ مجموعی اسکین کے عمل کو تیز کرنے کے لیے کوئی حد مقرر کر سکتے ہیں۔ 0 مقرر کرنے پر کوئی ایسی حد لاگو نہیں ہوگی۔ ڈیفالٹ طور پر 10 سیٹ ہے۔</li></ul></div>
 
-##### <div dir="rtl">"maximum_api_lookups_response" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”maximum_api_lookups_response“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اگر API لک اپ کی زیادہ سے زیادہ قابلِ اجازت تعداد سے تجاوز ہو جائے تو کیا کیا جائے؟ False = کچھ نہیں (پروسیسنگ جاری رہے) [ڈیفالٹ]؛ True = فائل کو نشان زد / مسدود کریں۔</li></ul></div>
 
-##### <div dir="rtl">"cache_time" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”cache_time“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>API لک اپ کے نتائج کب تک (سیکنڈوں میں) کیش رہیں؟ ڈیفالٹ 3600 سیکنڈ (1 گھنٹہ) ہے۔</li></ul></div>
 
-#### <div dir="rtl">"legal" (قسم)<br /></div>
+#### <div dir="rtl">”legal“ (قسم)<br /></div>
 <div dir="rtl">قانونی تقاضوں کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"pseudonymise_ip_addresses" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”pseudonymise_ip_addresses“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>لاگ کرتے وقت IP پتوں کو pseudonymise کریں؟ True = جی ہاں [ڈیفالٹ]؛ False = نہیں۔</li></ul></div>
 
-##### <div dir="rtl">"privacy_policy" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”privacy_policy“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>کسی بھی تیار کردہ صفحے کے فوٹر میں دکھائی جانے والی متعلقہ رازداری کی پالیسی کا پتہ۔ URL بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
-#### <div dir="rtl">"supplementary_cache_options" (قسم)<br /></div>
+#### <div dir="rtl">”supplementary_cache_options“ (قسم)<br /></div>
 <div dir="rtl">ضمنی کیش آپشنز۔ نوٹ: ان اقدار کو تبدیل کرنے سے آپ کا سیشن ختم ہو سکتا ہے (لاگ آؤٹ)۔<br /><br /></div>
 
-##### <div dir="rtl">"prefix" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>یہاں بتائی گئی قدر تمام کیش اندراج کی کنجیوں کے شروع میں لگائی جائے گی۔ ڈیفالٹ = "phpMussel_"۔ جب ایک ہی سرور پر متعدد تنصیبات ہوں تو یہ ان کے کیش کو ایک دوسرے سے الگ رکھنے کے لیے مفید ہو سکتا ہے۔</li></ul></div>
+##### <div dir="rtl">”prefix“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>یہاں بتائی گئی قدر تمام کیش اندراج کی کنجیوں کے شروع میں لگائی جائے گی۔ ڈیفالٹ = ”phpMussel_“۔ جب ایک ہی سرور پر متعدد تنصیبات ہوں تو یہ ان کے کیش کو ایک دوسرے سے الگ رکھنے کے لیے مفید ہو سکتا ہے۔</li></ul></div>
 
-##### <div dir="rtl">"enable_apcu" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_apcu“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>کیشنگ کے لیے APCu استعمال کرنے کی کوشش کی جائے؟ ڈیفالٹ = True۔</li></ul></div>
 
-##### <div dir="rtl">"enable_memcached" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_memcached“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>کیشنگ کے لیے Memcached استعمال کرنے کی کوشش کی جائے؟ ڈیفالٹ = False۔</li></ul></div>
 
-##### <div dir="rtl">"enable_redis" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_redis“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>کیشنگ کے لیے Redis استعمال کرنے کی کوشش کی جائے؟ ڈیفالٹ = False۔</li></ul></div>
 
-##### <div dir="rtl">"enable_pdo" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_pdo“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>کیشنگ کے لیے PDO استعمال کرنے کی کوشش کی جائے؟ ڈیفالٹ = False۔</li></ul></div>
 
-##### <div dir="rtl">"memcached_host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”memcached_host“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>Memcached کا میزبان۔ ڈیفالٹ = localhost۔</li></ul></div>
 
-##### <div dir="rtl">"memcached_port" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>Memcached کی پورٹ۔ ڈیفالٹ = "11211"۔</li></ul></div>
+##### <div dir="rtl">”memcached_port“ <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>Memcached کی پورٹ۔ ڈیفالٹ = ”11211“۔</li></ul></div>
 
-##### <div dir="rtl">"redis_host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”redis_host“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>Redis کا میزبان۔ ڈیفالٹ = localhost۔</li></ul></div>
 
-##### <div dir="rtl">"redis_port" <code dir="ltr">[int]</code><br /></div>
-<div dir="rtl"><ul><li>Redis کی پورٹ۔ ڈیفالٹ = "6379"۔</li></ul></div>
+##### <div dir="rtl">”redis_port“ <code dir="ltr">[int]</code><br /></div>
+<div dir="rtl"><ul><li>Redis کی پورٹ۔ ڈیفالٹ = ”6379“۔</li></ul></div>
 
-##### <div dir="rtl">"redis_timeout" <code dir="ltr">[float]</code><br /></div>
-<div dir="rtl"><ul><li>Redis کا ٹائم آؤٹ۔ ڈیفالٹ = "2.5"۔</li></ul></div>
+##### <div dir="rtl">”redis_timeout“ <code dir="ltr">[float]</code><br /></div>
+<div dir="rtl"><ul><li>Redis کا ٹائم آؤٹ۔ ڈیفالٹ = ”2.5“۔</li></ul></div>
 
-##### <div dir="rtl">"redis_database_number" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”redis_database_number“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>Redis ڈیٹا بیس نمبر۔ ڈیفالٹ = 0۔ نوٹ: Redis Cluster کے ساتھ 0 کے علاوہ دیگر اقدار استعمال نہیں ہو سکتیں۔</li></ul></div>
 
-##### <div dir="rtl">"pdo_dsn" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>PDO DSN کی قدر۔ ڈیفالٹ = "mysql:dbname=phpmussel;host=localhost;port=3306"۔</li></ul></div>
+##### <div dir="rtl">”pdo_dsn“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>PDO DSN کی قدر۔ ڈیفالٹ = ”mysql:dbname=phpmussel;host=localhost;port=3306“۔</li></ul></div>
 
-__FAQ.__ <em><a href="https://github.com/phpMussel/Docs/blob/master/readme.ur.md\#user-content-HOW_TO_USE_PDO" hreflang="ur-PK">"PDO DSN" کیا ہے؟ میں phpMussel کے ساتھ PDO کیسے استعمال کر سکتا ہوں؟</a></em>
+__FAQ.__ <em><a href="https://github.com/phpMussel/Docs/blob/master/readme.ur.md#user-content-HOW_TO_USE_PDO" hreflang="ur-PK">”PDO DSN“ کیا ہے؟ میں phpMussel کے ساتھ PDO کیسے استعمال کر سکتا ہوں؟</a></em>
 
-##### <div dir="rtl">"pdo_username" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”pdo_username“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>PDO کا صارف نام۔</li></ul></div>
 
-##### <div dir="rtl">"pdo_password" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”pdo_password“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>PDO کا پاس ورڈ۔</li></ul></div>
 
-#### <div dir="rtl">"frontend" (قسم)<br /></div>
+#### <div dir="rtl">”frontend“ (قسم)<br /></div>
 <div dir="rtl">فرنٹ اینڈ کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"frontend_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”frontend_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ میں لاگ ان کی کوششوں کو لاگ کرنے کے لیے فائل۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"max_login_attempts" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”max_login_attempts“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ میں لاگ ان کی کوششوں کی زیادہ سے زیادہ تعداد۔ ڈیفالٹ = 5۔</li></ul></div>
 
-##### <div dir="rtl">"numbers" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”numbers“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آپ نمبروں کو کس طرح دکھایا جانا پسند کرتے ہیں؟ وہ مثال منتخب کریں جو آپ کو سب سے درست لگے۔</li></ul></div>
 
 ```
@@ -1206,7 +1206,7 @@ numbers
 └─Tibetan ("༡༢༣༤༥༦༧.༨༩")
 ```
 
-##### <div dir="rtl">"default_algo" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”default_algo“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>یہ بتاتا ہے کہ آگے آنے والے تمام پاس ورڈز اور سیشنز کے لیے کون سا الگورتھم استعمال ہوگا۔</li></ul></div>
 
 ```
@@ -1217,12 +1217,12 @@ default_algo
 └─PASSWORD_ARGON2ID ("PASSWORD_ARGON2ID (PHP >= 7.3.0)")
 ```
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ کے لیے استعمال ہونے والی تھیم۔</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("ڈیفالٹ")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1233,7 +1233,7 @@ theme
 └─…دیگر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme_mode“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>فرنٹ اینڈ کی تھیم کے لیے موڈ۔</li></ul></div>
 
 ```
@@ -1242,41 +1242,41 @@ theme_mode
 └─inverted ("اُلٹا")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”magnification“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>فونٹ کا بڑھاؤ۔ ڈیفالٹ = 1۔</li></ul></div>
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”custom_header“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام فرنٹ اینڈ صفحات کے بالکل شروع میں بطور HTML شامل کیا جاتا ہے۔ اگر آپ ویب سائٹ کا لوگو، ذاتی ہیڈر، اسکرپٹس وغیرہ شامل کرنا چاہیں تو یہ مفید ہو سکتا ہے۔</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”custom_footer“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام فرنٹ اینڈ صفحات کے بالکل آخر میں بطور HTML شامل کیا جاتا ہے۔ اگر آپ قانونی نوٹس، رابطے کا لنک، کاروباری معلومات وغیرہ شامل کرنا چاہیں تو یہ مفید ہو سکتا ہے۔</li></ul></div>
 
-#### <div dir="rtl">"web" (قسم)<br /></div>
+#### <div dir="rtl">”web“ (قسم)<br /></div>
 <div dir="rtl">اپ لوڈ ہینڈلر کے لیے کنفیگریشن۔<br /><br /></div>
 
-##### <div dir="rtl">"uploads_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”uploads_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>تمام مسدود شدہ اپ لوڈز کو لاگ کرنے کی جگہ۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"forbid_on_block" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”forbid_on_block“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>phpMussel فائل اپ لوڈ کے مسدود ہونے کے پیغام کے ساتھ 403 ہیڈرز بھیجے یا معمول کا 200 OK استعمال کرے؟ False = نہیں (200)؛ True = جی ہاں (403) [ڈیفالٹ]۔</li></ul></div>
 
-##### <div dir="rtl">"unsupported_media_type_header" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”unsupported_media_type_header“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>جب بلیک لسٹ شدہ فائل ٹائپس کی وجہ سے اپ لوڈز مسدود ہوں تو کیا phpMussel 415 ہیڈر بھیجے؟ جب true ہو تو یہ ترتیب <code dir="ltr">forbid_on_block</code> کو اوور رائیڈ کرتی ہے۔ False = نہیں [ڈیفالٹ]؛ True = جی ہاں۔</li></ul></div>
 
-##### <div dir="rtl">"max_uploads" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”max_uploads“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>اسکین روکنے اور صارف کو یہ بتانے سے پہلے کہ وہ ایک ساتھ بہت زیادہ اپ لوڈ کر رہے ہیں، اپ لوڈز اسکین کرتے وقت phpMussel کو اسکین کرنے کی اجازت دی گئی فائلوں کی زیادہ سے زیادہ تعداد۔ یہ ایک نظریاتی حملے کے خلاف تحفظ فراہم کرتا ہے جہاں حملہ آور phpMussel کو اوور لوڈ کر کے آپ کے نظام یا CMS کو DDoS کرنے کی کوشش کرتا ہے تاکہ PHP عمل سست پڑ جائے۔ تجویز کردہ: 10۔ آپ اپنے ہارڈ ویئر کی رفتار کے مطابق اس تعداد کو بڑھا یا کم کر سکتے ہیں۔ نوٹ کریں کہ اس تعداد میں آرکائیوز کا مواد شامل نہیں۔</li></ul></div>
 
-##### <div dir="rtl">"ignore_upload_errors" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”ignore_upload_errors“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اس ہدایت کو عام طور پر غیر فعال رکھنا چاہیے، الا یہ کہ آپ کے مخصوص نظام پر phpMussel کے درست کام کے لیے یہ ضروری ہو۔ عام طور پر، جب یہ غیر فعال ہو اور phpMussel کو <code dir="ltr">$_FILES</code> array() میں عناصر ملیں تو وہ ان عناصر کی نمائندگی کرنے والی فائلوں کو اسکین کرنے کی کوشش کرے گا، اور اگر وہ عناصر خالی ہوں تو phpMussel غلطی کا پیغام دے گا۔ یہ phpMussel کا درست رویہ ہے۔ تاہم، بعض CMS میں <code dir="ltr">$_FILES</code> میں خالی عناصر اس CMS کے معمول کے رویے کے نتیجے میں ہو سکتے ہیں، یا ایسی غلطیاں رپورٹ ہو سکتی ہیں جبکہ کوئی نہ ہوں؛ ایسی صورت میں phpMussel کا معمول کا رویہ ان CMS کے معمول کے کام میں مداخلت کرے گا۔ اگر آپ کو ایسی صورت حال پیش آئے تو یہ آپشن فعال کرنے سے phpMussel کو ہدایت ملے گی کہ وہ ایسے خالی عناصر کے لیے اسکین شروع نہ کرے، انہیں نظر انداز کرے اور کوئی متعلقہ غلطی کا پیغام نہ دے، جس سے صفحے کی درخواست جاری رہ سکے گی۔ False = بند؛ True = آن۔</li></ul></div>
 
-##### <div dir="rtl">"theme" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک ایونٹس کے لیے استعمال ہونے والی تھیم۔</li></ul></div>
 
 ```
 theme
-├─default ("Default")
+├─default ("ڈیفالٹ")
 ├─bluemetal ("Blue Metal")
 ├─fullmoon ("Full Moon")
 ├─moss ("Moss")
@@ -1287,7 +1287,7 @@ theme
 └─…دیگر
 ```
 
-##### <div dir="rtl">"theme_mode" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”theme_mode“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>بلاک ایونٹس کے لیے تھیم کا موڈ۔</li></ul></div>
 
 ```
@@ -1296,39 +1296,39 @@ theme_mode
 └─inverted ("اُلٹا")
 ```
 
-##### <div dir="rtl">"magnification" <code dir="ltr">[float]</code><br /></div>
+##### <div dir="rtl">”magnification“ <code dir="ltr">[float]</code><br /></div>
 <div dir="rtl"><ul><li>فونٹ کا بڑھاؤ۔ ڈیفالٹ = 1۔</li></ul></div>
 
-##### <div dir="rtl">"custom_header" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>تمام "اپ لوڈ مسترد" صفحات کے بالکل شروع میں بطور HTML شامل کیا جاتا ہے۔ اگر آپ ویب سائٹ کا لوگو، ذاتی ہیڈر، اسکرپٹس وغیرہ شامل کرنا چاہیں تو یہ مفید ہو سکتا ہے۔</li></ul></div>
+##### <div dir="rtl">”custom_header“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>تمام ”اپ لوڈ مسترد“ صفحات کے بالکل شروع میں بطور HTML شامل کیا جاتا ہے۔ اگر آپ ویب سائٹ کا لوگو، ذاتی ہیڈر، اسکرپٹس وغیرہ شامل کرنا چاہیں تو یہ مفید ہو سکتا ہے۔</li></ul></div>
 
-##### <div dir="rtl">"custom_footer" <code dir="ltr">[string]</code><br /></div>
-<div dir="rtl"><ul><li>تمام "اپ لوڈ مسترد" صفحات کے بالکل آخر میں بطور HTML شامل کیا جاتا ہے۔ اگر آپ قانونی نوٹس، رابطے کا لنک، کاروباری معلومات وغیرہ شامل کرنا چاہیں تو یہ مفید ہو سکتا ہے۔</li></ul></div>
+##### <div dir="rtl">”custom_footer“ <code dir="ltr">[string]</code><br /></div>
+<div dir="rtl"><ul><li>تمام ”اپ لوڈ مسترد“ صفحات کے بالکل آخر میں بطور HTML شامل کیا جاتا ہے۔ اگر آپ قانونی نوٹس، رابطے کا لنک، کاروباری معلومات وغیرہ شامل کرنا چاہیں تو یہ مفید ہو سکتا ہے۔</li></ul></div>
 
-#### <div dir="rtl">"phpmailer" (قسم)<br /></div>
+#### <div dir="rtl">”phpmailer“ (قسم)<br /></div>
 <div dir="rtl">PHPMailer کے لیے کنفیگریشن (دو عنصر کی تصدیق اور ای میل اطلاعات کے لیے استعمال ہوتی ہے)۔<br /><br /></div>
 
-##### <div dir="rtl">"event_log" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”event_log“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>PHPMailer سے متعلق تمام واقعات کو لاگ کرنے کے لیے فائل۔ فائل کا نام بتائیں، یا غیر فعال کرنے کے لیے خالی چھوڑ دیں۔</li></ul></div>
 
 مفید مشورہ: آپ ٹائم فارمیٹ پلیس ہولڈرز استعمال کر کے لاگ فائلوں کے ناموں کے ساتھ تاریخ/وقت کی معلومات منسلک کر سکتے ہیں۔ دستیاب ٹائم فارمیٹ پلیس ہولڈرز <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format"><code dir="ltr">time_format⬅core</code></a> پر دکھائے جاتے ہیں۔
 
-##### <div dir="rtl">"enable_two_factor" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”enable_two_factor“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>یہ ہدایت بتاتی ہے کہ فرنٹ اینڈ اکاؤنٹس کے لیے 2FA استعمال کیا جائے یا نہیں۔</li></ul></div>
 
-##### <div dir="rtl">"enable_notifications" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”enable_notifications“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>اگر آپ چاہتے ہیں کہ اپ لوڈ مسدود ہونے پر آپ کو ای میل سے اطلاع دی جائے تو وصول کنندہ کا ای میل پتہ یہاں بتائیں۔</li></ul></div>
 
-##### <div dir="rtl">"skip_auth_process" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”skip_auth_process“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>اس ہدایت کو <code dir="ltr">true</code> پر سیٹ کرنے سے PHPMailer کو ہدایت ملتی ہے کہ وہ SMTP کے ذریعے ای میل بھیجتے وقت ہونے والا تصدیقی عمل چھوڑ دے۔ اس سے بچنا چاہیے، کیونکہ یہ عمل چھوڑنے سے آؤٹ باؤنڈ ای میل MITM حملوں کے لیے بے نقاب ہو سکتا ہے، لیکن بعض صورتوں میں یہ ضروری ہو سکتا ہے جب یہ عمل PHPMailer کو SMTP سرور سے جڑنے سے روکے۔</li></ul></div>
 
-##### <div dir="rtl">"host" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”host“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>آؤٹ باؤنڈ ای میل کے لیے SMTP میزبان۔</li></ul></div>
 
-##### <div dir="rtl">"port" <code dir="ltr">[int]</code><br /></div>
+##### <div dir="rtl">”port“ <code dir="ltr">[int]</code><br /></div>
 <div dir="rtl"><ul><li>آؤٹ باؤنڈ ای میل کے لیے استعمال ہونے والا پورٹ نمبر۔ ڈیفالٹ = 587۔</li></ul></div>
 
-##### <div dir="rtl">"smtp_secure" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”smtp_secure“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت استعمال ہونے والا پروٹوکول (TLS یا SSL)۔</li></ul></div>
 
 ```
@@ -1338,25 +1338,25 @@ smtp_secure
 └─ssl ("SSL")
 ```
 
-##### <div dir="rtl">"smtp_auth" <code dir="ltr">[bool]</code><br /></div>
+##### <div dir="rtl">”smtp_auth“ <code dir="ltr">[bool]</code><br /></div>
 <div dir="rtl"><ul><li>یہ ہدایت بتاتی ہے کہ SMTP سیشنز کی تصدیق کی جائے یا نہیں (عام طور پر اسے ویسا ہی چھوڑ دینا چاہیے)۔</li></ul></div>
 
-##### <div dir="rtl">"username" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”username“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت استعمال ہونے والا صارف نام۔</li></ul></div>
 
-##### <div dir="rtl">"password" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”password“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت استعمال ہونے والا پاس ورڈ۔</li></ul></div>
 
-##### <div dir="rtl">"set_from_address" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”set_from_address“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت بھیجنے والے کا پتہ۔</li></ul></div>
 
-##### <div dir="rtl">"set_from_name" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”set_from_name“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت بھیجنے والے کا نام۔</li></ul></div>
 
-##### <div dir="rtl">"add_reply_to_address" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”add_reply_to_address“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت جواب کا پتہ۔</li></ul></div>
 
-##### <div dir="rtl">"add_reply_to_name" <code dir="ltr">[string]</code><br /></div>
+##### <div dir="rtl">”add_reply_to_name“ <code dir="ltr">[string]</code><br /></div>
 <div dir="rtl"><ul><li>SMTP کے ذریعے ای میل بھیجتے وقت جواب کا نام۔</li></ul></div>
 
 ---
@@ -1364,7 +1364,7 @@ smtp_secure
 
 ### <div dir="rtl">۶. <a name="SECTION6"></a>دستخط فارمیٹ</div>
 
-<div dir="rtl">دستخط فائل کے پہلے 9 بائٹس <code dir="ltr">[x0-x8]</code> <code dir="ltr">phpMussel</code> ہوتے ہیں، اور یہ "جادو نمبر" (magic number) کا کام کرتے ہیں تاکہ انہیں دستخط فائل کے طور پر پہچانا جا سکے (اس سے phpMussel کو غلطی سے ایسی فائلیں استعمال کرنے سے روکنے میں مدد ملتی ہے جو دستخط فائل نہیں ہیں)۔ اگلا بائٹ <code dir="ltr">[x9]</code> دستخط فائل کی قسم کی نشاندہی کرتا ہے، جو phpMussel کو دستخط فائل کو درست طور پر سمجھنے کے لیے معلوم ہونا ضروری ہے۔ درج ذیل اقسام کی دستخط فائلوں کو پہچانا جاتا ہے:<br /><br /></div>
+<div dir="rtl">دستخط فائل کے پہلے 9 بائٹس <code dir="ltr">[x0-x8]</code> <code dir="ltr">phpMussel</code> ہوتے ہیں، اور یہ ”جادو نمبر“ (magic number) کا کام کرتے ہیں تاکہ انہیں دستخط فائل کے طور پر پہچانا جا سکے (اس سے phpMussel کو غلطی سے ایسی فائلیں استعمال کرنے سے روکنے میں مدد ملتی ہے جو دستخط فائل نہیں ہیں)۔ اگلا بائٹ <code dir="ltr">[x9]</code> دستخط فائل کی قسم کی نشاندہی کرتا ہے، جو phpMussel کو دستخط فائل کو درست طور پر سمجھنے کے لیے معلوم ہونا ضروری ہے۔ درج ذیل اقسام کی دستخط فائلوں کو پہچانا جاتا ہے:<br /><br /></div>
 
 &nbsp; <div dir="rtl" style="display:inline">قسم</div> | <div dir="rtl">بائٹ</div> | <div dir="rtl">تفصیل</div>
 ---|---|---
@@ -1415,11 +1415,11 @@ smtp_secure
 <div dir="rtl">یہاں $VAR جانچ کے لیے PE متغیر کا نام ہے، HASH اس متغیر کا MD5 ہیش ہے، SIZE متغیر کا کل حجم ہے اور NAME دستخط کا نام ہے۔<br /><br /></div>
 
 <em>کمپلیکس توسیعی دستخط</em>
-<div dir="rtl">کمپلیکس توسیعی دستخط phpMussel کی دیگر دستخط اقسام سے کافی مختلف ہیں، کیونکہ یہ کس چیز سے میل کھاتے ہیں اس کی وضاحت خود دستخط کرتے ہیں، اور یہ متعدد معیارات سے میل کھا سکتے ہیں۔ معیارات ";" سے الگ کیے جاتے ہیں، اور ہر معیار کی قسم اور ڈیٹا ":" سے الگ کیے جاتے ہیں، اس لیے ان دستخطوں کا فارمیٹ کچھ یوں ہوتا ہے:<br /><br /></div>
+<div dir="rtl">کمپلیکس توسیعی دستخط phpMussel کی دیگر دستخط اقسام سے کافی مختلف ہیں، کیونکہ یہ کس چیز سے میل کھاتے ہیں اس کی وضاحت خود دستخط کرتے ہیں، اور یہ متعدد معیارات سے میل کھا سکتے ہیں۔ معیارات ”;“ سے الگ کیے جاتے ہیں، اور ہر معیار کی قسم اور ڈیٹا ”:“ سے الگ کیے جاتے ہیں، اس لیے ان دستخطوں کا فارمیٹ کچھ یوں ہوتا ہے:<br /><br /></div>
 
 `$variable1:SOMEDATA;$variable2:SOMEDATA;SignatureName`
 
-<div dir="rtl">دستیاب "میچ اقسام" ان متغیرات پر مبنی ہوتی ہیں جو ان دستخطوں کی کارروائی کے وقت اسکینر کو دستیاب ہوتے ہیں۔<br /><br /></div>
+<div dir="rtl">دستیاب ”میچ اقسام“ ان متغیرات پر مبنی ہوتی ہیں جو ان دستخطوں کی کارروائی کے وقت اسکینر کو دستیاب ہوتے ہیں۔<br /><br /></div>
 
 #### <div dir="rtl"><em>باقی سب کچھ</em></div>
 <div dir="rtl">تمام دیگر دستخط اس فارمیٹ پر عمل کرتے ہیں:<br /><br /></div>
@@ -1447,7 +1447,7 @@ smtp_secure
 
 <div dir="rtl"><ul>
  <li>سیکشنز صرف Portable Executable (PE) فائلوں کے لیے ہوتے ہیں۔ جب فائل میں وہ سیکشن نہ ہو جس کا دستخط حوالہ دیتا ہے، تو دستخط کو تمام ڈیٹا کے خلاف جانچا جاتا ہے۔</li>
- <li>جب <code dir="ltr">+N</code> قدر کے بعد کوئی چیز ہو جو عدد نہ ہو (مثلاً <code dir="ltr">SL+0,4000</code>، جہاں دیگر اسکینرز دوسرے عدد کو "زیادہ سے زیادہ شفٹ" کے طور پر استعمال کریں گے)، تو صرف پہلا عدد استعمال ہوتا ہے، اور باقی نظرانداز کر دیا جاتا ہے (دستخط کو اسی آغاز کی پوزیشن سے آگے جانچا جاتا ہے، بغیر زیادہ سے زیادہ شفٹ)۔</li>
+ <li>جب <code dir="ltr">+N</code> قدر کے بعد کوئی چیز ہو جو عدد نہ ہو (مثلاً <code dir="ltr">SL+0,4000</code>، جہاں دیگر اسکینرز دوسرے عدد کو ”زیادہ سے زیادہ شفٹ“ کے طور پر استعمال کریں گے)، تو صرف پہلا عدد استعمال ہوتا ہے، اور باقی نظرانداز کر دیا جاتا ہے (دستخط کو اسی آغاز کی پوزیشن سے آگے جانچا جاتا ہے، بغیر زیادہ سے زیادہ شفٹ)۔</li>
  <li>سیکشن کی اقدار فائل کو اسی شکل میں ظاہر کرتی ہیں جس میں وہ ڈسک پر ہے، لہٰذا یہ بنیادی طور پر ان دستخط فائلوں میں معنی رکھتی ہیں جو براہ راست فائل کے مواد کے ساتھ کام کرتی ہیں۔</li>
  <li>کوئی بھی اور چیز جو عدد کے طور پر نہ پڑھی جا سکے، اسے صفر سمجھا جاتا ہے۔</li>
  <li>ان دستخطوں کے لیے جن میں ریگولر ایکسپریشنز ہیں، <code dir="ltr">A</code> اور <code dir="ltr">Z</code> کو ڈیٹا کے آغاز (<code dir="ltr">\A</code>) اور ڈیٹا کے اختتام (<code dir="ltr">$</code>) کے اینکرز کے طور پر لاگو کیا جاتا ہے۔</li>
@@ -1456,7 +1456,7 @@ smtp_secure
 <em>ریگولر ایکسپریشنز</em>
 <div dir="rtl">ریگولر ایکسپریشنز کو PHP جس طرح بھی صحیح طور پر سمجھتا اور کارروائی کرتا ہے، اسی طرح phpMussel اور اس کے دستخطوں کو بھی انہیں سمجھنا اور ان پر کارروائی کرنی چاہیے۔ تاہم، میں نئے ریگولر ایکسپریشن دستخط لکھتے وقت انتہائی احتیاط برتنے کا مشورہ دوں گا، کیونکہ اگر آپ کو مکمل یقین نہ ہو کہ آپ کیا کر رہے ہیں تو نتائج بہت غیر معمولی یا غیر متوقع ہو سکتے ہیں۔ اگر آپ کو یقین نہ ہو کہ یہ کیسے پارس ہوتے ہیں تو ذریعہ کوڈ دیکھیں۔ اس کے علاوہ، یاد رکھیں کہ ہر چیز (فائل نام، نحو، آرکائیو میٹا ڈیٹا اور MD5 نمونوں کے سوا) ہیکساڈیسیمل میں انکوڈ کی جانی ضروری ہے!<br /><br /></div>
 
-<div dir="rtl">چونکہ پیٹرنز شش اعشاری طور پر انکوڈ کردہ ہیں، "کسی بھی بائٹ" کے طویل سلسلے کسی بھی حروف کے جوڑوں کے طور پر لکھے جاتے ہیں، مثلاً "کم از کم 11060 بائٹس" کے لیے <code dir="ltr">(?:..){11060,}</code>۔ PCRE (PHP کا استعمال کردہ ریگولر ایکسپریشن انجن) ایک گروپ کی ہر تکرار کو الگ الگ کمپائل کرتا ہے اور پیٹرن کے کمپائل شدہ حجم کو محدود کرتا ہے، لہٰذا ایک پیٹرن جو ایک گروپ کو ہزاروں بار دہراتا ہو، کمپائل ہونے میں ناکام ہو سکتا ہے ("regular expression is too large")۔ ایک دستخط جو کمپائل نہ ہو سکے وہ کبھی کسی چیز سے میل نہیں کھا سکتا، اور PHP آپ کو یہ نہیں بتائے گا۔<br /><br /></div>
+<div dir="rtl">چونکہ پیٹرنز شش اعشاری طور پر انکوڈ کردہ ہیں، ”کسی بھی بائٹ“ کے طویل سلسلے کسی بھی حروف کے جوڑوں کے طور پر لکھے جاتے ہیں، مثلاً ”کم از کم 11060 بائٹس“ کے لیے <code dir="ltr">(?:..){11060,}</code>۔ PCRE (PHP کا استعمال کردہ ریگولر ایکسپریشن انجن) ایک گروپ کی ہر تکرار کو الگ الگ کمپائل کرتا ہے اور پیٹرن کے کمپائل شدہ حجم کو محدود کرتا ہے، لہٰذا ایک پیٹرن جو ایک گروپ کو ہزاروں بار دہراتا ہو، کمپائل ہونے میں ناکام ہو سکتا ہے (”regular expression is too large“)۔ ایک دستخط جو کمپائل نہ ہو سکے وہ کبھی کسی چیز سے میل نہیں کھا سکتا، اور PHP آپ کو یہ نہیں بتائے گا۔<br /><br /></div>
 
 <div dir="rtl">اس سے بچنے کے لیے، phpMussel فائل کے مواد، نارمل شدہ ڈیٹا اور HTML نارمل شدہ ڈیٹا کے لیے ریگولر ایکسپریشن دستخط لوڈ کرتے وقت ایسی تکراروں کو خودکار طور پر دوبارہ لکھ دیتا ہے۔ بالکل <code dir="ltr">(?:..){N}</code>، <code dir="ltr">(?:..){N,}</code> یا <code dir="ltr">(?:..){N,M}</code> کے طور پر لکھی گئی تکراروں کو مساوی شکلوں میں دوبارہ لکھا جاتا ہے جو بہت چھوٹے حجم میں کمپائل ہوتی ہیں (مثلاً <code dir="ltr">(?:..){11060,}</code> بن جاتا ہے <code dir="ltr">.{22120}(?:..)*</code>، اور <code dir="ltr">(?:..){400,500}</code> بن جاتا ہے <code dir="ltr">.{800}(?:..){0,100}</code>)، جب بھی N 256 یا اس سے زیادہ ہو۔ کچھ حدود لاگو ہوتی ہیں:<br /><br /></div>
 
@@ -1500,7 +1500,7 @@ smtp_secure
  <li><a href="#user-content-WANT_TO_CONTRIBUTE">میں اس منصوبے میں تعاون کرنا چاہتا ہوں؛ کیا میں ایسا کر سکتا ہوں؟</a></li>
  <li><a href="#user-content-SCAN_DEBUGGING">اسکین کیے جانے والے فائلوں کے بارے میں تفصیلات تک کیسے رسائی حاصل کریں؟</a></li>
  <li><a href="#user-content-BLACK_WHITE_GREY">بلیک لسٹ – وائٹ لسٹ – گرے لسٹ – یہ کیا ہیں، اور میں انہیں کیسے استعمال کروں؟</a></li>
- <li><a href="#user-content-HOW_TO_USE_PDO">"PDO DSN" کیا ہے؟ میں phpMussel کے ساتھ PDO کیسے استعمال کر سکتا ہوں؟</a></li>
+ <li><a href="#user-content-HOW_TO_USE_PDO">”PDO DSN“ کیا ہے؟ میں phpMussel کے ساتھ PDO کیسے استعمال کر سکتا ہوں؟</a></li>
  <li><a href="#user-content-AJAX_AJAJ_JSON">میری اپ لوڈ سہولت غیر ہم وقت ساز ہے (مثلاً ajax، ajaj، json وغیرہ استعمال کرتی ہے)۔ اپ لوڈ مسدود ہونے پر مجھے کوئی خاص پیغام یا انتباہ نظر نہیں آتا۔ کیا ہو رہا ہے؟</a></li>
  <li><a href="#user-content-DETECT_EICAR">کیا phpMussel EICAR کی نشاندہی کر سکتا ہے؟</a></li>
  <li><a href="#user-content-ARCHIVE_SAFEGUARDS">phpMussel آرکائیوز اور کمپریسڈ فائلوں کو اسکین کرتے وقت اپنے آپ کو کیسے محفوظ رکھتا ہے؟</a></li>
@@ -1547,7 +1547,7 @@ smtp_secure
 
 #### <div dir="rtl"><a name="WANT_TO_CONTRIBUTE"></a>میں اس منصوبے میں تعاون کرنا چاہتا ہوں؛ کیا میں ایسا کر سکتا ہوں؟<br /><br /></div>
 
-<div dir="rtl">جی ہاں۔ اس منصوبے میں تعاون کا خیر مقدم کیا جاتا ہے۔ مزید معلومات کے لیے "CONTRIBUTING.md" دیکھیں۔<br /><br /></div>
+<div dir="rtl">جی ہاں۔ اس منصوبے میں تعاون کا خیر مقدم کیا جاتا ہے۔ مزید معلومات کے لیے ”CONTRIBUTING.md“ دیکھیں۔<br /><br /></div>
 
 #### <div dir="rtl"><a name="SCAN_DEBUGGING"></a>اسکین کیے جانے والے فائلوں کے بارے میں تفصیلات تک کیسے رسائی حاصل کریں؟<br /><br /></div>
 
@@ -1629,11 +1629,11 @@ $Scanner->destroyScanDebugArray($Foo);
 
 <div dir="rtl">دستخطوں کی گرے لسٹ اس وقت مفید ہے جب آپ کو کسی مخصوص دستخط کی وجہ سے پیدا ہونے والے مسائل حل کرنے ہوں اور پوری دستخط فائل کو غیر فعال یا ان انسٹال نہ کرنا چاہیں۔<br /><br /></div>
 
-#### <div dir="rtl"><a name="HOW_TO_USE_PDO"></a>"PDO DSN" کیا ہے؟ میں phpMussel کے ساتھ PDO کیسے استعمال کرسکتا ہوں؟<br /><br /></div>
+#### <div dir="rtl"><a name="HOW_TO_USE_PDO"></a>”PDO DSN“ کیا ہے؟ میں phpMussel کے ساتھ PDO کیسے استعمال کرسکتا ہوں؟<br /><br /></div>
 
-<div dir="rtl">"PDO" دراصل "<a dir="ltr" href="https://www.php.net/manual/en/intro.pdo.php">PHP Data Objects</a>" (PHP ڈیٹا آبجیکٹس) کا مخفف ہے۔ یہ PHP کو ایک انٹرفیس فراہم کرتا ہے تاکہ وہ مختلف ڈیٹا بیس سسٹمز سے جڑ سکے جو عموماً PHP ایپلیکیشنز استعمال کرتی ہیں۔<br /><br /></div>
+<div dir="rtl">”PDO“ دراصل ”<a dir="ltr" href="https://www.php.net/manual/en/intro.pdo.php">PHP Data Objects</a>“ (PHP ڈیٹا آبجیکٹس) کا مخفف ہے۔ یہ PHP کو ایک انٹرفیس فراہم کرتا ہے تاکہ وہ مختلف ڈیٹا بیس سسٹمز سے جڑ سکے جو عموماً PHP ایپلیکیشنز استعمال کرتی ہیں۔<br /><br /></div>
 
-<div dir="rtl">"DSN" دراصل "<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_source_name">data source name</a>" (ڈیٹا سورس کا نام) کا مخفف ہے۔ "PDO DSN" PDO کو بتاتا ہے کہ وہ ڈیٹا بیس سے کیسے جڑے گا۔<br /><br /></div>
+<div dir="rtl">”DSN“ دراصل ”<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_source_name">data source name</a>“ (ڈیٹا سورس کا نام) کا مخفف ہے۔ ”PDO DSN“ PDO کو بتاتا ہے کہ وہ ڈیٹا بیس سے کیسے جڑے گا۔<br /><br /></div>
 
 <div dir="rtl">phpMussel میں PDO کو کیشنگ کے لیے استعمال کرنے کا اختیار موجود ہے۔ اس کے درست کام کرنے کے لیے آپ کو phpMussel کو مناسب طور پر کنفیگر کرنا ہوگا، یعنی PDO کو فعال کرنا، phpMussel کے استعمال کے لیے ایک نیا ڈیٹا بیس بنانا (اگر آپ کے پاس پہلے سے phpMussel کے لیے ڈیٹا بیس نہیں)، اور نیچے بیان کردہ ڈھانچے کے مطابق اپنے ڈیٹا بیس میں ایک نیا ٹیبل بنانا۔<br /><br /></div>
 
@@ -1641,7 +1641,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 <div dir="rtl">یقیناً، یہ صرف اسی صورت میں لاگو ہوتا ہے جب آپ واقعی چاہتے ہیں کہ phpMussel PDO استعمال کرے۔ اگر آپ اس بات پر مطمئن ہیں کہ phpMussel فلیٹ فائل کیش (اس کی ڈیفالٹ کنفیگریشن کے مطابق) یا کوئی اور دستیاب کیشنگ آپشن استعمال کرے، تو آپ کو ڈیٹا بیس، ٹیبل وغیرہ ترتیب دینے کی فکر نہیں کرنی ہوگی۔<br /><br /></div>
 
-<div dir="rtl">نیچے بیان کیا گیا ڈھانچہ "phpmussel" کو اپنے ڈیٹا بیس کے نام کے طور پر استعمال کرتا ہے، لیکن آپ اپنے ڈیٹا بیس کے لیے کوئی بھی نام استعمال کر سکتے ہیں، بشرطیکہ وہی نام آپ کی DSN کنفیگریشن میں نقل کیا گیا ہو۔<br /><br /></div>
+<div dir="rtl">نیچے بیان کیا گیا ڈھانچہ ”phpmussel“ کو اپنے ڈیٹا بیس کے نام کے طور پر استعمال کرتا ہے، لیکن آپ اپنے ڈیٹا بیس کے لیے کوئی بھی نام استعمال کر سکتے ہیں، بشرطیکہ وہی نام آپ کی DSN کنفیگریشن میں نقل کیا گیا ہو۔<br /><br /></div>
 
 ```
 ╔══════════════════════════════════════════════╗
@@ -1771,25 +1771,25 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <div dir="rtl"><a name="AJAX_AJAJ_JSON"></a>میری اپ لوڈ سہولت غیر ہم وقت ساز ہے (مثلاً ajax، ajaj، json وغیرہ استعمال کرتی ہے)۔ اپ لوڈ مسدود ہونے پر مجھے کوئی خاص پیغام یا انتباہ نظر نہیں آتا۔ کیا ہو رہا ہے؟<br /><br /></div>
 
-<div dir="rtl">یہ نارمل ہے۔ phpMussel کا معیاری "اپ لوڈ مسترد" صفحہ HTML کے طور پر پیش کیا جاتا ہے، جو عام ہم وقت ساز (synchronous) درخواستوں کے لیے کافی ہونا چاہیے، لیکن اگر آپ کی اپ لوڈ سہولت کچھ اور متوقع کر رہی ہو تو یہ شاید کافی نہ ہو۔ اگر آپ کی اپ لوڈ سہولت غیر ہم وقت ساز ہے، یا توقع کرتی ہے کہ اپ لوڈ کی حالت غیر ہم وقت ساز طور پر پیش کی جائے، تو کچھ چیزیں ہیں جو آپ کر سکتے ہیں تاکہ phpMussel آپ کی اپ لوڈ سہولت کی ضروریات پوری کرے۔<br /><br /></div>
+<div dir="rtl">یہ نارمل ہے۔ phpMussel کا معیاری ”اپ لوڈ مسترد“ صفحہ HTML کے طور پر پیش کیا جاتا ہے، جو عام ہم وقت ساز (synchronous) درخواستوں کے لیے کافی ہونا چاہیے، لیکن اگر آپ کی اپ لوڈ سہولت کچھ اور متوقع کر رہی ہو تو یہ شاید کافی نہ ہو۔ اگر آپ کی اپ لوڈ سہولت غیر ہم وقت ساز ہے، یا توقع کرتی ہے کہ اپ لوڈ کی حالت غیر ہم وقت ساز طور پر پیش کی جائے، تو کچھ چیزیں ہیں جو آپ کر سکتے ہیں تاکہ phpMussel آپ کی اپ لوڈ سہولت کی ضروریات پوری کرے۔<br /><br /></div>
 
 <div dir="rtl"><ul>
  <li>۱. HTML کے علاوہ کچھ اور پیش کرنے کے لیے اپنی مرضی کا آؤٹ پٹ ٹیمپلیٹ بنانا۔</li>
- <li>۲. اپنی مرضی کا پلگ ان بنا کر معیاری "اپ لوڈ مسترد" صفحہ کو مکمل طور پر نظر انداز کرنا اور اپ لوڈ مسدود ہونے پر اپ لوڈ ہینڈلر سے کچھ اور کروانا (اپ لوڈ ہینڈلر کچھ پلگ ان ہکس فراہم کرتا ہے جو اس میں مددگار ہو سکتے ہیں)۔</li>
+ <li>۲. اپنی مرضی کا پلگ ان بنا کر معیاری ”اپ لوڈ مسترد“ صفحہ کو مکمل طور پر نظر انداز کرنا اور اپ لوڈ مسدود ہونے پر اپ لوڈ ہینڈلر سے کچھ اور کروانا (اپ لوڈ ہینڈلر کچھ پلگ ان ہکس فراہم کرتا ہے جو اس میں مددگار ہو سکتے ہیں)۔</li>
  <li>۳. اپ لوڈ ہینڈلر کو مکمل طور پر غیر فعال کرنا اور اس کے بجائے صرف اپنی اپ لوڈ سہولت کے اندر سے phpMussel API کال کرنا۔</li>
 </ul></div>
 
 #### <div dir="rtl"><a name="DETECT_EICAR"></a>کیا phpMussel EICAR کی نشاندہی کر سکتا ہے؟<br /><br /></div>
 
-<div dir="rtl">جی ہاں۔ EICAR کی نشاندہی کے لیے دستخط "phpMussel معیاری ریگولر ایکسپریشن دستخط فائل" (<code dir="ltr">phpmussel_regex.db</code>) میں شامل ہیں۔ جب تک وہ دستخط فائل انسٹال اور فعال ہو، phpMussel EICAR کی نشاندہی کر سکے گا۔ چونکہ ClamAV کے ڈیٹا بیس میں بھی EICAR کی نشاندہی کے لیے کئی مخصوص دستخط شامل ہیں، اس لیے ClamAV آسانی سے EICAR کی نشاندہی کر سکتا ہے، لیکن چونکہ phpMussel ClamAV کے فراہم کردہ تمام دستخطوں کا صرف ایک چھوٹا سا حصہ استعمال کرتا ہے، اس لیے صرف یہ بذات خود EICAR کی نشاندہی کے لیے کافی نہ ہوں۔ اس کی نشاندہی کی صلاحیت آپ کی درست کنفیگریشن پر بھی منحصر ہو سکتی ہے۔<br /><br /></div>
+<div dir="rtl">جی ہاں۔ EICAR کی نشاندہی کے لیے دستخط ”phpMussel معیاری ریگولر ایکسپریشن دستخط فائل“ (<code dir="ltr">phpmussel_regex.db</code>) میں شامل ہیں۔ جب تک وہ دستخط فائل انسٹال اور فعال ہو، phpMussel EICAR کی نشاندہی کر سکے گا۔ چونکہ ClamAV کے ڈیٹا بیس میں بھی EICAR کی نشاندہی کے لیے کئی مخصوص دستخط شامل ہیں، اس لیے ClamAV آسانی سے EICAR کی نشاندہی کر سکتا ہے، لیکن چونکہ phpMussel ClamAV کے فراہم کردہ تمام دستخطوں کا صرف ایک چھوٹا سا حصہ استعمال کرتا ہے، اس لیے صرف یہ بذات خود EICAR کی نشاندہی کے لیے کافی نہ ہوں۔ اس کی نشاندہی کی صلاحیت آپ کی درست کنفیگریشن پر بھی منحصر ہو سکتی ہے۔<br /><br /></div>
 
 #### <div dir="rtl"><a name="ARCHIVE_SAFEGUARDS"></a>آرکائیوز اور کمپریسڈ فائلوں کو اسکین کرتے وقت phpMussel اپنے آپ کو کیسے محفوظ رکھتا ہے؟<br /><br /></div>
 
 <div dir="rtl">آرکائیوز اور کمپریسڈ فائلیں نقصان دہ مواد چھپانے کے لیے استعمال کی جا سکتی ہیں، اور اسکینر پر ہی حملہ کرنے کے لیے بھی استعمال کی جا سکتی ہیں (مثلاً ایک بہت چھوٹی فائل کے ذریعے جو ڈیٹا کی بہت بڑی مقدار میں پھیل جائے، آرکائیوز کے اندر آرکائیوز کے بے جا گہرائی تک جڑے ہونے کے ذریعے، یا ایسے آرکائیو کے ذریعے جو اپنی ہی ایک نقل رکھتا ہو)۔ phpMussel اس کے خلاف کئی حفاظتی تدابیر لاگو کرتا ہے:<br /><br /></div>
 
 <div dir="rtl"><ul>
- <li><strong>ریکرشن گہرائی:</strong> آرکائیوز کے اندر موجود آرکائیوز صرف <code dir="ltr">max_recursion</code> میں بتائی گئی گہرائی تک اسکین ہوتے ہیں (طے شدہ 3 ہے)۔ اس سے زیادہ گہرائی میں جڑی ہر چیز "Recursion depth limit exceeded" کے طور پر پہچانی جاتی ہے۔</li>
- <li><strong>Quines:</strong> آرکائیوز کے سیاق و سباق میں، "quine" ایک آرکائیو یا کمپریسڈ فائل ہے جو اپنی ہی (یا اسے رکھنے والے کسی بھی آرکائیو کی) عین نقل رکھتی ہے، جس کی وجہ سے آرکائیوز کو ریکریشن سے کھولنے والا اسکینر وسائل ختم ہونے تک چلتا رہے گا۔ ایسی فائلیں "Quine" کے طور پر پہچانی جاتی ہیں، اور انہیں مزید نہیں کھولا جاتا۔</li>
+ <li><strong>ریکرشن گہرائی:</strong> آرکائیوز کے اندر موجود آرکائیوز صرف <code dir="ltr">max_recursion</code> میں بتائی گئی گہرائی تک اسکین ہوتے ہیں (طے شدہ 3 ہے)۔ اس سے زیادہ گہرائی میں جڑی ہر چیز ”Recursion depth limit exceeded“ کے طور پر پہچانی جاتی ہے۔</li>
+ <li><strong>Quines:</strong> آرکائیوز کے سیاق و سباق میں، ”quine“ ایک آرکائیو یا کمپریسڈ فائل ہے جو اپنی ہی (یا اسے رکھنے والے کسی بھی آرکائیو کی) عین نقل رکھتی ہے، جس کی وجہ سے آرکائیوز کو ریکریشن سے کھولنے والا اسکینر وسائل ختم ہونے تک چلتا رہے گا۔ ایسی فائلیں ”Quine“ کے طور پر پہچانی جاتی ہیں، اور انہیں مزید نہیں کھولا جاتا۔</li>
  <li><strong>سائز کی حدود:</strong> ہدایات <code dir="ltr">max_decompressed_entry_size</code> اور <code dir="ltr">max_decompressed_total_size</code> حدود بتاتی ہیں کہ کھلا ہوا مواد کتنا بڑا ہو سکتا ہے۔ حدود سے آگے کا مواد کاٹ دیا جاتا ہے (حدود کے اندر کا مواد پھر بھی اسکین ہوتا ہے)، اور اسکین کو جزوی کے طور پر نشان زد کیا جاتا ہے (دیکھیں <a href="#user-content-SECTION3">اسکینر API</a>)۔ حدود خودکار طور پر کم کر دی جاتی ہیں جب PHP کے پاس بہت کم میموری دستیاب ہو۔</li>
  <li><strong>فائلوں کی تعداد:</strong> ہدایت <code dir="ltr">max_files_in_archives</code> ایک آرکائیو کے اندر سے اسکین کی جانے والی فائلوں کی تعداد کو محدود کرتی ہے (طے شدہ طور پر کوئی حد نہیں)۔</li>
  <li><strong>تہیں اور وقت:</strong> کمپریسڈ ڈیٹا کے اندر کمپریسڈ ڈیٹا (مثلاً ایک GZ فائل جس میں BZ فائل ہے جس میں...) زیادہ سے زیادہ 16 تہوں تک کھولا جاتا ہے، اور کمپریسڈ فائلوں کو کھولنا وقت کے بجٹ کے تابع ہے (PHP کے <code dir="ltr">max_execution_time</code> کا ایک تہائی جب PHP عملدرآمد کے وقت کو محدود کرتا ہے، بصورت دیگر 30 سیکنڈ)۔</li>
@@ -1831,7 +1831,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 <div dir="rtl">دستاویزات کا یہ حصہ پیکیج کے استعمال اور طریقۂ کار کے بارے میں ممکنہ قانونی پہلوؤں کی وضاحت کرتا ہے، اور کچھ بنیادی متعلقہ معلومات فراہم کرتا ہے۔ یہ کچھ صارفین کے لیے اہم ہو سکتا ہے تاکہ وہ ان ممالک میں موجود کسی بھی قانونی تقاضے کی تعمیل یقینی بنا سکیں جہاں وہ کام کرتے ہیں، اور کچھ صارفین کو اس معلومات کے مطابق اپنی ویب سائٹ کی پالیسیاں تبدیل کرنے کی ضرورت ہو سکتی ہے۔<br /><br /></div>
 
-<div dir="rtl">براہ کرم نوٹ کریں کہ میں (پیکیج کا مصنف) وکیل نہیں ہوں، اور نہ ہی کسی قسم کا اہل قانونی پیشہ ور ہوں۔ اس لیے میں قانونی مشورہ دینے کا قانونی طور پر اہل نہیں۔ نیز، بعض صورتوں میں، درست قانونی تقاضے مختلف ممالک اور دائرہ اختیار کے درمیان مختلف ہو سکتے ہیں، اور یہ مختلف قانونی تقاضے کبھی کبھی متصادم بھی ہو سکتے ہیں (مثلاً، ان ممالک کی مثال جہاں "<a dir="ltr" href="https://en.wikipedia.org/wiki/Right_to_privacy">رازداری کے حقوق</a>" اور "<a dir="ltr" href="https://en.wikipedia.org/wiki/Right_to_be_forgotten">بھول جانے کا حق</a>" کی حمایت کی جاتی ہے، ان ممالک کے مقابلے جن میں طویل "<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_retention">ڈیٹا برقرار رکھنے</a>" کی حمایت کی جاتی ہے)۔ یہ بھی غور کریں کہ پیکیج تک رسائی مخصوص ممالک یا دائرہ اختیار تک محدود نہیں، اس لیے پیکیج کے صارفین کا جغرافیائی طور پر متنوع ہونا ممکن ہے۔ ان نکات کو مدنظر رکھتے ہوئے، میں اس پوزیشن میں نہیں کہ یہ بتا سکوں کہ تمام صارفین کے لیے، ہر پہلو سے "قانونی طور پر تعمیل" کا کیا مطلب ہے۔ تاہم، مجھے امید ہے کہ یہاں دی گئی معلومات آپ کو خود فیصلہ کرنے میں مدد دیں گی کہ پیکیج کے تناظر میں قانونی طور پر تعمیل برقرار رکھنے کے لیے آپ کو کیا کرنا ہوگا۔ اگر یہاں دی گئی معلومات کے بارے میں آپ کو کوئی شک یا تشویش ہو، یا اگر آپ کو قانونی نقطۂ نظر سے مزید مدد اور مشورے کی ضرورت ہو، تو میں آپ کو کسی اہل قانونی پیشہ ور سے مشورہ کرنے کا مشورہ دوں گا۔<br /><br /></div>
+<div dir="rtl">براہ کرم نوٹ کریں کہ میں (پیکیج کا مصنف) وکیل نہیں ہوں، اور نہ ہی کسی قسم کا اہل قانونی پیشہ ور ہوں۔ اس لیے میں قانونی مشورہ دینے کا قانونی طور پر اہل نہیں۔ نیز، بعض صورتوں میں، درست قانونی تقاضے مختلف ممالک اور دائرہ اختیار کے درمیان مختلف ہو سکتے ہیں، اور یہ مختلف قانونی تقاضے کبھی کبھی متصادم بھی ہو سکتے ہیں (مثلاً، ان ممالک کی مثال جہاں ”<a dir="ltr" href="https://en.wikipedia.org/wiki/Right_to_privacy">رازداری کے حقوق</a>“ اور ”<a dir="ltr" href="https://en.wikipedia.org/wiki/Right_to_be_forgotten">بھول جانے کا حق</a>“ کی حمایت کی جاتی ہے، ان ممالک کے مقابلے جن میں طویل ”<a dir="ltr" href="https://en.wikipedia.org/wiki/Data_retention">ڈیٹا برقرار رکھنے</a>“ کی حمایت کی جاتی ہے)۔ یہ بھی غور کریں کہ پیکیج تک رسائی مخصوص ممالک یا دائرہ اختیار تک محدود نہیں، اس لیے پیکیج کے صارفین کا جغرافیائی طور پر متنوع ہونا ممکن ہے۔ ان نکات کو مدنظر رکھتے ہوئے، میں اس پوزیشن میں نہیں کہ یہ بتا سکوں کہ تمام صارفین کے لیے، ہر پہلو سے ”قانونی طور پر تعمیل“ کا کیا مطلب ہے۔ تاہم، مجھے امید ہے کہ یہاں دی گئی معلومات آپ کو خود فیصلہ کرنے میں مدد دیں گی کہ پیکیج کے تناظر میں قانونی طور پر تعمیل برقرار رکھنے کے لیے آپ کو کیا کرنا ہوگا۔ اگر یہاں دی گئی معلومات کے بارے میں آپ کو کوئی شک یا تشویش ہو، یا اگر آپ کو قانونی نقطۂ نظر سے مزید مدد اور مشورے کی ضرورت ہو، تو میں آپ کو کسی اہل قانونی پیشہ ور سے مشورہ کرنے کا مشورہ دوں گا۔<br /><br /></div>
 
 #### <div dir="rtl">۹.۱ ذمہ داری<br /><br /></div>
 
@@ -1839,7 +1839,7 @@ $Scanner->destroyScanDebugArray($Foo);
 
 #### <div dir="rtl">۹.۲ فریق ثالث<br /><br /></div>
 
-<div dir="rtl">اس کی درست کنفیگریشن اور عمل درآمد پر منحصر ہے کہ پیکیج بعض صورتوں میں فریق ثالث کے ساتھ بات چیت اور معلومات کا اشتراک کر سکتا ہے۔ بعض دائرہ اختیار میں، بعض سیاق و سباق میں، اس معلومات کو "<a dir="ltr" href="https://en.wikipedia.org/wiki/Personal_data">ذاتی طور پر قابلِ شناخت معلومات</a>" (PII) کہا جا سکتا ہے۔<br /><br /></div>
+<div dir="rtl">اس کی درست کنفیگریشن اور عمل درآمد پر منحصر ہے کہ پیکیج بعض صورتوں میں فریق ثالث کے ساتھ بات چیت اور معلومات کا اشتراک کر سکتا ہے۔ بعض دائرہ اختیار میں، بعض سیاق و سباق میں، اس معلومات کو ”<a dir="ltr" href="https://en.wikipedia.org/wiki/Personal_data">ذاتی طور پر قابلِ شناخت معلومات</a>“ (PII) کہا جا سکتا ہے۔<br /><br /></div>
 
 <div dir="rtl">یہ معلومات یہ فریق ثالث کیسے استعمال کر سکتے ہیں، یہ ان کی اپنی پالیسیوں کے تابع ہے اور اس دستاویز کے دائرے سے باہر ہے۔ تاہم، ایسی تمام صورتوں میں، ان فریق ثالث کے ساتھ معلومات کا اشتراک غیر فعال کیا جا سکتا ہے۔ ایسی تمام صورتوں میں، اگر آپ اسے فعال کرنے کا انتخاب کرتے ہیں تو ان فریق ثالث کی جانب سے PII کی رازداری، سلامتی اور استعمال سے متعلق آپ کی کسی بھی تشویش کی تحقیق کرنا آپ کی ذمہ داری ہے۔ اگر کوئی شک ہو، یا اگر آپ PII کے حوالے سے ان فریق ثالث کے رویے سے مطمئن نہ ہوں، تو بہتر ہے کہ ان فریق ثالث کے ساتھ معلومات کا تمام اشتراک غیر فعال کر دیں۔<br /><br /></div>
 
@@ -1920,7 +1920,7 @@ IP پتہ: <code dir="ltr">127.0.0.x</code>
 نشاندہی: <code dir="ltr">phpMussel-Testfile.ASCII.Standard (ascii_standard_testfile.txt)</code>!
 == ہیش دستخط کی تعمیر نو ==
 <code dir="ltr">dcacac499064454218823fbabff7e09b5b011c0c877ee6f215f35bffb195b6e9:654:ascii_standard_testfile.txt</code>
-قرنطینہ میں بطور "<code dir="ltr">1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu</code>" رکھا گیا۔
+قرنطینہ میں بطور ”<code dir="ltr">1595142388-2e017ea9ac1478e45dc15794a1fc18c0.qfu</code>“ رکھا گیا۔
 </pre>
 
 <div dir="rtl">ان لاگ اندراجات میں عموماً درج ذیل معلومات شامل ہوتی ہیں:<br /></div>
@@ -1978,7 +1978,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان ہوا۔
 
 ##### <div dir="rtl">۹.۳.۵ IP پتہ PSEUDONYMISATION<br /><br /></div>
 
-<div dir="rtl">سب سے پہلے، اگر آپ اس اصطلاح سے واقف نہیں ہیں: "pseudonymisation" سے مراد ذاتی ڈیٹا کی ایسی کارروائی ہے جس کے بعد وہ بغیر اضافی معلومات کے کسی مخصوص ڈیٹا سبجیکٹ سے منسوب نہیں کیا جا سکتا، بشرطیکہ ایسی اضافی معلومات الگ رکھی جائیں اور تکنیکی و تنظیمی تدابیر کے تابع ہوں تاکہ یہ یقینی ہو کہ ذاتی ڈیٹا کسی قدرتی شخص سے منسوب نہ کیا جا سکے۔<br /><br /></div>
+<div dir="rtl">سب سے پہلے، اگر آپ اس اصطلاح سے واقف نہیں ہیں: ”pseudonymisation“ سے مراد ذاتی ڈیٹا کی ایسی کارروائی ہے جس کے بعد وہ بغیر اضافی معلومات کے کسی مخصوص ڈیٹا سبجیکٹ سے منسوب نہیں کیا جا سکتا، بشرطیکہ ایسی اضافی معلومات الگ رکھی جائیں اور تکنیکی و تنظیمی تدابیر کے تابع ہوں تاکہ یہ یقینی ہو کہ ذاتی ڈیٹا کسی قدرتی شخص سے منسوب نہ کیا جا سکے۔<br /><br /></div>
 
 <div dir="rtl">مندرجہ ذیل وسائل اس سے مزید تفصیل میں وضاحت کرنے میں مدد کرسکتے ہیں:</div>
 <div dir="rtl"><ul>
@@ -1986,9 +1986,9 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان ہوا۔
  <li><a dir="ltr" href="https://en.wikipedia.org/wiki/Pseudonymization">[Wikipedia] Pseudonymization</a></li>
 </ul></div>
 
-<div dir="rtl">بعض حالات میں، آپ کو قانوناً جمع، کارروائی یا محفوظ کیے گئے کسی بھی PII کو گمنام (anonymise) یا pseudonymise کرنا پڑ سکتا ہے۔ اگرچہ یہ تصور کافی عرصے سے موجود ہے، GDPR/DSGVO خاص طور پر "pseudonymisation" کا ذکر کرتا ہے اور اس کی حوصلہ افزائی کرتا ہے۔<br /><br /></div>
+<div dir="rtl">بعض حالات میں، آپ کو قانوناً جمع، کارروائی یا محفوظ کیے گئے کسی بھی PII کو گمنام (anonymise) یا pseudonymise کرنا پڑ سکتا ہے۔ اگرچہ یہ تصور کافی عرصے سے موجود ہے، GDPR/DSGVO خاص طور پر ”pseudonymisation“ کا ذکر کرتا ہے اور اس کی حوصلہ افزائی کرتا ہے۔<br /><br /></div>
 
-<div dir="rtl">اگر آپ کو ایسا کرنے کی ضرورت یا خواہش ہو تو phpMussel لاگ کرتے وقت IP پتوں کو pseudonymise کر سکتا ہے۔ جب phpMussel IP پتوں کو pseudonymise کرتا ہے تو لاگ کرتے وقت IPv4 پتوں کا آخری آکٹیٹ، اور IPv6 پتوں کے دوسرے حصے کے بعد ہر چیز "x" سے ظاہر کی جاتی ہے (عملاً IPv4 پتہ اس 24ویں سب نیٹ کے پہلے پتے تک، جس میں وہ آتا ہے، اور IPv6 پتہ اس 32ویں سب نیٹ کے پہلے پتے تک، جس میں وہ آتا ہے، گول کر دیا جاتا ہے)۔<br /><br /></div>
+<div dir="rtl">اگر آپ کو ایسا کرنے کی ضرورت یا خواہش ہو تو phpMussel لاگ کرتے وقت IP پتوں کو pseudonymise کر سکتا ہے۔ جب phpMussel IP پتوں کو pseudonymise کرتا ہے تو لاگ کرتے وقت IPv4 پتوں کا آخری آکٹیٹ، اور IPv6 پتوں کے دوسرے حصے کے بعد ہر چیز ”x“ سے ظاہر کی جاتی ہے (عملاً IPv4 پتہ اس 24ویں سب نیٹ کے پہلے پتے تک، جس میں وہ آتا ہے، اور IPv6 پتہ اس 32ویں سب نیٹ کے پہلے پتے تک، جس میں وہ آتا ہے، گول کر دیا جاتا ہے)۔<br /><br /></div>
 
 <div dir="rtl">متعلقہ کنفیگریشن ہدایات:<br /></div>
 <div dir="rtl"><ul>
@@ -2018,7 +2018,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان ہوا۔
 
 #### <div dir="rtl">۹.۶ رازداری کی پالیسی<br /><br /></div>
 
-<div dir="rtl">بعض حالات میں، آپ کو قانوناً اپنی ویب سائٹ کے تمام صفحات اور حصوں پر اپنی رازداری کی پالیسی کا لنک واضح طور پر دکھانا پڑ سکتا ہے۔ یہ اس لحاظ سے اہم ہو سکتا ہے کہ صارفین کو آپ کی رازداری کے درست طریقوں، آپ کی جمع کردہ PII کی اقسام، اور آپ اسے کیسے استعمال کرنا چاہتے ہیں، کے بارے میں مکمل آگاہی ہو۔ phpMussel کے "اپ لوڈ مسترد" صفحے پر ایسا لنک شامل کرنے کے لیے ایک کنفیگریشن ہدایت فراہم کی گئی ہے جو آپ کی رازداری کی پالیسی کا URL بتانے کے لیے استعمال ہوتی ہے۔<br /><br /></div>
+<div dir="rtl">بعض حالات میں، آپ کو قانوناً اپنی ویب سائٹ کے تمام صفحات اور حصوں پر اپنی رازداری کی پالیسی کا لنک واضح طور پر دکھانا پڑ سکتا ہے۔ یہ اس لحاظ سے اہم ہو سکتا ہے کہ صارفین کو آپ کی رازداری کے درست طریقوں، آپ کی جمع کردہ PII کی اقسام، اور آپ اسے کیسے استعمال کرنا چاہتے ہیں، کے بارے میں مکمل آگاہی ہو۔ phpMussel کے ”اپ لوڈ مسترد“ صفحے پر ایسا لنک شامل کرنے کے لیے ایک کنفیگریشن ہدایت فراہم کی گئی ہے جو آپ کی رازداری کی پالیسی کا URL بتانے کے لیے استعمال ہوتی ہے۔<br /><br /></div>
 
 <div dir="rtl">متعلقہ کنفیگریشن ہدایات:<br /></div>
 <div dir="rtl"><ul>
@@ -2029,7 +2029,7 @@ x.x.x.x - Day, dd Mon 20xx hh:ii:ss +0000 - "admin" - لاگ ان ہوا۔
 
 <div dir="rtl">جنرل ڈیٹا پروٹیکشن ریگولیشن (GDPR) یورپی یونین کا ایک ضابطہ ہے جو 25 مئی 2018 کو نافذ ہوا۔ اس ضابطے کا بنیادی مقصد یورپی یونین کے شہریوں اور باشندوں کو ان کے اپنے ذاتی ڈیٹا پر کنٹرول دینا، اور یورپی یونین کے اندر رازداری اور ذاتی ڈیٹا سے متعلق ضوابط کو یکساں بنانا ہے۔<br /><br /></div>
 
-<div dir="rtl">اس ضابطے میں "ذاتی طور پر قابلِ شناخت معلومات" (PII) کی کارروائی سے متعلق مخصوص شقیں شامل ہیں، جو یورپی یونین سے یا اس کے اندر کسی بھی "ڈیٹا سبجیکٹ" (کسی بھی شناخت شدہ یا قابلِ شناخت قدرتی شخص) کی ہو سکتی ہیں۔ ضابطے کی تعمیل کے لیے "اداروں" (جیسا کہ ضابطے میں بیان کیا گیا ہے)، اور کسی بھی متعلقہ نظام اور عمل کو، ڈیفالٹ طور پر "<a dir="ltr" href="https://en.wikipedia.org/wiki/Privacy_by_design">ڈیزائن کے ذریعے رازداری</a>" لاگو کرنی ہوگی، زیادہ سے زیادہ ممکنہ رازداری کی ترتیبات استعمال کرنی ہوں گی، کسی بھی محفوظ یا کارروائی شدہ معلومات کے لیے ضروری حفاظتی تدابیر لاگو کرنے ہوں گے (بشمول، لیکن ان تک محدود نہیں، ڈیٹا کی pseudonymisation یا مکمل anonymisation)، واضح اور غیر مبہم طور پر ان ڈیٹا کی اقسام کا اعلان کرنا ہوگا جو وہ جمع کرتے ہیں، وہ اس پر کیسے کارروائی کرتے ہیں، کس وجہ سے، کتنے عرصے تک اسے رکھتے ہیں، اور آیا وہ یہ ڈیٹا کسی فریق ثالث کے ساتھ شیئر کرتے ہیں، فریق ثالث کے ساتھ شیئر کیے گئے ڈیٹا کی اقسام، کیسے، کیوں، وغیرہ۔<br /><br /></div>
+<div dir="rtl">اس ضابطے میں ”ذاتی طور پر قابلِ شناخت معلومات“ (PII) کی کارروائی سے متعلق مخصوص شقیں شامل ہیں، جو یورپی یونین سے یا اس کے اندر کسی بھی ”ڈیٹا سبجیکٹ“ (کسی بھی شناخت شدہ یا قابلِ شناخت قدرتی شخص) کی ہو سکتی ہیں۔ ضابطے کی تعمیل کے لیے ”اداروں“ (جیسا کہ ضابطے میں بیان کیا گیا ہے)، اور کسی بھی متعلقہ نظام اور عمل کو، ڈیفالٹ طور پر ”<a dir="ltr" href="https://en.wikipedia.org/wiki/Privacy_by_design">ڈیزائن کے ذریعے رازداری</a>“ لاگو کرنی ہوگی، زیادہ سے زیادہ ممکنہ رازداری کی ترتیبات استعمال کرنی ہوں گی، کسی بھی محفوظ یا کارروائی شدہ معلومات کے لیے ضروری حفاظتی تدابیر لاگو کرنے ہوں گے (بشمول، لیکن ان تک محدود نہیں، ڈیٹا کی pseudonymisation یا مکمل anonymisation)، واضح اور غیر مبہم طور پر ان ڈیٹا کی اقسام کا اعلان کرنا ہوگا جو وہ جمع کرتے ہیں، وہ اس پر کیسے کارروائی کرتے ہیں، کس وجہ سے، کتنے عرصے تک اسے رکھتے ہیں، اور آیا وہ یہ ڈیٹا کسی فریق ثالث کے ساتھ شیئر کرتے ہیں، فریق ثالث کے ساتھ شیئر کیے گئے ڈیٹا کی اقسام، کیسے، کیوں، وغیرہ۔<br /><br /></div>
 
 <div dir="rtl">ڈیٹا پر کارروائی نہیں کی جا سکتی جب تک کہ ضابطے کے مطابق اس کی قانونی بنیاد نہ ہو۔ عام طور پر، اس کا مطلب یہ ہے کہ کسی ڈیٹا سبجیکٹ کے ڈیٹا پر قانونی بنیاد پر کارروائی کے لیے یہ قانونی ذمہ داریوں کے مطابق ہونا چاہیے، یا صرف ڈیٹا سبجیکٹ سے واضح، مکمل آگاہی والی اور غیر مبہم رضامندی حاصل کرنے کے بعد کیا جانا چاہیے۔<br /><br /></div>
 
