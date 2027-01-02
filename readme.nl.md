@@ -607,36 +607,36 @@ Configuratie (v3)
 ```
 
 #### "core" (Categorie)
-Algemene configuratie (elke kernconfiguratie die niet tot andere categorieën behoort).
+Algemene configuratie (alle kernconfiguratie die niet tot andere categorieën behoort).
 
 ##### "scan_log" `[string]`
-- Bestandsnaam van het bestand te opnemen alle scanresultaten. Geef een bestandsnaam of laat leeg om te uitschakelen.
+- De naam van het bestand waarin alle scanresultaten worden vastgelegd. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "scan_log_serialized" `[string]`
-- Bestandsnaam van het bestand te opnemen alle scanresultaten (formaat is geserialiseerd). Geef een bestandsnaam of laat leeg om te uitschakelen.
+- De naam van het bestand waarin alle scanresultaten worden vastgelegd (in geserialiseerd formaat). Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "error_log" `[string]`
-- Een bestand voor het vastleggen van gedetecteerde niet-fatale fouten. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
+- Een bestand voor het vastleggen van gedetecteerde niet-fatale fouten. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "outbound_request_log" `[string]`
-- Een bestand voor het loggen van de resultaten van eventuele uitgaande verzoeken. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
+- Een bestand voor het vastleggen van de resultaten van uitgaande verzoeken. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "truncate" `[string]`
-- Logbestanden afkappen wanneer ze een bepaalde grootte bereiken? Waarde is de maximale grootte in B/KB/MB/GB/TB waartoe een logbestand kan groeien voordat het wordt afgekapt. De standaardwaarde van 0KB schakelt het afkappen uit (logbestanden kunnen onbeperkt groeien). Notitie: Van toepassing op individuele logbestanden! De groottes van logbestanden worden niet bij elkaar opgeteld.
+- Logbestanden afkappen wanneer ze een bepaalde grootte bereiken? De waarde is de maximale grootte in B/KB/MB/GB/TB waartoe een logbestand kan groeien voordat het wordt afgekapt. De standaardwaarde 0KB schakelt afkappen uit (logbestanden kunnen onbeperkt groeien). Let op: dit geldt voor individuele logbestanden! De groottes van logbestanden worden niet bij elkaar opgeteld.
 
 ##### "log_rotation_limit" `[int]`
-- Logrotatie beperkt het aantal logbestanden dat op elk moment zou moeten bestaan. Wanneer nieuwe logbestanden worden gemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste limiet opgeven. Een waarde van 0 zal logrotatie uitschakelen.
+- Logrotatie beperkt het aantal logbestanden dat op elk moment mag bestaan. Wanneer nieuwe logbestanden worden aangemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste limiet opgeven. Een waarde van 0 schakelt logrotatie uit.
 
 ##### "log_rotation_action" `[string]`
-- Logrotatie beperkt het aantal logbestanden dat op elk moment zou moeten bestaan. Wanneer nieuwe logbestanden worden gemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste actie opgeven.
+- Logrotatie beperkt het aantal logbestanden dat op elk moment mag bestaan. Wanneer nieuwe logbestanden worden aangemaakt en het totale aantal logbestanden de opgegeven limiet overschrijdt, wordt de opgegeven actie uitgevoerd. U kunt hier de gewenste actie opgeven.
 
 ```
 log_rotation_action
@@ -645,7 +645,7 @@ log_rotation_action
 ```
 
 ##### "timezone" `[string]`
-- Dit wordt gebruikt om de te gebruiken tijdzone op te geven (bijv. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, enz.). Geef "SYSTEM" op om PHP dit automatisch voor u te laten afhandelen.
+- Hiermee geeft u de te gebruiken tijdzone op (bijv. Africa/Cairo, America/New_York, Asia/Tokyo, Australia/Perth, Europe/Berlin, Pacific/Guam, enz.). Geef "SYSTEM" op om PHP dit automatisch voor u te laten afhandelen.
 
 ```
 timezone
@@ -658,7 +658,7 @@ timezone
 - Tijdzone-offset in minuten.
 
 ##### "time_format" `[string]`
-- De datum notatie gebruikt door phpMussel. Extra opties kunnen worden toegevoegd op aanvraag.
+- De datum-/tijdnotatie die phpMussel gebruikt. Extra opties kunnen op aanvraag worden toegevoegd.
 
 ```
 time_format
@@ -737,25 +737,25 @@ time_format
 ```
 
 __*Tijdelijke aanduiding – Uitleg – Voorbeeld gebaseerd op 2024-04-30T18:27:49+08:00.*__<br />
-`{yyyy}` – Het jaartal – B.v., 2024.<br />
-`{yy}` – Het afgekorte jaartal – B.v., 24.<br />
-`{Mon}` – De afgekorte naam van de maand (in het Engels) – B.v., Apr.<br />
-`{mm}` – De maand met voorloopnullen – B.v., 04.<br />
-`{m}` – De maand – B.v., 4.<br />
-`{Day}` – De afgekorte naam van de dag (in het Engels) – B.v., Tue.<br />
-`{dd}` – De dag met voorloopnullen – B.v., 30.<br />
-`{d}` – De dag – B.v., 30.<br />
-`{hh}` – Het uur met voorloopnullen (gebruikt 24-uurs tijd) – B.v., 18.<br />
-`{h}` – Het uur (gebruikt 24-uurs tijd) – B.v., 18.<br />
-`{ii}` – De minuut met voorloopnullen – B.v., 27.<br />
-`{i}` – De minuut – B.v., 27.<br />
-`{ss}` – De seconde met voorloopnullen – B.v., 49.<br />
-`{s}` – De seconde – B.v., 49.<br />
-`{tz}` – De tijdzone (zonder dubbele punt) – B.v., +0800.<br />
-`{t:z}` – De tijdzone (met dubbele punt) – B.v., +08:00.
+`{yyyy}` – Het jaartal – Bijv., 2024.<br />
+`{yy}` – Het afgekorte jaartal – Bijv., 24.<br />
+`{Mon}` – De afgekorte naam van de maand (in het Engels) – Bijv., Apr.<br />
+`{mm}` – De maand met voorloopnullen – Bijv., 04.<br />
+`{m}` – De maand – Bijv., 4.<br />
+`{Day}` – De afgekorte naam van de dag (in het Engels) – Bijv., Tue.<br />
+`{dd}` – De dag met voorloopnullen – Bijv., 30.<br />
+`{d}` – De dag – Bijv., 30.<br />
+`{hh}` – Het uur met voorloopnullen (gebruikt 24-uurs tijd) – Bijv., 18.<br />
+`{h}` – Het uur (gebruikt 24-uurs tijd) – Bijv., 18.<br />
+`{ii}` – De minuut met voorloopnullen – Bijv., 27.<br />
+`{i}` – De minuut – Bijv., 27.<br />
+`{ss}` – De seconde met voorloopnullen – Bijv., 49.<br />
+`{s}` – De seconde – Bijv., 49.<br />
+`{tz}` – De tijdzone (zonder dubbele punt) – Bijv., +0800.<br />
+`{t:z}` – De tijdzone (met dubbele punt) – Bijv., +08:00.
 
 ##### "ipaddr" `[string]`
-- Waar is het IP-adres van inkomende verzoeken te vinden? Handig voor diensten zoals Cloudflare. Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet, tenzij u de gevolgen begrijpt.
+- Waar is het IP-adres van inkomende verzoeken te vinden? Handig voor diensten zoals Cloudflare. Standaard = REMOTE_ADDR. WAARSCHUWING: Verander dit niet tenzij u de gevolgen begrijpt.
 
 ```
 ipaddr
@@ -775,7 +775,7 @@ Zie ook:
 - [Forwarded - HTTP \| MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 
 ##### "delete_on_sight" `[bool]`
-- Het inschakelen van dit richtlijn zal instrueren het script om elke gescande geprobeerd bestand upload dat gecontroleerd tegen elke detectie criteria te proberen onmiddellijk verwijderen, via signatures of anderszins. Bestanden vastbesloten te zijn schoon zal niet worden aangeraakt. In het geval van archieven, het hele archief wordt verwijderd, ongeacht of niet het overtredende bestand is slechts één van meerdere bestanden vervat in het archief. Voor het geval van bestand upload scannen, doorgaans, het is niet nodig om dit richtlijn te inschakelen, omdat doorgaans, PHP zal automatisch zuiveren de inhoud van zijn cache wanneer de uitvoering is voltooid, wat betekent dat het doorgans zal verwijdert ieder bestanden geüpload doorheen aan de server tenzij ze zijn verhuisd, gekopieerd of verwijderd alreeds. Dit richtlijn is toegevoegd hier als een extra maatregel van veiligheid voor degenen wier kopies van PHP misschien niet altijd gedragen op de manier verwacht. False = Na het scannen, met rust laten het bestand [Standaard]; True = Na het scannen, als niet schoon, onmiddellijk verwijderen.
+- Als u deze richtlijn inschakelt, probeert het script elke gescande bestandsupload die aan een detectiecriterium voldoet onmiddellijk te verwijderen, of dit nu via signaturen of op een andere manier gebeurt. Bestanden die als schoon worden beoordeeld, blijven onaangeroerd. Bij archieven wordt het hele archief verwijderd, ook als het aanstootgevende bestand slechts een van meerdere bestanden in het archief is. Voor het scannen van bestandsuploads is het doorgaans niet nodig om deze richtlijn in te schakelen, omdat PHP de inhoud van de cache meestal automatisch opschoont nadat de uitvoering is voltooid. Daardoor verwijdert PHP doorgaans alle bestanden die via de server zijn geüpload, tenzij ze al zijn verplaatst, gekopieerd of verwijderd. Deze richtlijn is hier toegevoegd als extra beveiligingsmaatregel voor gevallen waarin uw PHP-kopie zich niet altijd gedraagt zoals verwacht. False = Na het scannen het bestand met rust laten [standaard]; True = Na het scannen onmiddellijk verwijderen als het bestand niet schoon is.
 
 ##### "lang" `[string]`
 - Geef de standaardtaal voor phpMussel op.
@@ -831,19 +831,19 @@ lang
 ```
 
 ##### "lang_override" `[bool]`
-- Waar mogelijk lokaliseren volgens HTTP_ACCEPT_LANGUAGE? True = Ja [Standaard]; False = Nee.
+- Waar mogelijk lokaliseren op basis van HTTP_ACCEPT_LANGUAGE? True = Ja [standaard]; False = Nee.
 
 ##### "scan_cache_expiry" `[int]`
-- Hoe lang moeten phpMussel cache de resultaten van de scan? Waarde is het aantal seconden dat de resultaten van het scannen moet wordt gecached voor. Standaard is 21600 seconden (6 uur); Een waarde van 0 zal uitschakelen caching de resultaten van de scan.
+- Hoe lang moet phpMussel de resultaten van het scannen cachen? De waarde is het aantal seconden dat de resultaten van het scannen in de cache worden bewaard. Standaard is 21600 seconden (6 uur); een waarde van 0 schakelt het cachen van scanresultaten uit.
 
 ##### "maintenance_mode" `[bool]`
-- Inschakelen de onderhoudsmodus? True = Ja; False = Nee [Standaard]. Schakelt alles anders dan het frontend uit. Soms nuttig bij het bijwerken van uw CMS, frameworks, enz.
+- Onderhoudsmodus inschakelen? True = Ja; False = Nee [standaard]. Schakelt alles uit behalve de front-end. Soms nuttig bij het bijwerken van uw CMS, frameworks, enz.
 
 ##### "statistics" `[bool]`
-- Track phpMussel gebruiksstatistieken? True = Ja; False = Nee [Standaard].
+- phpMussel-gebruiksstatistieken bijhouden? True = Ja; False = Nee [standaard].
 
 ##### "hide_version" `[bool]`
-- Versleutelingsinformatie uit logs en pagina-uitvoer verbergen? True = Ja; False = Nee [Standaard].
+- Informatie over de versie verbergen in logbestanden en pagina-uitvoer? True = Ja; False = Nee [standaard].
 
 ##### "disabled_channels" `[string]`
 - Dit kan worden gebruikt om te voorkomen dat phpMussel bepaalde kanalen gebruikt bij het verzenden van verzoeken.
@@ -857,288 +857,287 @@ disabled_channels
 ```
 
 ##### "request_proxy" `[string]`
-- Als u wilt dat uitgaande verzoeken via een proxy worden verzonden, geeft u hier die proxy op. Indien dit niet het geval is, laat u dit veld leeg.
+- Als u wilt dat uitgaande verzoeken via een proxy worden verzonden, geeft u die proxy hier op. Indien dit niet het geval is, laat u dit veld leeg.
 
 ##### "request_proxyauth" `[string]`
 - Als u uitgaande verzoeken via een proxy verzendt en als die proxy een gebruikersnaam en wachtwoord vereist, geeft u die gebruikersnaam en dat wachtwoord hier op (bijv. `user:pass`). Indien dit niet het geval is, laat u dit veld leeg.
 
 ##### "default_timeout" `[int]`
-- Standaard time-out om te gebruiken voor externe verzoeken? Standaard = 12 seconden.
+- Standaard time-out voor externe verzoeken? Standaard = 12 seconden.
 
 #### "signatures" (Categorie)
-Configuratie voor signatures, signatuurbestanden, enz.
+Configuratie voor signaturen, signatuurbestanden, enz.
 
 ##### "active" `[string]`
-- Een lijst van de actief signatuurbestanden, gescheiden door komma's. Notitie: Signatuurbestanden moeten eerst worden geïnstalleerd voordat u ze kunt activeren. Om de testbestanden correct te laten werken, moeten de signatuurbestanden worden geïnstalleerd en geactiveerd.
+- Een lijst van de actieve signatuurbestanden, gescheiden door komma's. Let op: signatuurbestanden moeten eerst worden geïnstalleerd voordat u ze kunt activeren. Om de testbestanden correct te laten werken, moeten de signatuurbestanden worden geïnstalleerd en geactiveerd.
 
 ##### "fail_silently" `[bool]`
-- Moet phpMussel rapporteren wanneer signatuurbestanden zijn ontbrekend of beschadigd? Als `fail_silently` is uitgeschakeld, ontbrekende en beschadigde bestanden zal worden gerapporteerd op het scannen, en als `fail_silently` is ingeschakeld, ontbrekende en beschadigde bestanden zal zijn genegeerd, met het scannen rapporten voor het bestanden die er geen problemen. Dit moet in het algemeen met rust gelaten worden tenzij u ervaart mislukt of soortgelijke problemen. False = Uitgeschakeld; True = Ingeschakeld [Standaard].
+- Moet phpMussel melden wanneer signatuurbestanden ontbreken of beschadigd zijn? Als `fail_silently` is uitgeschakeld, worden ontbrekende en beschadigde bestanden tijdens het scannen gemeld. Als `fail_silently` is ingeschakeld, worden ontbrekende en beschadigde bestanden genegeerd en meldt het scannen geen problemen voor die bestanden. Laat dit over het algemeen met rust tenzij u crashes of vergelijkbare problemen ervaart. False = Uitgeschakeld; True = Ingeschakeld [standaard].
 
 ##### "fail_extensions_silently" `[bool]`
-- Moet phpMussel rapporteren wanneer extensies zijn ontbreken? Als `fail_extensions_silently` is uitgeschakeld, ontbrekende extensies zal worden gerapporteerd op het scannen, en als `fail_extensions_silently` is ingeschakeld, ontbrekende extensies zal zijn genegeerd, met het scannen rapporten voor het bestanden die er geen problemen. Het uitschakelen van dit richtlijn kunt mogelijk verhogen van uw veiligheid, maar kunt ook leiden tot een toename van valspositieven. False = Uitgeschakeld; True = Ingeschakeld [Standaard].
+- Moet phpMussel melden wanneer extensies ontbreken? Als `fail_extensions_silently` is uitgeschakeld, worden ontbrekende extensies tijdens het scannen gemeld. Als `fail_extensions_silently` is ingeschakeld, worden ontbrekende extensies genegeerd en meldt het scannen geen problemen voor die bestanden. Het uitschakelen van deze richtlijn kan uw beveiliging mogelijk verhogen, maar kan ook leiden tot meer valspositieven. False = Uitgeschakeld; True = Ingeschakeld [standaard].
 
 ##### "detect_adware" `[bool]`
-- Moet phpMussel verwerken signatures voor het detecteren van adware? False = Nee; True = Ja [Standaard].
+- Moet phpMussel signaturen verwerken voor het detecteren van adware? False = Nee; True = Ja [standaard].
 
 ##### "detect_joke_hoax" `[bool]`
-- Moet phpMussel verwerken signatures voor het detecteren van grap/beetnemerij malware/virussen? False = Nee; True = Ja [Standaard].
+- Moet phpMussel signaturen verwerken voor het detecteren van grap- en hoax-malware/virussen? False = Nee; True = Ja [standaard].
 
 ##### "detect_pua_pup" `[bool]`
-- Moet phpMussel verwerken signatures voor het detecteren van PUAs/PUPs? False = Nee; True = Ja [Standaard].
+- Moet phpMussel signaturen verwerken voor het detecteren van PUA's/PUP's? False = Nee; True = Ja [standaard].
 
 ##### "detect_packer_packed" `[bool]`
-- Moet phpMussel verwerken signatures voor het detecteren van verpakkers en verpakt gegevens? False = Nee; True = Ja [Standaard].
+- Moet phpMussel signaturen verwerken voor het detecteren van packers en verpakte gegevens? False = Nee; True = Ja [standaard].
 
 ##### "detect_shell" `[bool]`
-- Moet phpMussel verwerken signatures voor het detecteren van shell scripts? False = Nee; True = Ja [Standaard].
+- Moet phpMussel signaturen verwerken voor het detecteren van shellscripts? False = Nee; True = Ja [standaard].
 
 ##### "detect_deface" `[bool]`
-- Moet phpMussel verwerken signatures voor het detecteren van schendingen/defacements en schenders/defacers? False = Nee; True = Ja [Standaard].
+- Moet phpMussel signaturen verwerken voor het detecteren van schendingen/defacements en schenders/defacers? False = Nee; True = Ja [standaard].
 
 ##### "detect_encryption" `[bool]`
-- Moet phpMussel versleutelde bestanden detecteren en blokkeren? False = Nee; True = Ja [Standaard].
+- Moet phpMussel versleutelde bestanden detecteren en blokkeren? False = Nee; True = Ja [standaard].
 
 ##### "heuristic_threshold" `[int]`
-- Er zijn bepaalde signatures van phpMussel dat zijn bedoeld om verdachte en potentieel kwaadaardige kwaliteiten te identificeren van bestanden wordt geüpload zonder zichzelf om bestanden wordt geüpload te identificeren specifiek als kwaadaardige. Dit "threshold" waarde vertelt phpMussel het maximaal totaalgewicht van verdachte en potentieel kwaadaardige kwaliteiten van bestanden wordt geüpload dat is toelaatbaar voordat deze bestanden worden gemarkeerd als kwaadaardig. De definitie van gewicht in dit verband is het aantal van verdachte en potentieel kwaadaardige kwaliteiten dat zijn geïdentificeerd. Standaard, dit waarde wordt ingesteld op 3. Algemeen, een lagere waarde zal resulteren in meer valspositieven maar meer kwaadaardige bestanden wordt gemarkeerd, terwijl een hogere waarde zal resulteren in minder valspositieven maar minder kwaadaardige bestanden wordt gemarkeerd. Algemeen, het is beste om dit waarde te laten op zijn standaard, tenzij u problemen ondervindt met betrekking tot het.
+- Sommige signaturen van phpMussel zijn bedoeld om verdachte en potentieel kwaadaardige indicatoren in bestanden te identificeren, zonder die bestanden direct als kwaadaardig te identificeren. Deze "drempelwaarde" vertelt phpMussel het maximale gewicht dat is toegestaan voordat die bestanden als kwaadaardig worden gemarkeerd. Het gewicht is in dit verband het totale aantal gedetecteerde verdachte en potentieel kwaadaardige indicatoren. Standaard wordt deze waarde ingesteld op 3. Een lagere waarde leidt over het algemeen tot meer valspositieven maar ook tot meer gemarkeerde kwaadaardige bestanden, terwijl een hogere waarde over het algemeen leidt tot minder valspositieven maar ook tot minder gemarkeerde kwaadaardige bestanden. Laat deze waarde over het algemeen op de standaardwaarde staan, tenzij u problemen ermee ervaart.
 
 #### "files" (Categorie)
-De details over het omgaan met bestanden tijdens het scannen.
+De details over hoe bestanden tijdens het scannen worden behandeld.
 
 ##### "filesize_limit" `[string]`
-- Bestandsgrootte limiet in KB. 65536 = 64MB [Standaard]; 0 = Geen limiet (altijd op de greylist), ieder (positief) numerieke waarde aanvaard. Dit kunt handig zijn als uw PHP configuratie beperkt de hoeveelheid van geheugen een proces kunt houden of als u PHP configuratie beperkt het bestandsgrootte van uploads.
+- Bestandsgroottelimiet in KB. 65536 = 64MB [standaard]; 0 = Geen limiet (altijd op de grijze lijst). Elke (positieve) numerieke waarde wordt geaccepteerd. Dit kan handig zijn als uw PHP-configuratie de hoeveelheid geheugen beperkt die een proces kan gebruiken, of als uw PHP-configuratie de bestandsgrootte van uploads beperkt.
 
 ##### "filesize_response" `[bool]`
-- Wat te doen met bestanden dat overschrijden het bestandsgrootte limiet (als aanwezig). False = Whitelist; True = Blacklist [Standaard].
+- Wat te doen met bestanden die de bestandsgroottelimiet overschrijden (als er een limiet is)? False = Witte lijst; True = Zwarte lijst [standaard].
 
 ##### "filetype_whitelist" `[string]`
-- Whitelist:
+- Witte lijst:
 
-__Hoe dit werkt.__ Als uw systeem vergunningen alleen specifieke bestandstypen te uploaden, of als uw systeem expliciet ontkent bepaalde bestandstypen, specificeren deze bestandstypen in whitelists, blacklists, en greylists kunt toenemen de snelheid waarin scannen is uitgevoerd via vergunningen het script te negeren bepaalde bestandstypen. Formaat is CSV (komma's gescheiden waarden).
+__Hoe dit werkt.__ Als uw systeem alleen specifieke bestandstypen toestaat om te uploaden, of als uw systeem bepaalde bestandstypen expliciet weigert, kunt u die bestandstypen opgeven in witte, zwarte en grijze lijsten om het scannen sneller te maken door het script bepaalde bestandstypen te laten overslaan. Formaat is CSV (komma's als scheidingsteken).
 
-__Logische volgorde van de verwerking.__ Als het bestandstype is op de whitelist, niet scannen en niet blokkeren het bestand, en niet controleer het bestand tegen de blacklist of de greylist. Als het bestandstype is op de blacklist, niet scannen het bestand maar blokkeren het niettemin, en niet controleer het bestand tegen de greylist. Als de greylist is leeg of als de greylist is niet leeg en het bestandstype is op de greylist, scannen het bestand als per normaal en bepalen als om het gebaseerd op de resultaten van de scan te blokkeren, maar als de greylist is niet leeg en het bestandstype is niet op de greylist, behandel het bestand alsof op de blacklist, dus om het niet te scannen, maar toch blokkeren het niettemin.
+__Logische volgorde van de verwerking.__ Als het bestandstype op de witte lijst staat, scan het bestand dan niet en blokkeer het niet, en controleer het bestand niet tegen de zwarte lijst of de grijze lijst. Als het bestandstype op de zwarte lijst staat, scan het bestand dan niet maar blokkeer het toch, en controleer het bestand niet tegen de grijze lijst. Als de grijze lijst leeg is, of als de grijze lijst niet leeg is en het bestandstype staat op de grijze lijst, scan het bestand dan zoals gebruikelijk en bepaal op basis van de scanresultaten of het moet worden geblokkeerd. Als de grijze lijst echter niet leeg is en het bestandstype staat niet op de grijze lijst, behandel het bestand dan alsof het op de zwarte lijst staat: scan het niet, maar blokkeer het toch.
 
 ##### "filetype_blacklist" `[string]`
-- Blacklist:
+- Zwarte lijst:
 
-__Hoe dit werkt.__ Als uw systeem vergunningen alleen specifieke bestandstypen te uploaden, of als uw systeem expliciet ontkent bepaalde bestandstypen, specificeren deze bestandstypen in whitelists, blacklists, en greylists kunt toenemen de snelheid waarin scannen is uitgevoerd via vergunningen het script te negeren bepaalde bestandstypen. Formaat is CSV (komma's gescheiden waarden).
+__Hoe dit werkt.__ Als uw systeem alleen specifieke bestandstypen toestaat om te uploaden, of als uw systeem bepaalde bestandstypen expliciet weigert, kunt u die bestandstypen opgeven in witte, zwarte en grijze lijsten om het scannen sneller te maken door het script bepaalde bestandstypen te laten overslaan. Formaat is CSV (komma's als scheidingsteken).
 
-__Logische volgorde van de verwerking.__ Als het bestandstype is op de whitelist, niet scannen en niet blokkeren het bestand, en niet controleer het bestand tegen de blacklist of de greylist. Als het bestandstype is op de blacklist, niet scannen het bestand maar blokkeren het niettemin, en niet controleer het bestand tegen de greylist. Als de greylist is leeg of als de greylist is niet leeg en het bestandstype is op de greylist, scannen het bestand als per normaal en bepalen als om het gebaseerd op de resultaten van de scan te blokkeren, maar als de greylist is niet leeg en het bestandstype is niet op de greylist, behandel het bestand alsof op de blacklist, dus om het niet te scannen, maar toch blokkeren het niettemin.
+__Logische volgorde van de verwerking.__ Als het bestandstype op de witte lijst staat, scan het bestand dan niet en blokkeer het niet, en controleer het bestand niet tegen de zwarte lijst of de grijze lijst. Als het bestandstype op de zwarte lijst staat, scan het bestand dan niet maar blokkeer het toch, en controleer het bestand niet tegen de grijze lijst. Als de grijze lijst leeg is, of als de grijze lijst niet leeg is en het bestandstype staat op de grijze lijst, scan het bestand dan zoals gebruikelijk en bepaal op basis van de scanresultaten of het moet worden geblokkeerd. Als de grijze lijst echter niet leeg is en het bestandstype staat niet op de grijze lijst, behandel het bestand dan alsof het op de zwarte lijst staat: scan het niet, maar blokkeer het toch.
 
 ##### "filetype_greylist" `[string]`
-- Greylist:
+- Grijze lijst:
 
-__Hoe dit werkt.__ Als uw systeem vergunningen alleen specifieke bestandstypen te uploaden, of als uw systeem expliciet ontkent bepaalde bestandstypen, specificeren deze bestandstypen in whitelists, blacklists, en greylists kunt toenemen de snelheid waarin scannen is uitgevoerd via vergunningen het script te negeren bepaalde bestandstypen. Formaat is CSV (komma's gescheiden waarden).
+__Hoe dit werkt.__ Als uw systeem alleen specifieke bestandstypen toestaat om te uploaden, of als uw systeem bepaalde bestandstypen expliciet weigert, kunt u die bestandstypen opgeven in witte, zwarte en grijze lijsten om het scannen sneller te maken door het script bepaalde bestandstypen te laten overslaan. Formaat is CSV (komma's als scheidingsteken).
 
-__Logische volgorde van de verwerking.__ Als het bestandstype is op de whitelist, niet scannen en niet blokkeren het bestand, en niet controleer het bestand tegen de blacklist of de greylist. Als het bestandstype is op de blacklist, niet scannen het bestand maar blokkeren het niettemin, en niet controleer het bestand tegen de greylist. Als de greylist is leeg of als de greylist is niet leeg en het bestandstype is op de greylist, scannen het bestand als per normaal en bepalen als om het gebaseerd op de resultaten van de scan te blokkeren, maar als de greylist is niet leeg en het bestandstype is niet op de greylist, behandel het bestand alsof op de blacklist, dus om het niet te scannen, maar toch blokkeren het niettemin.
+__Logische volgorde van de verwerking.__ Als het bestandstype op de witte lijst staat, scan het bestand dan niet en blokkeer het niet, en controleer het bestand niet tegen de zwarte lijst of de grijze lijst. Als het bestandstype op de zwarte lijst staat, scan het bestand dan niet maar blokkeer het toch, en controleer het bestand niet tegen de grijze lijst. Als de grijze lijst leeg is, of als de grijze lijst niet leeg is en het bestandstype staat op de grijze lijst, scan het bestand dan zoals gebruikelijk en bepaal op basis van de scanresultaten of het moet worden geblokkeerd. Als de grijze lijst echter niet leeg is en het bestandstype staat niet op de grijze lijst, behandel het bestand dan alsof het op de zwarte lijst staat: scan het niet, maar blokkeer het toch.
 
 ##### "check_archives" `[bool]`
-- Om de inhoud van archieven proberen te controleer? False = Nee (niet doen controleer); True = Ja (doen controleer) [Standaard]. Ondersteunde: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
+- Proberen de inhoud van archieven te controleren? False = Nee (niet controleren); True = Ja (controleren) [standaard]. Ondersteund: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, ISO, JAR, LHA/LZH, LZF, LZMA, PHAR, RAR, TAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, Z, ZIP, ZSTD.
 
 ##### "filesize_archives" `[bool]`
-- Erven het bestandsgrootte blacklist/whitelist staat om de inhoud van archieven? False = Nee (gewoon greylist alles); True = Ja [Standaard].
+- De zwarte-/witte lijst voor bestandsgrootte overnemen voor de inhoud van archieven? False = Nee (alles gewoon op de grijze lijst); True = Ja [standaard].
 
 ##### "filetype_archives" `[bool]`
-- Erven het bestandstype blacklist/whitelist staat om de inhoud van archieven? False = Nee (gewoon greylist alles) [Standaard]; True = Ja.
+- De zwarte-/witte lijst voor bestandstype overnemen voor de inhoud van archieven? False = Nee (alles gewoon op de grijze lijst) [standaard]; True = Ja.
 
 ##### "max_recursion" `[int]`
-- Maximale recursiediepte limiet voor archieven. Standaard = 3.
+- Maximale recursiediepte voor archieven. Standaard = 3.
 
 ##### "block_encrypted_archives" `[bool]`
-- Versleutelde archieven en andere versleutelde containers (zoals met een wachtwoord beveiligde pdf-documenten en Microsoft Office-documenten) detecteren en blokkeren? Omdat phpMussel is niet in staat te scannen de inhoud van versleutelde archieven en containers, het is mogelijk dat versleuteling kan worden toegepast door een aanvaller als middel van probeert te omzeilen phpMussel, anti-virus scanners en andere dergelijke beveiligingen. Het blokkeren hiervan zou kunnen helpen om dergelijke risico's te verminderen. Wanneer ze niet worden geblokkeerd, wordt de scan als slechts gedeeltelijk gerapporteerd. False = Nee; True = Ja [Standaard].
+- Versleutelde archieven en andere versleutelde containers detecteren en blokkeren (zoals met een wachtwoord beveiligde pdf-documenten en Microsoft Office-documenten)? Omdat phpMussel de inhoud van versleutelde archieven en containers niet kan scannen, is het mogelijk dat een aanvaller versleuteling gebruikt om phpMussel, antivirusscanners en andere dergelijke beveiligingen te omzeilen. Het blokkeren hiervan kan helpen dergelijke risico's te verkleinen. Wanneer ze niet worden geblokkeerd, wordt de scan als slechts gedeeltelijk gerapporteerd. False = Nee; True = Ja [standaard].
 
 ##### "max_files_in_archives" `[int]`
-- Maximumaantal bestanden dat vanuit archieven moet worden gescand voordat de scan wordt afgebroken. Standaard = 0 (geen maximum).
+- Maximaal aantal bestanden dat vanuit archieven moet worden gescand voordat de scan wordt afgebroken. Standaard = 0 (geen maximum).
 
 ##### "max_decompressed_entry_size" `[string]`
-- De maximale grootte waartoe een afzonderlijk inhoudsbestand mag worden gedecomprimeerd of gedecodeerd wanneer phpMussel gecomprimeerde bestanden (zoals GZ, BZ, XZ, Zstandard, LZMA, Z en LZF), de bestanden in archieven (zoals ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR en AR) scant, evenals de inhoud van PDF-documenten en OLE-samengestelde bestanden (zoals oudere Microsoft Office-documenten). TAR-archieven worden niet beïnvloed, omdat de inhoud ervan niet gecomprimeerd is. Inhoud die deze omvang zou overschrijden, wordt op dit formaat afgekapt. Standaard = 32MB. Een waarde van nul of lager herstelt de standaardinstelling (er is bewust geen instelling voor "geen limiet", omdat phpMussel daardoor kwetsbaar zou worden voor decompressiebommen). Het scannen vereist vele malen meer geheugen dan de omvang van de gegevens die worden gescand, daarom mag deze waarde, net als bij de richtlijn scannable_threshold, niet meer bedragen dan ongeveer een vijfde van het aan PHP toegewezen geheugen (phpMussel verlaagt de limiet automatisch wanneer er voor PHP slechts beperkt geheugen beschikbaar is). Deze waarde mag niet groter zijn dan de totale groottelimiet.
+- De maximale grootte waartoe een afzonderlijk inhoudsbestand mag worden gedecomprimeerd of gedecodeerd wanneer phpMussel gecomprimeerde bestanden (zoals GZ, BZ, XZ, Zstandard, LZMA, Z en LZF), de bestanden in archieven (zoals ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR en AR) en de inhoud van PDF-documenten en OLE-samengestelde bestanden (zoals oudere Microsoft Office-documenten) scant. TAR-archieven worden niet beïnvloed, omdat de inhoud ervan niet gecomprimeerd is. Inhoud die deze omvang zou overschrijden, wordt op dit formaat afgekapt. Standaard = 32MB. Een waarde van nul of lager herstelt de standaardinstelling (er is bewust geen instelling voor "geen limiet", omdat phpMussel daardoor kwetsbaar zou worden voor decompressiebommen). Het scannen vereist vele malen meer geheugen dan de omvang van de gegevens die worden gescand, daarom mag deze waarde, net als bij de scannable_threshold-richtlijn, niet meer bedragen dan ongeveer een vijfde van het aan PHP toegewezen geheugen (phpMussel verlaagt de limiet automatisch wanneer er voor PHP slechts beperkt geheugen beschikbaar is). Deze waarde mag niet groter zijn dan de totale groottelimiet.
 
 ##### "max_decompressed_total_size" `[string]`
-- De maximale gecombineerde omvang die alle inhoud, geëxtraheerd uit een enkel archief (zoals ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR of AR), PDF-document of OLE-samengesteld bestand (zoals een verouderd Microsoft Office-document), mag bereiken na decompressie of decodering wanneer phpMussel de inhoud van dat bestand scant. Zodra deze omvang is bereikt, wordt verdere inhoud niet meer geëxtraheerd. Standaard = 128MB. Een waarde van nul of lager herstelt de standaardinstelling. Deze richtlijn is bedoeld om te voorkomen dat een klein bestand bij het decoderen overmatig veel geheugen in beslag neemt. Net als de limiet voor de grootte van een invoer, wordt deze automatisch verlaagd wanneer PHP over weinig geheugen beschikt.
+- De maximale gecombineerde omvang die alle inhoud, geëxtraheerd uit een enkel archief (zoals ZIP, RAR, 7Z, CAB, ISO, LHA, PHAR of AR), PDF-document of OLE-samengesteld bestand (zoals een verouderd Microsoft Office-document), mag bereiken na decompressie of decodering wanneer phpMussel de inhoud van dat bestand scant. Zodra deze omvang is bereikt, wordt verdere inhoud niet meer geëxtraheerd. Standaard = 128MB. Een waarde van nul of lager herstelt de standaardinstelling. Deze richtlijn is bedoeld om te voorkomen dat een klein bestand bij het decoderen overmatig veel geheugen in beslag neemt. Net als de limiet voor de grootte van een afzonderlijk inhoudsbestand, wordt deze automatisch verlaagd wanneer PHP over weinig geheugen beschikt.
 
 ##### "chameleon_from_php" `[bool]`
-- Zoeken naar PHP header in bestanden die niet zijn PHP-bestanden noch herkende archieven. False = Uitgeschakeld; True = Ingeschakeld.
+- Zoeken naar PHP-headers in bestanden die geen PHP-bestanden of herkende archieven zijn. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "can_contain_php_file_extensions" `[string]`
-- Een lijst met bestandsextensies die PHP-code mogen bevatten, gescheiden door komma's. Als PHP chameleon aanval detectie is ingeschakeld, zullen bestanden die PHP-code bevatten, met extensies die niet op deze lijst staan, worden gedetecteerd als PHP chameleon aanvallen.
+- Een lijst met bestandsextensies die PHP-code mogen bevatten, gescheiden door komma's. Als detectie van PHP-chameleonaanvallen is ingeschakeld, worden bestanden die PHP-code bevatten en een extensie hebben die niet in deze lijst staat, gedetecteerd als PHP-chameleonaanvallen.
 
 ##### "chameleon_from_exe" `[bool]`
-- Zoeken naar PHP header in bestanden die niet zijn executables noch herkende archieven en naar executables waarvan de headers zijn onjuist. False = Uitgeschakeld; True = Ingeschakeld.
+- Zoeken naar uitvoerbare headers in bestanden die geen uitvoerbare bestanden of herkende archieven zijn, en naar uitvoerbare bestanden waarvan de headers onjuist zijn. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_archive" `[bool]`
-- Detecteer onjuiste headers in archieven en gecomprimeerde bestanden. Ondersteunde: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Uitgeschakeld; True = Ingeschakeld.
+- Onjuiste headers in archieven en gecomprimeerde bestanden detecteren. Ondersteund: 7Z/7ZIP, AAR, APK, AR/DEB, BZ/BZIP2, CAB, EAR, GZ/GZIP, JAR, LHA/LZH, LZ4, LZIP, RAR, TBZ, TGZ, TXZ, TZST, WAR, XZ, ZIP, ZSTD. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_doc" `[bool]`
-- Zoeken naar office documenten waarvan headers zijn onjuist. Ondersteunde: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Uitgeschakeld; True = Ingeschakeld.
+- Zoeken naar Office-documenten waarvan de headers onjuist zijn. Ondersteund: DOC, DOCM, DOCX, DOT, DOTM, DOTX, ODF, ODG, ODP, ODS, ODT, OTG, OTP, OTS, OTT, POT, POTM, POTX, PPA, PPAM, PPS, PPSM, PPSX, PPT, PPTM, PPTX, SLDM, SLDX, WIZ, XLA, XLAM, XLM, XLS, XLSB, XLSM, XLSX, XLT, XLTM, XLTX, XLW. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_img" `[bool]`
-- Zoeken naar beelden waarvan headers zijn onjuist. Ondersteunde: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Uitgeschakeld; True = Ingeschakeld.
+- Zoeken naar afbeeldingen waarvan de headers onjuist zijn. Ondersteund: BMP, DIB, PNG, GIF, JPEG, JPG, XCF, PSD, PDD, WEBP. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "chameleon_to_pdf" `[bool]`
-- Zoeken naar PDF-bestanden waarvan headers zijn onjuist. False = Uitgeschakeld; True = Ingeschakeld.
+- Zoeken naar PDF-bestanden waarvan de headers onjuist zijn. False = Uitgeschakeld; True = Ingeschakeld.
 
 ##### "archive_file_extensions" `[string]`
-- Herkende archief bestandsextensies (formaat is CSV; moet alleen toevoegen of verwijderen wanneer problemen voorkomen; onnodig verwijderen kan leiden tot valspositieven te verschijnen voor archiefbestanden, terwijl onnodig toevoeging zal effectief whitelist wat u toevoegt van aanval-specifieke detectie; wijzigen met voorzichtigheid; ook noteren dat Dit heeft geen effect op welke archieven kan en niet kan wordt geanalyseerd op inhoudsniveau). De lijst, als is bij standaard, geeft die formaten gebruikt meest vaak door de meeste systemen en CMS, maar opzettelijk is niet noodzakelijk alomvattend.
+- Herkende archiefbestandsextensies (formaat is CSV; voeg alleen toe of verwijder alleen wanneer er problemen optreden. Onnodig verwijderen kan valspositieven voor archiefbestanden veroorzaken, terwijl onnodig toevoegen in feite alles wat u toevoegt voor aanvalsspecifieke detectie op de witte lijst zet; wijzig met voorzichtigheid. Merk ook op dat dit geen effect heeft op welke archieven wel of niet op inhoudsniveau kunnen worden geanalyseerd). Standaard bevat de lijst de formaten die het meest worden gebruikt door de meeste systemen en CMS, maar de lijst is niet bedoeld om volledig te zijn.
 
 ##### "block_control_characters" `[bool]`
-- Blokkeren alle bestanden bevatten controle karakters (andere dan nieuwe regels)? Als u __*ALLEEN*__ uploaden platte tekst, dan u kan inschakelen dit optie te bieden extra bescherming aan uw systeem. Hoewel, als u uploaden iets anders dan platte tekst, inschakelen dit kan leiden tot valspositieven. False = Niet blokkeren [Standaard]; True = Doen blokkeren.
+- Alle bestanden blokkeren die stuurtekens bevatten (anders dan nieuwe regels)? Als u __*ALLEEN*__ platte tekst uploadt, kunt u deze optie inschakelen om uw systeem extra bescherming te bieden. Als u echter iets anders dan platte tekst uploadt, kan het inschakelen van deze optie valspositieven veroorzaken. False = Niet blokkeren [standaard]; True = Blokkeren.
 
 ##### "corrupted_exe" `[bool]`
-- Corrupte bestanden en verwerking fouten. False = Negeren; True = Blokkeren [Standaard]. Detecteren en blokkeren mogelijk beschadigd PE (Portable Executable) bestanden? Vaak (maar niet altijd), wanneer bepaalde aspecten van een PE-bestand zijn beschadigd of kan niet correct worden verwerkt, het kan wijzen op een virale infectie. De processen gebruikt door de meeste anti-virus programma's om virussen in PE-bestanden te detecteren vereisen de verwerking van die bestanden op bepaalde manieren, dat, als de programmeur van een virus kent, specifiek zal proberen te verhinderen, zodat haar virus onopgemerkt blijven.
+- Beschadigde bestanden en verwerkingsfouten. False = Negeren; True = Blokkeren [standaard]. Mogelijk beschadigde PE-bestanden (Portable Executable) detecteren en blokkeren? Vaak (maar niet altijd) kan een beschadigd aspect van een PE-bestand of een bestand dat niet correct kan worden verwerkt, wijzen op een virale infectie. De processen die de meeste antivirusprogramma's gebruiken om virussen in PE-bestanden te detecteren, vereisen dat die bestanden op bepaalde manieren worden verwerkt. De programmeur van een virus kan dit weten en specifiek proberen te voorkomen, zodat het virus onopgemerkt blijft.
 
 ##### "decode_threshold" `[string]`
-- Drempelwaarde de lengte van onverwerkte gegevens waarbinnen decoderen commando's moeten gedetecteerd worden (in het geval er enige merkbare prestatieproblemen terwijl scannen). Standaard = 512KB. Zero of nulwaarde zal uitschakelen het drempelwaarde (het verwijderen van een dergelijke limiet gebaseerd op bestandsgrootte).
+- Drempelwaarde voor de lengte van onverwerkte gegevens waarbinnen decodeeropdrachten moeten worden gedetecteerd (wanneer u merkelijke prestatieproblemen ervaart tijdens het scannen). Standaard = 512KB. Nul schakelt de drempelwaarde uit (waarmee een dergelijke beperking op basis van bestandsgrootte vervalt).
 
 ##### "scannable_threshold" `[string]`
-- Drempelwaarde de lengte van onverwerkte gegevens dat phpMussel is toegestaan te lezen en scan (in het geval er enige merkbare prestatieproblemen terwijl scannen). Standaard = 32MB. Zero of nulwaarde zal uitschakelen het drempelwaarde. Algemeen, dit waarde moeten niet zijn lagere dan de gemiddelde bestandsgrootte van het bestandsuploads dat u wilt en verwacht te ontvangen aan uw server of website, moeten niet zijn meer dan de filesize_limit richtlijn, en moeten niet zijn meet dan ongeveer een vijfde van de totale toegestane geheugentoewijzing toegekend aan PHP via de "php.ini" configuratiebestand. Dit richtlijn bestaat te proberen om phpMussel te verhinderen van het gebruik van teveel geheugen (dat zou verhinderen het van de mogelijkheid te scannen bestanden met succes boven een bepaalde bestandsgrootte).
+- Drempelwaarde voor de lengte van onverwerkte gegevens die phpMussel mag lezen en scannen (wanneer u merkelijke prestatieproblemen ervaart tijdens het scannen). Standaard = 32MB. Een waarde van nul schakelt de drempelwaarde uit. Over het algemeen mag deze waarde niet kleiner zijn dan de gemiddelde bestandsgrootte van de bestandsuploads die u op uw server of website wilt en verwacht te ontvangen, niet groter zijn dan de filesize_limit-richtlijn, en niet groter zijn dan ongeveer een vijfde van de totale toegestane geheugentoewijzing die PHP krijgt via het configuratiebestand "php.ini". Deze richtlijn is bedoeld om te voorkomen dat phpMussel te veel geheugen gebruikt (waardoor het bestanden boven een bepaalde bestandsgrootte niet met succes kan scannen).
 
 ##### "allow_leading_trailing_dots" `[bool]`
-- Sta voorlopende en achterliggende stippen toe in bestandsnamen? Dit kan soms worden gebruikt om bestanden te verbergen, of om sommige systemen te misleiden om doorverwijzing van mappen mogelijk te maken. False = Niet toestaan [Standaard]. True = Toestaan.
+- Voorloop- en achterlooppunten in bestandsnamen toestaan? Dit kan soms worden gebruikt om bestanden te verbergen of om systemen te misleiden om maptraversal toe te staan. False = Niet toestaan [standaard]; True = Toestaan.
 
 ##### "block_macros" `[bool]`
-- Probeer u alle bestanden met macro's te blokkeren? Sommige soorten documenten en spreadsheets kunnen uitvoerbare macro's bevatten, waardoor een gevaarlijke potentiële malwarevector wordt geboden. False = Niet blokkeren [Standaard]; True = Doen blokkeren.
+- Proberen alle bestanden met macro's te blokkeren? Sommige soorten documenten en spreadsheets kunnen uitvoerbare macro's bevatten en vormen zo een gevaarlijk potentieel malwarevector. False = Niet blokkeren [standaard]; True = Blokkeren.
 
 ##### "only_allow_images" `[bool]`
-- Indien ingesteld op true, bestanden die door de scanner worden aangetroffen en geen afbeeldingen zijn, worden direct gemarkeerd, zonder dat ze worden gescand. Dit kan in sommige gevallen de tijd verkorten die nodig is om een scan te voltooien. Standaard ingesteld op false.
+- Als dit op true is ingesteld, worden alle bestanden die de scanner tegenkomt en die geen afbeeldingen zijn, onmiddellijk gemarkeerd zonder te worden gescand. Dit kan in sommige gevallen de tijd verkorten die nodig is om een scan te voltooien. Standaard ingesteld op false.
 
 ##### "entropy_limit" `[float]`
-- De entropielimiet voor signatures die genormaliseerde gegevens gebruiken (standaard is 7.7). In deze context wordt entropie gedefinieerd als de shannon-entropie van de inhoud van het bestand dat wordt gescand. Wanneer zowel de entropielimiet als de limiet voor de entropiebestandsgrootte worden overschreden, worden sommige signatures die genormaliseerde gegevens gebruiken genegeerd om het risico op valspositieven te verkleinen.
+- De entropielimiet voor signaturen die genormaliseerde gegevens gebruiken (standaard is 7.7). In deze context wordt entropie gedefinieerd als de Shannon-entropie van de inhoud van het bestand dat wordt gescand. Wanneer zowel de entropielimiet als de bestandsgroottelimiet voor entropie worden overschreden, worden sommige signaturen die genormaliseerde gegevens gebruiken genegeerd om het risico op valspositieven te verkleinen.
 
 ##### "entropy_filesize_limit" `[string]`
-- De limiet voor de bestandsgrootte van entropie voor signatures die genormaliseerde gegevens gebruiken (standaard is 256KB). Wanneer zowel de entropielimiet als de limiet voor de entropiebestandsgrootte worden overschreden, worden sommige signatures die genormaliseerde gegevens gebruiken genegeerd om het risico op valspositieven te verkleinen.
+- De bestandsgroottelimiet voor entropie voor signaturen die genormaliseerde gegevens gebruiken (standaard is 256KB). Wanneer zowel de entropielimiet als de bestandsgroottelimiet voor entropie worden overschreden, worden sommige signaturen die genormaliseerde gegevens gebruiken genegeerd om het risico op valspositieven te verkleinen.
 
 #### "quarantine" (Categorie)
 Configuratie voor de quarantaine.
 
 ##### "quarantine_key" `[string]`
-- phpMussel kan geblokkeerde bestandsuploads in quarantaine plaatsen, als dit is iets wat u wilt doen. Regelmatige gebruikers van phpMussel dat gewoon willen om hun websites of hosting-omgeving te beschermen zonder enige interesse in diep analyseren van gevlagd geprobeerd bestandsuploads moet dit functionaliteit hebben uitgeschakeld, maar elke gebruikers geïnteresseerd in de verdere analyse van gevlagd geprobeerd bestandsuploads voor malware onderzoek of voor soortgelijke zaken moeten inschakelen dit functionaliteit. Quarantaine van gevlagd geprobeerd bestandsuploads kunt ook somtijds helpen bij het opsporen van valspositieven, als dit is iets dat vaak voorkomt voor u. Voor de uitschakelen van quarantaine functionaliteit, gewoon laat de `quarantine_key` richtlijn leeg, of wissen de inhoud van de richtlijn als het niet leeg alreeds. Voor de inschakelen van quarantaine functionaliteit, invoeren soms waarde in de richtlijn. De `quarantine_key` is een belangrijke beveiliging kenmerk van de quarantaine functionaliteit vereist als middel om de functionaliteit quarantaine te verhinderen exploitatie door potentiële aanvallers en als middel om verhinderen van elke mogelijke gegevens uitvoering van gegevens opgeslagen in de quarantaine. De `quarantine_key` moeten op dezelfde manier als uw wachtwoorden worden behandeld: De langer de beter, en bewaken het goed. Voor het beste gevolg, gebruik in combinatie met `delete_on_sight`.
+- phpMussel kan geblokkeerde bestandsuploads in quarantaine plaatsen, als u dat wilt. Gewone gebruikers van phpMussel die hun website of hostingomgeving willen beschermen en niet geïnteresseerd zijn in diepgaande analyse van gemarkeerde bestandsuploads, kunnen deze functie beter uitgeschakeld laten. Gebruikers die gemarkeerde bestandsuploads verder willen analyseren voor malwareonderzoek of vergelijkbare doeleinden, moeten deze functie inschakelen. Het in quarantaine plaatsen van gemarkeerde bestandsuploads kan soms ook helpen bij het opsporen van valspositieven, als dat bij u vaak voorkomt. Om de quarantainefunctie uit te schakelen, laat u de `quarantine_key`-richtlijn eenvoudigweg leeg of wist u de inhoud ervan als die nog niet leeg is. Om de quarantainefunctie in te schakelen, voert u een waarde in de richtlijn in. De `quarantine_key` is een belangrijk beveiligingskenmerk van de quarantainefunctie. Het is vereist om te voorkomen dat potentiële aanvallers de quarantainefunctie misbruiken en om uitvoering van gegevens in de quarantaine te voorkomen. Behandel de `quarantine_key` op dezelfde manier als uw wachtwoorden: hoe langer hoe beter, en bewaar hem goed. Gebruik hem voor het beste effect samen met `delete_on_sight`.
 
 ##### "quarantine_max_filesize" `[string]`
-- De maximaal toegestane bestandsgrootte van bestanden te worden in quarantaine plaatsen. Bestanden groter dan de opgegeven waarde zal NIET in quarantaine plaatsen. Dit richtlijn is belangrijk als een middel van maak het moeilijker voor potentiële aanvallers te overspoelen uw quarantaine met ongewenste gegevens potentieel veroorzaakt weggelopen gebruiksgegevens op uw hosting service. Standaard = 2MB.
+- De maximaal toegestane bestandsgrootte van bestanden die in quarantaine worden geplaatst. Bestanden groter dan de opgegeven waarde worden NIET in quarantaine geplaatst. Deze richtlijn is belangrijk om het potentiële aanvallers moeilijker te maken uw quarantaine te overspoelen met ongewenste gegevens, wat kan leiden tot buitensporig dataverbruik op uw hostingdienst. Standaard = 2MB.
 
 ##### "quarantine_max_usage" `[string]`
-- De maximale geheugengebruik toegestaan voor de quarantaine. Als de totale geheugengebruik van de quarantaine bereikt dit waarde, de oudste bestanden in quarantaine zullen worden verwijderd totdat het totale geheugengebruik niet meer bereikt dit waarde. Dit richtlijn is belangrijk als een middel van maak het moeilijker voor potentiële aanvallers te overspoelen uw quarantaine met ongewenste gegevens potentieel veroorzaakt weggelopen gebruiksgegevens op uw hosting service. Standaard = 64MB.
+- Het maximale geheugengebruik dat voor de quarantaine is toegestaan. Als het totale geheugengebruik van de quarantaine deze waarde bereikt, worden de oudste bestanden in de quarantaine verwijderd totdat het totale geheugengebruik deze waarde niet langer bereikt. Deze richtlijn is belangrijk om het potentiële aanvallers moeilijker te maken uw quarantaine te overspoelen met ongewenste gegevens, wat kan leiden tot buitensporig dataverbruik op uw hostingdienst. Standaard = 64MB.
 
 ##### "quarantine_max_files" `[int]`
-- Het maximale aantal bestanden dat in de quarantaine kan bestaan. Wanneer nieuwe bestanden aan de quarantaine worden toegevoegd, worden oude bestanden, als dit aantal wordt overschreden, verwijderd totdat de rest dit aantal niet overschrijdt. Standaard = 100.
+- Het maximale aantal bestanden dat in de quarantaine kan staan. Wanneer nieuwe bestanden aan de quarantaine worden toegevoegd en dit aantal wordt overschreden, worden oude bestanden verwijderd totdat het resterende aantal niet langer boven deze waarde ligt. Standaard = 100.
 
 #### "virustotal" (Categorie)
-Configuratie voor Virus Totale integratie.
+Configuratie voor VirusTotal-integratie.
 
 ##### "vt_public_api_key" `[string]`
-- Optioneel, met phpMussel, het is mogelijk om bestanden te scannen met behulp van de Virus Total API als een manier om een sterk verbeterde mate van bescherming te bieden tegen virussen, trojans, malware en andere bedreigingen. Standaard, scannen van bestanden met behulp van de Virus Total API is uitgeschakeld. Om het te inschakelen, een Virus Total API-sleutel is nodig. Vanwege de aanzienlijke voordeel dat dit zou kunnen om u te voorzien, het is iets dat ik sterk aanbevelen te inschakelen. Wees u ervan bewust, echter, dat voor gebruik op de Virus Total API, u __*MOET*__ akkoord gaan hun Algemene Voorwaarden en u __*MOET*__ voldoen aan alle richtlijnen per beschreven door de Virus Total documentatie! U bent NIET toegestaan om dit integratie functie te gebruiken TENZIJ: U heeft gelezen en u akkoord met de Algemene Voorwaarden van de Virus Total en zijn API. U heeft gelezen en u begrijpt, ten minste, de preambule van de Virus Total Public API-documentatie (alles na "VirusTotal Public API v2.0" maar vóór "Contents").
+- Optioneel: met phpMussel kunt u bestanden scannen via de VirusTotal API voor een veel betere bescherming tegen virussen, trojans, malware en andere bedreigingen. Standaard is het scannen van bestanden via de VirusTotal API uitgeschakeld. Om het in te schakelen, is een API-sleutel van VirusTotal nodig. Omdat dit een aanzienlijk voordeel voor u kan opleveren, raad ik het sterk aan om dit in te schakelen. Houd er echter rekening mee dat u voor het gebruik van de VirusTotal API __*MOET*__ instemmen met hun algemene voorwaarden en __*MOET*__ voldoen aan alle richtlijnen zoals beschreven in de VirusTotal-documentatie! U mag deze integratiefunctie NIET gebruiken TENZIJ: u de algemene voorwaarden van VirusTotal en de API hebt gelezen en ermee instemt. U de preambule van de VirusTotal Public API-documentatie hebt gelezen en begrijpt (alles na "VirusTotal Public API v2.0" maar vóór "Contents"), ten minste.
 
 Zie ook:
 - [Terms of Service](https://www.virustotal.com/en/about/terms-of-service/)
 - [Getting started](https://developers.virustotal.com/reference)
 
 ##### "vt_suspicion_level" `[int]`
-- Normaal, phpMussel zal beperken welke bestanden scant met behulp van de Virus Total API om het bestanden die zijn beschouwd "achterdochtig". Optioneel, u kan dit beperking aan te passen door de waarde van het `vt_suspicion_level` richtlijn.
+- Standaard beperkt phpMussel welke bestanden het via de VirusTotal API scant tot bestanden die het als "verdacht" beschouwt. U kunt deze beperking eventueel aanpassen door de waarde van de `vt_suspicion_level`-richtlijn te wijzigen.
 
 ```
 vt_suspicion_level
 ├─0 ("Scan alleen bestanden met heuristisch gewicht."): Bestanden worden alleen gescand als ze een heuristisch gewicht hebben.
-│ Heuristisch gewicht kan worden verkregen uit signatures die bedoeld zijn om
+│ Heuristisch gewicht kan afkomstig zijn van signaturen die bedoeld zijn om
 │ veelvoorkomende vingerafdrukken op te vangen die verband houden met een
-│ mogelijke infectie die niet noodzakelijkerwijs een infectie garandeert. De
-│ zoekopdracht kan in dergelijke gevallen dienen om een second opinion te
-│ geven voor resultaten die een verdenking rechtvaardigen, maar verder geen
-│ absoluut vertrouwen bieden.
-├─1 ("Scan bestanden met heuristisch gewicht, uitvoerbare bestanden, en bestanden die mogelijk uitvoerbare gegevens bevatten."): Voorbeelden van uitvoerbare bestanden, en bestanden die mogelijk uitvoerbare
-│ gegevens bevatten, omvatten Windows PE-bestanden, Linux ELF-bestanden,
+│ mogelijke infectie die niet noodzakelijk een infectie garandeert. De
+│ zoekopdracht kan in dergelijke gevallen dienen als second opinion voor
+│ resultaten die verdenking rechtvaardigen, maar verder geen zekerheid bieden.
+├─1 ("Scan bestanden met heuristisch gewicht, uitvoerbare bestanden en bestanden die mogelijk uitvoerbare gegevens bevatten."): Voorbeelden van uitvoerbare bestanden en bestanden die mogelijk uitvoerbare
+│ gegevens bevatten, zijn Windows PE-bestanden, Linux ELF-bestanden,
 │ Mach-O-bestanden, DOCX-bestanden, ZIP-bestanden, enz.
 └─2 (Scan alle bestanden.)
 ```
 
 ##### "vt_weighting" `[int]`
-- Moeten phpMussel de resultaten van het scannen met behulp van de Virus Total API toe te passen als detecties of detectie weging? Dit richtlijn bestaat, omdat, hoewel het scannen van een bestand met behulp van meerdere motoren (als Virus Total doet) moet leiden tot een verhoogde aantal van detecties (en dus in een hoger aantal van kwaadaardige bestanden worden gedetecteerd), het kan ook leiden tot een hoger aantal van valspositieven, en daarom, in sommige gevallen, de resultaten van de scan kan beter worden benut als betrouwbaarheidsscore eerder dan als een definitieve conclusie. Als een waarde van 0 wordt gebruikt, de resultaten van het scannen met behulp van de Virus Total API zal worden toegepast als detecties, en zo, als een motor gebruikt door Virus Total vlaggen het bestand wordt gescand als kwaadaardige, phpMussel zal het bestand overwegen kwaadaardig te zijn. Als een andere waarde wordt gebruikt, de resultaten van het scannen met behulp van de Virus Total API zal worden toegepast als detectie weging, en zo, het aantal van motoren gebruikt door Virus Total dat vlag het bestand wordt gescand als kwaadaardige zal dienen als een betrouwbaarheidsscore (of detectie weging) voor of het bestand dat wordt gescand moet worden beschouwd als kwaadaardige door phpMussel (de waarde die wordt gebruikt zal vertegenwoordigen de minimale betrouwbaarheidsscore of weging vereist om kwaadaardige te worden beschouwd). Een waarde van 0 wordt standaard gebruikt.
+- Moet phpMussel de resultaten van het scannen via de VirusTotal API toepassen als detecties of als detectieweging? Deze richtlijn bestaat omdat het scannen van een bestand met meerdere engines (zoals VirusTotal doet) weliswaar tot meer detecties zou moeten leiden (en dus tot meer gedetecteerde kwaadaardige bestanden), maar ook tot meer valspositieven kan leiden. Daarom kan het in sommige gevallen beter zijn de resultaten van de scan als betrouwbaarheidsscore te gebruiken in plaats van als definitieve conclusie. Als een waarde van 0 wordt gebruikt, worden de resultaten van het scannen via de VirusTotal API toegepast als detecties. Als een engine van VirusTotal het gescande bestand als kwaadaardig markeert, beschouwt phpMussel het bestand dus als kwaadaardig. Als een andere waarde wordt gebruikt, worden de resultaten van het scannen via de VirusTotal API toegepast als detectieweging. Het aantal engines van VirusTotal dat het gescande bestand als kwaadaardig markeert, dient dan als betrouwbaarheidsscore (of detectieweging) voor de vraag of phpMussel het gescande bestand als kwaadaardig moet beschouwen (de gebruikte waarde is de minimale betrouwbaarheidsscore of het minimale gewicht dat nodig is om als kwaadaardig te worden beschouwd). Standaard wordt een waarde van 0 gebruikt.
 
 ##### "vt_quota_rate" `[int]`
-- Volgens de Virus Total API-documentatie, het is beperkt tot maximaal 4 verzoeken van welke aard in elk 1 minuut tijdsbestek. Als u een honeyclient, honeypot of andere automatisering te voorzien, dat gaat om middelen te verschaffen om VirusTotal en niet alleen rapporten opvragen heeft u recht op een hogere API-quotum. Normaal, phpMussel zal strikt houden aan deze beperkingen, maar vanwege de mogelijkheid van deze API-quotum verhoogd te worden, deze twee richtlijnen worden verstrekt als middel voor u om instrueren phpMussel wat limiet moeten houden worden. Tenzij u heeft geïnstrueerd om dit te doen, het is niet aan te raden voor u om deze waarden te verhogen, maar, als u heeft ondervonden problemen met betrekking tot uw tarief quota bereiken, afnemende deze waarden kunnen u soms helpen in het omgaan met deze problemen. Uw maximaal tarief bepaald als `vt_quota_rate` verzoeken van welke aard in elk `vt_quota_time` minuut tijdsbestek.
+- Volgens de VirusTotal API-documentatie is de API beperkt tot maximaal 4 verzoeken van welke aard dan ook per tijdsbestek van 1 minuut. Als u een honeyclient, honeypot of andere automatisering gebruikt die middelen aan VirusTotal levert en niet alleen rapporten opvraagt, hebt u recht op een hoger API-quotum. Standaard houdt phpMussel zich strikt aan deze beperkingen, maar omdat dit API-quotum kan worden verhoogd, zijn deze twee richtlijnen bedoeld om phpMussel te vertellen welke limiet het moet aanhouden. Tenzij u de instructie hebt gekregen om dit te doen, wordt het niet aanbevolen deze waarden te verhogen. Als u echter problemen hebt ervaren met het bereiken van uw quotum, kunnen lagere waarden u soms helpen deze problemen aan te pakken. Uw limiet wordt bepaald als `vt_quota_rate` verzoeken van welke aard dan ook per tijdsbestek van `vt_quota_time` minuten.
 
 ##### "vt_quota_time" `[int]`
-- (Zie bovenstaande beschrijving).
+- (Zie de beschrijving hierboven).
 
 #### "urlscanner" (Categorie)
 Configuratie voor de URL-scanner.
 
 ##### "google_api_key" `[string]`
-- Inschakelt gebruik van de Google Safe Browsing API wanneer de noodzakelijke API sleutel wordt gedefinieerd.
+- Schakelt het gebruik van de Google Safe Browsing API in wanneer de benodigde API-sleutel is gedefinieerd.
 
 Zie ook:
 - [Google API Console](https://console.developers.google.com/)
 
 ##### "maximum_api_lookups" `[int]`
-- Maximaal toelaatbaar aantal van de API verzoeken te voeren per individuele scan iteratie. Omdat elke extra API verzoek zullen toevoegen aan de totale tijd die nodig te voltooien elke scan iteratie, u kunt wensen om een beperking te specificeren teneinde versnellen het algehele scanproces. Wanneer ingesteld op 0, geen dergelijk maximaal toelaatbaar aantal wordt toegepast. Ingesteld op 10 standaard.
+- Het maximaal toegestane aantal API-verzoeken per afzonderlijke scaniteratie. Omdat elk extra API-verzoek de totale tijd voor elke scaniteratie verlengt, kunt u een limiet instellen om het totale scanproces te versnellen. Als dit op 0 is ingesteld, wordt geen maximum toegepast. Standaard ingesteld op 10.
 
 ##### "maximum_api_lookups_response" `[bool]`
-- Wat te doen als het maximaal toelaatbaar aantal van API verzoeken wordt overschreden? False = Niets doen (voortzetten de verwerking) [Standaard]; True = Merken/blokkeren het bestand.
+- Wat te doen als het maximaal toegestane aantal API-verzoeken wordt overschreden? False = Niets doen (verwerking voortzetten) [standaard]; True = Het bestand markeren/blokkeren.
 
 ##### "cache_time" `[int]`
-- Hoe lang (in seconden) moeten de resultaten van de API verzoeken worden gecached voor? Standaard is 3600 seconden (1 uur).
+- Hoe lang (in seconden) moeten de resultaten van API-verzoeken in de cache worden bewaard? Standaard is 3600 seconden (1 uur).
 
 #### "legal" (Categorie)
 Configuratie voor wettelijke vereisten.
 
 ##### "pseudonymise_ip_addresses" `[bool]`
-- IP-adressen pseudonimiseren bij het schrijven van logbestanden? True = Ja [Standaard]; False = Nee.
+- IP-adressen pseudonimiseren bij het schrijven van logbestanden? True = Ja [standaard]; False = Nee.
 
 ##### "privacy_policy" `[string]`
-- Het adres van een relevant privacybeleid dat moet worden weergegeven in de voettekst van eventuele gegenereerde pagina's. Geef een URL, of laat leeg om uit te schakelen.
+- Het adres van een relevant privacybeleid dat in de voettekst van gegenereerde pagina's moet worden weergegeven. Geef een URL op of laat het leeg om dit uit te schakelen.
 
 #### "supplementary_cache_options" (Categorie)
-Aanvullende cache-opties. Opmerking: Als u deze waarden wijzigt, wordt u mogelijk uitgelogd.
+Aanvullende cache-opties. Let op: als u deze waarden wijzigt, kan het zijn dat u wordt uitgelogd.
 
 ##### "prefix" `[string]`
-- De hier opgegeven waarde wordt toegevoegd aan alle cache-invoersleutels. Standaard = "phpMussel_". Als er meerdere installaties op dezelfde server staan, kan dit handig zijn om hun caches gescheiden van elkaar te houden.
+- De waarde die hier wordt opgegeven, wordt voor alle cachesleutels geplaatst. Standaard = "phpMussel_". Als er meerdere installaties op dezelfde server staan, kan dit handig zijn om hun caches gescheiden te houden.
 
 ##### "enable_apcu" `[bool]`
-- Dit geeft aan of APCu moet worden gebruikt voor caching. Standaard = True.
+- Geeft aan of APCu moet worden gebruikt voor caching. Standaard = True.
 
 ##### "enable_memcached" `[bool]`
-- Dit geeft aan of Memcached moet worden gebruikt voor caching. Standaard = False.
+- Geeft aan of Memcached moet worden gebruikt voor caching. Standaard = False.
 
 ##### "enable_redis" `[bool]`
-- Dit geeft aan of Redis moet worden gebruikt voor caching. Standaard = False.
+- Geeft aan of Redis moet worden gebruikt voor caching. Standaard = False.
 
 ##### "enable_pdo" `[bool]`
-- Dit geeft aan of PDO moet worden gebruikt voor caching. Standaard = False.
+- Geeft aan of PDO moet worden gebruikt voor caching. Standaard = False.
 
 ##### "memcached_host" `[string]`
-- Memcached hostwaarde. Standaard = localhost.
+- Memcached-hostwaarde. Standaard = localhost.
 
 ##### "memcached_port" `[int]`
-- Memcached poortwaarde. Standaard = "11211".
+- Memcached-poortwaarde. Standaard = "11211".
 
 ##### "redis_host" `[string]`
-- Redis hostwaarde. Standaard = localhost.
+- Redis-hostwaarde. Standaard = localhost.
 
 ##### "redis_port" `[int]`
-- Redis poortwaarde. Standaard = "6379".
+- Redis-poortwaarde. Standaard = "6379".
 
 ##### "redis_timeout" `[float]`
-- Redis timeoutwaarde. Standaard = "2.5".
+- Redis-time-outwaarde. Standaard = "2.5".
 
 ##### "redis_database_number" `[int]`
-- Redis-databasenummer. Standaard = 0. Opmerking: Kan geen andere waarden dan 0 gebruiken met Redis Cluster.
+- Redis-databasenummer. Standaard = 0. Let op: bij Redis Cluster kunnen geen andere waarden dan 0 worden gebruikt.
 
 ##### "pdo_dsn" `[string]`
 - PDO DSN-waarde. Standaard = "mysql:dbname=phpmussel;host=localhost;port=3306".
 
-__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.nl.md#user-content-HOW_TO_USE_PDO" hreflang="nl-NL">Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met phpMussel?</a>*
+__FAQ.__ *<a href="https://github.com/phpMussel/Docs/blob/master/readme.nl.md\#user-content-HOW_TO_USE_PDO" hreflang="nl-NL">Wat is een "PDO DSN"? Hoe kan ik PDO gebruiken met phpMussel?</a>*
 
 ##### "pdo_username" `[string]`
-- PDO gebruikersnaam.
+- PDO-gebruikersnaam.
 
 ##### "pdo_password" `[string]`
-- PDO wachtwoord.
+- PDO-wachtwoord.
 
 #### "frontend" (Categorie)
 Configuratie voor de front-end.
 
 ##### "frontend_log" `[string]`
-- Bestand om de inlogpogingen bij de front-end te loggen. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
+- Bestand voor het vastleggen van inlogpogingen bij de front-end. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "max_login_attempts" `[int]`
 - Maximaal aantal inlogpogingen bij de front-end. Standaard = 5.
@@ -1195,7 +1194,7 @@ numbers
 ```
 
 ##### "default_algo" `[string]`
-- Definieert welk algoritme u wilt gebruiken voor alle toekomstige wachtwoorden en sessies.
+- Bepaalt welk algoritme wordt gebruikt voor alle toekomstige wachtwoorden en sessies.
 
 ```
 default_algo
@@ -1206,7 +1205,7 @@ default_algo
 ```
 
 ##### "theme" `[string]`
-- Het thema dat voor de front-end gebruikt moet worden.
+- Het thema dat voor de front-end moet worden gebruikt.
 
 ```
 theme
@@ -1222,7 +1221,7 @@ theme
 ```
 
 ##### "theme_mode" `[string]`
-- De modus voor het thema dat voor de front-end gebruikt moet worden.
+- De modus voor het thema dat voor de front-end moet worden gebruikt.
 
 ```
 theme_mode
@@ -1234,33 +1233,33 @@ theme_mode
 - Vergroting van de lettergrootte. Standaard = 1.
 
 ##### "custom_header" `[string]`
-- Ingevoegd als HTML aan het begin van alle pagina's van de front-end. Dit kan handig zijn als u op al dergelijke pagina's een websitelogo, gepersonaliseerde koptekst, scripts, of iets dergelijks wilt opnemen.
+- Ingevoegd als HTML aan het begin van alle pagina's van de front-end. Dit kan handig zijn als u op al zulke pagina's een websitelogo, aangepaste koptekst, scripts of iets dergelijks wilt opnemen.
 
 ##### "custom_footer" `[string]`
-- Ingevoegd als HTML onderaan alle pagina's van de front-end. Dit kan handig zijn als u op al dergelijke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie, of iets dergelijks wilt opnemen.
+- Ingevoegd als HTML onderaan alle pagina's van de front-end. Dit kan handig zijn als u op al zulke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie of iets dergelijks wilt opnemen.
 
 #### "web" (Categorie)
 Configuratie voor de uploadhandler.
 
 ##### "uploads_log" `[string]`
-- Waar alle geblokkeerde uploads moeten worden geregistreerd. Geef een bestandsnaam of laat leeg om te uitschakelen.
+- Waar alle geblokkeerde uploads moeten worden vastgelegd. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "forbid_on_block" `[bool]`
-- Moet phpMussel reageren met 403 headers met het bestanden upload geblokkeerd bericht, of blijven met de gebruikelijke 200 OK? False = Nee (200); True = Ja (403) [Standaard].
+- Moet phpMussel 403-headers sturen met het bericht dat de bestandsupload is geblokkeerd, of de gebruikelijke 200 OK gebruiken? False = Nee (200); True = Ja (403) [standaard].
 
 ##### "unsupported_media_type_header" `[bool]`
-- Moet phpMussel 415 headers verzenden wanneer uploads worden geblokkeerd vanwege bestandstypes op de zwarte lijst? Indien true, deze vervangt instelling `forbid_on_block`. False = Nee [Standaard]; True = Ja.
+- Moet phpMussel 415-headers sturen wanneer uploads worden geblokkeerd vanwege bestandstypen op de zwarte lijst? Als dit true is, vervangt deze instelling `forbid_on_block`. False = Nee [standaard]; True = Ja.
 
 ##### "max_uploads" `[int]`
-- Maximaal toegestane aantal bestanden te scannen tijdens bestandsupload scan voordat aborteren de scan en informeren de gebruiker ze zijn uploaden van te veel in een keer! Biedt bescherming tegen een theoretische aanval waardoor een aanvaller probeert te DDoS uw systeem of CMS door overbelasting phpMussel te vertragen het PHP proces tot stilstand. Aanbevolen: 10. U zou kunnen wil te verhogen of verlagen dit nummer afhankelijk van de snelheid van uw hardware. Noteren dat dit aantal niet verklaren voor of opnemen de inhoud van de archieven.
+- Het maximaal toegestane aantal bestanden dat phpMussel mag scannen tijdens het scannen van uploads, voordat de scan wordt afgebroken en de gebruiker wordt geïnformeerd dat hij te veel tegelijk uploadt. Biedt bescherming tegen een theoretische aanval waarbij een aanvaller uw systeem of CMS probeert te DDoS'en door phpMussel te overbelasten zodat het PHP-proces vastloopt. Aanbevolen: 10. U kunt dit aantal verhogen of verlagen, afhankelijk van de snelheid van uw hardware. Let op: dit aantal houdt geen rekening met de inhoud van archieven en omvat die niet.
 
 ##### "ignore_upload_errors" `[bool]`
-- Dit richtlijn moet in het algemeen worden uitgeschakeld tenzij het is vereist voor de juiste functionaliteit van phpMussel op uw specifieke systeem. Normaal, wanneer uitgeschakeld, wanneer phpMussel detecteert de aanwezigheid van elementen van de `$_FILES` array(), het zal proberen initiëren een scan van het bestanden deze elementen vertegenwoordigen, en, als deze elementen zijn leeg, phpMussel zal terugkeren een foutmelding. Dit is het juiste gedrag voor phpMussel. Dat gezegd hebbende, voor sommige CMS, lege elementen in `$_FILES` kan optreden als gevolg van het natuurlijke gedrag van deze CMS, of fouten zouden zijn gerapporteerd wanneer er geen, in welk geval, het normale gedrag voor phpMussel zullen bemoeien met het normale gedrag van deze CMS. Als dergelijke een situatie optreedt voor u, inschakelen dit optie zal instrueren phpMussel niet te proberen te initiëren scannen voor dergelijke lege elementen, negeer hem wanneer gevonden en niet terugkeren gerelateerde foutmeldingen, dus toelaten de voortzetting van de paginaverzoek. False = UITGESCHAKELD; True = INGESCHAKELD.
+- Deze richtlijn moet over het algemeen worden uitgeschakeld, tenzij deze nodig is voor de juiste werking van phpMussel op uw specifieke systeem. Normaal gesproken, wanneer de richtlijn is uitgeschakeld en phpMussel de aanwezigheid van elementen in de `$_FILES`-array detecteert, probeert phpMussel een scan te starten van de bestanden die die elementen vertegenwoordigen. Als die elementen leeg zijn, retourneert phpMussel een foutmelding. Dit is het juiste gedrag voor phpMussel. Voor sommige CMS kunnen lege elementen in `$_FILES` echter voorkomen als gevolg van het normale gedrag van die CMS, of kunnen er fouten worden gemeld terwijl die er niet zijn. In dat geval interfereert het normale gedrag van phpMussel met het normale gedrag van die CMS. Als u met zo'n situatie te maken hebt, schakelt u deze optie in om phpMussel te instrueren geen scans voor zulke lege elementen te starten, ze te negeren wanneer ze worden gevonden en geen gerelateerde foutmeldingen te retourneren, zodat het paginaverzoek kan doorgaan. False = UITGESCHAKELD; True = INGESCHAKELD.
 
 ##### "theme" `[string]`
-- Het thema dat gebruikt moet worden voor blokgebeurtenissen.
+- Het thema dat voor blokkeergebeurtenissen moet worden gebruikt.
 
 ```
 theme
@@ -1276,7 +1275,7 @@ theme
 ```
 
 ##### "theme_mode" `[string]`
-- De modus voor het thema dat gebruikt moet worden voor blokgebeurtenissen.
+- De modus voor het thema dat voor blokkeergebeurtenissen moet worden gebruikt.
 
 ```
 theme_mode
@@ -1288,18 +1287,18 @@ theme_mode
 - Vergroting van de lettergrootte. Standaard = 1.
 
 ##### "custom_header" `[string]`
-- Ingevoegd als HTML aan het begin van alle "upload geweigerd" pagina's. Dit kan handig zijn als u op al dergelijke pagina's een websitelogo, gepersonaliseerde koptekst, scripts, of iets dergelijks wilt opnemen.
+- Ingevoegd als HTML aan het begin van alle pagina's met "upload geweigerd". Dit kan handig zijn als u op al zulke pagina's een websitelogo, aangepaste koptekst, scripts of iets dergelijks wilt opnemen.
 
 ##### "custom_footer" `[string]`
-- Ingevoegd als HTML onderaan alle "upload geweigerd" pagina's. Dit kan handig zijn als u op al dergelijke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie, of iets dergelijks wilt opnemen.
+- Ingevoegd als HTML onderaan alle pagina's met "upload geweigerd". Dit kan handig zijn als u op al zulke pagina's een juridische kennisgeving, een contactlink, bedrijfsinformatie of iets dergelijks wilt opnemen.
 
 #### "phpmailer" (Categorie)
 Configuratie voor PHPMailer (gebruikt voor tweefactorauthenticatie en voor e-mailmeldingen).
 
 ##### "event_log" `[string]`
-- Een bestand voor het loggen van alle evenementen met betrekking tot PHPMailer. Geef een bestandsnaam op, of laat leeg om uit te schakelen.
+- Een bestand voor het vastleggen van alle gebeurtenissen met betrekking tot PHPMailer. Geef een bestandsnaam op of laat het leeg om dit uit te schakelen.
 
-Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoegen door tijdelijke aanduidingen voor de tijdnotatie te gebruiken. Beschikbare tijdelijke aanduidingen voor tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
+Handige tip: u kunt datum-/tijdinformatie aan logbestandsnamen toevoegen met tijdelijke aanduidingen voor de tijdnotatie. Beschikbare tijdelijke aanduidingen voor de tijdnotatie worden weergegeven bij <a onclick="javascript:toggleconfigNav('coreRow','coreShowLink')" href="#config_core_time_format">`core➡time_format`</a>.
 
 ##### "enable_two_factor" `[bool]`
 - Deze richtlijn bepaalt of 2FA wordt gebruikt voor accounts van de front-end.
@@ -1308,13 +1307,13 @@ Handige tip: U kunt datum-/tijdinformatie aan de namen van logbestanden toevoege
 - Als u via e-mail op de hoogte wilt worden gehouden wanneer een upload wordt geblokkeerd, geeft u hier het e-mailadres van de ontvanger op.
 
 ##### "skip_auth_process" `[bool]`
-- Wanneer `true`, geeft PHPMailer opdracht om het verificatieproces over te slaan dat normaal optreedt bij het verzenden van e-mail via SMTP. Dit moet worden vermeden, omdat bij het overslaan van dit verificatieproces uitgaande e-mail aan MITM-aanvallen kan worden blootgesteld, maar kan nodig zijn in gevallen waarin dit verificatieproces verhindert dat PHPMailer verbinding maakt met een SMTP-server.
+- Wanneer `true`, instrueert dit PHPMailer om het verificatieproces over te slaan dat normaal wordt uitgevoerd bij het verzenden van e-mail via SMTP. Dit moet worden vermeden, omdat het overslaan van dit verificatieproces uitgaande e-mail kan blootstellen aan MITM-aanvallen, maar het kan nodig zijn wanneer dit verificatieproces voorkomt dat PHPMailer verbinding maakt met een SMTP-server.
 
 ##### "host" `[string]`
-- De SMTP-host dat moet worden gebruikt voor uitgaande e-mail.
+- De SMTP-host die voor uitgaande e-mail moet worden gebruikt.
 
 ##### "port" `[int]`
-- Het poortnummer dat moet worden gebruikt voor uitgaande e-mail. Standaard = 587.
+- Het poortnummer dat voor uitgaande e-mail moet worden gebruikt. Standaard = 587.
 
 ##### "smtp_secure" `[string]`
 - Het protocol voor het verzenden van e-mail via SMTP (TLS of SSL).
@@ -1327,7 +1326,7 @@ smtp_secure
 ```
 
 ##### "smtp_auth" `[bool]`
-- Deze richtlijn bepaalt of SMTP-sessies moeten worden geverifieerd (moet meestal alleen worden gelaten).
+- Deze richtlijn bepaalt of SMTP-sessies moeten worden geverifieerd (dit moet meestal niet worden gewijzigd).
 
 ##### "username" `[string]`
 - De gebruikersnaam voor het verzenden van e-mail via SMTP.
@@ -2006,4 +2005,4 @@ Als alternatief is er op Wikipedia een kort (niet-gezaghebbend) overzicht van GD
 ---
 
 
-Laatst bijgewerkt: 1 januari 2027 (2027.01.01).
+Laatst bijgewerkt: 2 januari 2027 (2027.01.02).

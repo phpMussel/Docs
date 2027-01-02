@@ -1236,7 +1236,7 @@ theme_mode
 - Inserito come HTML all'inizio di tutte le pagine del front-end. Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine del front-end. Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine del front-end. Questo può essere utile se si desidera includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
 
 #### "web" (Categoria)
 Configurazione per il gestore dei caricamenti.
@@ -1290,7 +1290,7 @@ theme_mode
 - Inserito come HTML all'inizio di tutte le pagine di "caricamento negato". Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
 
 ##### "custom_footer" `[string]`
-- Inserito come HTML alla fine di tutte le pagine di "caricamento negato". Questo può essere utile se si desidera includere il logo di un sito web, un'intestazione personalizzata, script, o simili in tutte queste pagine.
+- Inserito come HTML alla fine di tutte le pagine di "caricamento negato". Questo può essere utile se si desidera includere un avviso legale, un link di contatto, informazioni commerciali, o simili in tutte queste pagine.
 
 #### "phpmailer" (Categoria)
 Configurazione per PHPMailer (usato per l'autenticazione a due fattori e per le notifiche e-mail).
@@ -1988,4 +1988,4 @@ In alternativa, su Wikipedia è disponibile una breve panoramica (non ufficiale)
 ---
 
 
-Ultimo aggiornamento: 1 gennaio 2027 (2027.01.01).
+Ultimo aggiornamento: 2 gennaio 2027 (2027.01.02).

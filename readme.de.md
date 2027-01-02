@@ -1235,7 +1235,7 @@ theme_mode
 - Wird als HTML ganz am Anfang aller Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz unten in alle Frontend-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder Ähnliches einfügen möchten.
 
 #### „web“ (Kategorie)
 Konfiguration für den Upload-Handler.
@@ -1289,7 +1289,7 @@ theme_mode
 - Wird als HTML ganz am Anfang aller „Upload verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
 
 ##### „custom_footer“ `[string]`
-- Wird als HTML ganz am Anfang aller „Upload verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten ein Website-Logo, einen personalisierten Header, Skripte, oder ähnliches einfügen möchten.
+- Wird als HTML ganz am Anfang aller „Upload verweigert“-Seiten eingefügt. Dies kann nützlich sein, wenn Sie auf allen solchen Seiten einen rechtlichen Hinweis, einen Kontaktlink, Geschäftsinformationen, oder Ähnliches einfügen möchten.
 
 #### „phpmailer“ (Kategorie)
 Konfiguration für PHPMailer (wird für die Zwei-Faktor-Authentifizierung und für E-Mail-Benachrichtigungen verwendet).
@@ -1999,4 +1999,4 @@ Alternativ gibt es bei Wikipedia einen kurzen (nicht maßgeblichen) Überblick �
 ---
 
 
-Zuletzt aktualisiert: 1. Januar 2027 (2027.01.01).
+Zuletzt aktualisiert: 2. Januar 2027 (2027.01.02).
