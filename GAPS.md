@@ -11,7 +11,6 @@ The intended tone of the documentation should be polite (avoid any potentially r
 Because the documentation has been written slowly over numerous years, the tastes and writing style of the author might've changed or diverged over that time, or there may be multiple writers involved with differing tastes and styles, so an audit could be worthwhile, against both the authoritative source (the English version) as well as the various other language versions.
 
 *Progress (line removed when done):*
-- readme.ar.md
 - readme.id.md
 - readme.ja.md
 - readme.ur.md
@@ -27,7 +26,6 @@ The English version of the documentation is the original, authoritative source. 
 *If spellchecking for a particular language is done over multiple rounds, aim to do section 5 ("CONFIGURATION OPTIONS") last. The configuration strings are mirrored at `phpMussel/FrontEnd`, `phpMussel/Web`, and `phpMussel/Plugin-PHPMailer` under the `l10n` directories at those repositories. The `DocGen` script attached to this repository is capable of automatically syncing the configuration strings at those repositories to the READMEs at the repository here (for syncing purposes, the repository here is the downstream, and the aforementioned three containing `l10n` directories are the upstream). If possible, try to replicate any changes made to configuration strings here at the upstream, so that nothing will be lost when `DocGen` next runs (or if you're unable to, report as such).*
 
 *Progress (line removed when done):*
-- readme.ar.md
 - readme.id.md
 - readme.ja.md
 - readme.ur.md
